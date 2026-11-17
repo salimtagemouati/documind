@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Isolate PDF extraction in a subprocess with a wall timeout, CPU limits on Unix and a Linux memory limit.
+
 ### Repository cleanup
 
 - Host the full application at https://documind-demo-one.vercel.app in keyless demo mode (`scripts/build_vercel_demo.py`).
