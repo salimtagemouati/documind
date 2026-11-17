@@ -59,6 +59,10 @@ async def test_refresh_success(async_client: AsyncClient):
     assert refresh_resp.status_code == 200
     assert "access_token" in refresh_resp.json()
     assert "refresh_token" in refresh_resp.json()
+    assert (await async_client.post("/api/v1/auth/refresh", json={"refresh_token": refresh_token})).status_code == 401
+    rotated = {"refresh_token": refresh_resp.json()["refresh_token"]}
+    assert (await async_client.post("/api/v1/auth/logout", json=rotated)).status_code == 204
+    assert (await async_client.post("/api/v1/auth/refresh", json=rotated)).status_code == 401
 
 
 @pytest.mark.asyncio
@@ -315,3 +319,22 @@ def test_rate_limit_key_uses_trusted_proxy_header_only_when_configured(monkeypat
     assert limiter.client_address(request) == "10.0.0.1"
     monkeypatch.setattr(limiter.settings, "TRUSTED_CLIENT_IP_HEADER", "x-real-ip")
     assert limiter.client_address(request) == "203.0.113.7"
+
+
+@pytest.mark.asyncio
+async def test_logout_only_invalidates_one_session(async_client, monkeypatch):
+    from app.core.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "ACCESS_TOKEN_EXPIRE_MINUTES", 7)
+    payload = {"email": "session@example.com", "password": "SecurePwd123!"}
+    first = (await async_client.post("/api/v1/auth/register", json=payload)).json()
+    assert first["expires_in"] == 420
+    second = (await async_client.post("/api/v1/auth/login", json=payload)).json()
+    logout = "/api/v1/auth/logout"
+    refresh = "/api/v1/auth/refresh"
+    assert (await async_client.post(logout, json={"refresh_token": first["access_token"]})).status_code == 401
+    old = {"refresh_token": first["refresh_token"]}
+    assert (await async_client.post(logout, json=old)).status_code == 204
+    assert (await async_client.post(refresh, json=old)).status_code == 401
+    renewed = await async_client.post(refresh, json={"refresh_token": second["refresh_token"]})
+    assert renewed.json()["expires_in"] == 420

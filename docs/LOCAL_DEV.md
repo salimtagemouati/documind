@@ -79,6 +79,7 @@ Apply migrations in order with a PostgreSQL client. `psql` expects a `postgresql
 psql "$PSQL_DATABASE_URL" -f scripts/001_init_schema.sql
 psql "$PSQL_DATABASE_URL" -f backend/migrations/002_add_billing.sql
 psql "$PSQL_DATABASE_URL" -f backend/migrations/003_pgvector.sql
+psql "$PSQL_DATABASE_URL" -f backend/migrations/004_refresh_sessions.sql
 ```
 
 The pgvector migration must match `EMBEDDING_DIM=768`. SQLite is a local compatibility mode and does not validate PostgreSQL extensions, RLS policies, HNSW indexes, or Supabase Storage.
@@ -192,3 +193,7 @@ curl --fail-with-body http://localhost:8000/api/v1/query/ \
   -H 'Content-Type: application/json' \
   -d "{\"document_id\":\"$DOCUMENT_ID\",\"question\":\"What does the warranty cover?\"}"
 ```
+
+### Refresh session rollout
+
+Apply migration 004 before starting the updated PostgreSQL API. SQLite creates the table at startup. Existing registered accounts must sign in again when their old access token expires. Each login has a separate session. Refresh tokens rotate on use, and successful logout revokes that session's refresh capability. Issued access tokens remain valid until expiry. The read-only demo keeps stateless short-lived tokens so it works across temporary instances.

@@ -95,6 +95,8 @@ api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   return config
 })
 
+const refreshes = new Map<string, Promise<AxiosResponse<{ access_token: string; refresh_token: string }>>>()
+
 // Auto-refresh on 401
 api.interceptors.response.use(
   (res: AxiosResponse) => res,
@@ -105,12 +107,23 @@ api.interceptors.response.use(
       const refresh = localStorage.getItem('refresh_token')
       if (refresh) {
         try {
-          const { data } = await axios.post(`${BASE_URL}/auth/refresh`, { refresh_token: refresh })
+          let pending = refreshes.get(refresh)
+          if (!pending) {
+            pending = axios.post(`${BASE_URL}/auth/refresh`, { refresh_token: refresh }, { timeout: 30000 })
+              .finally(() => refreshes.delete(refresh))
+            refreshes.set(refresh, pending)
+          }
+          const { data } = await pending
+          const current = localStorage.getItem('refresh_token')
+          // A logout or account switch while waiting must win over a late response.
+          if (current !== refresh && current !== data.refresh_token) return Promise.reject(error)
           localStorage.setItem('access_token', data.access_token)
           localStorage.setItem('refresh_token', data.refresh_token)
           original.headers.Authorization = `Bearer ${data.access_token}`
           return api(original)
-        } catch {
+        } catch (failure) {
+          if (localStorage.getItem('refresh_token') !== refresh ||
+              !axios.isAxiosError(failure) || failure.response?.status !== 401) return Promise.reject(error)
           localStorage.removeItem('access_token')
           localStorage.removeItem('refresh_token')
           localStorage.removeItem('auth-storage')
@@ -124,6 +137,7 @@ api.interceptors.response.use(
 
 // ─── Auth ─────────────────────────────────────────────────────────────────────
 export const authApi = {
+  logout: (token: string) => axios.post(`${BASE_URL}/auth/logout`, { refresh_token: token }),
   register: (email: string, password: string, fullName?: string) =>
     api.post('/auth/register', { email, password, full_name: fullName }),
 

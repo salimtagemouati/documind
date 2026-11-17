@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Rotate registered users’ refresh tokens and revoke the current session on logout. Apply PostgreSQL migration 004 before upgrading.
+
 - Isolate PDF extraction in a subprocess with a wall timeout, CPU limits on Unix and a Linux memory limit.
 
 ### Repository cleanup
