@@ -6,7 +6,7 @@ from contextlib import suppress
 from fastapi import HTTPException, status
 from sqlalchemy import select, text
 from sqlalchemy.engine import make_url
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from supabase import Client, create_client
 
@@ -102,6 +102,15 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
         except HTTPException:
             await session.rollback()
             raise
+        except IntegrityError:
+            # A constraint conflict (for example two requests creating the same row) says
+            # nothing about connectivity, so it must not mark the database unavailable.
+            await session.rollback()
+            logger.warning("database_integrity_conflict")
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="The request conflicted with a concurrent change. Please retry.",
+            ) from None
         except (SQLAlchemyError, OSError) as exc:
             await session.rollback()
             set_database_status(False, error_type=type(exc).__name__)

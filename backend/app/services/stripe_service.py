@@ -12,11 +12,12 @@ Webhook events handled:
 - customer.subscription.deleted: cancellation
 - invoice.payment_failed: payment issue
 """
-from datetime import datetime, timezone
+from contextlib import asynccontextmanager
+from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 import stripe
-from sqlalchemy import func, select
+from sqlalchemy import and_, case, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
@@ -208,43 +209,45 @@ async def check_document_limit(user_id: str, db: AsyncSession) -> None:
         )
 
 
-async def check_query_limit(user_id: str, db: AsyncSession) -> None:
-    """
-    Check if the user can make another AI query today.
-    Raises ValueError if the free tier daily limit is reached.
-    """
-    result = await db.execute(select(User).where(User.id == UUID(user_id)))
-    user = result.scalar_one_or_none()
-    if not user:
-        raise ValueError("User not found")
+class QueryLimitReached(Exception):
+    """The daily free allowance is exhausted."""
 
-    is_pro = user.subscription_tier == "pro" and user.subscription_status == "active"
-    if is_pro:
-        return  # No limits for pro users
 
-    queries_today = _get_daily_query_count(user)
-    if queries_today >= settings.STRIPE_FREE_QUERY_LIMIT:
-        raise ValueError(
+@asynccontextmanager
+async def query_slot(user_id: UUID, db: AsyncSession):
+    """Reserve before generation without holding a row lock during provider I/O."""
+    now = datetime.now(timezone.utc)
+    start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    today = and_(User.daily_queries_date >= start, User.daily_queries_date < start + timedelta(days=1))
+    used = case((today, func.coalesce(User.daily_queries_count, 0)), else_=0)
+    pro = and_(User.subscription_tier == "pro", User.subscription_status == "active")
+    result = await db.execute(
+        update(User)
+        .where(User.id == user_id, or_(pro, used < settings.STRIPE_FREE_QUERY_LIMIT))
+        .values(daily_queries_count=used + 1, daily_queries_date=now)
+        .returning(User.id)
+        .execution_options(synchronize_session=False)
+    )
+    if result.scalar_one_or_none() is None:
+        await db.rollback()
+        raise QueryLimitReached(
             f"Free tier daily limit reached: {settings.STRIPE_FREE_QUERY_LIMIT} queries/day. "
-            f"Upgrade to Pro for unlimited queries."
+            "Upgrade to Pro for unlimited queries."
         )
-
-
-async def increment_daily_queries(user_id: str, db: AsyncSession) -> None:
-    """Increment the user's daily query counter."""
-    result = await db.execute(select(User).where(User.id == UUID(user_id)))
-    user = result.scalar_one_or_none()
-    if not user:
-        return
-
-    today = datetime.now(timezone.utc)
-    if not user.daily_queries_date or user.daily_queries_date.date() != today.date():
-        user.daily_queries_count = 1
-        user.daily_queries_date = today
-    else:
-        user.daily_queries_count = (user.daily_queries_count or 0) + 1
-
-    await db.flush()
+    await db.commit()
+    try:
+        yield
+    except BaseException:
+        # Include request cancellation. Never refund yesterday's query against today.
+        await db.rollback()
+        await db.execute(
+            update(User)
+            .where(User.id == user_id, today, User.daily_queries_count > 0)
+            .values(daily_queries_count=User.daily_queries_count - 1)
+            .execution_options(synchronize_session=False)
+        )
+        await db.commit()
+        raise
 
 
 # ─── Webhook handlers ────────────────────────────────────────────────────────

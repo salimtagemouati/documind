@@ -15,3 +15,8 @@ dev.db-*
 tests/
 *.log
 .DS_Store
+
+# Local uploads, previews and SQLite stores
+data/
+*.db
+*.db-*

@@ -2,7 +2,7 @@
 DocuMind Scientific RAG Evaluation CLI Runner
 
 Usage:
-  python -m app.eval.runner [--cases N] [--k 5] [--candidates 15] [--no-rerank-run] [--out-dir docs/]
+  python -m app.eval.runner [--cases N] [--k 5] [--candidates 15] [--no-rerank-run] [--out-dir docs/history/]
 
 Quantitatively benchmarks Run A (Vector Baseline) vs. Run B (Two-Stage Hybrid + Re-ranking).
 """
@@ -150,7 +150,7 @@ async def main():
     parser.add_argument("--candidates", type=int, default=15, help="Initial candidate pool for re-ranking (default: 15)")
     parser.add_argument("--cases", type=int, default=None, help="Number of benchmark cases to evaluate (default: all)")
     parser.add_argument("--no-rerank-run", action="store_true", help="Disable re-ranking in Run B")
-    parser.add_argument("--out-dir", type=str, default="docs", help="Output directory for reports (default: docs)")
+    parser.add_argument("--out-dir", type=str, default="docs/history", help="Output directory for reports (default: docs/history)")
 
     args = parser.parse_args()
 

@@ -15,17 +15,25 @@ import UpgradePrompt from '../components/dashboard/UpgradePrompt'
 import toast from 'react-hot-toast'
 import type { DocumentItem } from '../types'
 
+const examples = [
+  { filename: 'ApexGlobal_Q4_Financial_Performance.txt', title: 'Quarterly earnings', question: 'How much revenue did ApexGlobal generate in Q4?' },
+  { filename: 'SaaS_Master_Services_Agreement_2025.txt', title: 'Cloud services agreement', question: 'What monthly uptime percentage does the provider guarantee?' },
+  { filename: 'QuantumDB_Distributed_Architecture_Spec.txt', title: 'Distributed database specification', question: 'How long are the Raft election timeouts?' },
+]
+
 export default function Dashboard() {
   const { user, logout } = useAuthStore()
   const qc = useQueryClient()
   const navigate = useNavigate()
+  const isDemo = user?.is_demo ?? false
   const [selectedDocIds, setSelectedDocIds] = useState<string[]>([])
   const [showEval, setShowEval] = useState(false)
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [sidebarOpen, setSidebarOpen] = useState(!user?.is_demo)
+  const [startingQuestion, setStartingQuestion] = useState('')
   const [upgradePrompt, setUpgradePrompt] = useState<'documents' | 'queries' | null>(null)
 
   // Fetch documents
-  const { data: docsData, isLoading: docsLoading } = useQuery({
+  const { data: docsData, isLoading: docsLoading, isError: docsError, refetch: reloadDocs } = useQuery({
     queryKey: ['documents'],
     queryFn: () => documentsApi.list().then(r => r.data),
     refetchInterval: 10_000,
@@ -33,6 +41,7 @@ export default function Dashboard() {
 
   // Fetch user stats
   const { data: stats } = useQuery({
+    enabled: !isDemo,
     queryKey: ['myStats'],
     queryFn: () => analyticsApi.myStats().then(r => r.data),
   })
@@ -46,7 +55,6 @@ export default function Dashboard() {
 
   const documents = docsData?.items || []
   const isPro = billingStatus?.is_pro ?? false
-  const isDemo = user?.is_demo ?? false
 
   // ─── WebSocket progress for all processing documents ───────────────────
   const progressMap = useMultiDocumentProgress(
@@ -65,6 +73,7 @@ export default function Dashboard() {
       qc.invalidateQueries({ queryKey: ['billingStatus'] })
       toast.success(`"${res.data.filename}" uploaded — processing started`)
       setSelectedDocIds([res.data.id])
+      if (window.matchMedia('(max-width: 760px)').matches) setSidebarOpen(false)
     },
     onError: (error: unknown) => {
       if (getApiErrorStatus(error) === 429) {
@@ -88,12 +97,14 @@ export default function Dashboard() {
 
   const selectedDocs = (documents as DocumentItem[]).filter(document => selectedDocIds.includes(document.id))
 
-  const handleSelectDoc = (id: string) => {
+  const handleSelectDoc = (id: string, prompt = '') => {
+    setStartingQuestion(prompt)
     setSelectedDocIds([id])
     if (window.matchMedia('(max-width: 760px)').matches) setSidebarOpen(false)
   }
 
   const handleToggleSelect = (id: string) => {
+    setStartingQuestion('')
     setSelectedDocIds(prev =>
       prev.includes(id) ? prev.filter(x => x !== id) : prev.length < 5 ? [...prev, id] : prev
     )
@@ -183,14 +194,14 @@ export default function Dashboard() {
       </nav>
 
       {/* Stats bar */}
-      <StatsBar stats={stats} />
+      {!isDemo && <StatsBar stats={stats} />}
 
       {/* Main layout */}
       <div className="dashboard-main-layout" style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
 
         {/* Sidebar */}
         <aside className={`dashboard-sidebar ${sidebarOpen ? 'is-open' : ''}`} style={{
-          width: sidebarOpen ? '280px' : '0',
+          width: '280px',
           flexShrink: 0,
           borderRight: '1px solid rgba(255,255,255,0.07)',
           display: 'flex', flexDirection: 'column',
@@ -199,7 +210,7 @@ export default function Dashboard() {
         }}>
           {isDemo ? (
             <div style={{ padding: '16px', color: '#c7d2fe', fontSize: '0.78rem', lineHeight: 1.5, borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
-              Public demo: seeded documents are read-only and queries are rate-limited.
+              These sample files are read-only. <button className="workspace-link" onClick={() => { logout(); navigate('/register') }}>Create a workspace</button> to upload your own.
             </div>
           ) : (
             <div style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
@@ -230,7 +241,25 @@ export default function Dashboard() {
               onClearAll={handleClearAll}
             />
           ) : selectedDocs.length === 1 ? (
-            <DocumentViewer key={selectedDocs[0].id} doc={selectedDocs[0]} />
+            <DocumentViewer key={selectedDocs[0].id} doc={selectedDocs[0]} startingQuestion={startingQuestion} readOnly={isDemo} />
+          ) : docsError ? (
+            <div className="demo-library" role="alert"><h2>Couldn’t load the document library</h2><button onClick={() => reloadDocs()}>Try again</button></div>
+          ) : docsLoading ? (
+            <p className="demo-library" role="status">Loading your documents…</p>
+          ) : isDemo && documents.length > 0 ? (
+            <section className="demo-library">
+              <h1>Explore the sample library</h1>
+              <p>Choose a question, then trace the answer back to its source.</p>
+              {examples.map(example => {
+                const doc = documents.find((item: DocumentItem) => item.filename === example.filename)
+                return doc && (
+                  <button key={doc.id} onClick={() => handleSelectDoc(doc.id, example.question)}>
+                    <small>{example.title}</small><strong>{example.question}</strong>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                )
+              })}
+            </section>
           ) : (
             <EmptyState docCount={documents.length} />
           )}

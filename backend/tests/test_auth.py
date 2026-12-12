@@ -245,3 +245,73 @@ async def test_demo_queries_are_rate_limited_per_ip(
 
     assert all(response.status_code == 200 for response in responses[:10])
     assert responses[10].status_code == 429
+
+
+@pytest.mark.asyncio
+async def test_demo_token_works_on_a_fresh_stateless_instance(async_client: AsyncClient, db_session):
+    """A demo token issued by one serverless instance must work on another with an empty database."""
+    from sqlalchemy import delete
+
+    from app.models.models import Document, DocumentChunk, User
+    from app.services.demo_service import DEMO_USER_ID, demo_document_id
+
+    tokens = (await async_client.post("/api/v1/auth/demo")).json()
+    headers = {"Authorization": f"Bearer {tokens['access_token']}"}
+    before = (await async_client.get("/api/v1/documents/", headers=headers)).json()["items"]
+
+    # Simulate a different instance whose database has never seen the demo account.
+    await db_session.execute(delete(DocumentChunk))
+    await db_session.execute(delete(Document))
+    await db_session.execute(delete(User))
+    await db_session.commit()
+
+    after = await async_client.get("/api/v1/documents/", headers=headers)
+    assert after.status_code == 200
+    assert sorted(d["id"] for d in after.json()["items"]) == sorted(d["id"] for d in before)
+    assert {d["id"] for d in before} == {
+        str(demo_document_id(d["filename"])) for d in before
+    }
+
+    await db_session.execute(delete(DocumentChunk))
+    await db_session.execute(delete(Document))
+    await db_session.execute(delete(User))
+    await db_session.commit()
+    refreshed = await async_client.post("/api/v1/auth/refresh", json={"refresh_token": tokens["refresh_token"]})
+    assert refreshed.status_code == 200
+    assert (await db_session.get(User, DEMO_USER_ID)) is not None
+
+
+@pytest.mark.asyncio
+async def test_concurrent_requests_on_fresh_instance_seed_demo_once(async_client: AsyncClient, db_session):
+    import asyncio
+
+    from sqlalchemy import delete, func, select
+
+    from app.models.models import Document, DocumentChunk, User
+
+    token = (await async_client.post("/api/v1/auth/demo")).json()["access_token"]
+    await db_session.execute(delete(DocumentChunk))
+    await db_session.execute(delete(Document))
+    await db_session.execute(delete(User))
+    await db_session.commit()
+
+    headers = {"Authorization": f"Bearer {token}"}
+    responses = await asyncio.gather(
+        async_client.get("/api/v1/auth/me", headers=headers),
+        async_client.get("/api/v1/documents/", headers=headers),
+        async_client.get("/api/v1/billing/status", headers=headers),
+    )
+    assert [r.status_code for r in responses] == [200, 200, 200]
+    assert (await db_session.execute(select(func.count()).select_from(Document))).scalar_one() == 3
+
+
+def test_rate_limit_key_uses_trusted_proxy_header_only_when_configured(monkeypatch):
+    from types import SimpleNamespace
+
+    from app.core import limiter
+
+    request = SimpleNamespace(headers={"x-real-ip": "203.0.113.7, 10.0.0.1"}, client=SimpleNamespace(host="10.0.0.1"))
+    monkeypatch.setattr(limiter.settings, "TRUSTED_CLIENT_IP_HEADER", "")
+    assert limiter.client_address(request) == "10.0.0.1"
+    monkeypatch.setattr(limiter.settings, "TRUSTED_CLIENT_IP_HEADER", "x-real-ip")
+    assert limiter.client_address(request) == "203.0.113.7"

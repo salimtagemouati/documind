@@ -304,3 +304,36 @@ def test_local_original_is_private_and_not_overwritten(tmp_path):
     with pytest.raises(FileExistsError):
         _write_local_original(path, b'Unexpected replacement')
     assert path.read_bytes() == b'Private document'
+
+
+@pytest.mark.asyncio
+async def test_cancelled_pipeline_is_retryable_and_duplicate_delivery_is_ignored(db_session, monkeypatch):
+    import asyncio
+
+    from app.api.routes import documents
+    from app.models.models import Document, DocumentStatus, User
+    from tests.conftest import TestingSessionLocal
+
+    user = User(email='interrupted@example.com', hashed_password='unused')
+    db_session.add(user)
+    await db_session.flush()
+    doc = Document(user_id=user.id, filename='terms.txt', original_filename='terms.txt',
+                   file_type='txt', file_size_bytes=20, storage_path='unused', status=DocumentStatus.pending)
+    db_session.add(doc)
+    await db_session.commit()
+
+    progress = AsyncMock(side_effect=asyncio.CancelledError())
+    monkeypatch.setattr(documents, 'publish_progress', progress)
+    with pytest.raises(asyncio.CancelledError):
+        await documents.process_document_pipeline(doc.id, b'test', TestingSessionLocal)
+    await db_session.refresh(doc)
+    assert doc.status == DocumentStatus.failed
+    assert 'interrupted' in doc.error_message
+
+    for state in (DocumentStatus.failed, DocumentStatus.processing, DocumentStatus.ready):
+        doc.status = state
+        await db_session.commit()
+        await documents.process_document_pipeline(doc.id, b'test', TestingSessionLocal)
+        await db_session.refresh(doc)
+        assert doc.status == state
+    progress.assert_awaited_once()

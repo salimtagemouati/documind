@@ -111,6 +111,12 @@ async def get_current_user(
             detail="Expected access token",
         )
     user = (await db.execute(select(User).where(User.id == UUID(payload["sub"])))).scalar_one_or_none()
+    if user is None and payload.get("is_demo"):
+        from app.services.demo_service import DEMO_USER_ID, ensure_demo_user
+
+        if UUID(payload["sub"]) == DEMO_USER_ID:
+            # A fresh stateless instance has not seeded the demo yet; recreate it identically.
+            user = await ensure_demo_user(db)
     if not user or not user.is_active:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Account unavailable")
     # Database identity is authoritative, including tokens issued before demo isolation.

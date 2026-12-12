@@ -17,3 +17,10 @@ dev.db-*
 tests/
 *.log
 .DS_Store
+
+# Match the local data exclusions in .dockerignore before source upload.
+data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3

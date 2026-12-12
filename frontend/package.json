@@ -12,7 +12,9 @@
     "preview": "vite preview",
     "lint": "eslint src",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "build:reader": "tsc && vite build reader --outDir ../dist-reader --emptyOutDir",
+    "dev:reader": "vite reader"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.40.0",
@@ -20,6 +22,7 @@
     "clsx": "^2.1.1",
     "date-fns": "^3.6.0",
     "lucide-react": "^0.383.0",
+    "pdfjs-dist": "^5.4.624",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-dropzone": "^14.2.3",

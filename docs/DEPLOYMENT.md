@@ -14,7 +14,7 @@ Official references:
 - Google Cloud CLI installed and authenticated.
 - A Google Cloud project with billing enabled.
 - Supabase migrations applied, including the 768-dimensional pgvector migration and HNSW index.
-- `backend/.env` present locally and ignored by Git.
+- `backend/.env.production` present locally and ignored by Git.
 - A TLS production Redis URL (`rediss://`). Cloud Run can start without Redis, but cache and cross-instance WebSocket pub/sub degrade.
 - A dedicated Cloud Run service account.
 
@@ -38,11 +38,11 @@ Run `backend/.venv/bin/python scripts/setup_production.py` from the repository r
 - application signing secret;
 - Supabase URL, database URL, anonymous key, and service-role key;
 - Google provider key;
-- frontend origin and URL;
+- frontend URL and allowed origins (include that exact HTTPS origin without a trailing slash);
 - production Redis URL;
 - optional billing and monitoring settings.
 
-Do not paste secret values into `gcloud` arguments, CI variables, shell history, or tracked YAML. The deployment script reads `backend/.env` and streams each secret value to Secret Manager over stdin. Secret references, not values, are attached to Cloud Run.
+Do not paste secret values into `gcloud` arguments, CI variables, shell history, or tracked YAML. The deployment script reads `backend/.env.production` and streams each secret value to Secret Manager over stdin. Secret references, not values, are attached to Cloud Run.
 
 ## 3. Validate, then deploy
 
@@ -85,7 +85,7 @@ These settings favor responsiveness over the lowest possible cost. In-process ba
 
 ## 4. Cut over the frontend
 
-After the Cloud Run health check succeeds, set the Vercel production variable:
+After the Cloud Run readiness check succeeds, set the Vercel production variable for the full frontend build (`npm run build`). The standalone browser reader does not call this API.
 
 ```text
 VITE_API_URL=https://YOUR_CLOUD_RUN_HOST/api/v1
@@ -98,13 +98,12 @@ Redeploy the frontend, then update the backend `ALLOWED_ORIGINS` and `FRONTEND_U
 ```bash
 gcloud run services describe documind-api \
   --project "$GOOGLE_CLOUD_PROJECT" \
-  --env-file .env.production \
   --region europe-west1
 ```
 
 Then verify manually:
 
-1. `/health` responds successfully on the Cloud Run URL.
+1. `/ready` and `/health` respond successfully on the Cloud Run URL.
 2. Registration, login, token refresh, and the public demo work.
 3. Uploading a document reaches `ready` and progress reconnects after a forced WebSocket disconnect.
 4. Single- and multi-document questions return grounded citations.
@@ -122,3 +121,9 @@ Keep Render available for rollback until production traffic and error rates are 
 - Best-effort session affinity is not a substitute for Redis-backed shared state.
 - `STORAGE_BACKEND=auto` or `supabase` is required for the hosted Supabase design; do not use `local` on an ephemeral container.
 - The container filesystem is ephemeral; benchmark caches and uploaded documents must not rely on local persistence.
+
+## Hosted demo on Vercel
+
+[documind-demo-one.vercel.app](https://documind-demo-one.vercel.app/demo) runs the full application without a database service or model provider. `python3 scripts/build_vercel_demo.py --deploy` builds the React app for same-origin `/api/v1`, bundles the backend as one Python function and deploys it to the `documind-demo` Vercel project with a freshly generated `SECRET_KEY`. It requires a signed-in Vercel CLI and the Hobby plan is sufficient. The repository-root `vercel.json` disables Git-triggered Vercel builds, because the deployable bundle exists only in the git-ignored `dist-demo/`; deploy with the script.
+
+Each serverless instance keeps its own SQLite file in `/tmp`, so data resets when an instance is recycled. The public demo account and its documents use fixed identifiers and are re-seeded on demand, so a demo token issued by one instance works on another. Accounts and uploads created by visitors last only as long as the instance that holds them. Rate limits are keyed on Vercel's `x-real-ip` header (`TRUSTED_CLIENT_IP_HEADER`) and are per instance. Live WebSocket progress is unavailable on Vercel; the dashboard still picks up status changes through its 10-second refresh. The first request after a period of inactivity is a cold start of a few seconds.

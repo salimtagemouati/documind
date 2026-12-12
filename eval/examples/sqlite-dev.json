@@ -1,0 +1,341 @@
+{
+  "dataset_sha256": "e7a6faa30a8a4ad612a5e5eeb9102b7cc94c42e2972da85de46349ae95aa841e",
+  "rankings": {
+    "atlas-01": [
+      {
+        "document_id": "atlas",
+        "page": 1
+      },
+      {
+        "document_id": "atlas",
+        "page": 2
+      }
+    ],
+    "atlas-02": [
+      {
+        "document_id": "atlas",
+        "page": 1
+      },
+      {
+        "document_id": "atlas",
+        "page": 2
+      }
+    ],
+    "atlas-03": [
+      {
+        "document_id": "atlas",
+        "page": 1
+      },
+      {
+        "document_id": "atlas",
+        "page": 2
+      }
+    ],
+    "atlas-04": [
+      {
+        "document_id": "atlas",
+        "page": 2
+      },
+      {
+        "document_id": "atlas",
+        "page": 1
+      }
+    ],
+    "atlas-05": [
+      {
+        "document_id": "atlas",
+        "page": 2
+      },
+      {
+        "document_id": "atlas",
+        "page": 1
+      }
+    ],
+    "atlas-06": [
+      {
+        "document_id": "atlas",
+        "page": 2
+      },
+      {
+        "document_id": "atlas",
+        "page": 1
+      }
+    ],
+    "atlas-07": [
+      {
+        "document_id": "atlas",
+        "page": 1
+      },
+      {
+        "document_id": "atlas",
+        "page": 2
+      }
+    ],
+    "atlas-08": [
+      {
+        "document_id": "atlas",
+        "page": 1
+      },
+      {
+        "document_id": "atlas",
+        "page": 2
+      }
+    ],
+    "beacon-01": [
+      {
+        "document_id": "beacon",
+        "page": 1
+      },
+      {
+        "document_id": "beacon",
+        "page": 2
+      }
+    ],
+    "beacon-02": [
+      {
+        "document_id": "beacon",
+        "page": 1
+      },
+      {
+        "document_id": "beacon",
+        "page": 2
+      }
+    ],
+    "beacon-03": [
+      {
+        "document_id": "beacon",
+        "page": 1
+      },
+      {
+        "document_id": "beacon",
+        "page": 2
+      }
+    ],
+    "beacon-04": [
+      {
+        "document_id": "beacon",
+        "page": 2
+      },
+      {
+        "document_id": "beacon",
+        "page": 1
+      }
+    ],
+    "beacon-05": [
+      {
+        "document_id": "beacon",
+        "page": 2
+      },
+      {
+        "document_id": "beacon",
+        "page": 1
+      }
+    ],
+    "beacon-06": [
+      {
+        "document_id": "beacon",
+        "page": 1
+      },
+      {
+        "document_id": "beacon",
+        "page": 2
+      }
+    ],
+    "beacon-07": [
+      {
+        "document_id": "beacon",
+        "page": 2
+      },
+      {
+        "document_id": "beacon",
+        "page": 1
+      }
+    ],
+    "beacon-08": [
+      {
+        "document_id": "beacon",
+        "page": 1
+      },
+      {
+        "document_id": "beacon",
+        "page": 2
+      }
+    ],
+    "cedar-01": [
+      {
+        "document_id": "cedar",
+        "page": 1
+      },
+      {
+        "document_id": "cedar",
+        "page": 2
+      }
+    ],
+    "cedar-02": [
+      {
+        "document_id": "cedar",
+        "page": 1
+      },
+      {
+        "document_id": "cedar",
+        "page": 2
+      }
+    ],
+    "cedar-03": [
+      {
+        "document_id": "cedar",
+        "page": 1
+      },
+      {
+        "document_id": "cedar",
+        "page": 2
+      }
+    ],
+    "cedar-04": [
+      {
+        "document_id": "cedar",
+        "page": 1
+      },
+      {
+        "document_id": "cedar",
+        "page": 2
+      }
+    ],
+    "cedar-05": [
+      {
+        "document_id": "cedar",
+        "page": 2
+      },
+      {
+        "document_id": "cedar",
+        "page": 1
+      }
+    ],
+    "cedar-06": [
+      {
+        "document_id": "cedar",
+        "page": 1
+      },
+      {
+        "document_id": "cedar",
+        "page": 2
+      }
+    ],
+    "cedar-07": [
+      {
+        "document_id": "cedar",
+        "page": 2
+      },
+      {
+        "document_id": "cedar",
+        "page": 1
+      }
+    ],
+    "cedar-08": [
+      {
+        "document_id": "cedar",
+        "page": 1
+      },
+      {
+        "document_id": "cedar",
+        "page": 2
+      }
+    ],
+    "delta-01": [
+      {
+        "document_id": "delta",
+        "page": 1
+      },
+      {
+        "document_id": "delta",
+        "page": 2
+      }
+    ],
+    "delta-02": [
+      {
+        "document_id": "delta",
+        "page": 1
+      },
+      {
+        "document_id": "delta",
+        "page": 2
+      }
+    ],
+    "delta-03": [
+      {
+        "document_id": "delta",
+        "page": 1
+      },
+      {
+        "document_id": "delta",
+        "page": 2
+      }
+    ],
+    "delta-04": [
+      {
+        "document_id": "delta",
+        "page": 1
+      },
+      {
+        "document_id": "delta",
+        "page": 2
+      }
+    ],
+    "delta-05": [
+      {
+        "document_id": "delta",
+        "page": 2
+      },
+      {
+        "document_id": "delta",
+        "page": 1
+      }
+    ],
+    "delta-06": [
+      {
+        "document_id": "delta",
+        "page": 2
+      },
+      {
+        "document_id": "delta",
+        "page": 1
+      }
+    ],
+    "delta-07": [
+      {
+        "document_id": "delta",
+        "page": 1
+      },
+      {
+        "document_id": "cedar",
+        "page": 1
+      },
+      {
+        "document_id": "delta",
+        "page": 2
+      },
+      {
+        "document_id": "cedar",
+        "page": 2
+      }
+    ],
+    "delta-08": [
+      {
+        "document_id": "delta",
+        "page": 2
+      },
+      {
+        "document_id": "cedar",
+        "page": 2
+      },
+      {
+        "document_id": "delta",
+        "page": 1
+      },
+      {
+        "document_id": "cedar",
+        "page": 1
+      }
+    ]
+  }
+}

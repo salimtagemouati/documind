@@ -5,11 +5,12 @@ GET  /api/v1/query/history   — get user's query history
 """
 import asyncio
 import uuid
+from contextlib import nullcontext
 from uuid import UUID
 
 import litellm
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
-from sqlalchemy import select
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
@@ -28,10 +29,60 @@ from app.schemas.schemas import (
 )
 from app.services.ai_service import answer_question, synthesize_multi_document_query
 from app.services.cache_service import get_cached_answer, set_cached_answer
-from app.services.stripe_service import check_query_limit, increment_daily_queries
+from app.services.stripe_service import QueryLimitReached, query_slot
 
 router = APIRouter(prefix="/query", tags=["Q&A"])
 logger = get_logger(__name__)
+
+
+async def _run_query(db, user_id, is_demo, generate, **kwargs):
+    """Apply identical quota, provider error and accounting rules to both routes."""
+    try:
+        async with nullcontext() if is_demo else query_slot(user_id, db):
+            response = await asyncio.wait_for(generate(db=db, user_id=user_id, **kwargs), timeout=90)
+            if not is_demo:
+                document_ids = kwargs.get("document_ids")
+                db.add(QueryHistory(
+                    id=kwargs["query_id"],
+                    user_id=user_id,
+                    document_id=document_ids[0] if document_ids else kwargs["document_id"],
+                    document_ids=[str(did) for did in document_ids] if document_ids else None,
+                    question=kwargs["question"],
+                    answer=response.answer,
+                    sources=[source.model_dump(mode="json") for source in response.sources],
+                    model_used=response.model_used,
+                    tokens_used=response.tokens_used,
+                    latency_ms=response.latency_ms,
+                    from_cache=False,
+                ))
+                await db.execute(update(User).where(User.id == user_id).values(
+                    queries_made=func.coalesce(User.queries_made, 0) + 1,
+                    ai_tokens_used=func.coalesce(User.ai_tokens_used, 0) + response.tokens_used,
+                ))
+                await db.commit()
+            return response
+    except QueryLimitReached as exc:
+        raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=str(exc)) from None
+    except (litellm.AuthenticationError, litellm.BadRequestError, litellm.NotFoundError):
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="AI provider configuration is unavailable. Check the server API key and model settings.",
+        ) from None
+    except litellm.RateLimitError:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="AI service rate limit reached. Please try again later.",
+        )
+    except (litellm.Timeout, TimeoutError):
+        raise HTTPException(
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            detail="AI service timed out. Please try again later.",
+        )
+    except litellm.ServiceUnavailableError:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="AI service is temporarily unavailable. Please try again later.",
+        )
 
 
 @router.post("/", response_model=QueryResponse)
@@ -84,77 +135,18 @@ async def query_document(
         cached["query_id"] = str(query_id)
         return QueryResponse(**cached)
 
-    # ── Tier enforcement: check daily query limit (only for non-cached) ───
     is_demo = bool(current_user.get("is_demo"))
-    if not is_demo:
-        try:
-            await check_query_limit(str(user_id), db)
-        except ValueError as e:
-            raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=str(e))
-
-    # Run RAG pipeline with pgvector and two-stage re-ranking
-    try:
-        response = await asyncio.wait_for(answer_question(
-            document_id=payload.document_id,
-            user_id=user_id,
-            question=payload.question,
-            query_id=query_id,
-            filename=doc.original_filename,
-            db=db,
-            max_tokens=payload.max_tokens,
-            history=[turn.model_dump() for turn in payload.history],
-        ), timeout=90)
-    except (litellm.AuthenticationError, litellm.BadRequestError, litellm.NotFoundError):
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="AI provider configuration is unavailable. Check the server API key and model settings.",
-        ) from None
-    except litellm.RateLimitError:
-        raise HTTPException(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail="AI service rate limit reached. Please try again later.",
-        )
-    except (litellm.Timeout, TimeoutError):
-        raise HTTPException(
-            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
-            detail="AI service timed out. Please try again later.",
-        )
-    except litellm.ServiceUnavailableError:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="AI service is temporarily unavailable. Please try again later.",
-        )
-
-    if is_demo:
-        return response
-
-    # Persist to history
-    history_entry = QueryHistory(
-        id=query_id,
-        user_id=user_id,
+    response = await _run_query(
+        db, user_id, is_demo, answer_question,
         document_id=payload.document_id,
         question=payload.question,
-        answer=response.answer,
-        sources=[s.model_dump(mode="json") for s in response.sources],
-        model_used=response.model_used,
-        tokens_used=response.tokens_used,
-        latency_ms=response.latency_ms,
-        from_cache=False,
+        query_id=query_id,
+        filename=doc.original_filename,
+        max_tokens=payload.max_tokens,
+        history=[turn.model_dump() for turn in payload.history],
     )
-    db.add(history_entry)
-
-    # Update user token usage
-    user_result = await db.execute(select(User).where(User.id == user_id))
-    user = user_result.scalar_one_or_none()
-    if user:
-        user.queries_made = (user.queries_made or 0) + 1
-        user.ai_tokens_used = (user.ai_tokens_used or 0) + response.tokens_used
-
-    await db.commit()
-
-    # Track daily query count for tier enforcement
-    await increment_daily_queries(str(user_id), db)
-    await db.commit()
+    if is_demo:
+        return response
 
     # Cache the response (serialize for storage)
     cache_payload = {
@@ -213,80 +205,15 @@ async def query_multiple_documents(
                 detail=f'Document "{d.original_filename}" is {d.status.value}. Please wait for processing to complete.',
             )
 
-    # Tier enforcement
-    is_demo = bool(current_user.get("is_demo"))
-    if not is_demo:
-        try:
-            await check_query_limit(str(user_id), db)
-        except ValueError as e:
-            raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=str(e))
-
-    query_id = uuid.uuid4()
-    docs_meta = [{"id": d.id, "name": d.original_filename or d.filename} for d in docs]
-
-    # Synthesize across documents with balanced retrieval plus batched LLM reranking
-    try:
-        response = await asyncio.wait_for(synthesize_multi_document_query(
-            document_ids=payload.document_ids,
-            user_id=user_id,
-            question=payload.question,
-            query_id=query_id,
-            documents_meta=docs_meta,
-            db=db,
-            max_tokens=payload.max_tokens,
-            enable_rerank=payload.enable_rerank,
-        ), timeout=90)
-    except (litellm.AuthenticationError, litellm.BadRequestError, litellm.NotFoundError):
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="AI provider configuration is unavailable. Check the server API key and model settings.",
-        ) from None
-    except litellm.RateLimitError:
-        raise HTTPException(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail="AI service rate limit reached. Please try again later.",
-        )
-    except (litellm.Timeout, TimeoutError):
-        raise HTTPException(
-            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
-            detail="AI service timed out. Please try again later.",
-        )
-    except litellm.ServiceUnavailableError:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="AI service is temporarily unavailable. Please try again later.",
-        )
-
-    if is_demo:
-        return response
-
-    # Persist multi-document query in history
-    history_entry = QueryHistory(
-        id=query_id,
-        user_id=user_id,
-        document_id=payload.document_ids[0],
-        document_ids=[str(did) for did in payload.document_ids],
+    return await _run_query(
+        db, user_id, bool(current_user.get("is_demo")), synthesize_multi_document_query,
+        document_ids=payload.document_ids,
         question=payload.question,
-        answer=response.answer,
-        sources=[s.model_dump(mode="json") for s in response.sources],
-        model_used=response.model_used,
-        tokens_used=response.tokens_used,
-        latency_ms=response.latency_ms,
-        from_cache=False,
+        query_id=uuid.uuid4(),
+        documents_meta=[{"id": d.id, "name": d.original_filename or d.filename} for d in docs],
+        max_tokens=payload.max_tokens,
+        enable_rerank=payload.enable_rerank,
     )
-    db.add(history_entry)
-
-    user_result = await db.execute(select(User).where(User.id == user_id))
-    user = user_result.scalar_one_or_none()
-    if user:
-        user.queries_made = (user.queries_made or 0) + 1
-        user.ai_tokens_used = (user.ai_tokens_used or 0) + response.tokens_used
-
-    await db.commit()
-    await increment_daily_queries(str(user_id), db)
-    await db.commit()
-
-    return response
 
 
 @router.get("/history", response_model=PaginatedResponse)

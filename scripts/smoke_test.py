@@ -25,6 +25,7 @@ def main() -> None:
                'LITELLM_LOCAL_MODEL_COST_MAP': 'True',
                'DATABASE_URL': f'sqlite+aiosqlite:///{directory}/smoke.db',
                'LOCAL_UPLOAD_DIR': f'{directory}/uploads', 'REDIS_URL': '',
+               'LLM_MODEL': 'local/excerpts', 'ENABLE_GROQ_GPT_OSS': 'false',
                'SUPABASE_URL': 'https://unused.invalid', 'SUPABASE_ANON_KEY': '',
                'SUPABASE_SERVICE_KEY': '', 'GOOGLE_API_KEY': '', 'GEMINI_API_KEY': '',
                'OPENAI_API_KEY': '', 'ANTHROPIC_API_KEY': '', 'GROQ_API_KEY': '',
@@ -73,6 +74,31 @@ def main() -> None:
                 own_docs.raise_for_status()
                 assert own_docs.json()['items'] == [], 'Accounts must be isolated'
                 assert client.get(f"/api/v1/documents/{docs[0]['id']}").status_code == 404
+                uploaded = client.post('/api/v1/documents/upload', files={
+                    'file': ('coverage.txt', b'The warranty lasts 24 months. Coverage costs $90.', 'text/plain')
+                })
+                uploaded.raise_for_status()
+                doc_id = uploaded.json()['id']
+                for _ in range(100):
+                    metadata = client.get(f'/api/v1/documents/{doc_id}').json()
+                    if metadata['status'] in ('ready', 'failed'):
+                        break
+                    time.sleep(.1)
+                assert metadata['status'] == 'ready', metadata.get('error_message')
+                analysis = client.get(f'/api/v1/documents/{doc_id}/analysis').json()
+                assert analysis['entities']['monetary_values'] == ['$90']
+                assert analysis['summary'] and analysis['sentiment'] is None
+                for question, expected in [
+                    ('How long does the warranty last?', '24 months. [Source 1]'),
+                    ('What spaceship launched?', 'not found'),
+                ]:
+                    answer = client.post('/api/v1/query/', json={'document_id': doc_id, 'question': question})
+                    answer.raise_for_status()
+                    assert expected in answer.json()['answer']
+                    assert answer.json()['model_used'] == 'local/excerpts'
+                history = client.get('/api/v1/query/history', params={'document_id': doc_id}).json()
+                assert history['total'] == 2
+                assert client.delete(f'/api/v1/documents/{doc_id}').status_code == 200
                 empty = client.post('/api/v1/documents/upload', files={'file': ('empty.txt', b'', 'text/plain')})
                 assert empty.status_code == 422
                 malformed = client.post('/api/v1/documents/upload', files={'file': ('broken.pdf', b'not a PDF', 'application/pdf')})
@@ -85,7 +111,7 @@ def main() -> None:
                     time.sleep(.1)
                 assert metadata['status'] == 'failed' and metadata['error_message']
                 assert client.delete('/api/v1/documents/' + malformed_id).status_code == 200
-                print('PASS: real API startup, readiness, demo, analyses, write protection, registration, tenant isolation, empty-file validation, malformed-PDF failure and deletion')
+                print('PASS: real API startup, readiness, demo, analyses, write protection, registration, tenant isolation, upload, excerpt analysis, cited Q&A, abstention, history, empty-file validation, malformed-PDF failure and deletion')
         finally:
             process.terminate()
             try:

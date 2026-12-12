@@ -16,7 +16,7 @@ from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parents[1]
 BACKEND_DIR = ROOT / "backend"
-ENV_FILE = BACKEND_DIR / ".env"
+ENV_FILE = BACKEND_DIR / ".env.production"
 
 REQUIRED_SECRETS = {
     "SECRET_KEY": "documind-secret-key",
@@ -107,9 +107,23 @@ def _is_placeholder(value: str) -> bool:
     )
 
 
-def _is_local_url(value: str) -> bool:
-    hostname = (urlparse(value).hostname or "").lower()
-    return hostname in {"localhost", "127.0.0.1", "::1"}
+def _valid_endpoint(value: str, scheme: str, *, origin: bool = False) -> bool:
+    """Check endpoint shape without printing connection strings or resolving DNS."""
+    try:
+        parsed = urlparse(value)
+        host = (parsed.hostname or "").lower()
+        if parsed.scheme != scheme or not host or parsed.port == 0:
+            return False
+        if host in {"localhost", "127.0.0.1", "::1", "host"} or _is_placeholder(host):
+            return False
+        if "*" in host or any(c.isspace() for c in value):
+            return False
+        if origin and (parsed.username is not None or parsed.path or parsed.params
+                       or parsed.query or parsed.fragment):
+            return False
+        return True
+    except ValueError:
+        return False
 
 
 def invalid_configuration_keys(values: dict[str, str]) -> list[str]:
@@ -120,46 +134,30 @@ def invalid_configuration_keys(values: dict[str, str]) -> list[str]:
         if _is_placeholder(values.get(key, ""))
     }
 
-    database_url = values.get("DATABASE_URL", "")
-    if not database_url.lower().startswith("postgresql+asyncpg://"):
+    if not _valid_endpoint(values.get("DATABASE_URL", ""), "postgresql+asyncpg"):
         invalid.add("DATABASE_URL")
-    else:
-        database_host = (urlparse(database_url).hostname or "").lower()
-        if (
-            not database_host
-            or database_host == "host"
-            or "example" in database_host
-            or "replace_me" in database_host
-            or "replace-me" in database_host
-            or "your-project" in database_host
-            or database_host.endswith(".invalid")
-        ):
-            invalid.add("DATABASE_URL")
+    if not _valid_endpoint(values.get("REDIS_URL", ""), "rediss"):
+        invalid.add("REDIS_URL")
+    if not _valid_endpoint(values.get("SUPABASE_URL", "").rstrip("/"), "https", origin=True):
+        invalid.add("SUPABASE_URL")
 
-    frontend_url = values.get("FRONTEND_URL", "")
-    if frontend_url and (_is_local_url(frontend_url) or urlparse(frontend_url).scheme != "https"):
+    frontend = values.get("FRONTEND_URL", "")
+    if not _valid_endpoint(frontend, "https", origin=True):
         invalid.add("FRONTEND_URL")
-
-    raw_origins = values.get("ALLOWED_ORIGINS", "")
+    raw = values.get("ALLOWED_ORIGINS", "")
     try:
-        origins = json.loads(raw_origins) if raw_origins.startswith("[") else raw_origins.split(",")
-        if not isinstance(origins, list) or not origins or any(
-            not isinstance(origin, str) or _is_local_url(origin.strip())
-            or urlparse(origin.strip()).scheme != "https" or not urlparse(origin.strip()).hostname
-            or urlparse(origin.strip()).path not in ("", "/") or urlparse(origin.strip()).query
-            for origin in origins
-        ):
+        origins = json.loads(raw) if raw.startswith("[") else [item.strip() for item in raw.split(",")]
+        if (not isinstance(origins, list) or frontend not in origins or any(
+            not isinstance(item, str) or not _valid_endpoint(item, "https", origin=True)
+            for item in origins
+        )):
             invalid.add("ALLOWED_ORIGINS")
-    except (ValueError, TypeError):
+    except ValueError:
         invalid.add("ALLOWED_ORIGINS")
     if values.get("STORAGE_BACKEND", "supabase") != "supabase":
         invalid.add("STORAGE_BACKEND")
     if len(values.get("SECRET_KEY", "")) < 32:
         invalid.add("SECRET_KEY")
-
-    redis_url = values.get("REDIS_URL", "")
-    if redis_url and (_is_placeholder(redis_url) or _is_local_url(redis_url) or urlparse(redis_url).scheme != "rediss"):
-        invalid.add("REDIS_URL")
 
     return sorted(invalid)
 
@@ -242,7 +240,7 @@ def ensure_secret(project: str, secret_name: str, secret_value: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project", default=None)
-    parser.add_argument("--env-file", type=Path, default=ENV_FILE, help="Private environment file; defaults to backend/.env")
+    parser.add_argument("--env-file", type=Path, default=ENV_FILE, help="Private environment file; defaults to backend/.env.production")
     parser.add_argument("--region", default=os.environ.get("CLOUD_RUN_REGION", "europe-west1"))
     parser.add_argument("--service", default="documind-api")
     parser.add_argument("--service-account", required=True)
@@ -251,14 +249,14 @@ def main() -> int:
 
     env_path = args.env_file.resolve()
     if not env_path.exists():
-        print("backend/.env is required and must remain untracked", file=sys.stderr)
+        print("A private production environment file is required and must remain untracked", file=sys.stderr)
         return 2
 
     values = {key: value for key, value in dotenv_values(env_path).items() if value}
     invalid = invalid_configuration_keys(values)
     if invalid:
         print(
-            "Missing or non-production backend/.env variables: " + ", ".join(invalid),
+            "Missing or non-production configuration keys: " + ", ".join(invalid),
             file=sys.stderr,
         )
         return 2
@@ -332,6 +330,7 @@ def main() -> int:
                 "--min-instances=1",
                 "--max-instances=10",
                 "--timeout=3600",
+                "--startup-probe=httpGet.path=/ready,httpGet.port=8080,periodSeconds=10,timeoutSeconds=5,failureThreshold=12",
                 "--cpu-boost",
                 "--no-cpu-throttling",
                 "--session-affinity",

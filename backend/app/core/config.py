@@ -86,6 +86,10 @@ class Settings(BaseSettings):
     LLM_MAX_CONCURRENCY: int = 3
     ANALYSIS_MODE: Literal["combined", "separate"] = "combined"
 
+    @property
+    def local_excerpts(self) -> bool:
+        return self.LLM_MODEL == "local/excerpts" and not self.ENABLE_GROQ_GPT_OSS
+
     # Backward compatibility properties
     GEMINI_CHAT_MODEL: str = "gemini-3.5-flash-lite"
     GEMINI_EMBEDDING_MODEL: str = "gemini-embedding-001"
@@ -108,6 +112,9 @@ class Settings(BaseSettings):
 
     # ─── Redis (caching) ────────────────────────────────────────────────────
     REDIS_URL: str = "redis://localhost:6379"
+    # Header set by a trusted edge proxy with the visitor's address (for example "x-real-ip"
+    # on Vercel). Leave empty unless every request passes through a proxy that overwrites it.
+    TRUSTED_CLIENT_IP_HEADER: str = ""
     CACHE_TTL_SECONDS: int = 3600        # 1 hour default TTL
 
     # ─── Stripe (billing) ───────────────────────────────────────────────────

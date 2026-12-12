@@ -1,10 +1,14 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, develop]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
 
 env:
   NODE_VERSION: "22"
@@ -30,9 +34,9 @@ jobs:
           --health-retries 5
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -87,8 +91,55 @@ jobs:
       - name: Local retrieval provenance evaluation
         run: python ../scripts/evaluate_local.py
 
+      - name: Verify development page rankings
+        working-directory: .
+        run: |
+          python scripts/export_retrieval.py "$RUNNER_TEMP/rankings.json"
+          python eval/score_pages.py "$RUNNER_TEMP/rankings.json" -k 2
+          diff -u eval/examples/sqlite-dev.json "$RUNNER_TEMP/rankings.json"
+
+      - name: Retrieval regression gate on documind-retrieval-v2 (dev)
+        working-directory: .
+        run: |
+          python scripts/export_retrieval.py "$RUNNER_TEMP/v2-dev.json" --dataset eval/datasets/v2/dataset.json
+          cd eval && python -m pagegold compare results/v2/dev/documind-sqlite.selected.json "$RUNNER_TEMP/v2-dev.json" \
+            --dataset datasets/v2/dataset.json -k 3 --max-mean-drop recall=0 --max-mean-drop ndcg=0 \
+            --fail-on-newly-missing --markdown-out "$GITHUB_STEP_SUMMARY"
+
       - name: PostgreSQL pgvector integration
         run: python ../scripts/check_pgvector.py
+
+  # ─── Evaluator: dependency-free pagegold package ────────────
+  evaluator:
+    name: Evaluator — Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit, property and CLI tests (standard library only)
+        run: python -m unittest discover -s eval/tests -t eval/tests -v
+      - name: Benchmark dataset and development runs reproduce byte for byte
+        run: |
+          python eval/datasets/v2/build_dataset.py
+          python eval/retrievers/benchmark.py --split dev --out eval/results/v2/dev \
+            --extra documind-sqlite=eval/results/v2/dev/documind-sqlite.selected.json
+          git diff --exit-code -- eval/datasets eval/results
+      - name: Build and install the wheel in a clean virtual environment
+        run: |
+          python -m pip install --upgrade "setuptools>=77" build
+          python -m build --wheel --outdir "$RUNNER_TEMP/dist" eval
+          python -m venv "$RUNNER_TEMP/clean"
+          "$RUNNER_TEMP/clean/bin/pip" install --no-deps "$RUNNER_TEMP"/dist/pagegold-*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/clean/bin/pagegold" --version
+          "$RUNNER_TEMP/clean/bin/pagegold" score "$GITHUB_WORKSPACE/eval/examples/quickstart/baseline.json" \
+            --dataset "$GITHUB_WORKSPACE/eval/examples/quickstart/dataset.json" -k 2
 
   # ─── Frontend: typecheck + build ────────────────────────────
   frontend:
@@ -99,9 +150,9 @@ jobs:
         working-directory: frontend
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -124,6 +175,9 @@ jobs:
         env:
           VITE_API_URL: https://api.example.invalid/api/v1
 
+      - name: Build standalone document reader
+        run: npm run build:reader
+
       - name: Report bundle size
         run: |
           echo "## Bundle Size" >> $GITHUB_STEP_SUMMARY
@@ -138,10 +192,39 @@ jobs:
     needs: [backend]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Build Docker image
         run: docker build -t documind-api:ci ./backend
 
       - name: Verify image
         run: python scripts/check_container.py documind-api:ci
+
+  release-candidate:
+    if: github.event_name == 'workflow_dispatch'
+    needs: [backend, evaluator, frontend, docker]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Prepare source and component inventories
+        run: |
+          mkdir candidate
+          git archive --prefix=documind/ --output=candidate/documind.tar.gz HEAD
+          python -m venv "$RUNNER_TEMP/app"
+          "$RUNNER_TEMP/app/bin/pip" install -r backend/requirements.txt
+          app_site=$("$RUNNER_TEMP/app/bin/python" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+          pipx run --spec pip-audit==2.10.1 pip-audit --path "$app_site"
+          pipx run --spec cyclonedx-bom==9.0.2 cyclonedx-py environment "$RUNNER_TEMP/app/bin/python" --output-file candidate/backend.cdx.json
+          (cd frontend && npm ci && npm audit --audit-level=high)
+          (cd frontend && npm sbom --omit=dev --sbom-format=cyclonedx) > candidate/frontend.cdx.json
+          (cd candidate && sha256sum *.tar.gz *.json > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: source-candidate-${{ github.sha }}
+          path: candidate/

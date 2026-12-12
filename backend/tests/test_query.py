@@ -106,6 +106,12 @@ async def test_query_cache_miss_and_hit(auth_client: AsyncClient, db_session, mo
     assert data2["answer"] == "Mock Answer"
     assert data2["from_cache"] is True
     assert data2["reranked"] is True
+    await db_session.refresh(user)
+    assert (user.daily_queries_count, user.queries_made, user.ai_tokens_used) == (1, 1, 100)
+    monkeypatch.setattr(query_route.get_settings(), "STRIPE_FREE_QUERY_LIMIT", 1)
+    blocked = await auth_client.post("/api/v1/query/", json={**payload, "question": "Another question?"})
+    assert blocked.status_code == 429
+    assert "daily limit" in blocked.json()["detail"]
 
 
 @pytest.mark.asyncio
@@ -166,6 +172,9 @@ async def test_query_rate_limit_error_returns_clean_response(
     assert response.status_code == 429
     assert response.json() == {"detail": "AI service rate limit reached. Please try again later."}
     assert "do-not-leak" not in response.text
+    await db_session.refresh(user)
+    assert user.daily_queries_count == 0
+    assert user.queries_made == 0
 
 
 @pytest.mark.asyncio
@@ -319,3 +328,33 @@ async def test_multi_query_rerank_disabled(auth_client: AsyncClient, db_session,
     response = await auth_client.post("/api/v1/query/multi", json=payload)
     assert response.status_code == 200
     assert rerank_flag_received is False
+
+
+@pytest.mark.asyncio
+async def test_daily_slot_rollover_pro_and_cancellation(db_session, monkeypatch):
+    import asyncio
+    from datetime import datetime, timedelta, timezone
+
+    from app.services.stripe_service import query_slot, settings
+
+    monkeypatch.setattr(settings, "STRIPE_FREE_QUERY_LIMIT", 1)
+    user = User(email="daily@example.com", hashed_password="unused", daily_queries_count=4,
+                daily_queries_date=datetime.now(timezone.utc) - timedelta(days=1))
+    db_session.add(user)
+    await db_session.commit()
+    with pytest.raises(asyncio.CancelledError):
+        async with query_slot(user.id, db_session):
+            await db_session.refresh(user)
+            assert user.daily_queries_count == 1
+            raise asyncio.CancelledError()
+    await db_session.refresh(user)
+    assert user.daily_queries_count == 0
+
+    user.subscription_tier = "pro"
+    user.subscription_status = "active"
+    await db_session.commit()
+    for _ in range(2):
+        async with query_slot(user.id, db_session):
+            pass
+    await db_session.refresh(user)
+    assert user.daily_queries_count == 2

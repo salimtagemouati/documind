@@ -57,7 +57,7 @@ retry; a successful run does not establish unlimited provider allowance.
 - Backend lint/type checks and frontend lint/production build pass.
 - The complete real Gemini/pgvector test passed PDF, Markdown, adversarial TXT,
   DOCX tables, follow-up, refusal, page citations, cross-document synthesis,
-  answer caching and deletion: [raw run](live_gemini_results.json).
+  answer caching and deletion: [raw run](verification/live_gemini_results.json).
 - The actual public API was tested with synthetic documents, real generation,
   account isolation and deletion: [public preview evidence](verification/public-preview.json).
 

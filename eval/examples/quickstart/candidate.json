@@ -1,0 +1,39 @@
+{
+ "dataset_sha256": "fa32736f497202ab1b106728ddd81fcf58e76c42ada7bbffc6314a006e3bc7fa",
+ "run_metadata": {
+  "name": "candidate"
+ },
+ "rankings": {
+  "leave": [
+   {
+    "document_id": "handbook",
+    "page": 1
+   }
+  ],
+  "expenses": [
+   {
+    "document_id": "handbook",
+    "page": 1
+   },
+   {
+    "document_id": "handbook",
+    "page": 2
+   }
+  ],
+  "remote": [
+   {
+    "document_id": "handbook",
+    "page": 3
+   },
+   {
+    "document_id": "handbook",
+    "page": 1
+   },
+   {
+    "document_id": "security",
+    "page": 1
+   }
+  ],
+  "parking": []
+ }
+}

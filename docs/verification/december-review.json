@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-08",
+  "base_commit": "417a38d907fb3d9563056960df97cb4925b6b764",
+  "working_tree": "Existing uncommitted sample workspace and local excerpt changes were present in the baseline.",
+  "benchmark": {
+    "split": "dev",
+    "dataset_sha256": "e7a6faa30a8a4ad612a5e5eeb9102b7cc94c42e2972da85de46349ae95aa841e",
+    "k": 2,
+    "answerable": 28,
+    "without_gold": 4,
+    "methods": "Application SQLite retrieval on synthetic pages, no generation or embeddings; macro mean over cases with gold pages.",
+    "before": {
+      "precision": 0.5,
+      "recall": 0.9642857142857143,
+      "rr": 0.9285714285714286,
+      "ndcg": 0.9379235538265327
+    },
+    "rejected_tokenizer": {
+      "precision": 0.48214285714285715,
+      "recall": 0.9464285714285714,
+      "rr": 0.9285714285714286,
+      "ndcg": 0.9292065200287857
+    },
+    "after": {
+      "precision": 0.5,
+      "recall": 0.9642857142857143,
+      "rr": 0.9285714285714286,
+      "ndcg": 0.9379235538265327
+    },
+    "before_rankings_sha256": "3fface521d619f03db6ecf72fc2aa04085f39825f8d195633dcec51830c629a2",
+    "after_rankings_sha256": "3fface521d619f03db6ecf72fc2aa04085f39825f8d195633dcec51830c629a2",
+    "fixture": "eval/examples/sqlite-dev.json",
+    "page_probe": {
+      "pages": [
+        "AI policy applies.",
+        "Contact support."
+      ],
+      "before": {
+        "?????": [
+          1,
+          2
+        ],
+        "ZZ ZZ": [
+          1,
+          2
+        ],
+        "AI AI": [
+          1,
+          2
+        ]
+      },
+      "after": {
+        "?????": [],
+        "ZZ ZZ": [],
+        "AI AI": [
+          1
+        ]
+      }
+    }
+  },
+  "tests": {
+    "baseline_backend_passed": 165,
+    "final_clean_python_3_11_backend_passed": 165,
+    "backend_coverage_percent": 64.24,
+    "scorer_tests_passed": 3,
+    "frontend_passed": 7,
+    "frontend_build": "passed",
+    "frontend_eslint": "passed",
+    "ruff": "passed",
+    "mypy_existing_three_service_scope": "passed",
+    "api_smoke": "passed",
+    "postgres_pgvector_rls_smoke": "passed",
+    "built_container_nonroot_readiness": "passed",
+    "snapshot_replay": "byte-identical"
+  },
+  "security": {
+    "original_installed_backend_packages_with_findings": 8,
+    "clean_backend_packages_checked": 124,
+    "clean_backend_packages_with_findings": 0,
+    "frontend_initial_production": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 3,
+      "critical": 0,
+      "total": 3
+    },
+    "frontend_final_production": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "frontend_final_including_dev": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "inventories": [
+      "backend-dev.cdx.json",
+      "frontend-production.cdx.json"
+    ],
+    "limits": "Local dependency advisory snapshots. Image operating-system packages, hosted policies and deployed endpoints were not audited."
+  },
+  "not_executed": [
+    "Paid model evaluation",
+    "Independent human label review",
+    "Hosted release workflow",
+    "Hosted production rollout"
+  ]
+}

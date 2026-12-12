@@ -8,8 +8,8 @@ import io
 import json
 import os
 import re
-import shutil
 import secrets
+import shutil
 import socket
 import subprocess
 import sys
@@ -189,9 +189,9 @@ def run(extended=False):
             shutil.rmtree(tmp,ignore_errors=True)
         if container:subprocess.run(['docker','stop',name],stdout=subprocess.DEVNULL,check=False)
         encoded=json.dumps(report,indent=2)+'\n'
-        (ROOT/'docs/live_gemini_results.json').write_text(encoded)
+        (ROOT/'docs/verification/live_gemini_results.json').write_text(encoded)
         stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-        (ROOT/f'docs/live_gemini_{stamp}.json').write_text(encoded)
+        (ROOT/f'docs/verification/live_gemini_{stamp}.json').write_text(encoded)
         print(json.dumps(report,indent=2))
 
 

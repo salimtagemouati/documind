@@ -136,6 +136,11 @@ async def refresh_token(payload: RefreshRequest, db: AsyncSession = Depends(get_
     from uuid import UUID
     result = await db.execute(select(User).where(User.id == UUID(token_data["sub"])))
     user = result.scalar_one_or_none()
+    if user is None and token_data.get("is_demo"):
+        from app.services.demo_service import DEMO_USER_ID, ensure_demo_user
+
+        if UUID(token_data["sub"]) == DEMO_USER_ID:
+            user = await ensure_demo_user(db)
     if not user or not user.is_active:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
 

@@ -16,4 +16,4 @@ for folder in ('backend', 'frontend'):
         print(f'Created {folder}/.env')
     except FileExistsError:
         print(f'Kept existing {folder}/.env')
-print('Local configuration ready. Add a provider key to backend/.env for AI generation.')
+print('Local configuration ready. The default SQLite workspace supports uploads and cited excerpt search.')

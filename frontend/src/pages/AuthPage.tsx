@@ -65,25 +65,25 @@ export default function AuthPage({ mode }: { mode: Mode }) {
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {mode === 'register' && (
               <div>
-                <label style={labelStyle}>Full name</label>
+                <label htmlFor="auth-name" style={labelStyle}>Full name</label>
                 <input
-                  type="text" placeholder="Salim Tazi" value={fullName}
+                  id="auth-name" autoComplete="name" type="text" placeholder="Your name" value={fullName}
                   onChange={e => setFullName(e.target.value)}
                   style={inputStyle}
                 />
               </div>
             )}
             <div>
-              <label style={labelStyle}>Email</label>
+              <label htmlFor="auth-email" style={labelStyle}>Email</label>
               <input
-                type="email" required placeholder="you@example.com" value={email}
+                id="auth-email" autoComplete="email" type="email" required placeholder="you@example.com" value={email}
                 onChange={e => setEmail(e.target.value)} style={inputStyle}
               />
             </div>
             <div>
-              <label style={labelStyle}>Password</label>
+              <label htmlFor="auth-password" style={labelStyle}>Password</label>
               <input
-                type="password" required placeholder={mode === 'register' ? 'Min 8 chars, 1 upper, 1 digit' : '••••••••'}
+                id="auth-password" autoComplete={mode === 'register' ? 'new-password' : 'current-password'} type="password" required placeholder={mode === 'register' ? 'Min 8 chars, 1 upper, 1 digit' : '••••••••'}
                 value={password} onChange={e => setPassword(e.target.value)} style={inputStyle}
               />
             </div>

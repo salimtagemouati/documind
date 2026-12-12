@@ -4,8 +4,9 @@ Demo Service — Instant Zero-Friction Public Demo Access
 Provides pre-seeded, high-quality benchmark documents for portfolio visitors,
 recruiters, and interviewers to experience DocuMind without registration friction.
 """
+import asyncio
 import secrets
-from uuid import uuid4
+from uuid import NAMESPACE_URL, UUID, uuid5
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -170,15 +171,38 @@ Key investment priorities include global multi-region datacenter expansion and a
 ]
 
 
+# Stable identifiers let separate stateless instances (for example serverless functions,
+# each with its own SQLite file) seed an identical demo account, so one token works on all.
+DEMO_USER_ID: UUID = uuid5(NAMESPACE_URL, "https://documind.app/demo-user")
+
+
+def demo_document_id(filename: str) -> UUID:
+    return uuid5(DEMO_USER_ID, filename)
+
+
+_seed_lock = asyncio.Lock()
+
+
 async def ensure_demo_user(db: AsyncSession) -> User:
     """
     Finds or creates the demo user and pre-seeds the 3 benchmark documents
     with pre-calculated pgvector embeddings for instant portfolio exploration.
+
+    Seeding is serialized within a process and committed before the lock is released,
+    so concurrent first requests on a fresh instance do not race to insert the same rows.
     """
+    async with _seed_lock:
+        user = await _ensure_demo_user(db)
+        await db.commit()
+        return user
+
+
+async def _ensure_demo_user(db: AsyncSession) -> User:
     result = await db.execute(select(User).where(User.email == DEMO_EMAIL))
     user = result.scalar_one_or_none()
     if not user:
         user = User(
+            id=DEMO_USER_ID,
             email=DEMO_EMAIL,
             hashed_password=hash_password(secrets.token_urlsafe(48)),
             full_name="DocuMind Demo Guest",
@@ -204,7 +228,7 @@ async def ensure_demo_user(db: AsyncSession) -> User:
     if not existing_docs:
         logger.info("seeding_demo_documents", user_id=str(user.id))
         for doc_data in DEMO_DOCUMENTS:
-            doc_id = uuid4()
+            doc_id = demo_document_id(doc_data["filename"])
             raw_text = doc_data["content"]
             chunks = chunk_text(raw_text)
 

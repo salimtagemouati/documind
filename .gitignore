@@ -56,3 +56,9 @@ logs/
 .eval_cache/
 backend/.eval_cache/
 eval/runs/
+/frontend/dist-reader/
+dist-demo/
+
+# Local AI-agent tooling
+.agents/
+skills-lock.json
