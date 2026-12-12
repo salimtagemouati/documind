@@ -1,0 +1,2703 @@
+{
+  "tool": "pagegold",
+  "tool_version": "0.1.0rc1",
+  "dataset": {
+    "sha256": "dcfab1b8c451dd6eab0fcea4fadba220e526eb84117801a37e3f26dd6acf3ad6",
+    "version": "documind-retrieval-v2",
+    "license": "CC0-1.0"
+  },
+  "split": "test",
+  "heldout": true,
+  "scope": "selected",
+  "k": 3,
+  "notice": "Page-level retrieval metrics. They do not measure whether a generated answer is correct, faithful or appropriately abstains.",
+  "baseline": {
+    "label": "bm25",
+    "metadata": {
+      "name": "bm25",
+      "retriever": "eval/retrievers/lexical.py bm25",
+      "unit": "page",
+      "top": 10,
+      "options": {
+        "k1": 1.2,
+        "b": 0.75,
+        "fold_accents": true,
+        "stopwords": false
+      }
+    },
+    "means": {
+      "precision": 0.4,
+      "recall": 0.925,
+      "success": 0.925,
+      "complete": 0.925,
+      "rr": 0.8875,
+      "ndcg": 0.8988821477690048
+    }
+  },
+  "candidate": {
+    "label": "documind-sqlite",
+    "metadata": {
+      "name": "documind-sqlite",
+      "retriever": "scripts/export_retrieval.py",
+      "pipeline": "application chunk_text(800, 100), SQLite lexical index, per-document retrieval with balancing, reranker disabled",
+      "unit": "chunk mapped to its page"
+    },
+    "means": {
+      "precision": 0.3833333333333333,
+      "recall": 0.875,
+      "success": 0.875,
+      "complete": 0.875,
+      "rr": 0.8375,
+      "ndcg": 0.8504445640201499
+    }
+  },
+  "mean_delta": {
+    "precision": -0.01666666666666672,
+    "recall": -0.050000000000000044,
+    "success": -0.050000000000000044,
+    "complete": -0.050000000000000044,
+    "rr": -0.04999999999999993,
+    "ndcg": -0.04843758374885487
+  },
+  "by_category": {
+    "ambiguous": {
+      "baseline": {
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "cases_with_gold": 3
+    },
+    "contradictory": {
+      "baseline": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 0.75,
+        "ndcg": 0.8467132018086354
+      },
+      "candidate": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 0.75,
+        "ndcg": 0.8467132018086354
+      },
+      "cases_with_gold": 2
+    },
+    "cross_document": {
+      "baseline": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 0.8333333333333334,
+        "ndcg": 0.8978088012057569
+      },
+      "cases_with_gold": 3
+    },
+    "distractor": {
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "cases_with_gold": 4
+    },
+    "long_document": {
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "cases_with_gold": 5
+    },
+    "multilingual": {
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 0.8,
+        "ndcg": 0.8523719014285831
+      },
+      "candidate": {
+        "precision": 0.2,
+        "recall": 0.6,
+        "success": 0.6,
+        "complete": 0.6,
+        "rr": 0.6,
+        "ndcg": 0.6
+      },
+      "cases_with_gold": 5
+    },
+    "numerical": {
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 0.75,
+        "success": 0.75,
+        "complete": 0.75,
+        "rr": 0.75,
+        "ndcg": 0.75
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 0.75,
+        "success": 0.75,
+        "complete": 0.75,
+        "rr": 0.75,
+        "ndcg": 0.75
+      },
+      "cases_with_gold": 4
+    },
+    "paraphrase": {
+      "baseline": {
+        "precision": 0.2,
+        "recall": 0.6,
+        "success": 0.6,
+        "complete": 0.6,
+        "rr": 0.6,
+        "ndcg": 0.6
+      },
+      "candidate": {
+        "precision": 0.2,
+        "recall": 0.6,
+        "success": 0.6,
+        "complete": 0.6,
+        "rr": 0.6,
+        "ndcg": 0.6
+      },
+      "cases_with_gold": 5
+    },
+    "single_document": {
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 0.9,
+        "ndcg": 0.9261859507142916
+      },
+      "cases_with_gold": 5
+    },
+    "table": {
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "cases_with_gold": 4
+    },
+    "unanswerable": {
+      "baseline": null,
+      "candidate": null,
+      "cases_with_gold": 0
+    }
+  },
+  "summary": {
+    "improved": 0,
+    "degraded": 4,
+    "mixed": 0,
+    "unchanged": 36,
+    "ranking_changed": 28,
+    "newly_missing_pages": 2,
+    "newly_found_pages": 0
+  },
+  "significance": {
+    "metric": "ndcg",
+    "improved": 0,
+    "degraded": 4,
+    "ties": 36,
+    "sign_test_p": 0.125,
+    "bootstrap_ci95_mean_delta": [
+      -0.10342165517628221,
+      -0.00766433990956823
+    ],
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 0
+  },
+  "cases": [
+    {
+      "id": "t-single-01",
+      "category": "single_document",
+      "status": "unchanged",
+      "ranking_changed": false,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-agreement",
+          3
+        ],
+        [
+          "meridian-agreement",
+          2
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-agreement",
+          3
+        ],
+        [
+          "meridian-agreement",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "t-single-02",
+      "category": "single_document",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-agreement",
+          3
+        ],
+        [
+          "meridian-agreement",
+          2
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-agreement",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "t-single-03",
+      "category": "single_document",
+      "status": "unchanged",
+      "ranking_changed": false,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ashford-handbook",
+          1
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ashford-handbook",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "t-single-04",
+      "category": "single_document",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "hillcrest-solar",
+          1
+        ],
+        [
+          "hillcrest-solar",
+          3
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "hillcrest-solar",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "t-single-05",
+      "category": "single_document",
+      "status": "degraded",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 0.5,
+        "ndcg": 0.6309297535714575
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": -0.5,
+        "ndcg": -0.36907024642854247
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [
+        {
+          "page": [
+            "meridian-variation",
+            2
+          ],
+          "baseline_rank": 1,
+          "candidate_rank": 2
+        }
+      ],
+      "baseline_ranked": [
+        [
+          "meridian-variation",
+          2
+        ],
+        [
+          "meridian-variation",
+          1
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "meridian-variation",
+          1
+        ],
+        [
+          "meridian-variation",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "t-table-01",
+      "category": "table",
+      "status": "unchanged",
+      "ranking_changed": false,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "meridian-agreement",
+          2
+        ],
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-agreement",
+          3
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "meridian-agreement",
+          2
+        ],
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-agreement",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "t-table-02",
+      "category": "table",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "hillcrest-solar",
+          2
+        ],
+        [
+          "hillcrest-solar",
+          3
+        ],
+        [
+          "hillcrest-solar",
+          1
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "hillcrest-solar",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "t-table-03",
+      "category": "table",
+      "status": "unchanged",
+      "ranking_changed": false,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "tilleuls-charte",
+          2
+        ],
+        [
+          "tilleuls-charte",
+          1
+        ],
+        [
+          "tilleuls-charte",
+          3
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "tilleuls-charte",
+          2
+        ],
+        [
+          "tilleuls-charte",
+          1
+        ],
+        [
+          "tilleuls-charte",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "t-table-04",
+      "category": "table",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "hillcrest-solar",
+          2
+        ],
+        [
+          "hillcrest-solar",
+          3
+        ],
+        [
+          "hillcrest-solar",
+          1
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "hillcrest-solar",
+          2
+        ],
+        [
+          "hillcrest-solar",
+          1
+        ],
+        [
+          "hillcrest-solar",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "t-num-01",
+      "category": "numerical",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "candidate": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "hillcrest-solar",
+          1
+        ],
+        [
+          "hillcrest-solar",
+          3
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "hillcrest-solar",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "t-num-02",
+      "category": "numerical",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "hillcrest-solar",
+          1
+        ],
+        [
+          "hillcrest-solar",
+          3
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "hillcrest-solar",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "t-num-03",
+      "category": "numerical",
+      "status": "unchanged",
+      "ranking_changed": false,
+      "baseline": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-agreement",
+          2
+        ],
+        [
+          "meridian-agreement",
+          3
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-agreement",
+          2
+        ],
+        [
+          "meridian-agreement",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "t-num-04",
+      "category": "numerical",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "tilleuls-charte",
+          2
+        ],
+        [
+          "tilleuls-charte",
+          1
+        ],
+        [
+          "tilleuls-charte",
+          3
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "tilleuls-charte",
+          2
+        ],
+        [
+          "tilleuls-charte",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "t-cross-01",
+      "category": "cross_document",
+      "status": "unchanged",
+      "ranking_changed": false,
+      "baseline": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-variation",
+          1
+        ],
+        [
+          "meridian-agreement",
+          3
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-variation",
+          1
+        ],
+        [
+          "meridian-agreement",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "t-cross-02",
+      "category": "cross_document",
+      "status": "degraded",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 0.5,
+        "ndcg": 0.6934264036172708
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": -0.5,
+        "ndcg": -0.3065735963827292
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [
+        {
+          "page": [
+            "meridian-agreement",
+            2
+          ],
+          "baseline_rank": 2,
+          "candidate_rank": 3
+        },
+        {
+          "page": [
+            "meridian-variation",
+            1
+          ],
+          "baseline_rank": 1,
+          "candidate_rank": 2
+        }
+      ],
+      "baseline_ranked": [
+        [
+          "meridian-variation",
+          1
+        ],
+        [
+          "meridian-agreement",
+          2
+        ],
+        [
+          "meridian-agreement",
+          1
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-variation",
+          1
+        ],
+        [
+          "meridian-agreement",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "t-cross-03",
+      "category": "cross_document",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [
+        {
+          "page": [
+            "meridian-agreement",
+            2
+          ],
+          "baseline_rank": 2,
+          "candidate_rank": 1
+        },
+        {
+          "page": [
+            "meridian-variation",
+            2
+          ],
+          "baseline_rank": 1,
+          "candidate_rank": 2
+        }
+      ],
+      "baseline_ranked": [
+        [
+          "meridian-variation",
+          2
+        ],
+        [
+          "meridian-agreement",
+          2
+        ],
+        [
+          "meridian-variation",
+          1
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "meridian-agreement",
+          2
+        ],
+        [
+          "meridian-variation",
+          2
+        ],
+        [
+          "meridian-agreement",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "t-conflict-01",
+      "category": "contradictory",
+      "status": "unchanged",
+      "ranking_changed": false,
+      "baseline": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ashford-handbook",
+          1
+        ],
+        [
+          "ashford-notice",
+          1
+        ],
+        [
+          "ashford-handbook",
+          2
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ashford-handbook",
+          1
+        ],
+        [
+          "ashford-notice",
+          1
+        ],
+        [
+          "ashford-handbook",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "t-conflict-02",
+      "category": "contradictory",
+      "status": "unchanged",
+      "ranking_changed": false,
+      "baseline": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 0.5,
+        "ndcg": 0.6934264036172708
+      },
+      "candidate": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 0.5,
+        "ndcg": 0.6934264036172708
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ashford-handbook",
+          1
+        ],
+        [
+          "ashford-notice",
+          1
+        ],
+        [
+          "ashford-handbook",
+          2
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ashford-handbook",
+          1
+        ],
+        [
+          "ashford-notice",
+          1
+        ],
+        [
+          "ashford-handbook",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "t-ambig-01",
+      "category": "ambiguous",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [
+        {
+          "page": [
+            "ward-handbook",
+            1
+          ],
+          "baseline_rank": 2,
+          "candidate_rank": 1
+        },
+        {
+          "page": [
+            "ward-handbook",
+            2
+          ],
+          "baseline_rank": 1,
+          "candidate_rank": 2
+        }
+      ],
+      "baseline_ranked": [
+        [
+          "ward-handbook",
+          2
+        ],
+        [
+          "ward-handbook",
+          1
+        ],
+        [
+          "ward-handbook",
+          3
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ward-handbook",
+          1
+        ],
+        [
+          "ward-handbook",
+          2
+        ],
+        [
+          "ward-handbook",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "t-ambig-02",
+      "category": "ambiguous",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ward-handbook",
+          19
+        ],
+        [
+          "ward-handbook",
+          20
+        ],
+        [
+          "ward-handbook",
+          21
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ward-handbook",
+          19
+        ],
+        [
+          "ward-handbook",
+          20
+        ],
+        [
+          "ward-handbook",
+          21
+        ]
+      ]
+    },
+    {
+      "id": "t-ambig-03",
+      "category": "ambiguous",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [
+        {
+          "page": [
+            "meridian-agreement",
+            2
+          ],
+          "baseline_rank": 2,
+          "candidate_rank": 1
+        },
+        {
+          "page": [
+            "meridian-variation",
+            1
+          ],
+          "baseline_rank": 1,
+          "candidate_rank": 2
+        }
+      ],
+      "baseline_ranked": [
+        [
+          "meridian-variation",
+          1
+        ],
+        [
+          "meridian-agreement",
+          2
+        ],
+        [
+          "meridian-agreement",
+          1
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "meridian-agreement",
+          2
+        ],
+        [
+          "meridian-variation",
+          1
+        ],
+        [
+          "meridian-agreement",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "t-long-01",
+      "category": "long_document",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ward-handbook",
+          8
+        ],
+        [
+          "ward-handbook",
+          7
+        ],
+        [
+          "ward-handbook",
+          9
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ward-handbook",
+          8
+        ],
+        [
+          "ward-handbook",
+          7
+        ],
+        [
+          "ward-handbook",
+          9
+        ]
+      ]
+    },
+    {
+      "id": "t-long-02",
+      "category": "long_document",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ward-handbook",
+          15
+        ],
+        [
+          "ward-handbook",
+          14
+        ],
+        [
+          "ward-handbook",
+          13
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ward-handbook",
+          15
+        ],
+        [
+          "ward-handbook",
+          13
+        ],
+        [
+          "ward-handbook",
+          14
+        ]
+      ]
+    },
+    {
+      "id": "t-long-03",
+      "category": "long_document",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ward-handbook",
+          16
+        ],
+        [
+          "ward-handbook",
+          17
+        ],
+        [
+          "ward-handbook",
+          18
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ward-handbook",
+          16
+        ],
+        [
+          "ward-handbook",
+          4
+        ],
+        [
+          "ward-handbook",
+          10
+        ]
+      ]
+    },
+    {
+      "id": "t-long-04",
+      "category": "long_document",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ward-handbook",
+          23
+        ],
+        [
+          "ward-handbook",
+          24
+        ],
+        [
+          "ward-handbook",
+          22
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ward-handbook",
+          23
+        ],
+        [
+          "ward-handbook",
+          22
+        ],
+        [
+          "ward-handbook",
+          24
+        ]
+      ]
+    },
+    {
+      "id": "t-long-05",
+      "category": "long_document",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ward-handbook",
+          25
+        ],
+        [
+          "ward-handbook",
+          26
+        ],
+        [
+          "ward-handbook",
+          27
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ward-handbook",
+          25
+        ],
+        [
+          "ward-handbook",
+          26
+        ],
+        [
+          "ward-handbook",
+          27
+        ]
+      ]
+    },
+    {
+      "id": "t-distract-01",
+      "category": "distractor",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ward-handbook",
+          6
+        ],
+        [
+          "ward-handbook",
+          4
+        ],
+        [
+          "ward-handbook",
+          5
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ward-handbook",
+          6
+        ],
+        [
+          "ward-handbook",
+          4
+        ],
+        [
+          "ward-handbook",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "t-distract-02",
+      "category": "distractor",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ward-handbook",
+          2
+        ],
+        [
+          "ward-handbook",
+          1
+        ],
+        [
+          "ward-handbook",
+          3
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ward-handbook",
+          2
+        ],
+        [
+          "ward-handbook",
+          1
+        ],
+        [
+          "ward-handbook",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "t-distract-03",
+      "category": "distractor",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ward-handbook",
+          28
+        ],
+        [
+          "ward-handbook",
+          29
+        ],
+        [
+          "ward-handbook",
+          30
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ward-handbook",
+          28
+        ],
+        [
+          "ward-handbook",
+          29
+        ],
+        [
+          "ward-handbook",
+          30
+        ]
+      ]
+    },
+    {
+      "id": "t-distract-04",
+      "category": "distractor",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ward-handbook",
+          20
+        ],
+        [
+          "ward-handbook",
+          19
+        ],
+        [
+          "ward-handbook",
+          21
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ward-handbook",
+          20
+        ],
+        [
+          "ward-handbook",
+          19
+        ],
+        [
+          "ward-handbook",
+          21
+        ]
+      ]
+    },
+    {
+      "id": "t-para-01",
+      "category": "paraphrase",
+      "status": "unchanged",
+      "ranking_changed": false,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "meridian-agreement",
+          3
+        ],
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-agreement",
+          2
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "meridian-agreement",
+          3
+        ],
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-agreement",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "t-para-02",
+      "category": "paraphrase",
+      "status": "unchanged",
+      "ranking_changed": false,
+      "baseline": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "candidate": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "t-para-03",
+      "category": "paraphrase",
+      "status": "unchanged",
+      "ranking_changed": false,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ashford-handbook",
+          2
+        ],
+        [
+          "ashford-handbook",
+          1
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ashford-handbook",
+          2
+        ],
+        [
+          "ashford-handbook",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "t-para-04",
+      "category": "paraphrase",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "candidate": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "hillcrest-solar",
+          3
+        ]
+      ],
+      "candidate_ranked": []
+    },
+    {
+      "id": "t-para-05",
+      "category": "paraphrase",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "ward-handbook",
+          12
+        ],
+        [
+          "ward-handbook",
+          24
+        ],
+        [
+          "ward-handbook",
+          23
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "ward-handbook",
+          12
+        ],
+        [
+          "ward-handbook",
+          3
+        ],
+        [
+          "ward-handbook",
+          6
+        ]
+      ]
+    },
+    {
+      "id": "t-multi-01",
+      "category": "multilingual",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "tilleuls-charte",
+          1
+        ],
+        [
+          "tilleuls-charte",
+          3
+        ],
+        [
+          "tilleuls-charte",
+          2
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "tilleuls-charte",
+          1
+        ],
+        [
+          "tilleuls-charte",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "t-multi-02",
+      "category": "multilingual",
+      "status": "degraded",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 0.5,
+        "ndcg": 0.6309297535714575
+      },
+      "candidate": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "delta": {
+        "precision": -0.3333333333333333,
+        "recall": -1.0,
+        "success": -1.0,
+        "complete": -1.0,
+        "rr": -0.5,
+        "ndcg": -0.6309297535714575
+      },
+      "newly_missing": [
+        [
+          "tilleuls-charte",
+          2
+        ]
+      ],
+      "newly_found": [],
+      "gold_rank_changes": [
+        {
+          "page": [
+            "tilleuls-charte",
+            2
+          ],
+          "baseline_rank": 2,
+          "candidate_rank": null
+        }
+      ],
+      "baseline_ranked": [
+        [
+          "tilleuls-charte",
+          1
+        ],
+        [
+          "tilleuls-charte",
+          2
+        ],
+        [
+          "tilleuls-charte",
+          3
+        ]
+      ],
+      "candidate_ranked": []
+    },
+    {
+      "id": "t-multi-03",
+      "category": "multilingual",
+      "status": "unchanged",
+      "ranking_changed": false,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-agreement",
+          3
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "meridian-agreement",
+          1
+        ],
+        [
+          "meridian-agreement",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "t-multi-04",
+      "category": "multilingual",
+      "status": "unchanged",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "candidate": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "newly_missing": [],
+      "newly_found": [],
+      "gold_rank_changes": [],
+      "baseline_ranked": [
+        [
+          "tilleuls-charte",
+          3
+        ],
+        [
+          "tilleuls-charte",
+          2
+        ],
+        [
+          "tilleuls-charte",
+          1
+        ]
+      ],
+      "candidate_ranked": [
+        [
+          "tilleuls-charte",
+          3
+        ],
+        [
+          "tilleuls-charte",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "t-multi-05",
+      "category": "multilingual",
+      "status": "degraded",
+      "ranking_changed": true,
+      "baseline": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "success": 1.0,
+        "complete": 1.0,
+        "rr": 0.5,
+        "ndcg": 0.6309297535714575
+      },
+      "candidate": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "success": 0.0,
+        "complete": 0.0,
+        "rr": 0.0,
+        "ndcg": 0.0
+      },
+      "delta": {
+        "precision": -0.3333333333333333,
+        "recall": -1.0,
+        "success": -1.0,
+        "complete": -1.0,
+        "rr": -0.5,
+        "ndcg": -0.6309297535714575
+      },
+      "newly_missing": [
+        [
+          "tilleuls-charte",
+          3
+        ]
+      ],
+      "newly_found": [],
+      "gold_rank_changes": [
+        {
+          "page": [
+            "tilleuls-charte",
+            3
+          ],
+          "baseline_rank": 2,
+          "candidate_rank": null
+        }
+      ],
+      "baseline_ranked": [
+        [
+          "tilleuls-charte",
+          2
+        ],
+        [
+          "tilleuls-charte",
+          3
+        ],
+        [
+          "tilleuls-charte",
+          1
+        ]
+      ],
+      "candidate_ranked": []
+    }
+  ],
+  "without_gold": [
+    {
+      "id": "t-none-01",
+      "category": "unanswerable",
+      "baseline_returned_within_k": 2,
+      "candidate_returned_within_k": 2,
+      "ranking_changed": false
+    },
+    {
+      "id": "t-none-02",
+      "category": "unanswerable",
+      "baseline_returned_within_k": 2,
+      "candidate_returned_within_k": 1,
+      "ranking_changed": true
+    },
+    {
+      "id": "t-none-03",
+      "category": "unanswerable",
+      "baseline_returned_within_k": 3,
+      "candidate_returned_within_k": 2,
+      "ranking_changed": true
+    },
+    {
+      "id": "t-none-04",
+      "category": "unanswerable",
+      "baseline_returned_within_k": 3,
+      "candidate_returned_within_k": 3,
+      "ranking_changed": true
+    }
+  ],
+  "warnings": [],
+  "gate": {
+    "max_mean_drop": {},
+    "max_degraded": null,
+    "fail_on_newly_missing": false,
+    "violations": [],
+    "passed": true
+  }
+}

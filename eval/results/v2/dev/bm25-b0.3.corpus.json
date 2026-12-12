@@ -1,0 +1,2102 @@
+{
+ "dataset_sha256": "dcfab1b8c451dd6eab0fcea4fadba220e526eb84117801a37e3f26dd6acf3ad6",
+ "split": "dev",
+ "scope": "corpus",
+ "run_metadata": {
+  "name": "bm25-b0.3",
+  "retriever": "eval/retrievers/lexical.py bm25",
+  "unit": "page",
+  "top": 10,
+  "options": {
+   "k1": 1.2,
+   "b": 0.3,
+   "fold_accents": true,
+   "stopwords": false
+  }
+ },
+ "rankings": {
+  "d-single-01": [
+   {
+    "document_id": "harbor-lease",
+    "page": 2,
+    "score": 17.015255
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 7.436513
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 4.563278
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 2.618642
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 2.241712
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 2.241712
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 2.126309
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 24,
+    "score": 2.126309
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 2.100292
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 2.100292
+   }
+  ],
+  "d-single-02": [
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 7.380585
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 11,
+    "score": 0.891298
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 4,
+    "score": 0.790548
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 6,
+    "score": 0.790548
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 0.783909
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 29,
+    "score": 0.779545
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 12,
+    "score": 0.777381
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 10,
+    "score": 0.775229
+   },
+   {
+    "document_id": "northwind-policy",
+    "page": 1,
+    "score": 0.610959
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 0.578164
+   }
+  ],
+  "d-single-03": [
+   {
+    "document_id": "northwind-policy",
+    "page": 2,
+    "score": 22.534406
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 3.967108
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 3.967108
+   },
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 3.004201
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 2.315178
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 2,
+    "score": 1.997579
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 3,
+    "score": 1.997579
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 26,
+    "score": 1.985594
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 27,
+    "score": 1.985594
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 7,
+    "score": 1.939615
+   }
+  ],
+  "d-single-04": [
+   {
+    "document_id": "brightline-fleet",
+    "page": 3,
+    "score": 10.386479
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 1,
+    "score": 3.520302
+   },
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 3.004201
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 2.543149
+   }
+  ],
+  "d-single-05": [
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 7.651514
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 2,
+    "score": 6.87297
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 4.824363
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 3.464958
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 2.166078
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 2.161951
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 24,
+    "score": 2.141004
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 2.117953
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 2.102879
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 2.102879
+   }
+  ],
+  "d-table-01": [
+   {
+    "document_id": "brightline-fleet",
+    "page": 2,
+    "score": 13.762658
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 1,
+    "score": 4.192714
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 3,
+    "score": 2.942178
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 1.662004
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 1.648557
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 1.648557
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 12,
+    "score": 1.641914
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 14,
+    "score": 1.641914
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 30,
+    "score": 1.641914
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 1,
+    "score": 1.635325
+   }
+  ],
+  "d-table-02": [
+   {
+    "document_id": "la-verriere",
+    "page": 2,
+    "score": 23.432166
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 3,
+    "score": 18.005294
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 1,
+    "score": 9.893003
+   }
+  ],
+  "d-table-03": [
+   {
+    "document_id": "harbor-lease",
+    "page": 2,
+    "score": 18.524459
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 11.934626
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 9.055483
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 6.726251
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 2,
+    "score": 5.534596
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 3,
+    "score": 5.331979
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 24,
+    "score": 4.701844
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 3.7614
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 3.697833
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 1,
+    "score": 3.614732
+   }
+  ],
+  "d-table-04": [
+   {
+    "document_id": "brightline-fleet",
+    "page": 2,
+    "score": 6.811814
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 1,
+    "score": 3.744118
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 14,
+    "score": 3.711844
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 13,
+    "score": 2.736275
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 15,
+    "score": 2.736275
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 1.254026
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 24,
+    "score": 1.243553
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 19,
+    "score": 1.236092
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 1.22991
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 25,
+    "score": 1.228046
+   }
+  ],
+  "d-num-01": [
+   {
+    "document_id": "brightline-fleet",
+    "page": 1,
+    "score": 8.316901
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 2,
+    "score": 4.748158
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 4.322099
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 4.21962
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 2,
+    "score": 4.027368
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 3.99384
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 12,
+    "score": 3.84891
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 2,
+    "score": 3.405907
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 11,
+    "score": 2.875915
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 10,
+    "score": 2.871255
+   }
+  ],
+  "d-num-02": [
+   {
+    "document_id": "harbor-lease",
+    "page": 2,
+    "score": 26.219732
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 19.970117
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 17.231685
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 2,
+    "score": 7.056103
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 3,
+    "score": 6.067835
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 1,
+    "score": 5.264962
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 4.601277
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 20,
+    "score": 4.333603
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 21,
+    "score": 4.333603
+   },
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 3.410688
+   }
+  ],
+  "d-num-03": [
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 7.554412
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 5.262591
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 5.17949
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 3.528659
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 24,
+    "score": 3.518186
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 3.476711
+   },
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 3.139696
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 2.883143
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 2.883143
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 2.704804
+   }
+  ],
+  "d-num-04": [
+   {
+    "document_id": "la-verriere",
+    "page": 3,
+    "score": 14.352417
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 2,
+    "score": 10.490228
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 1,
+    "score": 3.505169
+   }
+  ],
+  "d-cross-01": [
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 20.149001
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 2,
+    "score": 20.118079
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 12.535379
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 2,
+    "score": 6.531792
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 5.896898
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 14,
+    "score": 5.037254
+   },
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 4.487044
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 12,
+    "score": 3.969848
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 30,
+    "score": 3.679515
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 24,
+    "score": 3.227644
+   }
+  ],
+  "d-cross-02": [
+   {
+    "document_id": "harbor-amendment",
+    "page": 2,
+    "score": 17.388965
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 12.400855
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 11.854198
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 8.261552
+   },
+   {
+    "document_id": "northwind-policy",
+    "page": 1,
+    "score": 5.33981
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 13,
+    "score": 5.026067
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 15,
+    "score": 5.026067
+   },
+   {
+    "document_id": "northwind-policy",
+    "page": 2,
+    "score": 4.523815
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 14,
+    "score": 4.468531
+   },
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 4.052358
+   }
+  ],
+  "d-cross-03": [
+   {
+    "document_id": "northwind-policy",
+    "page": 1,
+    "score": 19.535926
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 4.009536
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 2.567867
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 2.54709
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 2.54709
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 3,
+    "score": 2.319651
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 2.293751
+   },
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 1.73223
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 1.696468
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 24,
+    "score": 1.696468
+   }
+  ],
+  "d-conflict-01": [
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 5.40287
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 2.993064
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 2.704804
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 2.507374
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 24,
+    "score": 2.496901
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 3,
+    "score": 2.452349
+   },
+   {
+    "document_id": "northwind-policy",
+    "page": 1,
+    "score": 2.403655
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 2.202313
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 11,
+    "score": 1.111661
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 10,
+    "score": 1.005635
+   }
+  ],
+  "d-conflict-02": [
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 8.593883
+   },
+   {
+    "document_id": "northwind-policy",
+    "page": 2,
+    "score": 5.096121
+   },
+   {
+    "document_id": "northwind-policy",
+    "page": 1,
+    "score": 2.102705
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 2.000831
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 1,
+    "score": 1.872492
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 2,
+    "score": 1.493707
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 2,
+    "score": 1.445559
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 3,
+    "score": 1.445559
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 14,
+    "score": 1.445559
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 1,
+    "score": 1.439758
+   }
+  ],
+  "d-ambig-01": [
+   {
+    "document_id": "quarry-manual",
+    "page": 1,
+    "score": 12.946253
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 2,
+    "score": 12.76249
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 3,
+    "score": 12.76249
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 2.16803
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 10,
+    "score": 2.115446
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 13,
+    "score": 1.889346
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 15,
+    "score": 1.889346
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 28,
+    "score": 1.88055
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 1.86432
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 1.719978
+   }
+  ],
+  "d-ambig-02": [
+   {
+    "document_id": "quarry-manual",
+    "page": 8,
+    "score": 9.498173
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 9,
+    "score": 9.498173
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 7,
+    "score": 9.439671
+   }
+  ],
+  "d-ambig-03": [
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 10.264936
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 7.251257
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 7.098019
+   },
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 3.139696
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 1.929209
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 1.920894
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 24,
+    "score": 1.918736
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 1.896832
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 1.882516
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 1.882516
+   }
+  ],
+  "d-none-01": [
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 9.068652
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 9.002165
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 2,
+    "score": 2.747011
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 3,
+    "score": 2.599605
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 1,
+    "score": 2.413381
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 2,
+    "score": 2.384785
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 8,
+    "score": 2.344816
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 9,
+    "score": 2.344816
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 7,
+    "score": 1.770112
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 11,
+    "score": 1.111661
+   }
+  ],
+  "d-none-02": [
+   {
+    "document_id": "brightline-fleet",
+    "page": 1,
+    "score": 3.520302
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 3,
+    "score": 3.46216
+   },
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 3.004201
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 2.543149
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 1.021285
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 24,
+    "score": 1.021285
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 25,
+    "score": 1.021285
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 5,
+    "score": 1.017086
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 20,
+    "score": 1.01292
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 21,
+    "score": 1.01292
+   }
+  ],
+  "d-none-03": [
+   {
+    "document_id": "la-verriere",
+    "page": 1,
+    "score": 26.0608
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 3,
+    "score": 22.521638
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 2,
+    "score": 18.264977
+   }
+  ],
+  "d-none-04": [
+   {
+    "document_id": "quarry-manual",
+    "page": 4,
+    "score": 11.420805
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 5,
+    "score": 11.249607
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 6,
+    "score": 10.326481
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 4.281431
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 4.140876
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 3.061783
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 13,
+    "score": 1.792424
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 8,
+    "score": 1.778388
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 19,
+    "score": 1.719678
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 14,
+    "score": 1.716646
+   }
+  ],
+  "d-long-01": [
+   {
+    "document_id": "quarry-manual",
+    "page": 2,
+    "score": 12.245602
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 1,
+    "score": 11.016118
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 3,
+    "score": 9.30221
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 11,
+    "score": 4.688651
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 29,
+    "score": 4.576898
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 8,
+    "score": 4.446556
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 5,
+    "score": 4.221645
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 4.036893
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 4.027919
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 14,
+    "score": 3.762362
+   }
+  ],
+  "d-long-02": [
+   {
+    "document_id": "quarry-manual",
+    "page": 9,
+    "score": 14.176024
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 8,
+    "score": 10.203442
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 7,
+    "score": 10.083843
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 15,
+    "score": 4.675922
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 6,
+    "score": 4.668601
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 21,
+    "score": 4.532162
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 27,
+    "score": 4.532162
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 4.509391
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 3,
+    "score": 4.496739
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 12,
+    "score": 4.480888
+   }
+  ],
+  "d-long-03": [
+   {
+    "document_id": "quarry-manual",
+    "page": 10,
+    "score": 13.006045
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 11,
+    "score": 10.898566
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 12,
+    "score": 9.661963
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 5.932144
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 4.122758
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 4,
+    "score": 4.117174
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 25,
+    "score": 3.90479
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 3.885877
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 19,
+    "score": 3.885201
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 1,
+    "score": 3.840943
+   }
+  ],
+  "d-long-04": [
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 15.389933
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 13.725512
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 12.438347
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 14,
+    "score": 5.239396
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 4.922455
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 4.674537
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 4.361126
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 8,
+    "score": 3.640513
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 11,
+    "score": 3.57699
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 29,
+    "score": 3.57699
+   }
+  ],
+  "d-long-05": [
+   {
+    "document_id": "quarry-manual",
+    "page": 21,
+    "score": 14.017389
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 19,
+    "score": 10.054725
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 20,
+    "score": 9.989051
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 27,
+    "score": 5.620343
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 9,
+    "score": 5.455698
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 15,
+    "score": 5.447576
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 5.293532
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 3,
+    "score": 5.277721
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 6,
+    "score": 4.668601
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 12,
+    "score": 4.480888
+   }
+  ],
+  "d-distract-01": [
+   {
+    "document_id": "quarry-manual",
+    "page": 13,
+    "score": 17.03965
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 14,
+    "score": 14.705038
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 15,
+    "score": 13.997086
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 5.397806
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 10,
+    "score": 4.989953
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 7,
+    "score": 4.798244
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 4.781673
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 4.774287
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 28,
+    "score": 4.691416
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 4.385433
+   }
+  ],
+  "d-distract-02": [
+   {
+    "document_id": "quarry-manual",
+    "page": 26,
+    "score": 15.641173
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 25,
+    "score": 13.67634
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 27,
+    "score": 12.664732
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 20,
+    "score": 5.286961
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 5.251047
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 14,
+    "score": 4.580536
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 5,
+    "score": 4.48201
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 8,
+    "score": 4.418361
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 4.247272
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 2,
+    "score": 4.237504
+   }
+  ],
+  "d-distract-03": [
+   {
+    "document_id": "quarry-manual",
+    "page": 30,
+    "score": 10.257821
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 29,
+    "score": 6.485648
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 9,
+    "score": 6.460743
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 28,
+    "score": 6.339844
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 12,
+    "score": 6.229996
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 6.008107
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 15,
+    "score": 4.905669
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 6,
+    "score": 4.875362
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 21,
+    "score": 4.73804
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 27,
+    "score": 4.73804
+   }
+  ],
+  "d-distract-04": [
+   {
+    "document_id": "quarry-manual",
+    "page": 4,
+    "score": 16.836569
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 5,
+    "score": 14.414379
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 6,
+    "score": 13.716704
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 10,
+    "score": 4.644753
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 4.419489
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 13,
+    "score": 4.325227
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 25,
+    "score": 4.315549
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 4.293186
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 19,
+    "score": 4.291373
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 1,
+    "score": 4.243742
+   }
+  ],
+  "d-para-01": [
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 9.236107
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 2,
+    "score": 4.047362
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 3.949659
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 25,
+    "score": 2.806436
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 26,
+    "score": 2.784261
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 27,
+    "score": 2.784261
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 2.69568
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 3,
+    "score": 2.452349
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 1.929209
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 1.920894
+   }
+  ],
+  "d-para-02": [
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 9.703083
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 2,
+    "score": 7.233271
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 5.162919
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 4.981729
+   },
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 4.871927
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 3,
+    "score": 2.452349
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 1.929209
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 1.920894
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 24,
+    "score": 1.918736
+   },
+   {
+    "document_id": "northwind-policy",
+    "page": 1,
+    "score": 1.792696
+   }
+  ],
+  "d-para-03": [
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 5.589683
+   },
+   {
+    "document_id": "northwind-policy",
+    "page": 1,
+    "score": 2.102705
+   },
+   {
+    "document_id": "northwind-policy",
+    "page": 2,
+    "score": 2.066373
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 2.000831
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 1,
+    "score": 1.872492
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 2,
+    "score": 1.493707
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 2,
+    "score": 1.445559
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 3,
+    "score": 1.445559
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 14,
+    "score": 1.445559
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 1,
+    "score": 1.439758
+   }
+  ],
+  "d-para-04": [
+   {
+    "document_id": "brightline-fleet",
+    "page": 3,
+    "score": 12.08925
+   },
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 7.084757
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 5.596767
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 4.915524
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 2,
+    "score": 4.065745
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 3.602389
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 3.602389
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 1,
+    "score": 3.520302
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 3.472069
+   },
+   {
+    "document_id": "northwind-policy",
+    "page": 2,
+    "score": 3.119685
+   }
+  ],
+  "d-para-05": [
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 6.78063
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 22,
+    "score": 6.523619
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 11,
+    "score": 5.873435
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 10,
+    "score": 3.873506
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 3.831975
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 3.79933
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 24,
+    "score": 3.776911
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 8,
+    "score": 3.640513
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 14,
+    "score": 3.58394
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 29,
+    "score": 3.57699
+   }
+  ],
+  "d-multi-01": [
+   {
+    "document_id": "la-verriere",
+    "page": 3,
+    "score": 21.996432
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 1,
+    "score": 19.22435
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 2,
+    "score": 9.280244
+   }
+  ],
+  "d-multi-02": [
+   {
+    "document_id": "la-verriere",
+    "page": 1,
+    "score": 11.029951
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 3,
+    "score": 7.068814
+   },
+   {
+    "document_id": "northwind-bulletin",
+    "page": 1,
+    "score": 6.315141
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 4.54398
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 3,
+    "score": 4.330947
+   },
+   {
+    "document_id": "northwind-policy",
+    "page": 2,
+    "score": 3.029748
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 2,
+    "score": 2.894374
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 4,
+    "score": 1.799528
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 6,
+    "score": 1.799528
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 1.779086
+   }
+  ],
+  "d-multi-03": [
+   {
+    "document_id": "la-verriere",
+    "page": 3,
+    "score": 21.066764
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 2,
+    "score": 14.262253
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 1,
+    "score": 11.42992
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 4.563278
+   },
+   {
+    "document_id": "harbor-amendment",
+    "page": 1,
+    "score": 4.402339
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 3.047488
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 3.02283
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 3.02283
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 2.000831
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 23,
+    "score": 1.696468
+   }
+  ],
+  "d-multi-04": [
+   {
+    "document_id": "la-verriere",
+    "page": 3,
+    "score": 14.424854
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 1,
+    "score": 10.694375
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 2,
+    "score": 2.610454
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 2.000831
+   },
+   {
+    "document_id": "brightline-fleet",
+    "page": 3,
+    "score": 1.388769
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 4,
+    "score": 1.388769
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 6,
+    "score": 1.388769
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 5,
+    "score": 1.383058
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 1.371777
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 1.360678
+   }
+  ],
+  "d-multi-05": [
+   {
+    "document_id": "la-verriere",
+    "page": 1,
+    "score": 8.147286
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 3,
+    "score": 5.364984
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 2,
+    "score": 4.859411
+   },
+   {
+    "document_id": "la-verriere",
+    "page": 3,
+    "score": 4.209285
+   },
+   {
+    "document_id": "harbor-lease",
+    "page": 1,
+    "score": 3.701433
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 17,
+    "score": 2.234567
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 18,
+    "score": 2.234567
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 16,
+    "score": 2.203667
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 5,
+    "score": 2.110303
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 4,
+    "score": 1.799528
+   }
+  ]
+ }
+}

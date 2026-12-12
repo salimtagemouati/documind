@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### pagegold 0.1.0rc1 (evaluator release candidate, not published)
+
+- Package the page scorer as `pagegold` (`eval/pagegold`, standard library only, Python 3.9+) with `score`, `compare`, `validate`, `queries`, `review-export` and `review-summarize` commands, JSON and Markdown reports, and exit codes 0/1/2.
+- Add Success@K and Complete@K, per-category means, first rank of every gold page, tie detection for scored runs, and a `corpus` scope for open search alongside the per-document `selected` scope.
+- Validation reports every problem at once: run/dataset hash mismatch, missing, unknown and other-split case IDs, non-integer or boolean pages, out-of-scope documents, nonexistent pages, duplicate JSON keys, NaN. Dataset validation checks cross-split documents, evidence outside a question's documents, duplicate evidence and evidence quotes that do not occur on their page, and warns about questions or pages duplicated across splits.
+- Held-out splits are refused without `--allow-heldout`.
+- `compare` reports improved, degraded and mixed questions, newly missing and newly found gold pages, rank changes, per-category deltas, an exact sign test and a seeded bootstrap interval, and applies `--max-mean-drop`, `--max-degraded` and `--fail-on-newly-missing` gates.
+- Add `documind-retrieval-v2`: 14 fictional English and French documents, 88 questions in 11 categories, dev/test split by document, deterministic builder. Labels are AI-drafted and unreviewed.
+- Add BM25 and character n-gram reference retrievers, a reproducible benchmark runner, results for three retrievers, an experiment log with the held-out run, framework adapters (untested against installed frameworks) and an independent label review workflow.
+- **Breaking:** `eval/score_pages.py` now delegates to pagegold. Its JSON report uses `cases` and `without_gold` instead of `answerable` and `without_gold_pages`, and adds fields. Metric values are unchanged. The old `eval/test_score_pages.py` moved to `eval/tests/`.
+- `scripts/export_retrieval.py` accepts `--dataset` and `--split`; the v1 development export is byte-identical.
+
 - Score third-party page rankings on the frozen development split using Python's standard library. CI replays the application rankings.
 - SQLite lexical search requires matching evidence for short-token queries and returns no passages for punctuation-only queries.
 - Refresh affected parser, model gateway and browser dependencies. Add a read-only manual CI source-candidate build with dependency inventories.

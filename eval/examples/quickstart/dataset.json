@@ -1,0 +1,103 @@
+{
+ "version": "quickstart-1",
+ "license": "CC0-1.0",
+ "documents": [
+  {
+   "id": "handbook",
+   "title": "Employee Handbook",
+   "split": "dev",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Employees receive 25 days of paid annual leave."
+    },
+    {
+     "page": 2,
+     "text": "Expense claims must be submitted within 30 days with receipts."
+    },
+    {
+     "page": 3,
+     "text": "Remote work requires manager approval and a secure connection."
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "title": "Security Policy",
+   "split": "dev",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Passwords must have at least 14 characters."
+    },
+    {
+     "page": 2,
+     "text": "Report lost laptops to IT within 24 hours."
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "leave",
+   "split": "dev",
+   "category": "single_document",
+   "question": "How many days of annual leave do employees get?",
+   "document_ids": [
+    "handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "handbook",
+     "page": 1,
+     "quote": "25 days of paid annual leave"
+    }
+   ]
+  },
+  {
+   "id": "expenses",
+   "split": "dev",
+   "category": "single_document",
+   "question": "What is the deadline for expense claims?",
+   "document_ids": [
+    "handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "handbook",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "remote",
+   "split": "dev",
+   "category": "cross_document",
+   "question": "What do I need to work remotely and how long must my password be?",
+   "document_ids": [
+    "handbook",
+    "security"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "handbook",
+     "page": 3
+    },
+    {
+     "document_id": "security",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "parking",
+   "split": "dev",
+   "category": "unanswerable",
+   "question": "Where can I park?",
+   "document_ids": [
+    "handbook"
+   ],
+   "supporting_evidence": []
+  }
+ ]
+}

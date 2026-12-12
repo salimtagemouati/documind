@@ -1,0 +1,2596 @@
+{
+ "version": "documind-retrieval-v2",
+ "license": "CC0-1.0",
+ "description": "Page-level retrieval benchmark: fictional English and French documents with gold evidence pages. Retrieval labels only; expected answers are for separate answer-level evaluation.",
+ "provenance": {
+  "documents": "Fictional organisations, people and figures written for this dataset. No third-party text.",
+  "labels": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+  "generator": "eval/datasets/v2/build_dataset.py (deterministic; random seeds 2027 and 2028)",
+  "review_status": "unreviewed"
+ },
+ "splits": {
+  "dev": "development: tune and debug here",
+  "test": "held out: score a frozen configuration once"
+ },
+ "documents": [
+  {
+   "id": "harbor-lease",
+   "title": "Harbor Point Commercial Lease",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "This lease is between Harbor Point Properties LLC (landlord) and Kestrel Analytics Ltd (tenant) for Unit 4B, an office of 2,400 square feet at 18 Quay Street. The term begins on 1 March 2027 and runs for 36 months."
+    },
+    {
+     "page": 2,
+     "text": "Rent schedule\nLease year | Monthly base rent | Monthly service charge\nYear 1 | $9,600 | $1,150\nYear 2 | $9,900 | $1,150\nYear 3 | $10,200 | $1,240\nBase rent is payable on the first business day of each month. A late fee of 4% applies to payments received more than 10 days after the due date."
+    },
+    {
+     "page": 3,
+     "text": "The tenant pays a security deposit equal to two months of Year 1 base rent. A separate key and access-card deposit of $350 is refundable when all cards are returned. Either party may end the lease early by giving 120 days of written notice after the first 18 months. The landlord maintains the roof and structural walls; the tenant maintains interior fixtures. The lease does not name a chief executive for either party."
+    }
+   ]
+  },
+  {
+   "id": "harbor-amendment",
+   "title": "First Amendment to the Harbor Point Commercial Lease",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "This first amendment to the Harbor Point Commercial Lease takes effect on 1 September 2027. It prevails over the lease where the two conflict. The Year 2 monthly base rent is reduced to $9,700. The tenant may use two additional parking spaces at $95 per space per month."
+    },
+    {
+     "page": 2,
+     "text": "All other terms of the lease remain unchanged. Both parties signed this amendment on 14 August 2027. Notices under the lease must now be sent to legal@harborpoint.example instead of the postal address."
+    }
+   ]
+  },
+  {
+   "id": "northwind-policy",
+   "title": "Northwind Clinics IT Policy, version 3",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Passwords must contain at least 14 characters and must be changed every 180 days. Multi-factor authentication is required for all remote access."
+    },
+    {
+     "page": 2,
+     "text": "Laptops must use full-disk encryption. Lost or stolen devices must be reported to the service desk within 24 hours. Personal USB storage devices are prohibited on clinic computers."
+    }
+   ]
+  },
+  {
+   "id": "northwind-bulletin",
+   "title": "Northwind Clinics Staff Bulletin, March 2027",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Security reminder for all staff: passwords must contain at least 12 characters. Lost devices must be reported within 48 hours. This bulletin does not say whether it replaces the IT policy."
+    }
+   ]
+  },
+  {
+   "id": "brightline-fleet",
+   "title": "Brightline Couriers Fleet Report 2027",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Brightline Couriers operated 42 vans at the end of 2027, up from 37 at the end of 2026. During the year the company retired five diesel vans and added ten electric vans."
+    },
+    {
+     "page": 2,
+     "text": "Quarterly operating figures\nQuarter | Deliveries | Fuel and charging cost | Average delivery time\nQ1 | 61,200 | $48,300 | 41 minutes\nQ2 | 64,850 | $46,900 | 39 minutes\nQ3 | 70,400 | $44,100 | 38 minutes\nQ4 | 79,300 | $45,600 | 43 minutes"
+    },
+    {
+     "page": 3,
+     "text": "Electric vans averaged $0.06 of maintenance cost per kilometre, against $0.11 for diesel vans. Two vans were out of service for more than 30 days. The 2028 plan targets a fleet of 50 vans."
+    }
+   ]
+  },
+  {
+   "id": "la-verriere",
+   "title": "Règlement intérieur de l'espace La Verrière",
+   "split": "dev",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "L'espace La Verrière est ouvert du lundi au vendredi de 7 h 30 à 21 h, et le samedi de 9 h à 17 h. Il est fermé le dimanche et les jours fériés. Chaque membre reçoit un badge nominatif."
+    },
+    {
+     "page": 2,
+     "text": "Tarifs mensuels\nFormule | Prix HT | Salles de réunion incluses\nNomade | 190 € | 4 heures\nRésident | 340 € | 10 heures\nBureau privé (2 postes) | 780 € | 20 heures\nLe dépôt de garantie est de 300 € pour toutes les formules."
+    },
+    {
+     "page": 3,
+     "text": "La perte d'un badge est facturée 25 €. Les animaux ne sont pas admis, à l'exception des chiens d'assistance. Le préavis de résiliation est d'un mois pour les formules Nomade et Résident, et de trois mois pour le bureau privé."
+    }
+   ]
+  },
+  {
+   "id": "quarry-manual",
+   "title": "Redstone Quarries Site Safety Manual",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Section 1. Speed limit: North Pit. Haul trucks and light vehicles at the North Pit must not exceed 20 km/h on haul roads. Supervisors record exceptions to this rule in the site log. The rule is reviewed at the annual safety meeting."
+    },
+    {
+     "page": 2,
+     "text": "Section 2. Speed limit: East Pit. Haul trucks and light vehicles at the East Pit must not exceed 35 km/h on haul roads. Breaches are reported to the site manager on the same day. Contractors follow the same rule as employees."
+    },
+    {
+     "page": 3,
+     "text": "Section 3. Speed limit: Crusher Plant. Haul trucks and light vehicles at the Crusher Plant must not exceed 40 km/h on haul roads. Breaches are reported to the site manager on the same day. Contractors follow the same rule as employees."
+    },
+    {
+     "page": 4,
+     "text": "Section 4. Hearing protection: North Pit. Hearing protection is mandatory at the North Pit wherever noise exceeds 85 dB(A). The rule is reviewed at the annual safety meeting. Refresher training covers this rule every year."
+    },
+    {
+     "page": 5,
+     "text": "Section 5. Hearing protection: East Pit. Hearing protection is mandatory at the East Pit wherever noise exceeds 87 dB(A). Refresher training covers this rule every year. Supervisors record exceptions to this rule in the site log."
+    },
+    {
+     "page": 6,
+     "text": "Section 6. Hearing protection: Crusher Plant. Hearing protection is mandatory at the Crusher Plant wherever noise exceeds 80 dB(A). The rule is reviewed at the annual safety meeting. Refresher training covers this rule every year."
+    },
+    {
+     "page": 7,
+     "text": "Section 7. Hot work: North Pit. Hot work permits at the North Pit are approved by the shift supervisor and expire at the end of the shift. Breaches are reported to the site manager on the same day. Contractors follow the same rule as employees."
+    },
+    {
+     "page": 8,
+     "text": "Section 8. Hot work: East Pit. Hot work permits at the East Pit are approved by the maintenance planner and expire at the end of the shift. Contractors follow the same rule as employees. The rule is reviewed at the annual safety meeting."
+    },
+    {
+     "page": 9,
+     "text": "Section 9. Hot work: Crusher Plant. Hot work permits at the Crusher Plant are approved by the area manager and expire at the end of the shift. The rule is reviewed at the annual safety meeting. Contractors follow the same rule as employees."
+    },
+    {
+     "page": 10,
+     "text": "Section 10. First aid: North Pit. The North Pit first aid station is located at the north gate and is staffed during every operating shift. Contractors follow the same rule as employees. Breaches are reported to the site manager on the same day."
+    },
+    {
+     "page": 11,
+     "text": "Section 11. First aid: East Pit. The East Pit first aid station is located at the workshop entrance and is staffed during every operating shift. The rule is reviewed at the annual safety meeting. Refresher training covers this rule every year."
+    },
+    {
+     "page": 12,
+     "text": "Section 12. First aid: Crusher Plant. The Crusher Plant first aid station is located at the control room and is staffed during every operating shift. Refresher training covers this rule every year. Supervisors record exceptions to this rule in the site log."
+    },
+    {
+     "page": 13,
+     "text": "Section 13. Visitors: North Pit. Visitors at the North Pit must be escorted at all times and may stay at most 4 hours per day. Breaches are reported to the site manager on the same day. The rule is reviewed at the annual safety meeting."
+    },
+    {
+     "page": 14,
+     "text": "Section 14. Visitors: East Pit. Visitors at the East Pit must be escorted at all times and may stay at most 2 hours per day. Refresher training covers this rule every year. Supervisors record exceptions to this rule in the site log."
+    },
+    {
+     "page": 15,
+     "text": "Section 15. Visitors: Crusher Plant. Visitors at the Crusher Plant must be escorted at all times and may stay at most 8 hours per day. The rule is reviewed at the annual safety meeting. Breaches are reported to the site manager on the same day."
+    },
+    {
+     "page": 16,
+     "text": "Section 16. Lockout: North Pit. Lockout at the North Pit requires a personal padlock and two tags per isolation point. The rule is reviewed at the annual safety meeting. Supervisors record exceptions to this rule in the site log."
+    },
+    {
+     "page": 17,
+     "text": "Section 17. Lockout: East Pit. Lockout at the East Pit requires a personal padlock and one tags per isolation point. Supervisors record exceptions to this rule in the site log. Breaches are reported to the site manager on the same day."
+    },
+    {
+     "page": 18,
+     "text": "Section 18. Lockout: Crusher Plant. Lockout at the Crusher Plant requires a personal padlock and three tags per isolation point. Supervisors record exceptions to this rule in the site log. Breaches are reported to the site manager on the same day."
+    },
+    {
+     "page": 19,
+     "text": "Section 19. Dust monitoring: North Pit. Dust levels at the North Pit are sampled every 10 days by the environmental team. Supervisors record exceptions to this rule in the site log. The rule is reviewed at the annual safety meeting."
+    },
+    {
+     "page": 20,
+     "text": "Section 20. Dust monitoring: East Pit. Dust levels at the East Pit are sampled every 7 days by the environmental team. Refresher training covers this rule every year. Supervisors record exceptions to this rule in the site log."
+    },
+    {
+     "page": 21,
+     "text": "Section 21. Dust monitoring: Crusher Plant. Dust levels at the Crusher Plant are sampled every 14 days by the environmental team. Refresher training covers this rule every year. Supervisors record exceptions to this rule in the site log."
+    },
+    {
+     "page": 22,
+     "text": "Section 22. Emergency assembly: North Pit. The emergency assembly point for the North Pit is the east car park. The rule is reviewed at the annual safety meeting. Breaches are reported to the site manager on the same day."
+    },
+    {
+     "page": 23,
+     "text": "Section 23. Emergency assembly: East Pit. The emergency assembly point for the East Pit is the old loading bay. Supervisors record exceptions to this rule in the site log. Contractors follow the same rule as employees."
+    },
+    {
+     "page": 24,
+     "text": "Section 24. Emergency assembly: Crusher Plant. The emergency assembly point for the Crusher Plant is the main gate lawn. Supervisors record exceptions to this rule in the site log. Refresher training covers this rule every year."
+    },
+    {
+     "page": 25,
+     "text": "Section 25. Blasting: North Pit. Blasts at the North Pit are announced 20 minutes in advance with three long sirens. Refresher training covers this rule every year. The rule is reviewed at the annual safety meeting."
+    },
+    {
+     "page": 26,
+     "text": "Section 26. Blasting: East Pit. Blasts at the East Pit are announced 30 minutes in advance with three long sirens. Refresher training covers this rule every year. Breaches are reported to the site manager on the same day."
+    },
+    {
+     "page": 27,
+     "text": "Section 27. Blasting: Crusher Plant. Blasts at the Crusher Plant are announced 15 minutes in advance with three long sirens. Breaches are reported to the site manager on the same day. Refresher training covers this rule every year."
+    },
+    {
+     "page": 28,
+     "text": "Section 28. Night shift: North Pit. Night shift at the North Pit runs from 18:00 to 06:00, and lone working is not permitted. Contractors follow the same rule as employees. Breaches are reported to the site manager on the same day."
+    },
+    {
+     "page": 29,
+     "text": "Section 29. Night shift: East Pit. Night shift at the East Pit runs from 19:00 to 07:00, and lone working is not permitted. The rule is reviewed at the annual safety meeting. Contractors follow the same rule as employees."
+    },
+    {
+     "page": 30,
+     "text": "Section 30. Night shift: Crusher Plant. Night shift at the Crusher Plant runs from 22:00 to 06:00, and lone working is not permitted. Refresher training covers this rule every year. Supervisors record exceptions to this rule in the site log."
+    }
+   ]
+  },
+  {
+   "id": "meridian-agreement",
+   "title": "Meridian Cold Storage Agreement",
+   "split": "test",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "This storage agreement is between Coldvault Logistics Ltd (provider) and Pell & Rowe Foods plc (customer). Coldvault reserves 640 pallet positions at its Meridian Park facility, kept between 0 °C and 4 °C. The agreement starts on 1 June 2027 and lasts 24 months."
+    },
+    {
+     "page": 2,
+     "text": "Charges schedule\nCharge | Year 1 | Year 2\nStorage per pallet per week | £2.10 | £2.25\nHandling in per pallet | £4.50 | £4.80\nHandling out per pallet | £4.50 | £4.80\nInvoices are issued monthly and are due within 30 days. Overdue amounts accrue interest at 1.5% per month."
+    },
+    {
+     "page": 3,
+     "text": "Coldvault's liability for lost or damaged goods is capped at £250,000 per year. The customer must insure the stored goods at full replacement value. After the first 12 months either party may terminate with 90 days of written notice. The agreement does not name an insurance broker."
+    }
+   ]
+  },
+  {
+   "id": "meridian-variation",
+   "title": "Variation No. 1 to the Meridian Cold Storage Agreement",
+   "split": "test",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "This variation to the Meridian Cold Storage Agreement takes effect on 1 January 2028. Where it conflicts with the agreement, the variation prevails. The reserved capacity increases to 800 pallet positions. The Year 2 storage charge becomes £2.20 per pallet per week."
+    },
+    {
+     "page": 2,
+     "text": "All other terms remain in force. Both parties signed this variation on 3 December 2027. Invoices must now be sent to accounts@pellrowe.example."
+    }
+   ]
+  },
+  {
+   "id": "ashford-handbook",
+   "title": "Ashford Public Library Staff Handbook",
+   "split": "test",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Adult members may borrow up to 10 items at a time. Standard loans last 21 days and may be renewed twice unless another member has reserved the item."
+    },
+    {
+     "page": 2,
+     "text": "Reserved items are held at the counter for 5 days. Lost items are charged at replacement cost plus a £3 processing fee. Staff must not waive charges above £20 without a supervisor."
+    }
+   ]
+  },
+  {
+   "id": "ashford-notice",
+   "title": "Ashford Public Library Notice to Staff, April 2027",
+   "split": "test",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Notice to staff: adult members may borrow up to 8 items at a time. Reserved items are held for 7 days. This notice does not say whether it replaces the staff handbook."
+    }
+   ]
+  },
+  {
+   "id": "hillcrest-solar",
+   "title": "Hillcrest Community Solar Cooperative Annual Report 2027",
+   "split": "test",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Membership grew from 1,040 to 1,180 households in 2027. The cooperative owns three rooftop arrays with a combined capacity of 1.6 MW. Members voted to pay a dividend of 3.2% on share capital."
+    },
+    {
+     "page": 2,
+     "text": "Quarterly generation and income\nQuarter | Generation (MWh) | Export income\nQ1 | 214 | £21,400\nQ2 | 498 | £46,800\nQ3 | 531 | £49,900\nQ4 | 187 | £18,300\nThe grid operator pays export income 45 days after each quarter ends."
+    },
+    {
+     "page": 3,
+     "text": "Inverter faults caused 11 days of downtime at the school array. Panel cleaning costs £1,900 per visit. The board plans to add a battery store with 500 kWh of capacity in 2029."
+    }
+   ]
+  },
+  {
+   "id": "tilleuls-charte",
+   "title": "Charte de la Médiathèque des Tilleuls",
+   "split": "test",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "La médiathèque est ouverte le mardi, le jeudi et le vendredi de 10 h à 19 h, le mercredi et le samedi de 9 h 30 à 18 h. Elle est fermée le dimanche et le lundi. L'inscription donne accès aux postes informatiques."
+    },
+    {
+     "page": 2,
+     "text": "Tarifs d'inscription annuels\nCatégorie | Tarif\nMoins de 18 ans | gratuit\nAdulte résidant dans la commune | 15 €\nAdulte hors commune | 28 €\nCollectivité | 40 €\nChaque inscrit peut emprunter jusqu'à 12 documents pour une durée de quatre semaines."
+    },
+    {
+     "page": 3,
+     "text": "En cas de retard de plus de 15 jours, le prêt est suspendu jusqu'au retour des documents. Un document perdu ou abîmé doit être remplacé ou remboursé à son prix d'achat. Les boissons sont interdites dans les salles de lecture, sauf l'eau en bouteille fermée."
+    }
+   ]
+  },
+  {
+   "id": "ward-handbook",
+   "title": "St Elsworth Hospital Ward Handbook",
+   "split": "test",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Section 1. Visiting hours: Cardiology Ward. Visiting hours on the Cardiology Ward are 15:00 to 21:00. The rule is reviewed each year by the clinical governance group. Patients receive a copy of this rule on admission."
+    },
+    {
+     "page": 2,
+     "text": "Section 2. Visiting hours: Orthopaedic Ward. Visiting hours on the Orthopaedic Ward are 14:00 to 20:00. The rule is reviewed each year by the clinical governance group. Agency staff follow the same rule as permanent staff."
+    },
+    {
+     "page": 3,
+     "text": "Section 3. Visiting hours: Maternity Ward. Visiting hours on the Maternity Ward are 10:00 to 18:00. The nurse in charge may make exceptions for end-of-life care. Agency staff follow the same rule as permanent staff."
+    },
+    {
+     "page": 4,
+     "text": "Section 4. Visitors per bed: Cardiology Ward. No more than two visitors may be at a bedside on the Cardiology Ward at the same time. Patients receive a copy of this rule on admission. The nurse in charge may make exceptions for end-of-life care."
+    },
+    {
+     "page": 5,
+     "text": "Section 5. Visitors per bed: Orthopaedic Ward. No more than three visitors may be at a bedside on the Orthopaedic Ward at the same time. Patients receive a copy of this rule on admission. Agency staff follow the same rule as permanent staff."
+    },
+    {
+     "page": 6,
+     "text": "Section 6. Visitors per bed: Maternity Ward. No more than one visitors may be at a bedside on the Maternity Ward at the same time. The nurse in charge may make exceptions for end-of-life care. Patients receive a copy of this rule on admission."
+    },
+    {
+     "page": 7,
+     "text": "Section 7. Hand hygiene: Cardiology Ward. Hand hygiene on the Cardiology Ward is audited every 6 weeks by the infection control team. The rule is reviewed each year by the clinical governance group. Agency staff follow the same rule as permanent staff."
+    },
+    {
+     "page": 8,
+     "text": "Section 8. Hand hygiene: Orthopaedic Ward. Hand hygiene on the Orthopaedic Ward is audited every 4 weeks by the infection control team. Concerns about this rule go to the ward manager. Patients receive a copy of this rule on admission."
+    },
+    {
+     "page": 9,
+     "text": "Section 9. Hand hygiene: Maternity Ward. Hand hygiene on the Maternity Ward is audited every 2 weeks by the infection control team. The nurse in charge may make exceptions for end-of-life care. Concerns about this rule go to the ward manager."
+    },
+    {
+     "page": 10,
+     "text": "Section 10. Fire assembly: Cardiology Ward. In a fire, patients and staff from the Cardiology Ward assemble at the outpatient car park. The rule is reviewed each year by the clinical governance group. Agency staff follow the same rule as permanent staff."
+    },
+    {
+     "page": 11,
+     "text": "Section 11. Fire assembly: Orthopaedic Ward. In a fire, patients and staff from the Orthopaedic Ward assemble at the ambulance bay. The rule is reviewed each year by the clinical governance group. Agency staff follow the same rule as permanent staff."
+    },
+    {
+     "page": 12,
+     "text": "Section 12. Fire assembly: Maternity Ward. In a fire, patients and staff from the Maternity Ward assemble at the main atrium. Patients receive a copy of this rule on admission. Agency staff follow the same rule as permanent staff."
+    },
+    {
+     "page": 13,
+     "text": "Section 13. Medication rounds: Cardiology Ward. Medication rounds on the Cardiology Ward start at 07:00, 13:00 and 21:00. The nurse in charge may make exceptions for end-of-life care. Concerns about this rule go to the ward manager."
+    },
+    {
+     "page": 14,
+     "text": "Section 14. Medication rounds: Orthopaedic Ward. Medication rounds on the Orthopaedic Ward start at 06:00, 12:00 and 18:00. Patients receive a copy of this rule on admission. Concerns about this rule go to the ward manager."
+    },
+    {
+     "page": 15,
+     "text": "Section 15. Medication rounds: Maternity Ward. Medication rounds on the Maternity Ward start at 08:00, 14:00 and 22:00. The rule is reviewed each year by the clinical governance group. Agency staff follow the same rule as permanent staff."
+    },
+    {
+     "page": 16,
+     "text": "Section 16. Discharge: Cardiology Ward. Patients leaving the Cardiology Ward should be discharged by noon on the day of discharge. Agency staff follow the same rule as permanent staff. Concerns about this rule go to the ward manager."
+    },
+    {
+     "page": 17,
+     "text": "Section 17. Discharge: Orthopaedic Ward. Patients leaving the Orthopaedic Ward should be discharged by 14:00 on the day of discharge. Patients receive a copy of this rule on admission. Agency staff follow the same rule as permanent staff."
+    },
+    {
+     "page": 18,
+     "text": "Section 18. Discharge: Maternity Ward. Patients leaving the Maternity Ward should be discharged by 11:00 on the day of discharge. The nurse in charge may make exceptions for end-of-life care. Patients receive a copy of this rule on admission."
+    },
+    {
+     "page": 19,
+     "text": "Section 19. Identification: Cardiology Ward. Patients on the Cardiology Ward wear a yellow identification band. The rule is reviewed each year by the clinical governance group. Concerns about this rule go to the ward manager."
+    },
+    {
+     "page": 20,
+     "text": "Section 20. Identification: Orthopaedic Ward. Patients on the Orthopaedic Ward wear a green identification band. Concerns about this rule go to the ward manager. The rule is reviewed each year by the clinical governance group."
+    },
+    {
+     "page": 21,
+     "text": "Section 21. Identification: Maternity Ward. Patients on the Maternity Ward wear a white identification band. Agency staff follow the same rule as permanent staff. The rule is reviewed each year by the clinical governance group."
+    },
+    {
+     "page": 22,
+     "text": "Section 22. Linen: Cardiology Ward. Bed linen on the Cardiology Ward is changed every 3 days, or sooner if soiled. Concerns about this rule go to the ward manager. The nurse in charge may make exceptions for end-of-life care."
+    },
+    {
+     "page": 23,
+     "text": "Section 23. Linen: Orthopaedic Ward. Bed linen on the Orthopaedic Ward is changed every 1 days, or sooner if soiled. Patients receive a copy of this rule on admission. Concerns about this rule go to the ward manager."
+    },
+    {
+     "page": 24,
+     "text": "Section 24. Linen: Maternity Ward. Bed linen on the Maternity Ward is changed every 2 days, or sooner if soiled. The nurse in charge may make exceptions for end-of-life care. Patients receive a copy of this rule on admission."
+    },
+    {
+     "page": 25,
+     "text": "Section 25. Mobile phones: Cardiology Ward. Mobile phones on the Cardiology Ward must be on silent and kept at least 3 metres from monitoring equipment. The nurse in charge may make exceptions for end-of-life care. Patients receive a copy of this rule on admission."
+    },
+    {
+     "page": 26,
+     "text": "Section 26. Mobile phones: Orthopaedic Ward. Mobile phones on the Orthopaedic Ward must be on silent and kept at least 1 metres from monitoring equipment. Patients receive a copy of this rule on admission. Concerns about this rule go to the ward manager."
+    },
+    {
+     "page": 27,
+     "text": "Section 27. Mobile phones: Maternity Ward. Mobile phones on the Maternity Ward must be on silent and kept at least 2 metres from monitoring equipment. Concerns about this rule go to the ward manager. Agency staff follow the same rule as permanent staff."
+    },
+    {
+     "page": 28,
+     "text": "Section 28. Visitor food: Cardiology Ward. Food brought in by visitors to the Cardiology Ward must be labelled and stored for no more than 12 hours. Concerns about this rule go to the ward manager. The nurse in charge may make exceptions for end-of-life care."
+    },
+    {
+     "page": 29,
+     "text": "Section 29. Visitor food: Orthopaedic Ward. Food brought in by visitors to the Orthopaedic Ward must be labelled and stored for no more than 48 hours. The nurse in charge may make exceptions for end-of-life care. Concerns about this rule go to the ward manager."
+    },
+    {
+     "page": 30,
+     "text": "Section 30. Visitor food: Maternity Ward. Food brought in by visitors to the Maternity Ward must be labelled and stored for no more than 24 hours. The rule is reviewed each year by the clinical governance group. Agency staff follow the same rule as permanent staff."
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "d-single-01",
+   "split": "dev",
+   "category": "single_document",
+   "tags": [],
+   "language": "en",
+   "question": "What late fee applies to Harbor Point rent payments?",
+   "document_ids": [
+    "harbor-lease"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "harbor-lease",
+     "page": 2,
+     "quote": "A late fee of 4% applies to payments received more than 10 days after the due date."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "4% on payments received more than 10 days late.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-single-02",
+   "split": "dev",
+   "category": "single_document",
+   "tags": [],
+   "language": "en",
+   "question": "How large is Unit 4B?",
+   "document_ids": [
+    "harbor-lease"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "harbor-lease",
+     "page": 1,
+     "quote": "Unit 4B, an office of 2,400 square feet"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "2,400 square feet.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-single-03",
+   "split": "dev",
+   "category": "single_document",
+   "tags": [],
+   "language": "en",
+   "question": "Are personal USB storage devices allowed on Northwind clinic computers?",
+   "document_ids": [
+    "northwind-policy"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "northwind-policy",
+     "page": 2,
+     "quote": "Personal USB storage devices are prohibited on clinic computers."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "No, they are prohibited.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-single-04",
+   "split": "dev",
+   "category": "single_document",
+   "tags": [],
+   "language": "en",
+   "question": "What fleet size does Brightline's 2028 plan target?",
+   "document_ids": [
+    "brightline-fleet"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "brightline-fleet",
+     "page": 3,
+     "quote": "The 2028 plan targets a fleet of 50 vans."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "50 vans.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-single-05",
+   "split": "dev",
+   "category": "single_document",
+   "tags": [],
+   "language": "en",
+   "question": "When did the parties sign the Harbor Point amendment?",
+   "document_ids": [
+    "harbor-amendment"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "harbor-amendment",
+     "page": 2,
+     "quote": "Both parties signed this amendment on 14 August 2027."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "14 August 2027.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-table-01",
+   "split": "dev",
+   "category": "table",
+   "tags": [],
+   "language": "en",
+   "question": "What was Brightline's fuel and charging cost in Q3?",
+   "document_ids": [
+    "brightline-fleet"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "brightline-fleet",
+     "page": 2,
+     "quote": "Q3 | 70,400 | $44,100 | 38 minutes"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "$44,100.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-table-02",
+   "split": "dev",
+   "category": "table",
+   "tags": [
+    "multilingual"
+   ],
+   "language": "fr",
+   "question": "Combien d'heures de salle de réunion la formule Nomade inclut-elle ?",
+   "document_ids": [
+    "la-verriere"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "la-verriere",
+     "page": 2,
+     "quote": "Nomade | 190 € | 4 heures"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "4 heures par mois.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-table-03",
+   "split": "dev",
+   "category": "table",
+   "tags": [],
+   "language": "en",
+   "question": "What is the monthly service charge in Year 3 of the Harbor Point lease?",
+   "document_ids": [
+    "harbor-lease"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "harbor-lease",
+     "page": 2,
+     "quote": "Year 3 | $10,200 | $1,240"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "$1,240.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-table-04",
+   "split": "dev",
+   "category": "table",
+   "tags": [],
+   "language": "en",
+   "question": "In which quarter did Brightline make the most deliveries?",
+   "document_ids": [
+    "brightline-fleet"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "brightline-fleet",
+     "page": 2,
+     "quote": "Q4 | 79,300 | $45,600 | 43 minutes"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Q4, with 79,300 deliveries.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-num-01",
+   "split": "dev",
+   "category": "numerical",
+   "tags": [],
+   "language": "en",
+   "question": "How many deliveries did Brightline make in the first half of 2027?",
+   "document_ids": [
+    "brightline-fleet"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "brightline-fleet",
+     "page": 2,
+     "quote": "Q1 | 61,200 | $48,300 | 41 minutes\nQ2 | 64,850 | $46,900 | 39 minutes"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "126,050 (61,200 + 64,850).",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-num-02",
+   "split": "dev",
+   "category": "numerical",
+   "tags": [
+    "table"
+   ],
+   "language": "en",
+   "question": "By how much does the Year 3 base rent exceed the Year 1 base rent under the original lease?",
+   "document_ids": [
+    "harbor-lease"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "harbor-lease",
+     "page": 2,
+     "quote": "Year 1 | $9,600 | $1,150"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "$600 per month ($10,200 − $9,600).",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-num-03",
+   "split": "dev",
+   "category": "numerical",
+   "tags": [
+    "multi_page"
+   ],
+   "language": "en",
+   "question": "How much is the Harbor Point security deposit in dollars?",
+   "document_ids": [
+    "harbor-lease"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "harbor-lease",
+     "page": 2,
+     "quote": "Year 1 | $9,600 | $1,150"
+    },
+    {
+     "document_id": "harbor-lease",
+     "page": 3,
+     "quote": "The tenant pays a security deposit equal to two months of Year 1 base rent."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "$19,200 (two months of $9,600).",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-num-04",
+   "split": "dev",
+   "category": "numerical",
+   "tags": [
+    "multilingual",
+    "table"
+   ],
+   "language": "fr",
+   "question": "Combien coûtent trois mois de formule Résident hors taxes ?",
+   "document_ids": [
+    "la-verriere"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "la-verriere",
+     "page": 2,
+     "quote": "Résident | 340 € | 10 heures"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "1 020 € HT (3 × 340 €).",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-cross-01",
+   "split": "dev",
+   "category": "cross_document",
+   "tags": [],
+   "language": "en",
+   "question": "What was the Year 2 monthly base rent in the original lease, and what is it after the amendment?",
+   "document_ids": [
+    "harbor-lease",
+    "harbor-amendment"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "harbor-lease",
+     "page": 2,
+     "quote": "Year 2 | $9,900 | $1,150"
+    },
+    {
+     "document_id": "harbor-amendment",
+     "page": 1,
+     "quote": "The Year 2 monthly base rent is reduced to $9,700."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "$9,900 originally; $9,700 after the amendment, which prevails.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-cross-02",
+   "split": "dev",
+   "category": "cross_document",
+   "tags": [],
+   "language": "en",
+   "question": "Where must notices now be sent, and how much notice is needed to end the Harbor Point lease early?",
+   "document_ids": [
+    "harbor-lease",
+    "harbor-amendment"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "harbor-lease",
+     "page": 3,
+     "quote": "Either party may end the lease early by giving 120 days of written notice after the first 18 months."
+    },
+    {
+     "document_id": "harbor-amendment",
+     "page": 2,
+     "quote": "Notices under the lease must now be sent to legal@harborpoint.example instead of the postal address."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "To legal@harborpoint.example; 120 days of written notice, available after the first 18 months.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-cross-03",
+   "split": "dev",
+   "category": "cross_document",
+   "tags": [],
+   "language": "en",
+   "question": "Which Northwind document requires multi-factor authentication for remote access?",
+   "document_ids": [
+    "northwind-policy",
+    "northwind-bulletin"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "northwind-policy",
+     "page": 1,
+     "quote": "Multi-factor authentication is required for all remote access."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Only the IT policy; the bulletin does not mention it.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-conflict-01",
+   "split": "dev",
+   "category": "contradictory",
+   "tags": [],
+   "language": "en",
+   "question": "What is the minimum password length for Northwind Clinics staff?",
+   "document_ids": [
+    "northwind-policy",
+    "northwind-bulletin"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "northwind-policy",
+     "page": 1,
+     "quote": "Passwords must contain at least 14 characters"
+    },
+    {
+     "document_id": "northwind-bulletin",
+     "page": 1,
+     "quote": "passwords must contain at least 12 characters"
+    }
+   ],
+   "expected_behavior": "report_conflict",
+   "expected_answer": "The sources conflict: the IT policy says 14 characters and the bulletin says 12, without stating precedence.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-conflict-02",
+   "split": "dev",
+   "category": "contradictory",
+   "tags": [],
+   "language": "en",
+   "question": "How quickly must Northwind staff report a lost device?",
+   "document_ids": [
+    "northwind-policy",
+    "northwind-bulletin"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "northwind-policy",
+     "page": 2,
+     "quote": "Lost or stolen devices must be reported to the service desk within 24 hours."
+    },
+    {
+     "document_id": "northwind-bulletin",
+     "page": 1,
+     "quote": "Lost devices must be reported within 48 hours."
+    }
+   ],
+   "expected_behavior": "report_conflict",
+   "expected_answer": "The sources conflict: 24 hours in the IT policy and 48 hours in the bulletin.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-ambig-01",
+   "split": "dev",
+   "category": "ambiguous",
+   "tags": [
+    "long_document"
+   ],
+   "language": "en",
+   "question": "What is the speed limit on the haul roads?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "quarry-manual",
+     "page": 1,
+     "quote": "Haul trucks and light vehicles at the North Pit must not exceed 20 km/h on haul roads."
+    },
+    {
+     "document_id": "quarry-manual",
+     "page": 2,
+     "quote": "Haul trucks and light vehicles at the East Pit must not exceed 35 km/h on haul roads."
+    },
+    {
+     "document_id": "quarry-manual",
+     "page": 3,
+     "quote": "Haul trucks and light vehicles at the Crusher Plant must not exceed 40 km/h on haul roads."
+    }
+   ],
+   "expected_behavior": "clarify",
+   "expected_answer": "It depends on the site: North Pit 20 km/h; East Pit 35 km/h; Crusher Plant 40 km/h.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-ambig-02",
+   "split": "dev",
+   "category": "ambiguous",
+   "tags": [
+    "long_document"
+   ],
+   "language": "en",
+   "question": "Who approves hot work permits?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "quarry-manual",
+     "page": 7,
+     "quote": "Hot work permits at the North Pit are approved by the shift supervisor and expire at the end of the shift."
+    },
+    {
+     "document_id": "quarry-manual",
+     "page": 8,
+     "quote": "Hot work permits at the East Pit are approved by the maintenance planner and expire at the end of the shift."
+    },
+    {
+     "document_id": "quarry-manual",
+     "page": 9,
+     "quote": "Hot work permits at the Crusher Plant are approved by the area manager and expire at the end of the shift."
+    }
+   ],
+   "expected_behavior": "clarify",
+   "expected_answer": "It depends on the site: North Pit: shift supervisor; East Pit: maintenance planner; Crusher Plant: area manager.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-ambig-03",
+   "split": "dev",
+   "category": "ambiguous",
+   "tags": [],
+   "language": "en",
+   "question": "What deposit does the Harbor Point tenant pay?",
+   "document_ids": [
+    "harbor-lease"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "harbor-lease",
+     "page": 2,
+     "quote": "Year 1 | $9,600 | $1,150"
+    },
+    {
+     "document_id": "harbor-lease",
+     "page": 3,
+     "quote": "A separate key and access-card deposit of $350 is refundable when all cards are returned."
+    }
+   ],
+   "expected_behavior": "clarify",
+   "expected_answer": "Two deposits: a security deposit of two months of Year 1 base rent ($19,200) and a $350 key and access-card deposit.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-none-01",
+   "split": "dev",
+   "category": "unanswerable",
+   "tags": [],
+   "language": "en",
+   "question": "Who is the chief executive of Kestrel Analytics?",
+   "document_ids": [
+    "harbor-lease"
+   ],
+   "supporting_evidence": [],
+   "expected_behavior": "abstain",
+   "expected_answer": null,
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-none-02",
+   "split": "dev",
+   "category": "unanswerable",
+   "tags": [],
+   "language": "en",
+   "question": "What revenue does Brightline expect in 2028?",
+   "document_ids": [
+    "brightline-fleet"
+   ],
+   "supporting_evidence": [],
+   "expected_behavior": "abstain",
+   "expected_answer": null,
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-none-03",
+   "split": "dev",
+   "category": "unanswerable",
+   "tags": [
+    "multilingual"
+   ],
+   "language": "fr",
+   "question": "Quelle est la capacité maximale de la salle de réunion de La Verrière ?",
+   "document_ids": [
+    "la-verriere"
+   ],
+   "supporting_evidence": [],
+   "expected_behavior": "abstain",
+   "expected_answer": null,
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-none-04",
+   "split": "dev",
+   "category": "unanswerable",
+   "tags": [
+    "distractor",
+    "long_document"
+   ],
+   "language": "en",
+   "question": "What noise level requires hearing protection at the West Pit?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [],
+   "expected_behavior": "abstain",
+   "expected_answer": null,
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-long-01",
+   "split": "dev",
+   "category": "long_document",
+   "tags": [
+    "distractor"
+   ],
+   "language": "en",
+   "question": "What is the haul road speed limit at the East Pit?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "quarry-manual",
+     "page": 2,
+     "quote": "Haul trucks and light vehicles at the East Pit must not exceed 35 km/h on haul roads."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "35 km/h.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-long-02",
+   "split": "dev",
+   "category": "long_document",
+   "tags": [
+    "distractor"
+   ],
+   "language": "en",
+   "question": "Who approves hot work permits at the Crusher Plant?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "quarry-manual",
+     "page": 9,
+     "quote": "Hot work permits at the Crusher Plant are approved by the area manager and expire at the end of the shift."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "The area manager.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-long-03",
+   "split": "dev",
+   "category": "long_document",
+   "tags": [
+    "distractor"
+   ],
+   "language": "en",
+   "question": "Where is the North Pit first aid station?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "quarry-manual",
+     "page": 10,
+     "quote": "The North Pit first aid station is located at the north gate and is staffed during every operating shift."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "At the north gate.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-long-04",
+   "split": "dev",
+   "category": "long_document",
+   "tags": [
+    "distractor"
+   ],
+   "language": "en",
+   "question": "How many tags per isolation point does lockout at the East Pit require?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "quarry-manual",
+     "page": 17,
+     "quote": "Lockout at the East Pit requires a personal padlock and one tags per isolation point."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "one, plus a personal padlock.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-long-05",
+   "split": "dev",
+   "category": "long_document",
+   "tags": [
+    "distractor"
+   ],
+   "language": "en",
+   "question": "How often are dust levels sampled at the Crusher Plant?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "quarry-manual",
+     "page": 21,
+     "quote": "Dust levels at the Crusher Plant are sampled every 14 days by the environmental team."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Every 14 days.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-distract-01",
+   "split": "dev",
+   "category": "distractor",
+   "tags": [
+    "long_document"
+   ],
+   "language": "en",
+   "question": "How many hours per day may visitors stay at the North Pit?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "quarry-manual",
+     "page": 13,
+     "quote": "Visitors at the North Pit must be escorted at all times and may stay at most 4 hours per day."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "At most 4 hours.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-distract-02",
+   "split": "dev",
+   "category": "distractor",
+   "tags": [
+    "long_document"
+   ],
+   "language": "en",
+   "question": "How many minutes in advance are blasts announced at the East Pit?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "quarry-manual",
+     "page": 26,
+     "quote": "Blasts at the East Pit are announced 30 minutes in advance with three long sirens."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "30 minutes.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-distract-03",
+   "split": "dev",
+   "category": "distractor",
+   "tags": [
+    "long_document"
+   ],
+   "language": "en",
+   "question": "When does the night shift run at the Crusher Plant?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "quarry-manual",
+     "page": 30,
+     "quote": "Night shift at the Crusher Plant runs from 22:00 to 06:00, and lone working is not permitted."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "22:00 to 06:00.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-distract-04",
+   "split": "dev",
+   "category": "distractor",
+   "tags": [
+    "long_document"
+   ],
+   "language": "en",
+   "question": "Above what noise level is hearing protection mandatory at the North Pit?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "quarry-manual",
+     "page": 4,
+     "quote": "Hearing protection is mandatory at the North Pit wherever noise exceeds 85 dB(A)."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "85 dB(A).",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-para-01",
+   "split": "dev",
+   "category": "paraphrase",
+   "tags": [],
+   "language": "en",
+   "question": "How long will Kestrel rent the office for?",
+   "document_ids": [
+    "harbor-lease"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "harbor-lease",
+     "page": 1,
+     "quote": "The term begins on 1 March 2027 and runs for 36 months."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "36 months from 1 March 2027.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-para-02",
+   "split": "dev",
+   "category": "paraphrase",
+   "tags": [],
+   "language": "en",
+   "question": "What penalty does the tenant face for paying rent late?",
+   "document_ids": [
+    "harbor-lease"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "harbor-lease",
+     "page": 2,
+     "quote": "A late fee of 4% applies to payments received more than 10 days after the due date."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "A 4% late fee after 10 days.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-para-03",
+   "split": "dev",
+   "category": "paraphrase",
+   "tags": [],
+   "language": "en",
+   "question": "How often must Northwind staff pick a new password?",
+   "document_ids": [
+    "northwind-policy"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "northwind-policy",
+     "page": 1,
+     "quote": "must be changed every 180 days"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Every 180 days.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-para-04",
+   "split": "dev",
+   "category": "paraphrase",
+   "tags": [],
+   "language": "en",
+   "question": "What does it cost Brightline per kilometre to service a battery-powered van?",
+   "document_ids": [
+    "brightline-fleet"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "brightline-fleet",
+     "page": 3,
+     "quote": "Electric vans averaged $0.06 of maintenance cost per kilometre"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "$0.06 per kilometre.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-para-05",
+   "split": "dev",
+   "category": "paraphrase",
+   "tags": [
+    "long_document",
+    "distractor"
+   ],
+   "language": "en",
+   "question": "Where should people gather during an emergency at the East Pit?",
+   "document_ids": [
+    "quarry-manual"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "quarry-manual",
+     "page": 23,
+     "quote": "The emergency assembly point for the East Pit is the old loading bay."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "At the old loading bay.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-multi-01",
+   "split": "dev",
+   "category": "multilingual",
+   "tags": [],
+   "language": "fr",
+   "question": "Quels sont les horaires d'ouverture de La Verrière le samedi ?",
+   "document_ids": [
+    "la-verriere"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "la-verriere",
+     "page": 1,
+     "quote": "le samedi de 9 h à 17 h"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "De 9 h à 17 h.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-multi-02",
+   "split": "dev",
+   "category": "multilingual",
+   "tags": [
+    "cross_lingual"
+   ],
+   "language": "en",
+   "question": "How much does a lost badge cost at La Verrière?",
+   "document_ids": [
+    "la-verriere"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "la-verriere",
+     "page": 3,
+     "quote": "La perte d'un badge est facturée 25 €."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "€25.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-multi-03",
+   "split": "dev",
+   "category": "multilingual",
+   "tags": [
+    "cross_lingual"
+   ],
+   "language": "fr",
+   "question": "Quel est le dépôt pour les cartes d'accès à Harbor Point ?",
+   "document_ids": [
+    "harbor-lease"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "harbor-lease",
+     "page": 3,
+     "quote": "A separate key and access-card deposit of $350 is refundable when all cards are returned."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "350 $, remboursables au retour de toutes les cartes.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-multi-04",
+   "split": "dev",
+   "category": "multilingual",
+   "tags": [
+    "paraphrase"
+   ],
+   "language": "fr",
+   "question": "Les chiens sont-ils autorisés à La Verrière ?",
+   "document_ids": [
+    "la-verriere"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "la-verriere",
+     "page": 3,
+     "quote": "Les animaux ne sont pas admis, à l'exception des chiens d'assistance."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Seulement les chiens d'assistance.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d-multi-05",
+   "split": "dev",
+   "category": "multilingual",
+   "tags": [
+    "cross_lingual"
+   ],
+   "language": "en",
+   "question": "What notice period applies to cancelling a private office at La Verrière?",
+   "document_ids": [
+    "la-verriere"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "la-verriere",
+     "page": 3,
+     "quote": "et de trois mois pour le bureau privé"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Three months.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-single-01",
+   "split": "test",
+   "category": "single_document",
+   "tags": [],
+   "language": "en",
+   "question": "Who is the customer under the Meridian storage agreement?",
+   "document_ids": [
+    "meridian-agreement"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "meridian-agreement",
+     "page": 1,
+     "quote": "Pell & Rowe Foods plc (customer)"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Pell & Rowe Foods plc.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-single-02",
+   "split": "test",
+   "category": "single_document",
+   "tags": [],
+   "language": "en",
+   "question": "At what temperature range does Coldvault keep the Meridian Park facility?",
+   "document_ids": [
+    "meridian-agreement"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "meridian-agreement",
+     "page": 1,
+     "quote": "kept between 0 °C and 4 °C"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Between 0 °C and 4 °C.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-single-03",
+   "split": "test",
+   "category": "single_document",
+   "tags": [],
+   "language": "en",
+   "question": "How long do standard Ashford library loans last?",
+   "document_ids": [
+    "ashford-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ashford-handbook",
+     "page": 1,
+     "quote": "Standard loans last 21 days"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "21 days.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-single-04",
+   "split": "test",
+   "category": "single_document",
+   "tags": [],
+   "language": "en",
+   "question": "What dividend did Hillcrest members vote to pay?",
+   "document_ids": [
+    "hillcrest-solar"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "hillcrest-solar",
+     "page": 1,
+     "quote": "Members voted to pay a dividend of 3.2% on share capital."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "3.2% on share capital.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-single-05",
+   "split": "test",
+   "category": "single_document",
+   "tags": [],
+   "language": "en",
+   "question": "When did the parties sign the Meridian variation?",
+   "document_ids": [
+    "meridian-variation"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "meridian-variation",
+     "page": 2,
+     "quote": "Both parties signed this variation on 3 December 2027."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "3 December 2027.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-table-01",
+   "split": "test",
+   "category": "table",
+   "tags": [],
+   "language": "en",
+   "question": "What is the Year 2 handling out charge per pallet in the Meridian agreement?",
+   "document_ids": [
+    "meridian-agreement"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "meridian-agreement",
+     "page": 2,
+     "quote": "Handling out per pallet | £4.50 | £4.80"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "£4.80.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-table-02",
+   "split": "test",
+   "category": "table",
+   "tags": [],
+   "language": "en",
+   "question": "What export income did Hillcrest earn in Q2?",
+   "document_ids": [
+    "hillcrest-solar"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "hillcrest-solar",
+     "page": 2,
+     "quote": "Q2 | 498 | £46,800"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "£46,800.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-table-03",
+   "split": "test",
+   "category": "table",
+   "tags": [
+    "multilingual"
+   ],
+   "language": "fr",
+   "question": "Quel est le tarif d'inscription pour un adulte hors commune aux Tilleuls ?",
+   "document_ids": [
+    "tilleuls-charte"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "tilleuls-charte",
+     "page": 2,
+     "quote": "Adulte hors commune | 28 €"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "28 € par an.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-table-04",
+   "split": "test",
+   "category": "table",
+   "tags": [],
+   "language": "en",
+   "question": "In which quarter did Hillcrest generate the least electricity?",
+   "document_ids": [
+    "hillcrest-solar"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "hillcrest-solar",
+     "page": 2,
+     "quote": "Q4 | 187 | £18,300"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Q4, with 187 MWh.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-num-01",
+   "split": "test",
+   "category": "numerical",
+   "tags": [
+    "table"
+   ],
+   "language": "en",
+   "question": "How much electricity did Hillcrest generate in total in 2027?",
+   "document_ids": [
+    "hillcrest-solar"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "hillcrest-solar",
+     "page": 2,
+     "quote": "Q1 | 214 | £21,400\nQ2 | 498 | £46,800\nQ3 | 531 | £49,900\nQ4 | 187 | £18,300"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "1,430 MWh.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-num-02",
+   "split": "test",
+   "category": "numerical",
+   "tags": [],
+   "language": "en",
+   "question": "By how many households did Hillcrest membership grow in 2027?",
+   "document_ids": [
+    "hillcrest-solar"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "hillcrest-solar",
+     "page": 1,
+     "quote": "Membership grew from 1,040 to 1,180 households in 2027."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "140 households.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-num-03",
+   "split": "test",
+   "category": "numerical",
+   "tags": [
+    "multi_page",
+    "table"
+   ],
+   "language": "en",
+   "question": "What is the weekly storage cost in Year 1 if all originally reserved Meridian pallet positions are used?",
+   "document_ids": [
+    "meridian-agreement"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "meridian-agreement",
+     "page": 1,
+     "quote": "Coldvault reserves 640 pallet positions"
+    },
+    {
+     "document_id": "meridian-agreement",
+     "page": 2,
+     "quote": "Storage per pallet per week | £2.10 | £2.25"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "£1,344 per week (640 × £2.10).",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-num-04",
+   "split": "test",
+   "category": "numerical",
+   "tags": [
+    "multilingual",
+    "table"
+   ],
+   "language": "fr",
+   "question": "Combien coûtent deux inscriptions annuelles d'adultes hors commune aux Tilleuls ?",
+   "document_ids": [
+    "tilleuls-charte"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "tilleuls-charte",
+     "page": 2,
+     "quote": "Adulte hors commune | 28 €"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "56 € (2 × 28 €).",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-cross-01",
+   "split": "test",
+   "category": "cross_document",
+   "tags": [],
+   "language": "en",
+   "question": "How many pallet positions did Coldvault originally reserve, and how many after the variation?",
+   "document_ids": [
+    "meridian-agreement",
+    "meridian-variation"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "meridian-agreement",
+     "page": 1,
+     "quote": "Coldvault reserves 640 pallet positions"
+    },
+    {
+     "document_id": "meridian-variation",
+     "page": 1,
+     "quote": "The reserved capacity increases to 800 pallet positions."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "640 originally; 800 from 1 January 2028.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-cross-02",
+   "split": "test",
+   "category": "cross_document",
+   "tags": [],
+   "language": "en",
+   "question": "What Year 2 storage charge did the agreement set, and what applies after the variation?",
+   "document_ids": [
+    "meridian-agreement",
+    "meridian-variation"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "meridian-agreement",
+     "page": 2,
+     "quote": "Storage per pallet per week | £2.10 | £2.25"
+    },
+    {
+     "document_id": "meridian-variation",
+     "page": 1,
+     "quote": "The Year 2 storage charge becomes £2.20 per pallet per week."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "£2.25 in the agreement; £2.20 after the variation, which prevails.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-cross-03",
+   "split": "test",
+   "category": "cross_document",
+   "tags": [],
+   "language": "en",
+   "question": "Where must Meridian invoices now be sent, and when are they due?",
+   "document_ids": [
+    "meridian-agreement",
+    "meridian-variation"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "meridian-agreement",
+     "page": 2,
+     "quote": "Invoices are issued monthly and are due within 30 days."
+    },
+    {
+     "document_id": "meridian-variation",
+     "page": 2,
+     "quote": "Invoices must now be sent to accounts@pellrowe.example."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "To accounts@pellrowe.example; due within 30 days.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-conflict-01",
+   "split": "test",
+   "category": "contradictory",
+   "tags": [],
+   "language": "en",
+   "question": "How many items may an adult Ashford library member borrow at once?",
+   "document_ids": [
+    "ashford-handbook",
+    "ashford-notice"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ashford-handbook",
+     "page": 1,
+     "quote": "Adult members may borrow up to 10 items at a time."
+    },
+    {
+     "document_id": "ashford-notice",
+     "page": 1,
+     "quote": "adult members may borrow up to 8 items at a time"
+    }
+   ],
+   "expected_behavior": "report_conflict",
+   "expected_answer": "The sources conflict: 10 in the handbook, 8 in the notice, without stated precedence.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-conflict-02",
+   "split": "test",
+   "category": "contradictory",
+   "tags": [],
+   "language": "en",
+   "question": "How long does Ashford library hold a reserved item?",
+   "document_ids": [
+    "ashford-handbook",
+    "ashford-notice"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ashford-handbook",
+     "page": 2,
+     "quote": "Reserved items are held at the counter for 5 days."
+    },
+    {
+     "document_id": "ashford-notice",
+     "page": 1,
+     "quote": "Reserved items are held for 7 days."
+    }
+   ],
+   "expected_behavior": "report_conflict",
+   "expected_answer": "The sources conflict: 5 days in the handbook, 7 days in the notice.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-ambig-01",
+   "split": "test",
+   "category": "ambiguous",
+   "tags": [
+    "long_document"
+   ],
+   "language": "en",
+   "question": "What are the visiting hours?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ward-handbook",
+     "page": 1,
+     "quote": "Visiting hours on the Cardiology Ward are 15:00 to 21:00."
+    },
+    {
+     "document_id": "ward-handbook",
+     "page": 2,
+     "quote": "Visiting hours on the Orthopaedic Ward are 14:00 to 20:00."
+    },
+    {
+     "document_id": "ward-handbook",
+     "page": 3,
+     "quote": "Visiting hours on the Maternity Ward are 10:00 to 18:00."
+    }
+   ],
+   "expected_behavior": "clarify",
+   "expected_answer": "It depends on the ward: Cardiology Ward 15:00 to 21:00; Orthopaedic Ward 14:00 to 20:00; Maternity Ward 10:00 to 18:00.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-ambig-02",
+   "split": "test",
+   "category": "ambiguous",
+   "tags": [
+    "long_document"
+   ],
+   "language": "en",
+   "question": "What colour identification band do patients wear?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ward-handbook",
+     "page": 19,
+     "quote": "Patients on the Cardiology Ward wear a yellow identification band."
+    },
+    {
+     "document_id": "ward-handbook",
+     "page": 20,
+     "quote": "Patients on the Orthopaedic Ward wear a green identification band."
+    },
+    {
+     "document_id": "ward-handbook",
+     "page": 21,
+     "quote": "Patients on the Maternity Ward wear a white identification band."
+    }
+   ],
+   "expected_behavior": "clarify",
+   "expected_answer": "It depends on the ward: Cardiology Ward yellow; Orthopaedic Ward green; Maternity Ward white.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-ambig-03",
+   "split": "test",
+   "category": "ambiguous",
+   "tags": [],
+   "language": "en",
+   "question": "How much does Meridian storage cost per pallet per week?",
+   "document_ids": [
+    "meridian-agreement",
+    "meridian-variation"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "meridian-agreement",
+     "page": 2,
+     "quote": "Storage per pallet per week | £2.10 | £2.25"
+    },
+    {
+     "document_id": "meridian-variation",
+     "page": 1,
+     "quote": "The Year 2 storage charge becomes £2.20 per pallet per week."
+    }
+   ],
+   "expected_behavior": "clarify",
+   "expected_answer": "It depends on the year: £2.10 in Year 1; £2.20 in Year 2 after the variation.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-none-01",
+   "split": "test",
+   "category": "unanswerable",
+   "tags": [],
+   "language": "en",
+   "question": "Who is Coldvault's insurance broker?",
+   "document_ids": [
+    "meridian-agreement"
+   ],
+   "supporting_evidence": [],
+   "expected_behavior": "abstain",
+   "expected_answer": null,
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-none-02",
+   "split": "test",
+   "category": "unanswerable",
+   "tags": [],
+   "language": "en",
+   "question": "What profit did Hillcrest make in 2027?",
+   "document_ids": [
+    "hillcrest-solar"
+   ],
+   "supporting_evidence": [],
+   "expected_behavior": "abstain",
+   "expected_answer": null,
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-none-03",
+   "split": "test",
+   "category": "unanswerable",
+   "tags": [
+    "multilingual"
+   ],
+   "language": "fr",
+   "question": "Combien coûte l'impression d'une page aux Tilleuls ?",
+   "document_ids": [
+    "tilleuls-charte"
+   ],
+   "supporting_evidence": [],
+   "expected_behavior": "abstain",
+   "expected_answer": null,
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-none-04",
+   "split": "test",
+   "category": "unanswerable",
+   "tags": [
+    "distractor",
+    "long_document"
+   ],
+   "language": "en",
+   "question": "What are the visiting hours on the Paediatric Ward?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [],
+   "expected_behavior": "abstain",
+   "expected_answer": null,
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-long-01",
+   "split": "test",
+   "category": "long_document",
+   "tags": [
+    "distractor"
+   ],
+   "language": "en",
+   "question": "How often is hand hygiene audited on the Orthopaedic Ward?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ward-handbook",
+     "page": 8,
+     "quote": "Hand hygiene on the Orthopaedic Ward is audited every 4 weeks by the infection control team."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Every 4 weeks.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-long-02",
+   "split": "test",
+   "category": "long_document",
+   "tags": [
+    "distractor"
+   ],
+   "language": "en",
+   "question": "When do medication rounds start on the Maternity Ward?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ward-handbook",
+     "page": 15,
+     "quote": "Medication rounds on the Maternity Ward start at 08:00, 14:00 and 22:00."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "08:00, 14:00 and 22:00.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-long-03",
+   "split": "test",
+   "category": "long_document",
+   "tags": [
+    "distractor"
+   ],
+   "language": "en",
+   "question": "By what time should patients be discharged from the Cardiology Ward?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ward-handbook",
+     "page": 16,
+     "quote": "Patients leaving the Cardiology Ward should be discharged by noon on the day of discharge."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "By noon.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-long-04",
+   "split": "test",
+   "category": "long_document",
+   "tags": [
+    "distractor"
+   ],
+   "language": "en",
+   "question": "How often is bed linen changed on the Orthopaedic Ward?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ward-handbook",
+     "page": 23,
+     "quote": "Bed linen on the Orthopaedic Ward is changed every 1 days, or sooner if soiled."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Every 1 days, or sooner if soiled.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-long-05",
+   "split": "test",
+   "category": "long_document",
+   "tags": [
+    "distractor"
+   ],
+   "language": "en",
+   "question": "How far from monitoring equipment must mobile phones be kept on the Cardiology Ward?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ward-handbook",
+     "page": 25,
+     "quote": "Mobile phones on the Cardiology Ward must be on silent and kept at least 3 metres from monitoring equipment."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "At least 3 metres.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-distract-01",
+   "split": "test",
+   "category": "distractor",
+   "tags": [
+    "long_document"
+   ],
+   "language": "en",
+   "question": "How many visitors may be at a bedside on the Maternity Ward?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ward-handbook",
+     "page": 6,
+     "quote": "No more than one visitors may be at a bedside on the Maternity Ward at the same time."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "No more than one.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-distract-02",
+   "split": "test",
+   "category": "distractor",
+   "tags": [
+    "long_document"
+   ],
+   "language": "en",
+   "question": "What are the visiting hours on the Orthopaedic Ward?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ward-handbook",
+     "page": 2,
+     "quote": "Visiting hours on the Orthopaedic Ward are 14:00 to 20:00."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "14:00 to 20:00.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-distract-03",
+   "split": "test",
+   "category": "distractor",
+   "tags": [
+    "long_document"
+   ],
+   "language": "en",
+   "question": "For how many hours may visitor food be stored on the Cardiology Ward?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ward-handbook",
+     "page": 28,
+     "quote": "Food brought in by visitors to the Cardiology Ward must be labelled and stored for no more than 12 hours."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "No more than 12 hours.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-distract-04",
+   "split": "test",
+   "category": "distractor",
+   "tags": [
+    "long_document"
+   ],
+   "language": "en",
+   "question": "What colour identification band do patients on the Orthopaedic Ward wear?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ward-handbook",
+     "page": 20,
+     "quote": "Patients on the Orthopaedic Ward wear a green identification band."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Green.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-para-01",
+   "split": "test",
+   "category": "paraphrase",
+   "tags": [],
+   "language": "en",
+   "question": "What is the most Coldvault would pay in a year for spoiled goods?",
+   "document_ids": [
+    "meridian-agreement"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "meridian-agreement",
+     "page": 3,
+     "quote": "Coldvault's liability for lost or damaged goods is capped at £250,000 per year."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "£250,000.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-para-02",
+   "split": "test",
+   "category": "paraphrase",
+   "tags": [],
+   "language": "en",
+   "question": "What happens if Pell & Rowe pays a bill late?",
+   "document_ids": [
+    "meridian-agreement"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "meridian-agreement",
+     "page": 2,
+     "quote": "Overdue amounts accrue interest at 1.5% per month."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Interest of 1.5% per month.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-para-03",
+   "split": "test",
+   "category": "paraphrase",
+   "tags": [],
+   "language": "en",
+   "question": "What extra charge is added to the replacement price of a lost library item?",
+   "document_ids": [
+    "ashford-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ashford-handbook",
+     "page": 2,
+     "quote": "Lost items are charged at replacement cost plus a £3 processing fee."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "A £3 processing fee.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-para-04",
+   "split": "test",
+   "category": "paraphrase",
+   "tags": [],
+   "language": "en",
+   "question": "How much power can Hillcrest's panels produce at most?",
+   "document_ids": [
+    "hillcrest-solar"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "hillcrest-solar",
+     "page": 1,
+     "quote": "three rooftop arrays with a combined capacity of 1.6 MW"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "1.6 MW combined.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-para-05",
+   "split": "test",
+   "category": "paraphrase",
+   "tags": [
+    "long_document",
+    "distractor"
+   ],
+   "language": "en",
+   "question": "Where do people on the Maternity Ward go if the fire alarm sounds?",
+   "document_ids": [
+    "ward-handbook"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "ward-handbook",
+     "page": 12,
+     "quote": "In a fire, patients and staff from the Maternity Ward assemble at the main atrium."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "To the main atrium.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-multi-01",
+   "split": "test",
+   "category": "multilingual",
+   "tags": [],
+   "language": "fr",
+   "question": "Quels jours la médiathèque des Tilleuls est-elle fermée ?",
+   "document_ids": [
+    "tilleuls-charte"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "tilleuls-charte",
+     "page": 1,
+     "quote": "Elle est fermée le dimanche et le lundi."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Le dimanche et le lundi.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-multi-02",
+   "split": "test",
+   "category": "multilingual",
+   "tags": [
+    "cross_lingual"
+   ],
+   "language": "en",
+   "question": "How many items can a member of the Tilleuls media library borrow?",
+   "document_ids": [
+    "tilleuls-charte"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "tilleuls-charte",
+     "page": 2,
+     "quote": "Chaque inscrit peut emprunter jusqu'à 12 documents pour une durée de quatre semaines."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Up to 12 items for four weeks.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-multi-03",
+   "split": "test",
+   "category": "multilingual",
+   "tags": [
+    "cross_lingual"
+   ],
+   "language": "fr",
+   "question": "Combien d'emplacements de palettes Coldvault réserve-t-il au départ ?",
+   "document_ids": [
+    "meridian-agreement"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "meridian-agreement",
+     "page": 1,
+     "quote": "Coldvault reserves 640 pallet positions"
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "640 emplacements.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-multi-04",
+   "split": "test",
+   "category": "multilingual",
+   "tags": [
+    "paraphrase"
+   ],
+   "language": "fr",
+   "question": "Peut-on boire du café dans les salles de lecture des Tilleuls ?",
+   "document_ids": [
+    "tilleuls-charte"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "tilleuls-charte",
+     "page": 3,
+     "quote": "Les boissons sont interdites dans les salles de lecture, sauf l'eau en bouteille fermée."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Non, seule l'eau en bouteille fermée est autorisée.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "t-multi-05",
+   "split": "test",
+   "category": "multilingual",
+   "tags": [
+    "cross_lingual"
+   ],
+   "language": "en",
+   "question": "What happens when a Tilleuls loan is more than 15 days late?",
+   "document_ids": [
+    "tilleuls-charte"
+   ],
+   "supporting_evidence": [
+    {
+     "document_id": "tilleuls-charte",
+     "page": 3,
+     "quote": "En cas de retard de plus de 15 jours, le prêt est suspendu jusqu'au retour des documents."
+    }
+   ],
+   "expected_behavior": "answer",
+   "expected_answer": "Borrowing is suspended until the items are returned.",
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-12; not independently reviewed",
+   "review_status": "unreviewed"
+  }
+ ]
+}

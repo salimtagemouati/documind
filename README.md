@@ -4,13 +4,15 @@
 
 DocuMind helps developers check whether a document search returned the pages a question needs. Run the scorer against your own retriever, inspect which evidence it missed, or trace the same question through a working FastAPI and React application.
 
-**Try the evaluation from a clone** with Python 3.11+ and the standard library:
+**Try the evaluator from a clone** with Python 3.9+ and nothing else installed:
 
 ```sh
-python3 eval/score_pages.py eval/examples/sqlite-dev.json -k 2
+cd eval
+python3 -m pagegold compare examples/quickstart/baseline.json examples/quickstart/candidate.json \
+  --dataset examples/quickstart/dataset.json -k 2 --fail-on-newly-missing
 ```
 
-On the frozen development split, SQLite retrieved a mean **96.43% of labeled supporting pages at K=2** across 28 answerable questions in four short fictional documents. The output lists missing pages by question. Four additional questions have no gold pages and are reported separately. This measurement covers retrieval only. [Run your own comparison](eval/README.md) · [Read the engineering and launch assessment](docs/REVIEW_DEC_2026.md)
+[pagegold](eval/README.md) scores ordered page results against gold evidence pages, compares a baseline with a candidate, and exits non-zero in CI when supporting pages go missing. It ships with [`documind-retrieval-v2`](eval/datasets/v2/README.md), 88 English and French questions over fictional documents with a held-out split, and reproducible runs of three different retrievers. On its development split, DocuMind's own SQLite pipeline scored nDCG@3 0.854 against 0.920 for an independent BM25 baseline and lost cross-lingual evidence; the held-out split replicated that failure ([experiment log](eval/EXPERIMENTS.md)). Labels are AI-drafted and not yet independently reviewed. These measurements cover retrieval only. [Read the engineering assessment](docs/REVIEW_DEC_2026.md) · [Evaluator release candidate assessment](docs/PAGEGOLD_RC_ASSESSMENT.md)
 
 ![DocuMind sample library with questions about quarterly earnings, cloud service terms, and database architecture](docs/screenshots/sample-library.png)
 

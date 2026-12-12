@@ -17,3 +17,5 @@ The upstream descriptions below identify where each project concentrates its eng
 | [Open WebUI](https://github.com/open-webui/open-webui) | User interface for local and hosted models | Keep the reference UI focused on evidence inspection. |
 
 A developer deciding whether to ship a parser or ranker change can use one frozen input, one ranked-page export and an ordinary diff. That workflow is feasible today. It requires no paid model, service account or shared tracing system. The small corpus limits its predictive value. Demand, adoption and willingness to pay remain unmeasured. A credible next validation is an independent contributor reproducing a retrieval regression with their own system.
+
+Update, 2026-12-12: the evaluator is now packaged as [pagegold](../eval/README.md). Adapters for LangChain, LlamaIndex and Haystack result objects exist but are untested against installed versions of those frameworks; see [measured versus theoretical integrations](../eval/INTEGRATIONS.md).

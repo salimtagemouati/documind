@@ -1,11 +1,11 @@
 # Contributing
 
-Start with the [offline scorer](eval/README.md) or follow [local setup](docs/LOCAL_DEV.md) to run the application. Work on a branch, use fictional documents for reproductions and open a pull request describing the observed failure and verification. The [roadmap](docs/REVIEW_DEC_2026.md#next-three-milestones) lists work with acceptance criteria. Contributors follow the [code of conduct](CODE_OF_CONDUCT.md).
+Start with the [pagegold evaluator](eval/README.md) and its [contribution opportunities](eval/README.md#contributing) or follow [local setup](docs/LOCAL_DEV.md) to run the application. Work on a branch, use fictional documents for reproductions and open a pull request describing the observed failure and verification. The [roadmap](docs/REVIEW_DEC_2026.md#next-three-milestones) lists work with acceptance criteria. Contributors follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 From the checkout root with backend dependencies installed:
 
 ```sh
-python3 -m unittest discover -s eval
+python3 -m unittest discover -s eval/tests -t eval/tests
 backend/.venv/bin/pytest backend/tests -q
 backend/.venv/bin/ruff check backend/app backend/tests
 (cd frontend && npm ci && npm run lint && npm test && npm run build)

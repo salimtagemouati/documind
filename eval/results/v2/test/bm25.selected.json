@@ -1,0 +1,1187 @@
+{
+ "dataset_sha256": "dcfab1b8c451dd6eab0fcea4fadba220e526eb84117801a37e3f26dd6acf3ad6",
+ "split": "test",
+ "scope": "selected",
+ "run_metadata": {
+  "name": "bm25",
+  "retriever": "eval/retrievers/lexical.py bm25",
+  "unit": "page",
+  "top": 10,
+  "options": {
+   "k1": 1.2,
+   "b": 0.75,
+   "fold_accents": true,
+   "stopwords": false
+  }
+ },
+ "rankings": {
+  "t-single-01": [
+   {
+    "document_id": "meridian-agreement",
+    "page": 1,
+    "score": 12.731442
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 3,
+    "score": 6.295318
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 2,
+    "score": 2.303559
+   }
+  ],
+  "t-single-02": [
+   {
+    "document_id": "meridian-agreement",
+    "page": 1,
+    "score": 13.777975
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 3,
+    "score": 6.608017
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 2,
+    "score": 0.754277
+   }
+  ],
+  "t-single-03": [
+   {
+    "document_id": "ashford-handbook",
+    "page": 1,
+    "score": 11.658942
+   }
+  ],
+  "t-single-04": [
+   {
+    "document_id": "hillcrest-solar",
+    "page": 1,
+    "score": 10.594473
+   },
+   {
+    "document_id": "hillcrest-solar",
+    "page": 3,
+    "score": 0.701629
+   }
+  ],
+  "t-single-05": [
+   {
+    "document_id": "meridian-variation",
+    "page": 2,
+    "score": 7.538751
+   },
+   {
+    "document_id": "meridian-variation",
+    "page": 1,
+    "score": 7.171871
+   }
+  ],
+  "t-table-01": [
+   {
+    "document_id": "meridian-agreement",
+    "page": 2,
+    "score": 20.32192
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 1,
+    "score": 9.918311
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 3,
+    "score": 6.392124
+   }
+  ],
+  "t-table-02": [
+   {
+    "document_id": "hillcrest-solar",
+    "page": 2,
+    "score": 13.745751
+   },
+   {
+    "document_id": "hillcrest-solar",
+    "page": 3,
+    "score": 0.90314
+   },
+   {
+    "document_id": "hillcrest-solar",
+    "page": 1,
+    "score": 0.865194
+   }
+  ],
+  "t-table-03": [
+   {
+    "document_id": "tilleuls-charte",
+    "page": 2,
+    "score": 26.11112
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 1,
+    "score": 15.311646
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 3,
+    "score": 11.196534
+   }
+  ],
+  "t-table-04": [
+   {
+    "document_id": "hillcrest-solar",
+    "page": 2,
+    "score": 4.921622
+   },
+   {
+    "document_id": "hillcrest-solar",
+    "page": 3,
+    "score": 1.092004
+   },
+   {
+    "document_id": "hillcrest-solar",
+    "page": 1,
+    "score": 1.000069
+   }
+  ],
+  "t-num-01": [
+   {
+    "document_id": "hillcrest-solar",
+    "page": 1,
+    "score": 4.37269
+   },
+   {
+    "document_id": "hillcrest-solar",
+    "page": 3,
+    "score": 1.806279
+   }
+  ],
+  "t-num-02": [
+   {
+    "document_id": "hillcrest-solar",
+    "page": 1,
+    "score": 10.545352
+   },
+   {
+    "document_id": "hillcrest-solar",
+    "page": 3,
+    "score": 0.90314
+   }
+  ],
+  "t-num-03": [
+   {
+    "document_id": "meridian-agreement",
+    "page": 1,
+    "score": 13.265721
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 2,
+    "score": 13.003067
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 3,
+    "score": 2.186652
+   }
+  ],
+  "t-num-04": [
+   {
+    "document_id": "tilleuls-charte",
+    "page": 2,
+    "score": 11.296096
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 1,
+    "score": 3.277916
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 3,
+    "score": 2.680691
+   }
+  ],
+  "t-cross-01": [
+   {
+    "document_id": "meridian-agreement",
+    "page": 1,
+    "score": 10.880552
+   },
+   {
+    "document_id": "meridian-variation",
+    "page": 1,
+    "score": 10.389367
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 3,
+    "score": 5.524034
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 2,
+    "score": 4.702074
+   },
+   {
+    "document_id": "meridian-variation",
+    "page": 2,
+    "score": 3.463332
+   }
+  ],
+  "t-cross-02": [
+   {
+    "document_id": "meridian-variation",
+    "page": 1,
+    "score": 16.013465
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 2,
+    "score": 8.498819
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 1,
+    "score": 7.740222
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 3,
+    "score": 6.533758
+   },
+   {
+    "document_id": "meridian-variation",
+    "page": 2,
+    "score": 3.463332
+   }
+  ],
+  "t-cross-03": [
+   {
+    "document_id": "meridian-variation",
+    "page": 2,
+    "score": 14.834875
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 2,
+    "score": 9.055286
+   },
+   {
+    "document_id": "meridian-variation",
+    "page": 1,
+    "score": 6.123436
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 1,
+    "score": 4.367394
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 3,
+    "score": 1.429081
+   }
+  ],
+  "t-conflict-01": [
+   {
+    "document_id": "ashford-handbook",
+    "page": 1,
+    "score": 15.96834
+   },
+   {
+    "document_id": "ashford-notice",
+    "page": 1,
+    "score": 12.116775
+   },
+   {
+    "document_id": "ashford-handbook",
+    "page": 2,
+    "score": 4.947937
+   }
+  ],
+  "t-conflict-02": [
+   {
+    "document_id": "ashford-handbook",
+    "page": 1,
+    "score": 7.122363
+   },
+   {
+    "document_id": "ashford-notice",
+    "page": 1,
+    "score": 6.248729
+   },
+   {
+    "document_id": "ashford-handbook",
+    "page": 2,
+    "score": 3.287171
+   }
+  ],
+  "t-ambig-01": [
+   {
+    "document_id": "ward-handbook",
+    "page": 2,
+    "score": 8.476376
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 1,
+    "score": 8.460953
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 3,
+    "score": 8.395283
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 30,
+    "score": 2.044275
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 28,
+    "score": 2.009356
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 29,
+    "score": 2.009356
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 11,
+    "score": 0.230702
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 7,
+    "score": 0.229876
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 10,
+    "score": 0.229876
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 19,
+    "score": 0.225747
+   }
+  ],
+  "t-ambig-02": [
+   {
+    "document_id": "ward-handbook",
+    "page": 19,
+    "score": 9.928145
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 20,
+    "score": 9.928145
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 21,
+    "score": 9.928145
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 12,
+    "score": 1.160333
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 17,
+    "score": 1.160333
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 18,
+    "score": 1.136322
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 1,
+    "score": 0.856201
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 16,
+    "score": 0.856201
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 23,
+    "score": 0.856201
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 14,
+    "score": 0.847393
+   }
+  ],
+  "t-ambig-03": [
+   {
+    "document_id": "meridian-variation",
+    "page": 1,
+    "score": 17.355414
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 2,
+    "score": 14.829513
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 1,
+    "score": 7.784431
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 3,
+    "score": 5.948239
+   }
+  ],
+  "t-none-01": [
+   {
+    "document_id": "meridian-agreement",
+    "page": 3,
+    "score": 12.898566
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 1,
+    "score": 4.819852
+   }
+  ],
+  "t-none-02": [
+   {
+    "document_id": "hillcrest-solar",
+    "page": 1,
+    "score": 3.507496
+   },
+   {
+    "document_id": "hillcrest-solar",
+    "page": 3,
+    "score": 0.90314
+   }
+  ],
+  "t-none-03": [
+   {
+    "document_id": "tilleuls-charte",
+    "page": 2,
+    "score": 6.509348
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 1,
+    "score": 6.063522
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 3,
+    "score": 5.361383
+   }
+  ],
+  "t-none-04": [
+   {
+    "document_id": "ward-handbook",
+    "page": 1,
+    "score": 9.801911
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 2,
+    "score": 9.675027
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 3,
+    "score": 9.569124
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 28,
+    "score": 2.797302
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 29,
+    "score": 2.797302
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 30,
+    "score": 2.77392
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 26,
+    "score": 1.608534
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 8,
+    "score": 1.604324
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 27,
+    "score": 1.576286
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 23,
+    "score": 1.573148
+   }
+  ],
+  "t-long-01": [
+   {
+    "document_id": "ward-handbook",
+    "page": 8,
+    "score": 13.950925
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 7,
+    "score": 11.907935
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 9,
+    "score": 11.529561
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 23,
+    "score": 4.39158
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 20,
+    "score": 4.376845
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 2,
+    "score": 4.199249
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 11,
+    "score": 3.691853
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 14,
+    "score": 3.401508
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 26,
+    "score": 3.396555
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 17,
+    "score": 3.351142
+   }
+  ],
+  "t-long-02": [
+   {
+    "document_id": "ward-handbook",
+    "page": 15,
+    "score": 12.687236
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 14,
+    "score": 11.057472
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 13,
+    "score": 10.674903
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 27,
+    "score": 3.338283
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 21,
+    "score": 3.30514
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 18,
+    "score": 3.282804
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 24,
+    "score": 3.279551
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 6,
+    "score": 3.195921
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 9,
+    "score": 3.195532
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 3,
+    "score": 3.19312
+   }
+  ],
+  "t-long-03": [
+   {
+    "document_id": "ward-handbook",
+    "page": 16,
+    "score": 11.087554
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 17,
+    "score": 9.186801
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 18,
+    "score": 8.930392
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 4,
+    "score": 6.485362
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 10,
+    "score": 6.247567
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 25,
+    "score": 6.165747
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 19,
+    "score": 4.814341
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 5,
+    "score": 4.688722
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 28,
+    "score": 4.644125
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 1,
+    "score": 4.607679
+   }
+  ],
+  "t-long-04": [
+   {
+    "document_id": "ward-handbook",
+    "page": 23,
+    "score": 12.556232
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 24,
+    "score": 10.177386
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 22,
+    "score": 10.121329
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 5,
+    "score": 5.143796
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 20,
+    "score": 4.376845
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 8,
+    "score": 4.351605
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 2,
+    "score": 4.199249
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 11,
+    "score": 3.691853
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 14,
+    "score": 3.401508
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 26,
+    "score": 3.396555
+   }
+  ],
+  "t-long-05": [
+   {
+    "document_id": "ward-handbook",
+    "page": 25,
+    "score": 21.248543
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 26,
+    "score": 19.897995
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 27,
+    "score": 19.839723
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 28,
+    "score": 5.216102
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 10,
+    "score": 4.497148
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 16,
+    "score": 4.467032
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 4,
+    "score": 4.266437
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 19,
+    "score": 3.378723
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 1,
+    "score": 3.37456
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 29,
+    "score": 3.304535
+   }
+  ],
+  "t-distract-01": [
+   {
+    "document_id": "ward-handbook",
+    "page": 6,
+    "score": 12.454497
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 4,
+    "score": 10.530099
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 5,
+    "score": 10.376212
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 18,
+    "score": 5.964256
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 30,
+    "score": 5.553498
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 27,
+    "score": 5.254432
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 24,
+    "score": 4.863561
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 12,
+    "score": 4.775243
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 25,
+    "score": 4.699716
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 28,
+    "score": 4.657739
+   }
+  ],
+  "t-distract-02": [
+   {
+    "document_id": "ward-handbook",
+    "page": 2,
+    "score": 11.708629
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 1,
+    "score": 9.801911
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 3,
+    "score": 9.569124
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 29,
+    "score": 4.708869
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 8,
+    "score": 3.609479
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 23,
+    "score": 3.60675
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 20,
+    "score": 3.60447
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 14,
+    "score": 3.582391
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 26,
+    "score": 3.572481
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 17,
+    "score": 3.557417
+   }
+  ],
+  "t-distract-03": [
+   {
+    "document_id": "ward-handbook",
+    "page": 28,
+    "score": 15.870915
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 29,
+    "score": 13.959349
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 30,
+    "score": 12.604345
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 4,
+    "score": 6.683302
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 25,
+    "score": 6.340591
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 1,
+    "score": 6.078311
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 3,
+    "score": 6.018603
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 22,
+    "score": 5.340001
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 13,
+    "score": 5.296675
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 6,
+    "score": 4.758904
+   }
+  ],
+  "t-distract-04": [
+   {
+    "document_id": "ward-handbook",
+    "page": 20,
+    "score": 13.306868
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 19,
+    "score": 11.229051
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 21,
+    "score": 11.155467
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 17,
+    "score": 4.511474
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 23,
+    "score": 4.280785
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 14,
+    "score": 4.2489
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 8,
+    "score": 4.243066
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 26,
+    "score": 4.210455
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 5,
+    "score": 4.074543
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 11,
+    "score": 3.584408
+   }
+  ],
+  "t-para-01": [
+   {
+    "document_id": "meridian-agreement",
+    "page": 3,
+    "score": 10.230411
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 1,
+    "score": 4.94673
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 2,
+    "score": 2.294651
+   }
+  ],
+  "t-para-02": [
+   {
+    "document_id": "meridian-agreement",
+    "page": 1,
+    "score": 6.620611
+   }
+  ],
+  "t-para-03": [
+   {
+    "document_id": "ashford-handbook",
+    "page": 2,
+    "score": 7.22754
+   },
+   {
+    "document_id": "ashford-handbook",
+    "page": 1,
+    "score": 5.382637
+   }
+  ],
+  "t-para-04": [
+   {
+    "document_id": "hillcrest-solar",
+    "page": 3,
+    "score": 0.90314
+   }
+  ],
+  "t-para-05": [
+   {
+    "document_id": "ward-handbook",
+    "page": 12,
+    "score": 6.943048
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 24,
+    "score": 5.993683
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 23,
+    "score": 5.420684
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 22,
+    "score": 5.16754
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 27,
+    "score": 4.712031
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 9,
+    "score": 4.58541
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 11,
+    "score": 4.488001
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 10,
+    "score": 4.458575
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 21,
+    "score": 3.530887
+   },
+   {
+    "document_id": "ward-handbook",
+    "page": 18,
+    "score": 3.485818
+   }
+  ],
+  "t-multi-01": [
+   {
+    "document_id": "tilleuls-charte",
+    "page": 1,
+    "score": 16.001135
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 3,
+    "score": 11.670302
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 2,
+    "score": 2.99042
+   }
+  ],
+  "t-multi-02": [
+   {
+    "document_id": "tilleuls-charte",
+    "page": 1,
+    "score": 0.709736
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 2,
+    "score": 0.547847
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 3,
+    "score": 0.491104
+   }
+  ],
+  "t-multi-03": [
+   {
+    "document_id": "meridian-agreement",
+    "page": 1,
+    "score": 3.900629
+   },
+   {
+    "document_id": "meridian-agreement",
+    "page": 3,
+    "score": 2.655686
+   }
+  ],
+  "t-multi-04": [
+   {
+    "document_id": "tilleuls-charte",
+    "page": 3,
+    "score": 20.765602
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 2,
+    "score": 10.103633
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 1,
+    "score": 3.423102
+   }
+  ],
+  "t-multi-05": [
+   {
+    "document_id": "tilleuls-charte",
+    "page": 2,
+    "score": 2.930135
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 3,
+    "score": 2.62665
+   },
+   {
+    "document_id": "tilleuls-charte",
+    "page": 1,
+    "score": 0.709736
+   }
+  ]
+ }
+}

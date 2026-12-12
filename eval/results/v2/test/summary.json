@@ -1,0 +1,397 @@
+{
+ "dataset_sha256": "dcfab1b8c451dd6eab0fcea4fadba220e526eb84117801a37e3f26dd6acf3ad6",
+ "dataset_version": "documind-retrieval-v2",
+ "split": "test",
+ "rows": [
+  {
+   "run": "bm25",
+   "scope": "selected",
+   "k": 1,
+   "means": {
+    "precision": 0.85,
+    "recall": 0.7416666666666667,
+    "success": 0.85,
+    "complete": 0.65,
+    "rr": 0.85,
+    "ndcg": 0.85
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.5,
+    "cross_document": 1.0,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.6,
+    "numerical": 0.75,
+    "paraphrase": 0.6,
+    "single_document": 1.0,
+    "table": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "bm25",
+   "scope": "selected",
+   "k": 3,
+   "means": {
+    "precision": 0.4,
+    "recall": 0.925,
+    "success": 0.925,
+    "complete": 0.925,
+    "rr": 0.8875,
+    "ndcg": 0.8988821477690048
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.8467132018086354,
+    "cross_document": 1.0,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.8523719014285831,
+    "numerical": 0.75,
+    "paraphrase": 0.6,
+    "single_document": 1.0,
+    "table": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "bm25",
+   "scope": "selected",
+   "k": 5,
+   "means": {
+    "precision": 0.24,
+    "recall": 0.925,
+    "success": 0.925,
+    "complete": 0.925,
+    "rr": 0.8875,
+    "ndcg": 0.8988821477690048
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.8467132018086354,
+    "cross_document": 1.0,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.8523719014285831,
+    "numerical": 0.75,
+    "paraphrase": 0.6,
+    "single_document": 1.0,
+    "table": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "bm25",
+   "scope": "corpus",
+   "k": 1,
+   "means": {
+    "precision": 0.8,
+    "recall": 0.7041666666666667,
+    "success": 0.8,
+    "complete": 0.625,
+    "rr": 0.8,
+    "ndcg": 0.8
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.5,
+    "cross_document": 1.0,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.4,
+    "numerical": 0.5,
+    "paraphrase": 0.6,
+    "single_document": 1.0,
+    "table": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "bm25",
+   "scope": "corpus",
+   "k": 3,
+   "means": {
+    "precision": 0.3833333333333333,
+    "recall": 0.875,
+    "success": 0.875,
+    "complete": 0.875,
+    "rr": 0.8333333333333334,
+    "ndcg": 0.8471713201808635
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.8467132018086354,
+    "cross_document": 1.0,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.5,
+    "numerical": 0.6733566009043177,
+    "paraphrase": 0.6,
+    "single_document": 1.0,
+    "table": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "bm25",
+   "scope": "corpus",
+   "k": 5,
+   "means": {
+    "precision": 0.23000000000000004,
+    "recall": 0.875,
+    "success": 0.875,
+    "complete": 0.875,
+    "rr": 0.8333333333333334,
+    "ndcg": 0.8471713201808635
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.8467132018086354,
+    "cross_document": 1.0,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.5,
+    "numerical": 0.6733566009043177,
+    "paraphrase": 0.6,
+    "single_document": 1.0,
+    "table": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "chargram-2-4",
+   "scope": "selected",
+   "k": 1,
+   "means": {
+    "precision": 0.9,
+    "recall": 0.7791666666666667,
+    "success": 0.9,
+    "complete": 0.675,
+    "rr": 0.9,
+    "ndcg": 0.9
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 1.0,
+    "cross_document": 1.0,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.8,
+    "numerical": 0.75,
+    "paraphrase": 0.6,
+    "single_document": 1.0,
+    "table": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "chargram-2-4",
+   "scope": "selected",
+   "k": 3,
+   "means": {
+    "precision": 0.41666666666666663,
+    "recall": 0.9875,
+    "success": 1.0,
+    "complete": 0.975,
+    "rr": 0.9416666666666667,
+    "ndcg": 0.9448681872264141
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.9598603945740938,
+    "cross_document": 0.8710490642551528,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.9,
+    "numerical": 0.9077324383928644,
+    "paraphrase": 0.8261859507142916,
+    "single_document": 1.0,
+    "table": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "chargram-2-4",
+   "scope": "selected",
+   "k": 5,
+   "means": {
+    "precision": 0.255,
+    "recall": 1.0,
+    "success": 1.0,
+    "complete": 1.0,
+    "rr": 0.9416666666666667,
+    "ndcg": 0.9514698902907288
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.9598603945740938,
+    "cross_document": 0.9590717717793499,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.9,
+    "numerical": 0.9077324383928644,
+    "paraphrase": 0.8261859507142916,
+    "single_document": 1.0,
+    "table": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "chargram-2-4",
+   "scope": "corpus",
+   "k": 1,
+   "means": {
+    "precision": 0.825,
+    "recall": 0.7166666666666667,
+    "success": 0.825,
+    "complete": 0.625,
+    "rr": 0.825,
+    "ndcg": 0.825
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 1.0,
+    "cross_document": 1.0,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.6,
+    "numerical": 0.5,
+    "paraphrase": 0.6,
+    "single_document": 1.0,
+    "table": 0.75,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "chargram-2-4",
+   "scope": "corpus",
+   "k": 3,
+   "means": {
+    "precision": 0.3833333333333333,
+    "recall": 0.8875,
+    "success": 0.9,
+    "complete": 0.875,
+    "rr": 0.8625,
+    "ndcg": 0.8622038473168457
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.9598603945740938,
+    "cross_document": 0.8710490642551528,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.6,
+    "numerical": 0.8310890392971821,
+    "paraphrase": 0.6,
+    "single_document": 1.0,
+    "table": 0.9077324383928644,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "chargram-2-4",
+   "scope": "corpus",
+   "k": 5,
+   "means": {
+    "precision": 0.23500000000000001,
+    "recall": 0.9,
+    "success": 0.9,
+    "complete": 0.9,
+    "rr": 0.8625,
+    "ndcg": 0.8688055503811606
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.9598603945740938,
+    "cross_document": 0.9590717717793499,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.6,
+    "numerical": 0.8310890392971821,
+    "paraphrase": 0.6,
+    "single_document": 1.0,
+    "table": 0.9077324383928644,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "documind-sqlite",
+   "scope": "selected",
+   "k": 1,
+   "means": {
+    "precision": 0.8,
+    "recall": 0.7041666666666667,
+    "success": 0.8,
+    "complete": 0.625,
+    "rr": 0.8,
+    "ndcg": 0.8
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.5,
+    "cross_document": 0.6666666666666666,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.6,
+    "numerical": 0.75,
+    "paraphrase": 0.6,
+    "single_document": 0.8,
+    "table": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "documind-sqlite",
+   "scope": "selected",
+   "k": 3,
+   "means": {
+    "precision": 0.3833333333333333,
+    "recall": 0.875,
+    "success": 0.875,
+    "complete": 0.875,
+    "rr": 0.8375,
+    "ndcg": 0.8504445640201499
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.8467132018086354,
+    "cross_document": 0.8978088012057569,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.6,
+    "numerical": 0.75,
+    "paraphrase": 0.6,
+    "single_document": 0.9261859507142916,
+    "table": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "documind-sqlite",
+   "scope": "selected",
+   "k": 5,
+   "means": {
+    "precision": 0.23000000000000004,
+    "recall": 0.875,
+    "success": 0.875,
+    "complete": 0.875,
+    "rr": 0.8375,
+    "ndcg": 0.8504445640201499
+   },
+   "by_category": {
+    "ambiguous": 1.0,
+    "contradictory": 0.8467132018086354,
+    "cross_document": 0.8978088012057569,
+    "distractor": 1.0,
+    "long_document": 1.0,
+    "multilingual": 0.6,
+    "numerical": 0.75,
+    "paraphrase": 0.6,
+    "single_document": 0.9261859507142916,
+    "table": 1.0,
+    "unanswerable": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+# Example: block pull requests that lose retrieval evidence.
+# Copy to .github/workflows/retrieval.yml in your project and replace the export step.
+# pagegold is vendored here from a DocuMind checkout; no package registry is needed.
+name: Retrieval regression
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - name: Export candidate rankings
+        # Replace with your retriever. It must write a pagegold run for the dev split.
+        run: python scripts/export_rankings.py --dataset eval/datasets/v2/dataset.json --split dev --out candidate.json
+      - name: Compare with the committed baseline
+        working-directory: eval
+        run: |
+          python -m pagegold compare ../retrieval/baseline.json ../candidate.json \
+            --dataset datasets/v2/dataset.json -k 3 \
+            --max-mean-drop recall=0 --max-mean-drop ndcg=0.01 --fail-on-newly-missing \
+            --markdown-out "$GITHUB_STEP_SUMMARY" --json-out ../retrieval-comparison.json
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: retrieval-comparison
+          path: retrieval-comparison.json
