@@ -102,7 +102,7 @@ def deploy() -> None:
     subprocess.run(vercel + ["link", "--yes", "--project", PROJECT], cwd=OUT, check=True)
     command = vercel + ["deploy", "--prod", "--yes"]
     for key, value in env.items():
-        command += ["-e", f"{key}={value}"]
+        command += ["--env", f"{key}={value}"]
     subprocess.run(command, cwd=OUT, check=True)
 
 
