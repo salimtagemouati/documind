@@ -7,7 +7,7 @@ name = "pagegold"
 version = "0.1.0rc1"
 description = "Dependency-free retrieval evaluation and regression gates over ordered page references"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "DocuMind contributors"}]

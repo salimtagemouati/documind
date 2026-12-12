@@ -4,7 +4,7 @@
 
 DocuMind helps developers check whether a document search returned the pages a question needs. Run the scorer against your own retriever, inspect which evidence it missed, or trace the same question through a working FastAPI and React application.
 
-**Try the evaluator from a clone** with Python 3.9+ and nothing else installed:
+**Try the evaluator from a clone** with Python 3.10+ and nothing else installed:
 
 ```sh
 cd eval

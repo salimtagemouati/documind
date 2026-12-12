@@ -1,6 +1,6 @@
 # pagegold
 
-Evaluate a retriever by the pages it returns. pagegold scores ordered `(document, page)` results against gold evidence pages, compares a baseline run with a candidate run, and fails CI when retrieval regresses. It is pure Python 3.9+ with no dependencies, no model calls and no network access.
+Evaluate a retriever by the pages it returns. pagegold scores ordered `(document, page)` results against gold evidence pages, compares a baseline run with a candidate run, and fails CI when retrieval regresses. It is pure Python 3.10+ with no dependencies, no model calls and no network access.
 
 It measures **retrieval only**. A retriever that finds every supporting page can still feed a generator that answers wrongly; pagegold never claims otherwise.
 

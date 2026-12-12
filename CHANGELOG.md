@@ -8,7 +8,7 @@
 
 ### pagegold 0.1.0rc1 (evaluator release candidate, not published)
 
-- Package the page scorer as `pagegold` (`eval/pagegold`, standard library only, Python 3.9+) with `score`, `compare`, `validate`, `queries`, `review-export` and `review-summarize` commands, JSON and Markdown reports, and exit codes 0/1/2.
+- Package the page scorer as `pagegold` (`eval/pagegold`, standard library only, Python 3.10+) with `score`, `compare`, `validate`, `queries`, `review-export` and `review-summarize` commands, JSON and Markdown reports, and exit codes 0/1/2.
 - Add Success@K and Complete@K, per-category means, first rank of every gold page, tie detection for scored runs, and a `corpus` scope for open search alongside the per-document `selected` scope.
 - Validation reports every problem at once: run/dataset hash mismatch, missing, unknown and other-split case IDs, non-integer or boolean pages, out-of-scope documents, nonexistent pages, duplicate JSON keys, NaN. Dataset validation checks cross-split documents, evidence outside a question's documents, duplicate evidence and evidence quotes that do not occur on their page, and warns about questions or pages duplicated across splits.
 - Held-out splits are refused without `--allow-heldout`.

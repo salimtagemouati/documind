@@ -4,7 +4,7 @@ Date: 2026-12-12. Scope: Phase 2 of the December 2026 assessment ([REVIEW_DEC_20
 
 ## Verdict
 
-**Ready as a source release candidate for developers who clone the repository. Not ready for PyPI or a public release announcement.** The scoring engine is verified exhaustively against an independent formulation, the regression CLI works as a CI gate, and three different retrievers run through the same contract with reproducible results. The blocking gap is scientific, not technical: every benchmark label is author-supplied (v2 AI-drafted) and no independent human review exists. The changes are uncommitted, so hosted CI, including the Python 3.9 matrix job, has not run.
+**Ready as a source release candidate for developers who clone the repository. Not ready for PyPI or a public release announcement.** The scoring engine is verified exhaustively against an independent formulation, the regression CLI works as a CI gate, and three different retrievers run through the same contract with reproducible results. The blocking gap is scientific, not technical: every benchmark label is author-supplied (v2 AI-drafted) and no independent human review exists. The changes are on pull request #4; hosted CI results are on that pull request.
 
 ## 1. Audit of the starting evaluator
 
@@ -60,7 +60,7 @@ Unsuccessful or rejected work, recorded rather than hidden: stopword removal (�
 **A standalone package is justified; publishing it is not yet.** Packaging costs nothing at runtime (no dependencies) and gives other repositories a `pip install` and console-script path for CI. Publication should wait for an external user, independent labels and a stable repository URL.
 
 * Name: `pagegold`. On 2026-12-12, `https://pypi.org/pypi/pagegold/json`, the simple index and TestPyPI returned 404. `documind` is taken on PyPI by an unrelated project, so a `documind-*` name would suggest an affiliation that does not exist. PyPI can still reject a name at upload, so check again then. A GitHub account named `pagegold` exists and is not ours.
-* Build: setuptools ≥ 77 with SPDX `license = "MIT"`; the wheel contains only the package and the license. Python ≥ 3.9 declared, verified locally on 3.11 and 3.13 only.
+* Build: setuptools ≥ 77 with SPDX `license = "MIT"`; the wheel contains only the package and the license. Python ≥ 3.10 declared. Python 3.9 was dropped: it reached end of life in October 2025 and GitHub's Ubuntu 26.04 runners no longer provide it, so support could not be verified. Verified locally on 3.11 and 3.13; CI covers 3.10, 3.11 and 3.13.
 
 ## 5. Release review
 
@@ -75,7 +75,7 @@ Unsuccessful or rejected work, recorded rather than hidden: stopword removal (�
 ## 6. Remaining blockers
 
 1. **Independent label review.** At least two people outside the authoring process, working blind ([eval/REVIEW.md](../eval/REVIEW.md)), then adjudication and a reviewed dataset version. Until then, v2 results describe the tooling and failure modes, not validated retrieval quality.
-2. **Commit and hosted CI.** Nothing is committed. The new evaluator job (Python 3.9, 3.11 and 3.13, wheel build with `python -m build`) and the v2 regression gate have never run on GitHub Actions. Python 3.9 and 3.10 compatibility is unverified.
+2. **Hosted CI.** The evaluator job (Python 3.10, 3.11 and 3.13, wheel build with `python -m build`) and the v2 regression gate run on pull request #4. The first run failed only because Python 3.9 is unavailable on the runner image; see that pull request for current results.
 3. **Package metadata for PyPI.** The package README uses repository-relative links that will break on PyPI, and there are no `project.urls`. No sdist has been built or inspected. Needs a decision on whether pagegold stays in this repository.
 4. **Framework adapters.** They need an integration test against installed LangChain, LlamaIndex and Haystack versions, which requires approval to download those packages.
 5. **No dense or reranking retriever measured**, including DocuMind's PostgreSQL hybrid path, and no real-document benchmark. A v3 from redistributable real documents (for example US federal public-domain publications) needs source URLs, retrieval dates and checksums.
