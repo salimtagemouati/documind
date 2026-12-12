@@ -117,3 +117,78 @@ unless you also migrate the database vector schema. `ENABLE_RERANKING=false` is
 the default pending representative measurements. `DOCUMENT_PROCESSING_TIMEOUT_SECONDS`
 defaults to 120; timed-out jobs are marked failed. Provider daily-quota failures
 are not retried repeatedly. Never place provider credentials in a `VITE_` variable.
+
+## Model configuration
+
+Settings are loaded from `backend/.env` or the process environment. The generated local configuration and [backend example](../backend/.env.example) use placeholders; never commit credentials. For local SQLite and Gemini generation, the relevant settings are:
+
+```dotenv
+SECRET_KEY=replace-with-a-long-random-secret
+ENVIRONMENT=development
+DATABASE_URL=sqlite+aiosqlite:///./dev.db
+SUPABASE_URL=https://unused.invalid
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_KEY=
+STORAGE_BACKEND=local
+REDIS_URL=
+GOOGLE_API_KEY=replace-with-your-google-api-key
+LLM_MODEL=gemini/gemini-3.5-flash-lite
+EMBEDDING_MODEL=gemini/gemini-embedding-001
+EMBEDDING_DIM=768
+ENABLE_RERANKING=false
+```
+
+Gemini is the default provider when no model is specified. For the optional managed Groq GPT-OSS generation route, set the following after reviewing provider access, privacy and cost:
+
+```dotenv
+GROQ_API_KEY=replace-with-your-groq-api-key
+ENABLE_GROQ_GPT_OSS=true
+GROQ_GPT_OSS_MODEL=groq/openai/gpt-oss-120b
+ENABLE_GEMINI_FALLBACK=false
+GEMINI_FALLBACK_MODEL=gemini/gemini-3.5-flash-lite
+```
+
+Setting `ENABLE_GEMINI_FALLBACK=true` allows one Gemini fallback attempt after a transient Groq failure; the primary provider's limiter may retry first. Keep the Google key available for Gemini embeddings and any configured fallback. Reranking uses `LLM_MODEL` separately. This optional route has mock regression tests but has not been validated by a live GPT-OSS benchmark. Do not change the embedding model or vector dimensions for an existing index without planning re-embedding and migration.
+
+Hosted PostgreSQL, Supabase Storage, Redis and Stripe require additional configuration. See [deployment](DEPLOYMENT.md) and [go-live notes](GO_LIVE.md). Service credentials and database URLs are server-side only.
+
+## Tests and local checks
+
+```bash
+cd backend
+source .venv/bin/activate
+ruff check app/ tests/ --select E,F,I --ignore E501
+mypy app/services/rag_service.py app/services/rerank_service.py app/services/ai_service.py --follow-imports=skip --ignore-missing-imports
+pytest tests/ -q --cov=app --cov-report=term-missing --cov-fail-under=60
+python ../scripts/smoke_test.py
+
+cd ../frontend
+npm run lint
+npm test
+npm run build
+```
+
+Backend tests use test configuration and mock AI and Supabase calls. The process smoke test uses disposable SQLite. A separate local PostgreSQL integration check, `backend/.venv/bin/python scripts/check_pgvector.py`, requires Docker and uses a disposable container and deterministic vectors. CI runs backend and frontend checks, the local smoke and retrieval checks, PostgreSQL integration, and a container build. Passing these checks does not establish live-provider quality or deployed service health.
+
+## Offline evaluation
+
+The provider-neutral harness defaults to a dry run and never calls a provider in dry-run or mock mode. This example uses the frozen 12-question development pilot and makes **no API requests**:
+
+```bash
+backend/.venv/bin/python scripts/evaluate_models.py --dry-run --dataset eval/datasets/pilot_dev_v1/dataset.json --mode generation --split dev --max-output-tokens 2048 --timeout 60 --max-requests 36 --max-estimated-usd 1
+```
+
+For a local mock run, replace `--dry-run` with `--mock` and add `--output-dir eval/runs/dev-mock`. Outputs under `eval/runs/` are ignored and may contain source text and answers. The end-to-end diagnostic uses synthetic text and SQLite lexical retrieval; it does not measure production pgvector/HNSW. The harness records reference validity, errors, timing and available token usage, but correctness, abstention and claim support require human review. Live calls require explicit authorization, credentials, provider/privacy checks and spending controls; the local estimated budget is not a guaranteed billing cap. See [live evaluation instructions](history/LIVE_MODEL_EVALUATION.md), the [benchmark protocol](history/MODEL_BENCHMARK_PROTOCOL.md), and the [blinded review rubric](history/BLINDED_REVIEW_RUBRIC.md).
+
+The older 15-case in-memory artifact is historical and its aggregate results were invalidated by a prior Precision@K error. It is not evidence of current accuracy, production retrieval quality, or a reranking gain. No reviewed live GPT-OSS comparison has been completed. See [historical evaluation limitations](history/EVALUATION_REPORT.md) and the [model comparison](history/MODEL_COMPARISON.md).
+
+## Query a document over HTTP
+
+After signing in and uploading a document, use its UUID and your account's access token. The document must have reached `ready`.
+
+```sh
+curl --fail-with-body http://localhost:8000/api/v1/query/ \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d "{\"document_id\":\"$DOCUMENT_ID\",\"question\":\"What does the warranty cover?\"}"
+```

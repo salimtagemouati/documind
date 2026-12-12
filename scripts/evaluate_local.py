@@ -60,7 +60,7 @@ async def evaluate():
                 'mean_retrieval_latency_ms': round(sum(c['retrieval_latency_ms'] for c in details)/len(details), 3),
                 'details': details}
         await engine.dispose()
-    output = ROOT / 'docs/local_retrieval_results.json'
+    output = ROOT / 'docs/verification/local_retrieval_results.json'
     output.write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report, indent=2))
 

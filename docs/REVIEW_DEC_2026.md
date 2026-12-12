@@ -30,7 +30,7 @@ In a separate controlled probe, the same two-page document (“AI policy applies
 | `ZZ ZZ` | 1, 2 | empty |
 | `AI AI` | 1, 2 | 1 |
 
-Previously every chunk matched queries with no tokens longer than two characters. Punctuation now exits before reading chunks. Short-only lexical queries require an actual match. A backend regression test exercises these conditions. No wall-clock speedup, model quality improvement or PostgreSQL ranking change was measured. The independent six-case [historical provenance comparison](local_retrieval_results.json) concerns physical-page retention during chunking.
+Previously every chunk matched queries with no tokens longer than two characters. Punctuation now exits before reading chunks. Short-only lexical queries require an actual match. A backend regression test exercises these conditions. No wall-clock speedup, model quality improvement or PostgreSQL ranking change was measured. The independent six-case [historical provenance comparison](verification/local_retrieval_results.json) concerns physical-page retention during chunking.
 
 ## Audit and priorities
 
@@ -69,6 +69,6 @@ The Python environment inventory includes development tools from the shared requ
 
 ## Next three milestones
 
-1. **Validate evidence independently.** Two reviewers adjudicate pilot answers, evidence spans, contradiction handling and abstention. Preserve disagreements, add a versioned reviewed dataset and run an external retriever through the public score contract. The live pilot still needs explicit approval of the corpus, provider privacy and spending limits. Seven v1 label caveats and the historical Precision@5 denominator error remain documented in the [benchmark audit](MODEL_BENCHMARK_AUDIT.md) and [historical report](EVALUATION_REPORT.md).
+1. **Validate evidence independently.** Two reviewers adjudicate pilot answers, evidence spans, contradiction handling and abstention. Preserve disagreements, add a versioned reviewed dataset and run an external retriever through the public score contract. The live pilot still needs explicit approval of the corpus, provider privacy and spending limits. Seven v1 label caveats and the historical Precision@5 denominator error remain documented in the [benchmark audit](history/MODEL_BENCHMARK_AUDIT.md) and [historical report](history/EVALUATION_REPORT.md).
 2. **Make ingestion recoverable.** Introduce a persisted job identity and lease, idempotent chunk replacement, bounded concurrency and storage reconciliation. Demonstrate completion after killing a worker mid-ingest, duplicate upload handling, and tenant-scoped deletion on a large synthetic file. Measure peak memory, latency and throughput against the existing path.
 3. **Qualify one deployment for a limited launch.** Rehearse migrations and recovery, verify cross-tenant object and database access with deployed identities, enforce atomic quotas, exercise billing callbacks where enabled, establish a private reporting channel and review artifact notices. Record PostgreSQL retrieval results on reviewed cases and human-supported citation rates before making production-quality claims.

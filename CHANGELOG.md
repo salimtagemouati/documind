@@ -4,6 +4,7 @@
 
 ### Repository cleanup
 
+- Rewrite the README around the live reader, the hard engineering problems and the v2 retrieval results; move configuration, offline evaluation and HTTP examples to `docs/LOCAL_DEV.md`. Move superseded audits and plans to `docs/history/` and raw run outputs to `docs/verification/`, updating every link and the scripts that write them.
 - Remove 26 unreferenced, superseded files: the September handoff, five intermediate live Gemini attempt logs not cited by any document, two unused screenshots, and October command-output and audit snapshots in `docs/verification/` that `docs/verification/december-review.json` supersedes. Cited evidence, including the passing and failed live runs named in the engineering audit, is kept. Removed files remain in git history.
 
 ### pagegold 0.1.0rc1 (evaluator release candidate, not published)

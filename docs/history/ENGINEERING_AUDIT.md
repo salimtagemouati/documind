@@ -65,7 +65,7 @@ CI now includes the credential-free provenance evaluation and PostgreSQL integra
 
 ## Final architecture
 
-React → authenticated FastAPI routes → SQLAlchemy metadata/chunks/history → owner-scoped pgvector + FTS + RRF → optional reranker → Gemini via LiteLLM → answer and complete evidence. Ingestion runs as an in-process background task; storage is private disk or Supabase; Redis provides optional shared caching/progress. See [ARCHITECTURE.md](ARCHITECTURE.md) for component and sequence diagrams.
+React → authenticated FastAPI routes → SQLAlchemy metadata/chunks/history → owner-scoped pgvector + FTS + RRF → optional reranker → Gemini via LiteLLM → answer and complete evidence. Ingestion runs as an in-process background task; storage is private disk or Supabase; Redis provides optional shared caching/progress. See [ARCHITECTURE.md](../ARCHITECTURE.md) for component and sequence diagrams.
 
 ## Verification and evidence
 
@@ -95,13 +95,13 @@ npm audit --omit=dev
 
 The credential-free smoke starts a real Uvicorn process, verifies readiness, demo analyses, read-only access and cross-account isolation. It additionally exercises empty uploads and malformed PDF failure/deletion.
 
-The [first live Gemini run](live_gemini_primary_run.json), recorded from its observed stdout, completed PDF upload, real embeddings, pgvector persistence/retrieval, analysis, question answering, a follow-up, refusal and deletion. The answer was “According to Source 1 (Page 2), the warranty lasts 24 months.” The supporting passage included both warranty and support facts on physical page 2. Ingestion took 51,645 ms and the measured answer path took 14,787 ms in that run; these are single observations, not performance benchmarks.
+The [first live Gemini run](../verification/live_gemini_primary_run.json), recorded from its observed stdout, completed PDF upload, real embeddings, pgvector persistence/retrieval, analysis, question answering, a follow-up, refusal and deletion. The answer was “According to Source 1 (Page 2), the warranty lasts 24 months.” The supporting passage included both warranty and support facts on physical page 2. Ingestion took 51,645 ms and the measured answer path took 14,787 ms in that run; these are single observations, not performance benchmarks.
 
-An expanded run passed the PDF, follow-up, refusal and answer-cache checks, then failed with HTTP 429 on a Markdown question. It is retained in [live_gemini_first_extended_attempt.json](live_gemini_first_extended_attempt.json). The latest expanded-run result is in [live_gemini_results.json](live_gemini_results.json); its `status` and checks are authoritative. Partial runs must not be described as complete format coverage.
+An expanded run passed the PDF, follow-up, refusal and answer-cache checks, then failed with HTTP 429 on a Markdown question. It is retained in [live_gemini_first_extended_attempt.json](../verification/live_gemini_first_extended_attempt.json). The latest expanded-run result is in [live_gemini_results.json](../verification/live_gemini_results.json); its `status` and checks are authoritative. Partial runs must not be described as complete format coverage.
 
 ### Evaluation comparison
 
-[Raw results](local_retrieval_results.json), six synthetic cases, K=3:
+[Raw results](../verification/local_retrieval_results.json), six synthetic cases, K=3:
 
 | Metric | Frozen baseline | Current |
 | --- | ---: | ---: |
@@ -131,14 +131,14 @@ Frontend ESLint and production build passed. Backend Ruff and the existing three
 - A fresh generation connectivity probe and embedding probe passed. That morning’s extended live run failed during **analysis** with provider HTTP 429. Dated failure artifacts are retained; the later Flash Lite continuation below supersedes that status.
 - The connected Supabase account's only project, `personal`, was inactive. It was inspected without reactivation or mutation.
 
-[GO_LIVE.md](GO_LIVE.md) contains the concrete owner inputs and review/apply sequence. The private production file is created and ignored; its remaining missing settings are listed in [launch-check.json](verification/launch-check.json).
+[GO_LIVE.md](../GO_LIVE.md) contains the concrete owner inputs and review/apply sequence. The private production file is created and ignored; its remaining missing settings are listed in [launch-check.json](../verification/launch-check.json).
 
 ## Autonomous preview continuation — 22 October 2026
 
 - **118 backend tests pass, 61.55% coverage; seven frontend tests pass.** Backend Ruff and three-service mypy scope, frontend lint/build and diff whitespace checks pass.
 - Switched the local configuration to available `gemini/gemini-3.5-flash-lite`. Model listing alone was insufficient: a listed 2.5 Flash model returned 404 for this account, and 3.8 Flash returned temporary 503. Flash Lite passed actual generation.
 - Removed custom low-temperature values for Gemini 3+ following [Google’s model guidance](https://ai.google.dev/gemini-api/docs/gemini-3). Local asynchronous attempt deadlines now receive at most three attempts; the pipeline/query deadlines and daily quota fail-fast rules remain in place.
-- A complete extended run passed all four formats, adversarial document text, follow-up, refusal, page provenance, caching, balanced multi-document synthesis and deletion. The [raw passing run](live_gemini_20261021T200407Z.json) records a 4,125 ms primary ingestion and 2,582 ms primary answer. These are single observations, not benchmarks.
+- A complete extended run passed all four formats, adversarial document text, follow-up, refusal, page provenance, caching, balanced multi-document synthesis and deletion. The [raw passing run](../verification/live_gemini_20261021T200407Z.json) records a 4,125 ms primary ingestion and 2,582 ms primary answer. These are single observations, not benchmarks.
 - The extended test exposed a product bug: lifetime `documents_processed` was used for the three-document storage allowance. The quota now counts retained documents (including pending/failed), locks the owner row for PostgreSQL uploads, and frees a slot on deletion without changing historical usage statistics.
 - Added an optional built SPA mount to FastAPI, with API/asset/dotfile 404 boundaries. HTTP and WebSocket URLs now share the configured origin, including HTTPS/WSS. Added regression tests.
 - `scripts/preview.py` runs an isolated persistent Docker database, local private originals, built frontend/API and optional account-free HTTPS tunnel. It leaves hosted Supabase and portfolio files untouched. It supports start/status/stop and preserves data across restart.

@@ -16,7 +16,7 @@ python -m app.eval.runner
 
 ## Historical artifact (legacy-v1, invalidated)
 
-These values are transcribed from `docs/benchmark_report.json` so the repository history remains auditable; they are not endorsements of correctness.
+These values are transcribed from `docs/history/benchmark_report.json` so the repository history remains auditable; they are not endorsements of correctness.
 
 | Metric | Dense baseline | Dense candidates + LLM rerank |
 |---|---:|---:|
