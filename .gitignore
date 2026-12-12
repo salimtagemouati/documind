@@ -57,3 +57,4 @@ logs/
 backend/.eval_cache/
 eval/runs/
 /frontend/dist-reader/
+dist-demo/

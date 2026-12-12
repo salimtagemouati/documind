@@ -112,6 +112,9 @@ class Settings(BaseSettings):
 
     # ─── Redis (caching) ────────────────────────────────────────────────────
     REDIS_URL: str = "redis://localhost:6379"
+    # Header set by a trusted edge proxy with the visitor's address (for example "x-real-ip"
+    # on Vercel). Leave empty unless every request passes through a proxy that overwrites it.
+    TRUSTED_CLIENT_IP_HEADER: str = ""
     CACHE_TTL_SECONDS: int = 3600        # 1 hour default TTL
 
     # ─── Stripe (billing) ───────────────────────────────────────────────────

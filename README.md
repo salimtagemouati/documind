@@ -2,11 +2,15 @@
 
 **Ask a document a question and get the exact passage back, with the physical page it came from.** DocuMind is a FastAPI + React document Q&A application with page-level citations, plus [`pagegold`](eval/README.md), a dependency-free evaluator that measures whether retrieval found the pages a question needs and fails CI when it stops finding them.
 
-**[Try the live reader →](https://documind-reader.vercel.app)** — no account needed. Search the sample agreement or open your own PDF, TXT or Markdown file; files never leave your browser.
+**[Open the live app →](https://documind-demo-one.vercel.app/demo)** — the full React + FastAPI application, signed into a read-only sample workspace. Pick a question and trace the answer to its source passage. No account needed.
+
+**[Try the browser reader →](https://documind-reader.vercel.app)** — search the sample agreement or open your own PDF, TXT or Markdown file; files never leave your browser.
 
 [![DocuMind reader answering "How long does the warranty last?" with the quoted sentence and its page 2 source highlighted](docs/screenshots/reader.png)](https://documind-reader.vercel.app)
 
-The live reader is a standalone, browser-only build with keyword search. The full application below (accounts, uploads, hybrid retrieval, generated answers) runs locally in a few minutes; a hosted API is not deployed.
+Both are free Vercel deployments. The hosted app runs in its keyless mode: SQLite with lexical retrieval and quoted excerpts instead of generated answers, on serverless instances whose data resets when they recycle, so accounts and uploads made there are temporary. The PostgreSQL hybrid retrieval and Gemini generation paths run locally ([setup](#try-it)); they are not hosted.
+
+![DocuMind application answering a question about the sample services agreement with the matching excerpt and its retrieved source](docs/screenshots/app-demo.png)
 
 ## What was hard
 

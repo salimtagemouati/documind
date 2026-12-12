@@ -121,3 +121,9 @@ Keep Render available for rollback until production traffic and error rates are 
 - Best-effort session affinity is not a substitute for Redis-backed shared state.
 - `STORAGE_BACKEND=auto` or `supabase` is required for the hosted Supabase design; do not use `local` on an ephemeral container.
 - The container filesystem is ephemeral; benchmark caches and uploaded documents must not rely on local persistence.
+
+## Hosted demo on Vercel
+
+[documind-demo-one.vercel.app](https://documind-demo-one.vercel.app/demo) runs the full application without a database service or model provider. `python3 scripts/build_vercel_demo.py --deploy` builds the React app for same-origin `/api/v1`, bundles the backend as one Python function and deploys it to the `documind-demo` Vercel project with a freshly generated `SECRET_KEY`. It requires a signed-in Vercel CLI and the Hobby plan is sufficient.
+
+Each serverless instance keeps its own SQLite file in `/tmp`, so data resets when an instance is recycled. The public demo account and its documents use fixed identifiers and are re-seeded on demand, so a demo token issued by one instance works on another. Accounts and uploads created by visitors last only as long as the instance that holds them. Rate limits are keyed on Vercel's `x-real-ip` header (`TRUSTED_CLIENT_IP_HEADER`) and are per instance. Live WebSocket progress is unavailable on Vercel; the dashboard still picks up status changes through its 10-second refresh. The first request after a period of inactivity is a cold start of a few seconds.

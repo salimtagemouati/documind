@@ -98,3 +98,17 @@ async def test_production_readiness_rejects_missing_schema(monkeypatch):
     response = await main.ready()
     assert response.status_code == 503
     assert b'schema' in response.body
+
+
+@pytest.mark.asyncio
+async def test_integrity_conflict_returns_409_without_marking_database_down():
+    from sqlalchemy.exc import IntegrityError
+
+    database.set_database_status(True)
+    dependency = database.get_db()
+    await anext(dependency)
+    with pytest.raises(HTTPException) as exc_info:
+        await dependency.athrow(IntegrityError("INSERT", {}, Exception("UNIQUE constraint failed")))
+
+    assert exc_info.value.status_code == 409
+    assert database.is_database_available() is True
