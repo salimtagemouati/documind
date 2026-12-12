@@ -26,7 +26,7 @@ export default function DemoPage() {
         if (!controller.signal.aborted) navigate('/dashboard', { replace: true })
       } catch (caught: unknown) {
         if (controller.signal.aborted) return
-        setError(getApiErrorMessage(caught, 'Impossible de démarrer la démo. Réessaie dans un instant.'))
+        setError(getApiErrorMessage(caught, 'The demo could not start. Please try again.'))
         setDemoState('error')
       } finally {
         window.clearTimeout(wakeMessageTimer)
@@ -68,7 +68,7 @@ export default function DemoPage() {
       </h1>
       <p aria-live="polite" style={{ color: '#9ca3af', fontSize: '0.9rem', lineHeight: 1.5, maxWidth: '420px', textAlign: 'center', marginBottom: '20px' }}>
         {demoState === 'waking'
-          ? 'Réveil du serveur… ça peut prendre jusqu’à une minute. La connexion sera retentée automatiquement.'
+          ? 'The server is waking up. We’ll keep trying for up to a minute.'
           : error ?? 'Checking the API and preparing the seeded read-only workspace…'}
       </p>
 

@@ -78,3 +78,17 @@ def test_deployment_rejects_local_storage_and_invalid_origins():
     invalid = deploy.invalid_configuration_keys({"STORAGE_BACKEND": "local", "ALLOWED_ORIGINS": '["https://app.example.com", "http://localhost:5173"]'})
     assert "STORAGE_BACKEND" in invalid
     assert "ALLOWED_ORIGINS" in invalid
+
+
+def test_production_config_rejects_unusable_hosts_and_cors_mismatch():
+    deploy = _load_deploy_module()
+    assert deploy.ENV_FILE.name == ".env.production"
+    invalid = deploy.invalid_configuration_keys({
+        "FRONTEND_URL": "https://app.documind.dev",
+        "ALLOWED_ORIGINS": "https://other.documind.dev",
+        "REDIS_URL": "rediss:///0",
+        "DATABASE_URL": "postgresql+asyncpg://localhost/postgres",
+        "SUPABASE_URL": "https://[bad",
+    })
+    assert {"ALLOWED_ORIGINS", "REDIS_URL", "DATABASE_URL", "SUPABASE_URL"} <= set(invalid)
+    assert "FRONTEND_URL" not in invalid

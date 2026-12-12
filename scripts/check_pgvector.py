@@ -56,6 +56,24 @@ async def check(port, password):
         assert await rag.retrieve_similar_chunks(db, doc.id, outsider.id, 'warranty') == []
         await db.execute(text('SELECT 1'))  # FTS must not poison the transaction.
         print('PASS: real PostgreSQL, SQL bootstrap + migrations, browser-role revocations, RLS, HNSW/GIN, cosine search, FTS, RRF, owner isolation')
+    # Separate connections race for the final free slot, as on Cloud Run.
+    from app.services.stripe_service import QueryLimitReached, query_slot, settings
+    settings.STRIPE_FREE_QUERY_LIMIT = 1
+    sessions = async_sessionmaker(engine, expire_on_commit=False)
+
+    async def reserve():
+        async with sessions() as session:
+            try:
+                async with query_slot(owner.id, session):
+                    return True
+            except QueryLimitReached:
+                return False
+
+    results = await asyncio.gather(*(reserve() for _ in range(8)))
+    assert sum(results) == 1, results
+    async with sessions() as session:
+        assert (await session.get(User, owner.id)).daily_queries_count == 1
+    print('PASS: eight concurrent PostgreSQL requests consumed exactly one available slot')
     await engine.dispose()
 
 

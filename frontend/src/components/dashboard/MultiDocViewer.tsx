@@ -36,6 +36,7 @@ export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll
       setHistory(prev => [data, ...prev])
     } catch (error: unknown) {
       const message = getApiErrorMessage(error, 'Multi-document query failed. Check the API and try again.')
+      if (!queryText) setQuestion(q)
       setQueryError(message)
       showErrorToast(message, 'multi-document-query-error')
     } finally {
@@ -146,7 +147,7 @@ export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll
               Ask a Comparative Cross-Document Question
             </h3>
             <p style={{ fontSize: '0.8rem', maxWidth: '420px', margin: 0 }}>
-              DocuMind will retrieve balanced evidence from each selected document, apply two-stage re-ranking, and generate a synthesized answer with provenance citations.
+              Ask about a term or figure shared by the selected files. Open a source below the answer to read the passage in context.
             </p>
           </div>
         )}
@@ -178,22 +179,19 @@ export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '8px' }}>
                   {item.sources.map((src, sIdx) => (
-                    <div key={sIdx} style={{
+                    <details key={sIdx} style={{
                       background: '#0f1117', border: '1px solid rgba(255,255,255,0.06)',
                       borderRadius: '8px', padding: '10px', fontSize: '0.72rem'
                     }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+                      <summary style={{ cursor: 'pointer', overflowWrap: 'anywhere' }}>
                         <span style={{ color: '#818cf8', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '160px' }}>
-                          📄 {src.document_name}
+                          Source {sIdx + 1} · {src.document_name}{src.page_number ? ` · Page ${src.page_number}` : ''}
                         </span>
-                        <span style={{ color: '#10b981', fontWeight: 600 }}>
-                          {(src.similarity_score * 100).toFixed(0)}%
-                        </span>
-                      </div>
-                      <div style={{ color: '#9ca3af', fontStyle: 'italic', overflow: 'hidden', maxHeight: '48px' }}>
+                      </summary>
+                      <div style={{ color: '#9ca3af', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginTop: '8px' }}>
                         "{src.content}"
                       </div>
-                    </div>
+                    </details>
                   ))}
                 </div>
               </div>
@@ -227,6 +225,7 @@ export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll
             id="multi-document-question"
             type="text"
             placeholder={`Ask a comparative question across all ${selectedDocs.length} documents...`}
+            maxLength={2000}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             disabled={asking}

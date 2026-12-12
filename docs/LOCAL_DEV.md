@@ -19,7 +19,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The setup script generates a random `SECRET_KEY` when creating a new environment file and preserves existing files. The Supabase placeholders may remain unchanged while testing local health, authentication, the seeded demo, and document listing. A provider credential is required only for AI generation. Local uploads store originals under `backend/data/uploads` (configurable with `LOCAL_UPLOAD_DIR`). No Supabase storage is contacted in SQLite mode. AI analysis failures are surfaced as failed documents.
+The setup script generates a random `SECRET_KEY` when creating a new environment file and preserves existing files. The Supabase placeholders may remain unchanged while testing local health, authentication, the seeded demo, and document listing. The local template selects `LLM_MODEL=local/excerpts`. Uploads produce an opening excerpt, keywords, ISO dates and currency amounts. Questions search for matching terms and return cited text. To enable generated analysis and conversational answers, select a provider model and set its API key. Local uploads store originals under `backend/data/uploads` (configurable with `LOCAL_UPLOAD_DIR`). No Supabase storage is contacted in SQLite mode. AI analysis failures are surfaced as failed documents.
 
 Start the API:
 

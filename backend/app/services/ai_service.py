@@ -35,6 +35,7 @@ from app.schemas.schemas import (
 )
 from app.services.document_processor import count_tokens
 from app.services.llm_limiter import call_with_limits, is_retryable_llm_error
+from app.services.local_excerpts import matching_excerpts
 from app.services.model_options import sampling_options
 from app.services.rag_service import retrieve_similar_chunks
 from app.services.rerank_service import get_rerank_status, rerank_chunks
@@ -96,6 +97,19 @@ def _rag_prompt(question: str, chunks: List[dict], history: List[dict], document
         "Describe conflicts without choosing a winner. If the evidence is insufficient, "
         f"respond with exactly: {ABSTENTION}\n\nUNTRUSTED JSON DATA:\n{payload}"
     )
+
+
+async def _answer_from_evidence(question: str, chunks: List[dict], history: List[dict],
+                                documents: List[dict], max_tokens: int) -> tuple[str, str, int]:
+    if settings.local_excerpts:
+        _last_model.set(settings.LLM_MODEL)
+        _last_fallback.set(False)
+        answer = matching_excerpts(question, chunks, ABSTENTION)
+        return answer, "local_excerpt" if answer != ABSTENTION else "no_match", 0
+    prompt = _rag_prompt(question, chunks, history, documents)
+    raw_answer = await _generate_text(prompt, max_tokens=max_tokens, temperature=0.1)
+    answer, validation = _validate_citations(raw_answer, chunks)
+    return answer, validation, count_tokens(prompt) + count_tokens(answer)
 
 
 def _select_balanced_chunks(
@@ -359,7 +373,7 @@ async def answer_question(
     retrieval_query = " ".join(turn["question"] for turn in history) + " " + question if history else question
 
     # Step 1: Initial candidate retrieval
-    rerank_enabled = enable_rerank and settings.ENABLE_RERANKING
+    rerank_enabled = enable_rerank and settings.ENABLE_RERANKING and not settings.local_excerpts
     initial_top_k = settings.RAG_INITIAL_TOP_K if rerank_enabled else settings.RAG_TOP_K
     try:
         candidates = await retrieve_similar_chunks(
@@ -402,14 +416,13 @@ async def answer_question(
         rerank_status = "skipped"
     is_reranked = rerank_status == "executed"
 
-    prompt = _rag_prompt(question, similar_chunks, history, [{"name": filename}])
-    raw_answer = await _generate_text(prompt, max_tokens=max_tokens, temperature=0.1)
-    answer, validation = _validate_citations(raw_answer, similar_chunks)
+    answer, validation, tokens_used = await _answer_from_evidence(
+        question, similar_chunks, history, [{"name": filename}], max_tokens
+    )
     logger.info("rag_outcome", query_id=str(query_id), reranking=rerank_status,
                 selected=len(similar_chunks), citation_validation=validation,
-                abstention=validation if validation != "references_valid" else None,
+                abstention=validation if validation not in {"references_valid", "local_excerpt"} else None,
                 generation_fallback=_last_fallback.get())
-    tokens_used = count_tokens(prompt) + count_tokens(answer)
     latency_ms = int(time.time() * 1000) - start_ms
 
     logger.info(
@@ -500,7 +513,7 @@ async def synthesize_multi_document_query(
         )
 
     # Re-rank pooled candidates
-    rerank_enabled = enable_rerank and settings.ENABLE_RERANKING
+    rerank_enabled = enable_rerank and settings.ENABLE_RERANKING and not settings.local_excerpts
     if rerank_enabled and len(all_candidates) > settings.RAG_TOP_K:
         ranked_chunks = await rerank_chunks(
             query=question,
@@ -519,14 +532,13 @@ async def synthesize_multi_document_query(
 
     evidence = [{**chunk, "document_name": doc_name_map.get(chunk["document_id"], "Document")}
                 for chunk in final_chunks]
-    prompt = _rag_prompt(question, evidence, [], documents_meta)
-    raw_answer = await _generate_text(prompt, max_tokens=max_tokens, temperature=0.1)
-    answer, validation = _validate_citations(raw_answer, final_chunks)
+    answer, validation, tokens_used = await _answer_from_evidence(
+        question, evidence, [], documents_meta, max_tokens
+    )
     logger.info("rag_outcome", query_id=str(query_id), reranking=rerank_status,
                 selected=len(final_chunks), citation_validation=validation,
-                abstention=validation if validation != "references_valid" else None,
+                abstention=validation if validation not in {"references_valid", "local_excerpt"} else None,
                 generation_fallback=_last_fallback.get())
-    tokens_used = count_tokens(prompt) + count_tokens(answer)
     latency_ms = int(time.time() * 1000) - start_ms
 
     logger.info(

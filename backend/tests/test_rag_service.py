@@ -47,7 +47,7 @@ async def test_build_and_retrieve_sqlite_fallback(db_session):
     await db_session.commit()
 
     chunks = [
-        {"content": "This is alpha content about distributed systems.", "chunk_index": 0, "token_count": 8, "page_number": 1},
+        {"content": "This is AI content about distributed systems.", "chunk_index": 0, "token_count": 8, "page_number": 1},
         {"content": "This is beta content about database consensus.", "chunk_index": 1, "token_count": 7, "page_number": 1},
     ]
 
@@ -75,6 +75,13 @@ async def test_build_and_retrieve_sqlite_fallback(db_session):
     assert "content" in retrieved[0]
     assert "similarity_score" in retrieved[0]
     assert "distributed systems" in retrieved[0]["content"]
+
+    for query in ("?????", "ZZ ZZ"):
+        assert await retrieve_similar_chunks(db_session, doc_id, user.id, query) == []
+
+    short_match = await retrieve_similar_chunks(db_session, doc_id, user.id, "AI AI")
+    assert [row["chunk_index"] for row in short_match] == [0]
+    assert all(row["similarity_score"] > 0 for row in short_match)
 
     # Test delete_document_index does not raise error
     delete_document_index(doc_id)

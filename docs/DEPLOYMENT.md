@@ -14,7 +14,7 @@ Official references:
 - Google Cloud CLI installed and authenticated.
 - A Google Cloud project with billing enabled.
 - Supabase migrations applied, including the 768-dimensional pgvector migration and HNSW index.
-- `backend/.env` present locally and ignored by Git.
+- `backend/.env.production` present locally and ignored by Git.
 - A TLS production Redis URL (`rediss://`). Cloud Run can start without Redis, but cache and cross-instance WebSocket pub/sub degrade.
 - A dedicated Cloud Run service account.
 
@@ -38,11 +38,11 @@ Run `backend/.venv/bin/python scripts/setup_production.py` from the repository r
 - application signing secret;
 - Supabase URL, database URL, anonymous key, and service-role key;
 - Google provider key;
-- frontend origin and URL;
+- frontend URL and allowed origins (include that exact HTTPS origin without a trailing slash);
 - production Redis URL;
 - optional billing and monitoring settings.
 
-Do not paste secret values into `gcloud` arguments, CI variables, shell history, or tracked YAML. The deployment script reads `backend/.env` and streams each secret value to Secret Manager over stdin. Secret references, not values, are attached to Cloud Run.
+Do not paste secret values into `gcloud` arguments, CI variables, shell history, or tracked YAML. The deployment script reads `backend/.env.production` and streams each secret value to Secret Manager over stdin. Secret references, not values, are attached to Cloud Run.
 
 ## 3. Validate, then deploy
 
@@ -85,7 +85,7 @@ These settings favor responsiveness over the lowest possible cost. In-process ba
 
 ## 4. Cut over the frontend
 
-After the Cloud Run health check succeeds, set the Vercel production variable:
+After the Cloud Run readiness check succeeds, set the Vercel production variable for the full frontend build (`npm run build`). The standalone browser reader does not call this API.
 
 ```text
 VITE_API_URL=https://YOUR_CLOUD_RUN_HOST/api/v1
@@ -98,13 +98,12 @@ Redeploy the frontend, then update the backend `ALLOWED_ORIGINS` and `FRONTEND_U
 ```bash
 gcloud run services describe documind-api \
   --project "$GOOGLE_CLOUD_PROJECT" \
-  --env-file .env.production \
   --region europe-west1
 ```
 
 Then verify manually:
 
-1. `/health` responds successfully on the Cloud Run URL.
+1. `/ready` and `/health` respond successfully on the Cloud Run URL.
 2. Registration, login, token refresh, and the public demo work.
 3. Uploading a document reaches `ready` and progress reconnects after a forced WebSocket disconnect.
 4. Single- and multi-document questions return grounded citations.

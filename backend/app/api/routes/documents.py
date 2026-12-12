@@ -54,6 +54,7 @@ from app.services.cache_service import (
     invalidate_document_cache,
 )
 from app.services.document_processor import chunk_text, extract_text, validate_file
+from app.services.local_excerpts import analyze_locally
 from app.services.progress_service import publish_progress
 from app.services.rag_service import build_document_index, delete_document_index
 from app.services.stripe_service import check_document_limit
@@ -61,6 +62,9 @@ from app.services.stripe_service import check_document_limit
 router = APIRouter(prefix="/documents", tags=["Documents"])
 settings = get_settings()
 logger = get_logger(__name__)
+
+
+INTERRUPTED_MESSAGE = "Processing was interrupted. Retry processing to use the stored original."
 
 
 # ─── Background processing pipeline ──────────────────────────────────────────
@@ -80,19 +84,22 @@ async def process_document_pipeline(document_id: UUID, file_bytes: bytes, db_ses
     doc_id_str = str(document_id)
 
     async with db_session_factory() as db:
-        result = await db.execute(select(Document).where(Document.id == document_id))
+        # A repeated delivery must not rerun analysis or overwrite a finished job.
+        result = await db.execute(
+            update(Document)
+            .where(Document.id == document_id, Document.status == DocumentStatus.pending)
+            .values(status=DocumentStatus.processing)
+            .returning(Document)
+        )
         doc = result.scalar_one_or_none()
         if not doc:
-            logger.error("pipeline_doc_not_found", document_id=doc_id_str)
+            logger.info("pipeline_not_pending", document_id=doc_id_str)
             return
 
         pipeline_stage = "extracting"
         try:
+            await db.commit()
             async with asyncio.timeout(settings.DOCUMENT_PROCESSING_TIMEOUT_SECONDS):
-                # Mark as processing
-                doc.status = DocumentStatus.processing
-                await db.commit()
-
                 # ── Stage 1: Extract text ─────────────────────────────────────
                 await publish_progress(doc_id_str, "extracting", 10, "Extracting text from document...")
                 logger.info("pipeline_extracting_text", document_id=doc_id_str)
@@ -128,10 +135,13 @@ async def process_document_pipeline(document_id: UUID, file_bytes: bytes, db_ses
 
                 pipeline_stage = "analysis"
                 # ── Stage 5: AI analysis (run concurrently for speed) ─────────
-                await publish_progress(doc_id_str, "analyzing", 70, "Running AI analysis...")
+                await publish_progress(doc_id_str, "analyzing", 70, "Analyzing document passages...")
                 logger.info("pipeline_running_ai", document_id=doc_id_str)
 
-                if settings.ANALYSIS_MODE == "combined":
+                if settings.local_excerpts:
+                    summary, entities, keywords = analyze_locally(raw_text)
+                    sentiment = None
+                elif settings.ANALYSIS_MODE == "combined":
                     insights = await analyze_document(chunks_data, doc.original_filename)
                     summary, entities, sentiment, keywords = (
                         insights.summary, insights.entities, insights.sentiment, insights.keywords
@@ -168,22 +178,25 @@ async def process_document_pipeline(document_id: UUID, file_bytes: bytes, db_ses
                 doc.status = DocumentStatus.ready
                 doc.processed_at = datetime.now(timezone.utc)
 
-                # Update user stats
-                user_result = await db.execute(select(User).where(User.id == doc.user_id))
-                user = user_result.scalar_one_or_none()
-                if user:
-                    user.documents_processed = (user.documents_processed or 0) + 1
-
+                await db.execute(update(User).where(User.id == doc.user_id).values(
+                    documents_processed=func.coalesce(User.documents_processed, 0) + 1
+                ))
                 await db.commit()
 
-                await publish_progress(doc_id_str, "complete", 100, "Ready!")
-                logger.info("pipeline_complete", document_id=doc_id_str)
-
+        except asyncio.CancelledError:
+            # A graceful shutdown can expose Retry immediately. Hard kills still
+            # fall back to the stale-job check on the next workspace read.
+            await db.rollback()
+            await db.execute(update(Document).where(
+                Document.id == document_id, Document.status == DocumentStatus.processing,
+            ).values(status=DocumentStatus.failed, error_message=INTERRUPTED_MESSAGE))
+            await db.commit()
+            raise
         except Exception as e:
             logger.error("pipeline_failed", document_id=doc_id_str, stage=pipeline_stage, error_type=type(e).__name__, provider_status_code=getattr(e, "status_code", None))
             await db.rollback()
             doc = await db.get(Document, document_id)
-            if doc is None:
+            if doc is None or doc.status != DocumentStatus.processing:
                 return
             doc.status = DocumentStatus.failed
             if isinstance(e, litellm.RateLimitError):
@@ -201,6 +214,11 @@ async def process_document_pipeline(document_id: UUID, file_bytes: bytes, db_ses
                 doc_id_str, "error", 0,
                 doc.error_message
             )
+
+        else:
+            # A progress delivery failure cannot invalidate a committed result.
+            await publish_progress(doc_id_str, "complete", 100, "Ready!")
+            logger.info("pipeline_complete", document_id=doc_id_str)
 
 
 # ─── Routes ───────────────────────────────────────────────────────────────────
@@ -503,7 +521,7 @@ async def _recover_stalled_documents(db: AsyncSession, user_id: UUID) -> None:
         Document.user_id == user_id,
         Document.status.in_([DocumentStatus.pending, DocumentStatus.processing]),
         Document.updated_at < cutoff,
-    ).values(status=DocumentStatus.failed, error_message="Processing was interrupted. Retry processing to use the stored original."))
+    ).values(status=DocumentStatus.failed, error_message=INTERRUPTED_MESSAGE))
 
 
 def _write_local_original(path: Path, content: bytes) -> None:

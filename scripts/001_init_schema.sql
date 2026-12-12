@@ -24,6 +24,12 @@ CREATE TABLE users (
     documents_processed  INTEGER NOT NULL DEFAULT 0,
     queries_made         INTEGER NOT NULL DEFAULT 0,
     ai_tokens_used       INTEGER NOT NULL DEFAULT 0,
+    stripe_customer_id   VARCHAR(255) UNIQUE,
+    subscription_status  VARCHAR(50) DEFAULT 'inactive',
+    subscription_tier    VARCHAR(50) DEFAULT 'free',
+    stripe_subscription_id VARCHAR(255),
+    daily_queries_count  INTEGER DEFAULT 0,
+    daily_queries_date   TIMESTAMPTZ,
     created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at           TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -34,7 +40,7 @@ CREATE INDEX idx_users_email ON users (email);
 CREATE OR REPLACE FUNCTION update_updated_at()
 RETURNS TRIGGER AS $$
 BEGIN NEW.updated_at = NOW(); RETURN NEW; END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql SET search_path = pg_catalog;
 
 CREATE TRIGGER trg_users_updated_at
     BEFORE UPDATE ON users
@@ -119,7 +125,7 @@ CREATE INDEX idx_query_history_created_at ON query_history (created_at DESC);
 -- ─── DAILY STATS (analytics) ───────────────────────────────
 CREATE TABLE daily_stats (
     id                      UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    date                    DATE UNIQUE NOT NULL,
+    date                    TIMESTAMPTZ UNIQUE NOT NULL,
     documents_uploaded      INTEGER NOT NULL DEFAULT 0,
     queries_processed       INTEGER NOT NULL DEFAULT 0,
     total_tokens_used       INTEGER NOT NULL DEFAULT 0,

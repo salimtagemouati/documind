@@ -29,12 +29,12 @@ const sleep = (milliseconds: number, signal?: AbortSignal) => new Promise<void>(
 
 export function getApiErrorMessage(error: unknown, fallback: string): string {
   if (!axios.isAxiosError(error)) return fallback
-  if (!error.response) return 'Serveur injoignable, réessaie dans un instant'
+  if (!error.response) return 'Could not reach the server. Please try again.'
 
   if (error.response.status === 429) {
     const retryAfter = Number(error.response.headers['retry-after'])
     const seconds = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.ceil(retryAfter) : 60
-    return `Trop de requêtes, réessaie dans ${seconds} s`
+    return `Too many requests. Try again in ${seconds} seconds.`
   }
 
   const detail = error.response?.data?.detail
@@ -43,7 +43,7 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
     && typeof detail === 'string'
     && /demo|read.?only/i.test(detail)
   ) {
-    return 'Action non disponible en mode démo'
+    return 'This action requires a personal workspace.'
   }
   if (typeof detail === 'string') return detail
   return fallback

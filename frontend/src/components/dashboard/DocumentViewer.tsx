@@ -5,14 +5,16 @@ import { showApiError } from '../../services/toasts'
 import type { DocumentAnalysis, DocumentItem, QueryAnswer, QueryHistoryItem } from '../../types'
 
 interface Props {
+  readOnly?: boolean
+  startingQuestion?: string
   doc: DocumentItem
 }
 
 type Tab = 'overview' | 'entities' | 'qa' | 'history'
 
-export default function DocumentViewer({ doc }: Props) {
-  const [tab, setTab] = useState<Tab>('overview')
-  const [question, setQuestion] = useState('')
+export default function DocumentViewer({ doc, startingQuestion = '', readOnly = false }: Props) {
+  const [tab, setTab] = useState<Tab>(startingQuestion ? 'qa' : 'overview')
+  const [question, setQuestion] = useState(startingQuestion)
   const [answers, setAnswers] = useState<QueryAnswer[]>([])
   const [asking, setAsking] = useState(false)
 
@@ -42,6 +44,8 @@ export default function DocumentViewer({ doc }: Props) {
     try {
       const { data } = await queryApi.ask(doc.id, q, 800, answers.slice(0, 3).reverse().map(a => ({ question: a.question.slice(0, 1000), answer: a.answer.slice(0, 4000) })))
       setAnswers(prev => [data, ...prev])
+      void queryClient.invalidateQueries({ queryKey: ['queryHistory', doc.id] })
+      void queryClient.invalidateQueries({ queryKey: ['myStats'] })
     } catch (error: unknown) {
       setQuestion(q)
       showApiError(error, 'Query failed', `document-query-error-${doc.id}`)
@@ -77,7 +81,7 @@ export default function DocumentViewer({ doc }: Props) {
           <span style={{ fontSize: '1.2rem' }}>⟳</span>
           <div>
             <div style={{ fontWeight: 500, fontSize: '0.9rem' }}>Processing document...</div>
-            <div style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '2px' }}>Extracting text → chunking → building embeddings → running AI analysis</div>
+            <div style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '2px' }}>Extracting text, indexing passages, and preparing the overview.</div>
           </div>
         </div>
       )}
@@ -96,7 +100,7 @@ export default function DocumentViewer({ doc }: Props) {
       {isReady && (
         <>
           <div style={{ display: 'flex', overflowX: 'auto', borderBottom: '1px solid rgba(255,255,255,0.07)', flexShrink: 0 }}>
-            {([['overview', '📊 Overview'], ['entities', '🏷 Entities'], ['qa', '💬 Q&A'], ['history', '🕐 History']] as const).map(([t, label]) => (
+            {([['overview', '📊 Overview'], ['entities', '🏷 Entities'], ['qa', '💬 Q&A'], ['history', '🕐 History']] as const).filter(([t]) => !readOnly || t !== 'history').map(([t, label]) => (
               <button key={t} onClick={() => setTab(t)} style={{
                 padding: '12px 16px', whiteSpace: 'nowrap', background: 'none', border: 'none',
                 borderBottom: tab === t ? '2px solid #6366f1' : '2px solid transparent',
@@ -136,7 +140,7 @@ function OverviewTab({ analysis, loading }: { analysis?: DocumentAnalysis, loadi
     <div style={{ maxWidth: '760px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
       {/* Summary */}
       {analysis.summary && (
-        <Card title="AI Summary">
+        <Card title="Document overview">
           <p style={{ fontSize: '0.9rem', lineHeight: 1.7, color: '#d1d5db', margin: 0 }}>{analysis.summary}</p>
         </Card>
       )}
@@ -189,7 +193,7 @@ function OverviewTab({ analysis, loading }: { analysis?: DocumentAnalysis, loadi
 // ─── Entities Tab ─────────────────────────────────────────────────────────────
 function EntitiesTab({ analysis, loading }: { analysis?: DocumentAnalysis, loading: boolean }) {
   if (loading) return <Skeleton />
-  if (!analysis?.entities) return <div style={{ color: '#6b7280' }}>No entities found.</div>
+  if (!analysis?.entities || !Object.values(analysis.entities).some(items => items.length)) return <div style={{ color: '#6b7280' }}>No entities found.</div>
 
   const e = analysis.entities
   const categories = [
@@ -275,8 +279,9 @@ function QATab({ question, setQuestion, onAsk, asking, answers, docReady }: QATa
       )}
 
       {answers.map((a, i) => (
-        <div key={i} style={{ marginBottom: '20px', animation: 'fadeIn 0.3s ease' }}>
-          <Card title={`Q: ${a.question}`}>
+        <div key={a.query_id || i} style={{ marginBottom: '20px', animation: 'fadeIn 0.3s ease' }}>
+          <Card title={a.question}>
+            {a.model_used === 'local/excerpts' && <small className="excerpt-label">Matching document excerpt</small>}
             <p style={{ fontSize: '0.9rem', lineHeight: 1.7, color: '#d1d5db', margin: '0 0 16px' }}>{a.answer}</p>
             {a.sources?.length > 0 && (
               <div>

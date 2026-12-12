@@ -1,8 +1,20 @@
-# DocuMind — AI Document Intelligence
+# DocuMind
 
-[![CI](https://github.com/salimtagemouati/documind/actions/workflows/ci.yml/badge.svg)](https://github.com/salimtagemouati/documind/actions/workflows/ci.yml)
+[Open the live document reader](https://documind-reader.vercel.app) to search the fictional Linden agreement or open a PDF, TXT or Markdown file in your browser. This standalone reader uses keyword ranking and shows matching passages with physical PDF page numbers. Files stay in memory until you close them or reload. The hosted reader runs independently of the FastAPI app and its model providers.
 
-DocuMind is a document intelligence application for uploading PDF, DOCX, TXT and Markdown files, reviewing summaries and extracted entities, and asking questions with source excerpts. Its React/TypeScript frontend talks to a FastAPI backend; SQLAlchemy stores application data in SQLite locally or PostgreSQL with pgvector for hosted deployments. LiteLLM provides generation and embeddings. Supabase Storage and Redis are optional integrations, and Stripe supports subscription workflows.
+DocuMind helps developers check whether a document search returned the pages a question needs. Run the scorer against your own retriever, inspect which evidence it missed, or trace the same question through a working FastAPI and React application.
+
+**Try the evaluation from a clone** with Python 3.11+ and the standard library:
+
+```sh
+python3 eval/score_pages.py eval/examples/sqlite-dev.json -k 2
+```
+
+On the frozen development split, SQLite retrieved a mean **96.43% of labeled supporting pages at K=2** across 28 answerable questions in four short fictional documents. The output lists missing pages by question. Four additional questions have no gold pages and are reported separately. This measurement covers retrieval only. [Run your own comparison](eval/README.md) · [Read the engineering and launch assessment](docs/REVIEW_DEC_2026.md)
+
+![DocuMind sample library with questions about quarterly earnings, cloud service terms, and database architecture](docs/screenshots/sample-library.png)
+
+[Try the two-minute portfolio demo](docs/demo/README.md) to upload a sample agreement, verify a page citation, and inspect an unanswered question. [Local development setup](#local-development)
 
 ## How it works
 
@@ -25,6 +37,10 @@ flowchart LR
 
 The UI includes document upload and analysis, single-document chat with bounded history, cross-document questions, and a read-only demo with seeded fictional documents. API routes and retrieval queries check document ownership. Database RLS and storage controls require deployment-specific verification; the local tests are not a production security attestation.
 
+## Browser reader
+
+From `frontend`, run `npm ci` and `npm run dev:reader`. To publish, run `npm run build:reader` and deploy only `dist-reader/` with `reader/vercel.json` copied into its root. The reader accepts up to 10 MB, 150 PDF pages and 500,000 extracted characters. Scanned PDFs require OCR first.
+
 ## Local development
 
 Requires Python 3.11+ and Node.js 22.12+. From a clone:
@@ -46,9 +62,9 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/demo` for the seeded read-only workspace. `setup_local.py` creates local configuration with a random signing secret and preserves existing `.env` files. The fixture analyses are pre-authored; demo questions and new document analyses require a usable AI provider. Local SQLite retrieval is lexical and is not a test of pgvector or embeddings. See [local development](docs/LOCAL_DEV.md) for details.
+Open `http://localhost:5173/demo` for the seeded read-only workspace. `setup_local.py` creates local configuration with a random signing secret and preserves existing `.env` files. The default local workspace needs no provider key. Explore three fictional documents, or create an account to upload a file, search its passages, and save cited results to history. In `local/excerpts` mode the overview quotes the opening text and questions return matching passages. Configure Gemini below for generated summaries, sentiment, and conversational synthesis. Local SQLite retrieval is lexical and is not a test of pgvector or embeddings. See [local development](docs/LOCAL_DEV.md) for details.
 
-A local Docker stack is also available with `python3 scripts/setup_local.py` followed by `docker compose up --build`. It uses SQLite and a persistent local volume. See [deployment notes](docs/DEPLOYMENT.md) for hosted configuration; this repository does not assert that a public deployment is currently live.
+A local Docker stack is also available with `python3 scripts/setup_local.py` followed by `docker compose up --build`. It uses SQLite and a persistent local volume. See [deployment notes](docs/DEPLOYMENT.md) for hosted configuration; these instructions apply to the full account-based application.
 
 ## Model configuration
 
@@ -70,7 +86,7 @@ EMBEDDING_DIM=768
 ENABLE_RERANKING=false
 ```
 
-Gemini remains the default. For the optional managed Groq GPT-OSS generation route, set the following after reviewing provider access, privacy and cost:
+Gemini is the default provider when no model is specified. For the optional managed Groq GPT-OSS generation route, set the following after reviewing provider access, privacy and cost:
 
 ```dotenv
 GROQ_API_KEY=replace-with-your-groq-api-key
@@ -113,6 +129,21 @@ backend/.venv/bin/python scripts/evaluate_models.py --dry-run --dataset eval/dat
 For a local mock run, replace `--dry-run` with `--mock` and add `--output-dir eval/runs/dev-mock`. Outputs under `eval/runs/` are ignored and may contain source text and answers. The end-to-end diagnostic uses synthetic text and SQLite lexical retrieval; it does not measure production pgvector/HNSW. The harness records reference validity, errors, timing and available token usage, but correctness, abstention and claim support require human review. Live calls require explicit authorization, credentials, provider/privacy checks and spending controls; the local estimated budget is not a guaranteed billing cap. See [live evaluation instructions](docs/LIVE_MODEL_EVALUATION.md), the [benchmark protocol](docs/MODEL_BENCHMARK_PROTOCOL.md), and the [blinded review rubric](docs/BLINDED_REVIEW_RUBRIC.md).
 
 The older 15-case in-memory artifact is historical and its aggregate results were invalidated by a prior Precision@K error. It is not evidence of current accuracy, production retrieval quality, or a reranking gain. No reviewed live GPT-OSS comparison has been completed. See [historical evaluation limitations](docs/EVALUATION_REPORT.md) and the [model comparison](docs/MODEL_COMPARISON.md).
+
+## Query a document over HTTP
+
+After signing in and uploading a document, use its UUID and your account's access token. The document must have reached `ready`.
+
+```sh
+curl --fail-with-body http://localhost:8000/api/v1/query/ \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d "{\"document_id\":\"$DOCUMENT_ID\",\"question\":\"What does the warranty cover?\"}"
+```
+
+## Contribute
+
+The next three milestones cover independently reviewed evidence labels, restart-safe ingestion and deployment isolation. [Roadmap and acceptance criteria](docs/REVIEW_DEC_2026.md#next-three-milestones) · [Contributor guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md)
 
 ## Engineering improvements — October 2026
 

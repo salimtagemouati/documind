@@ -86,6 +86,10 @@ class Settings(BaseSettings):
     LLM_MAX_CONCURRENCY: int = 3
     ANALYSIS_MODE: Literal["combined", "separate"] = "combined"
 
+    @property
+    def local_excerpts(self) -> bool:
+        return self.LLM_MODEL == "local/excerpts" and not self.ENABLE_GROQ_GPT_OSS
+
     # Backward compatibility properties
     GEMINI_CHAT_MODEL: str = "gemini-3.5-flash-lite"
     GEMINI_EMBEDDING_MODEL: str = "gemini-embedding-001"
