@@ -15,10 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 async def check(port, password):
     import numpy as np
-    from sqlalchemy import text
-    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
     from app.models.models import Document, DocumentChunk, User
     from app.services import rag_service as rag
+    from sqlalchemy import text
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
     engine = create_async_engine(f'postgresql+asyncpg://postgres:{password}@127.0.0.1:{port}/postgres')
     async with engine.begin() as conn:

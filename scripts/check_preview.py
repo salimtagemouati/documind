@@ -4,15 +4,14 @@ Reads the URL from the private launcher state. Creates two synthetic accounts,
 deletes the test document and retains a secret-free evidence report.
 """
 import json
-from pathlib import Path
 import secrets
 import time
+from pathlib import Path
 from urllib.parse import urlencode
 
 import httpx
-from websockets.sync.client import connect
-
 from live_gemini_smoke import pdf_fixture
+from websockets.sync.client import connect
 
 ROOT = Path(__file__).resolve().parents[1]
 

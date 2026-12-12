@@ -3,8 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
-from dotenv import dotenv_values
 from deploy_cloud_run import build_environment, invalid_configuration_keys
+from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parents[1]
 

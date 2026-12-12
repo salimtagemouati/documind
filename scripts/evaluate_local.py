@@ -15,12 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 async def evaluate():
-    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
-
     from app.eval.baseline_chunker import chunk_text as baseline
     from app.models.models import Base, Document, DocumentStatus, User
     from app.services.document_processor import chunk_text
     from app.services.rag_service import build_document_index, retrieve_similar_chunks
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
     cases = json.loads((ROOT / 'backend/app/eval/local_cases.json').read_text())
     report = {'methodology': 'sqlite-source-provenance-v1', 'k': 3,

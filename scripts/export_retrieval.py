@@ -15,7 +15,7 @@ from pathlib import Path
 from evaluate_models import DATASET, ROOT, app_imports, prepare_contexts
 
 sys.path.insert(0, str(ROOT / "eval"))
-from pagegold.data import load_dataset  # noqa: E402
+from pagegold.data import load_dataset
 
 
 def main():

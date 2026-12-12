@@ -11,6 +11,8 @@ how why long much many this that these those it its about across between
 document documents agreement agreements appear please tell me according
 """.split())
 
+_MIN_SENTENCE_WORDS = 4
+
 
 def words(text: str) -> list[str]:
     return [w for w in re.findall(r"[^\W_]+", text.casefold()) if w not in _STOP]
@@ -34,14 +36,16 @@ def analyze_locally(text: str) -> tuple[str, EntityExtractionResult, list[str]]:
 def matching_excerpts(question: str, chunks: list[dict], abstention: str) -> str:
     terms = set(words(question))
     # Choose one matching passage per document and retain its original citation.
-    best: dict[object, tuple[int, str]] = {}
+    # On equal overlap a full sentence beats a short heading such as "Warranty".
+    best: dict[object, tuple[tuple[int, bool], str]] = {}
     for index, chunk in enumerate(chunks, 1):
         doc_id = chunk.get("document_id")
         for passage in passages(chunk["content"]):
             overlap = len(terms.intersection(words(passage)))
-            if overlap <= best.get(doc_id, (0, ""))[0]:
+            score = (overlap, len(passage.split()) >= _MIN_SENTENCE_WORDS)
+            if overlap == 0 or score <= best.get(doc_id, ((0, False), ""))[0]:
                 continue
             page = chunk.get("page_number")
             citation = f"[Source {index}, Page {page}]" if page is not None else f"[Source {index}]"
-            best[doc_id] = (overlap, f"{passage[:1200]} {citation}")
+            best[doc_id] = (score, f"{passage[:1200]} {citation}")
     return "\n\n".join(answer for _, answer in best.values()) or abstention

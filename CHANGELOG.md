@@ -7,6 +7,8 @@
 - Host the full application at https://documind-demo-one.vercel.app in keyless demo mode (`scripts/build_vercel_demo.py`).
 - Fix: a unique-constraint conflict no longer marks the database unavailable for the rest of the process; it returns 409.
 - Fix: the public demo account uses fixed identifiers and seeds under a lock, so demo tokens survive stateless or multi-instance hosting and concurrent first requests do not race.
+- Fix: the keyless excerpt engine prefers a full sentence over a short heading with the same term overlap, so "How long is the warranty?" quotes the warranty sentence rather than the "Warranty" heading.
+- Stop tracking the vendored third-party agent skill (`.agents/`, `skills-lock.json`) and remove the superseded `backend/scripts/verify_gemini_key.py`; sort imports in `scripts/`.
 - Add `TRUSTED_CLIENT_IP_HEADER` so rate limits key on the visitor's address behind a trusted proxy.
 - Rewrite the README around the live reader, the hard engineering problems and the v2 retrieval results; move configuration, offline evaluation and HTTP examples to `docs/LOCAL_DEV.md`. Move superseded audits and plans to `docs/history/` and raw run outputs to `docs/verification/`, updating every link and the scripts that write them.
 - Remove 26 unreferenced, superseded files: the September handoff, five intermediate live Gemini attempt logs not cited by any document, two unused screenshots, and October command-output and audit snapshots in `docs/verification/` that `docs/verification/december-review.json` supersedes. Cited evidence, including the passing and failed live runs named in the engineering audit, is kept. Removed files remain in git history.

@@ -8,7 +8,6 @@ import argparse
 import asyncio
 import json
 import os
-from pathlib import Path
 import re
 import secrets
 import shutil
@@ -17,6 +16,7 @@ import socket
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 import httpx
 from dotenv import dotenv_values
@@ -81,9 +81,9 @@ def database(config):
 
 
 async def initialize_database():
-    from sqlalchemy import text
     from app.db.database import engine
     from app.models.models import Base
+    from sqlalchemy import text
     async with engine.begin() as conn:
         await conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         await conn.run_sync(Base.metadata.create_all)
