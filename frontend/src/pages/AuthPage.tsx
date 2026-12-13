@@ -11,7 +11,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
   const [password, setPassword] = useState('')
   const [fullName, setFullName] = useState('')
   const [loading, setLoading] = useState(false)
-  const { login, register } = useAuthStore()
+  const { login, register, user } = useAuthStore()
   const navigate = useNavigate()
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -52,7 +52,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
             }}>DM</span>
             DocuMind
           </div>
-          <p style={{ color: '#6b7280', marginTop: '8px', fontSize: '0.9rem' }}>
+          <p style={{ color: '#aab2c3', marginTop: '8px', fontSize: '0.9rem' }}>
             {mode === 'login' ? 'Sign in to your workspace' : 'Create your free account'}
           </p>
         </div>
@@ -100,14 +100,14 @@ export default function AuthPage({ mode }: { mode: Mode }) {
 
             <div style={{ display: 'flex', alignItems: 'center', margin: '6px 0', gap: '8px' }}>
               <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.1)' }} />
-              <span style={{ fontSize: '0.75rem', color: '#6b7280' }}>or</span>
+              <span style={{ fontSize: '0.75rem', color: '#aab2c3' }}>or</span>
               <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.1)' }} />
             </div>
 
             <button
               type="button"
               disabled={loading}
-              onClick={() => navigate('/demo')}
+              onClick={() => navigate(user?.is_demo ? '/dashboard' : '/demo')}
               style={{
                 width: '100%',
                 padding: '11px',
@@ -125,11 +125,11 @@ export default function AuthPage({ mode }: { mode: Mode }) {
                 gap: '8px'
               }}
             >
-              Explore as Guest (Live Demo)
+              {user?.is_demo ? 'Back to sample library' : 'Explore the demo'}
             </button>
           </form>
 
-          <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '0.85rem', color: '#6b7280' }}>
+          <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '0.85rem', color: '#aab2c3' }}>
             {mode === 'login' ? (
               <>Don't have an account? <Link to="/register" style={{ color: '#818cf8', textDecoration: 'none' }}>Sign up free</Link></>
             ) : (
@@ -138,8 +138,8 @@ export default function AuthPage({ mode }: { mode: Mode }) {
           </p>
         </div>
 
-        <p style={{ textAlign: 'center', marginTop: '24px', fontSize: '0.75rem', color: '#6b7280' }}>
-          pgvector · Hybrid Search · Re-ranking · Cross-Document Synthesis
+        <p style={{ textAlign: 'center', marginTop: '24px', fontSize: '0.75rem', color: '#aab2c3' }}>
+          Ask questions across documents and check the cited passages.
         </p>
       </div>
     </div>

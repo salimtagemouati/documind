@@ -203,7 +203,7 @@ export default function Dashboard() {
         }}>
           {isDemo ? (
             <div style={{ padding: '16px', color: '#c7d2fe', fontSize: '0.78rem', lineHeight: 1.5, borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
-              These sample files are read-only. <button className="workspace-link" onClick={() => { logout(); navigate('/register') }}>Create a workspace</button> to upload your own.
+              These sample files are read-only. <button className="workspace-link" onClick={() => navigate('/register')}>Create a workspace</button> to upload your own.
             </div>
           ) : (
             <div style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>

@@ -17,8 +17,8 @@ function PrivateRoute({ children }: { children: React.ReactNode }) {
 }
 
 function PublicRoute({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated } = useAuthStore()
-  return isAuthenticated ? <Navigate to="/dashboard" replace /> : <>{children}</>
+  const { isAuthenticated, user } = useAuthStore()
+  return isAuthenticated && !user?.is_demo ? <Navigate to="/dashboard" replace /> : <>{children}</>
 }
 
 export default function App() {
@@ -27,7 +27,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
-          <Route path="/demo" element={<DemoPage />} />
+          <Route path="/demo" element={<PublicRoute><DemoPage /></PublicRoute>} />
           <Route path="/login" element={<PublicRoute><AuthPage mode="login" /></PublicRoute>} />
           <Route path="/register" element={<PublicRoute><AuthPage mode="register" /></PublicRoute>} />
           <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
