@@ -3,17 +3,17 @@ import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-li
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, expect, it, vi } from 'vitest'
 import { useMultiDocumentProgress } from '../hooks/useDocumentProgress'
-import { documentsApi } from '../services/api'
+import { documentsApi, queryApi } from '../services/api'
 import Dashboard from './Dashboard'
 
 vi.mock('../services/api', () => ({
+  queryApi: { askMulti: vi.fn() },
   documentsApi: { list: vi.fn(), delete: vi.fn() },
   analyticsApi: { myStats: async () => ({ data: null }) },
   billingApi: { getStatus: async () => ({ data: { is_pro: true } }) },
 }))
 vi.mock('../store/authStore', () => ({ useAuthStore: () => ({ user: { is_demo: false } }) }))
 vi.mock('../components/dashboard/DocumentViewer', () => ({ default: () => <div>Single view</div> }))
-vi.mock('../components/dashboard/MultiDocViewer', () => ({ default: () => <div>Comparison</div> }))
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -35,7 +35,16 @@ it('loads older files, keeps the selection and asks before deleting', async () =
   fireEvent.click(await screen.findByLabelText('Compare new.txt'))
   fireEvent.click(screen.getByText('Load more documents'))
   fireEvent.click(await screen.findByLabelText('Compare old.txt'))
-  expect(screen.getByText('Comparison')).toBeVisible()
+  expect(screen.getByText('Compare 2 files')).toBeVisible()
+  vi.mocked(queryApi.askMulti).mockResolvedValue({ data: {
+    question: 'Setup fee?', answer: 'The setup fee is $90.', model_used: 'local/excerpts', query_id: 'example',
+    latency_ms: 4, sources: [{ document_name: 'old.txt', page_number: 2, content: 'Installation costs $90.' }],
+  } } as never)
+  fireEvent.change(screen.getByLabelText('Comparative question'), { target: { value: 'Setup fee?' } })
+  fireEvent.click(screen.getByText('Ask'))
+  fireEvent.click(await screen.findByText('Source 1 · old.txt · Page 2'))
+  expect(screen.getByText('Installation costs $90.')).toBeVisible()
+  expect(queryApi.askMulti).toHaveBeenCalledWith(['new', 'old'], 'Setup fee?')
   expect(screen.getByLabelText('Compare new.txt')).toHaveAttribute('aria-pressed', 'true')
   fireEvent.click(screen.getByLabelText('Delete old.txt'))
   expect(documentsApi.delete).not.toHaveBeenCalled()

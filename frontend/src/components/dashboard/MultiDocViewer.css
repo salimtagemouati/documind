@@ -1,0 +1,22 @@
+.comparison { flex: 1; min-height: 0; display: flex; flex-direction: column; --inset: clamp(12px, 3vw, 24px); }
+.comparison header, .comparison form { padding: 12px var(--inset); background: #131620; display: flex; align-items: center; gap: 10px; }
+.comparison header { flex-wrap: wrap; justify-content: space-between; border-bottom: 1px solid #303545; }
+.comparison h2, .comparison h3 { font-size: 1rem; font-weight: 600; }
+.comparison button, .comparison input { padding: 10px; font: inherit; font-size: .9rem; color: #e6e8f4; background: #191d29; border: 1px solid #42495f; border-radius: 8px; }
+.comparison button, .comparison summary { cursor: pointer; }
+.comparison button:disabled { opacity: .65; cursor: default; }
+.comparison button:hover:enabled { border-color: #a5adff; }
+.comparison ul { width: 100%; display: flex; gap: 8px; overflow: auto; padding: 4px; }
+.comparison li { display: flex; align-items: center; padding-left: 10px; background: #222640; color: #c7ceff; font-size: .83rem; border-radius: 6px; }
+.comparison li span { white-space: nowrap; max-width: min(48vw, 185px); overflow: hidden; text-overflow: ellipsis; }
+.comparison li button { border: 0; background: none; font-size: 1.1rem; padding: 4px 10px; }
+.comparison-results { flex: 1; overflow-y: auto; padding: var(--inset); overflow-wrap: anywhere; line-height: 1.55; }
+.comparison article, .comparison-prompts { max-width: 780px; margin: 0 auto 24px; }
+.comparison small { display: block; margin-top: 10px; color: #b8beff; }
+.comparison p { margin: 8px 0 16px; font-size: .95rem; color: #e0e4ed; white-space: pre-wrap; }
+.comparison summary { color: #bbc2ff; font-size: .9rem; padding: 10px 0; border-top: 1px solid #303545; }
+.comparison footer { font-size: .78rem; color: #abb4c6; margin: 12px 0; }
+.comparison-prompts button { width: 100%; text-align: left; margin-bottom: 8px; }
+.comparison form { border-top: 1px solid #303545; }
+.comparison input { flex: 1; min-width: 0; background: #0f1117; font-size: 1rem; }
+.comparison form button { background: #5950cb; color: white; min-width: 68px; min-height: 44px; }

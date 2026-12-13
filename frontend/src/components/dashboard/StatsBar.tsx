@@ -3,17 +3,15 @@ interface Stats {
   queries_made: number
   ai_tokens_used: number
   avg_query_latency_ms?: number
-  cache_hit_rate?: number
 }
 
 export default function StatsBar({ stats }: { stats?: Stats }) {
   if (!stats) return null
   const items = [
-    { label: 'Documents', value: stats.documents_uploaded },
-    { label: 'Queries', value: stats.queries_made },
+    { label: 'Files processed', value: stats.documents_uploaded },
+    { label: 'Uncached queries', value: stats.queries_made },
     { label: 'Tokens used', value: stats.ai_tokens_used.toLocaleString() },
     { label: 'Avg latency', value: stats.avg_query_latency_ms ? `${Math.round(stats.avg_query_latency_ms)}ms` : '—' },
-    { label: 'Cache rate', value: stats.cache_hit_rate ? `${Math.round(stats.cache_hit_rate * 100)}%` : '—' },
   ]
 
   return (

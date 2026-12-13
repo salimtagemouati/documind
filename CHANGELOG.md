@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Wrap long source names on phones and keep document comparisons available while reading evidence. Refresh usage after questions and distinguish lifetime processing from stored file counts.
+
 - Open registration directly from the sample library. Returning to the demo keeps an existing personal workspace signed in.
 
 - Discard late responses after logout or account changes. Verify the profile before opening a new workspace and reuse an already refreshed session for delayed requests.
