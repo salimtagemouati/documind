@@ -1,5 +1,15 @@
 # DocuMind engineering and launch assessment
 
+## Status update, 13 December 2026
+
+This assessment was written before the changes merged in PR #4. Where it disagrees with this section, this section is current.
+
+- Daily quota is checked and incremented atomically, failed work is refunded, duplicate processing is guarded and interrupted uploads recover. `scripts/check_pgvector.py` passes against real PostgreSQL, including eight concurrent quota requests. Refresh-token revocation and payment reconciliation remain open.
+- The full application runs at https://documind-demo-one.vercel.app in keyless demo mode (`scripts/build_vercel_demo.py`): local excerpt answers, a per-instance SQLite database in `/tmp`, no provider keys. Data does not persist across instances and the first request after idle is slow. This is a demonstration, not the production deployment qualified in milestone 3.
+- pagegold 0.1.0rc1 and benchmark v2 are merged; results are in `eval/results/v2/` and `eval/EXPERIMENTS.md`. The evaluator is tested on Python 3.10, 3.11 and 3.13 in CI. It is not published to PyPI. v2 labels remain author-supplied and unreviewed.
+- 175 backend tests and 11 frontend tests pass; hosted CI runs backend, frontend, Docker and evaluator jobs on every pull request.
+- Production launch and live model comparison remain NO-GO for the reasons below.
+
 ## Executive assessment
 
 **Ready for local developer evaluation. Production launch and live model comparison remain NO-GO.** A developer can now take ordered page references from another search engine, evaluate them without installing DocuMind, and inspect precisely which supporting pages disappeared. The same contract runs against the reference application. This is the independently useful component worth maintaining first. There is no evidence here of market demand, answer faithfulness at scale or performance on long customer documents.
@@ -45,7 +55,7 @@ Effort is relative to the existing single-service application. Small changes fit
 | Source IDs, physical pages and grounded answers | Structural references checked. No per-claim semantic verification, representative abstention rate or completed human adjudication. | High | L | Trust in answers |
 | LiteLLM, local excerpts and provider routing | Offline excerpts exercised. Live models have different capabilities, settings, quotas and prices. Local token estimates omit some stages. | Medium | M | Cost and portability |
 | UI, evidence and inspection | Actual screenshots, full source excerpts and progress available. Offline report shows rank and missing gold pages. Per-stage production traces and streamed answer tokens remain gaps. | Medium | M | Debuggability |
-| Auth, analytics, billing and quota enforcement | Existing tests cover local behavior. Daily check/increment races, refresh revocation and payment reconciliation remain open. | High for hosted billing | M | Abuse and billing accuracy |
+| Auth, analytics, billing and quota enforcement | Atomic daily quota with refunds is tested, including concurrent requests on PostgreSQL. Refresh revocation and payment reconciliation remain open. | High for hosted billing | M | Abuse and billing accuracy |
 | Tests, CI, dependencies and deployment | Clean local Python 3.11 install, actual API/pgvector tests, frontend checks and container smoke. Python transitives and image tags float. Private disclosure channel and monitored ownership are unresolved. | High for distribution | M | Repeatability and response |
 | Licensing and GitHub presentation | MIT project code, CC0 declared by both synthetic datasets, contributor docs and source candidate workflow. SBOM metadata requires notice review. | Medium | M | Redistributability |
 
