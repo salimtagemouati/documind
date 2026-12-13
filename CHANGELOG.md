@@ -2,30 +2,26 @@
 
 ## Unreleased
 
+### Workspace and demo
+
 - Wrap long source names on phones and keep document comparisons available while reading evidence. Refresh usage after questions and distinguish lifetime processing from stored file counts.
-
 - Open registration directly from the sample library. Returning to the demo keeps an existing personal workspace signed in.
-
-- Discard late responses after logout or account changes. Verify the profile before opening a new workspace and reuse an already refreshed session for delayed requests.
-
 - Load older documents in the dashboard, keep selections across pages, ask before deletion and keep progress connections open during updates.
-
 - Show confirmed plans and current usage on mobile and desktop. Report quota limits directly, hide unavailable payment actions and label the historical retrieval benchmark.
-
-- Reconcile signed billing events against current subscriptions, recover missed events on demand and count only retained documents toward usage. Checkout requires a configured webhook.
-
-- Use the hosting project’s signing key for future demo deployments. Configure it before deploying this version.
-
 - Explore six guided questions, compare files and open the highlighted source page of the fictional Linden PDF. Explain cold starts and temporary storage.
-
 - Quote complementary passages for compound questions, preserving the source and page of each excerpt.
-
-- Resume interrupted uploads from saved originals using persisted leases and atomic chunk replacement. Apply PostgreSQL migration 005 before upgrading.
-
 - Seed the sample library atomically and restore missing demo documents after partial initialization.
 
+### Accounts and billing
+
+- Discard late responses after logout or account changes. Verify the profile before opening a new workspace and reuse an already refreshed session for delayed requests.
+- Reconcile signed billing events against current subscriptions, recover missed events on demand and count only retained documents toward usage. Checkout requires a configured webhook.
 - Rotate registered users’ refresh tokens and revoke the current session on logout. Apply PostgreSQL migration 004 before upgrading.
 
+### Processing and deployment
+
+- Use the hosting project’s signing key for future demo deployments. Configure it before deploying this version.
+- Resume interrupted uploads from saved originals using persisted leases and atomic chunk replacement. Apply PostgreSQL migration 005 before upgrading.
 - Isolate PDF extraction in a subprocess with a wall timeout, CPU limits on Unix and a Linux memory limit.
 
 ### Repository cleanup
