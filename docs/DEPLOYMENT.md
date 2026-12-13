@@ -44,6 +44,12 @@ Run `backend/.venv/bin/python scripts/setup_production.py` from the repository r
 
 Do not paste secret values into `gcloud` arguments, CI variables, shell history, or tracked YAML. The deployment script reads `backend/.env.production` and streams each secret value to Secret Manager over stdin. Secret references, not values, are attached to Cloud Run.
 
+### Optional billing
+
+Keep payments disabled for the public demo. Checkout requires `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID_PRO` and `STRIPE_WEBHOOK_SECRET`. Use the same Stripe account and mode for all three. Configure snapshot events for `POST /api/v1/billing/webhook` using the [event list in the service](../backend/app/services/stripe_service.py).
+
+Each verified event prompts a fresh subscription lookup by linked customer and configured price. Only an active match grants Pro. Replays repeat the lookup. PostgreSQL serializes these updates per customer. Provider failures return 503 and preserve the last stored plan. Registered users can request the same check at `POST /api/v1/billing/sync`. There is no periodic billing sweep. Verify checkout, portal returns, retries and cancellation in an isolated Stripe test environment before enabling payments. The automated tests use local signatures and mocked provider responses.
+
 ## 3. Validate, then deploy
 
 Choose the Cloud Run region closest to the Supabase database, because database round trips usually dominate API latency. `europe-west1` is only the script default and should be changed when the database is elsewhere.

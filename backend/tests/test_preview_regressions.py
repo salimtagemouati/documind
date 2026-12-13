@@ -25,6 +25,8 @@ async def test_document_limit_counts_retained_files_not_lifetime_analyses(db_ses
     await db_session.delete(docs[0])
     await db_session.flush()
     await check_document_limit(str(owner.id), db_session)
+    limits = (await stripe_service.get_subscription_status(str(owner.id), db_session))["limits"]
+    assert limits["documents"] == {"used": 1, "remaining": 1, "limit": 2}
     assert owner.documents_processed == 100
 
 

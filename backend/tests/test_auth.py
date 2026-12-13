@@ -6,10 +6,10 @@ from httpx import AsyncClient
 async def test_public_billing_config_reports_payments_disabled(
     async_client: AsyncClient, monkeypatch
 ):
-    import app.api.routes.billing as billing_route
+    from app.services import stripe_service
 
-    monkeypatch.setattr(billing_route.settings, "STRIPE_SECRET_KEY", "")
-    monkeypatch.setattr(billing_route.settings, "STRIPE_PRICE_ID_PRO", "")
+    monkeypatch.setattr(stripe_service.settings, "STRIPE_SECRET_KEY", "")
+    monkeypatch.setattr(stripe_service.settings, "STRIPE_PRICE_ID_PRO", "")
 
     response = await async_client.get("/api/v1/billing/config")
 
@@ -154,6 +154,7 @@ async def test_demo_user_billing_write_rejected(async_client: AsyncClient):
 
     assert checkout_resp.status_code == 403
     assert portal_resp.status_code == 403
+    assert (await async_client.post("/api/v1/billing/sync", headers=headers)).status_code == 403
 
 
 @pytest.mark.asyncio
