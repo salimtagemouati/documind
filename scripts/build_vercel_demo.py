@@ -7,13 +7,12 @@ resets whenever an instance is recycled. Deploy with:
 
     python3 scripts/build_vercel_demo.py --deploy
 
---deploy runs `npx vercel deploy --prod` with the demo settings and a freshly generated
-SECRET_KEY as deployment environment variables; the key is never written to disk.
+--deploy runs `npx vercel deploy --prod` with public demo settings.
+Configure SECRET_KEY in the project production environment before deploying.
 """
 import argparse
 import json
 import os
-import secrets
 import shutil
 import subprocess
 from pathlib import Path
@@ -97,11 +96,10 @@ def build() -> None:
 
 
 def deploy() -> None:
-    env = DEMO_ENV | {"SECRET_KEY": secrets.token_hex(32)}
     vercel = ["npx", "--yes", "vercel@latest"]
     subprocess.run(vercel + ["link", "--yes", "--project", PROJECT], cwd=OUT, check=True)
     command = vercel + ["deploy", "--prod", "--yes"]
-    for key, value in env.items():
+    for key, value in DEMO_ENV.items():
         command += ["--env", f"{key}={value}"]
     subprocess.run(command, cwd=OUT, check=True)
 

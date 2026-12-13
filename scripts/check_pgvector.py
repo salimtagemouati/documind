@@ -122,7 +122,7 @@ if __name__ == '__main__':
         with tempfile.TemporaryDirectory(prefix='documind-pgcheck-') as tmp:
             os.chdir(tmp)
             sys.path.insert(0,str(ROOT/'backend'))
-            os.environ.update(SECRET_KEY='local-pgvector-test-only', ENVIRONMENT='test',
+            os.environ.update(SECRET_KEY=secrets.token_hex(32), ENVIRONMENT='test',
                 SUPABASE_URL='https://unused.invalid', SUPABASE_ANON_KEY='',SUPABASE_SERVICE_KEY='',
                 DATABASE_URL='sqlite+aiosqlite:///:memory:',REDIS_URL='', LITELLM_LOCAL_MODEL_COST_MAP='True')
             asyncio.run(check(port,password))

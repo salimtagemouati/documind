@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use the hosting project’s signing key for future demo deployments. Configure it before deploying this version.
+
 - Explore six guided questions, compare files and open the highlighted source page of the fictional Linden PDF. Explain cold starts and temporary storage.
 
 - Quote complementary passages for compound questions, preserving the source and page of each excerpt.
