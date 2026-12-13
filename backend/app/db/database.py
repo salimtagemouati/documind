@@ -220,10 +220,10 @@ async def close_db() -> None:
 
 async def check_schema_health() -> bool:
     """Check the columns used by the API without reading user rows."""
-    from app.models.models import Document, DocumentChunk, QueryHistory, RefreshSession, User
+    from app.models.models import Document, DocumentChunk, IngestionJob, QueryHistory, RefreshSession, User
     try:
         async with engine.connect() as connection:
-            for model in (User, Document, DocumentChunk, QueryHistory, RefreshSession):
+            for model in (User, Document, DocumentChunk, IngestionJob, QueryHistory, RefreshSession):
                 await connection.execute(select(model).limit(0))
         return True
     except Exception as exc:

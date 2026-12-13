@@ -29,6 +29,7 @@ async def check(port, password):
         await raw.driver_connection.execute((ROOT / 'backend/migrations/002_add_billing.sql').read_text())
         await raw.driver_connection.execute((ROOT / 'backend/migrations/003_pgvector.sql').read_text())
         await raw.driver_connection.execute((ROOT / 'backend/migrations/004_refresh_sessions.sql').read_text())
+        await raw.driver_connection.execute((ROOT / 'backend/migrations/005_ingestion_jobs.sql').read_text())
         for role in ['anon', 'authenticated']:
             allowed = await conn.scalar(text("SELECT has_table_privilege(:role, 'users', 'SELECT')"), {'role': role})
             assert allowed is False, 'Browser role must not read application credentials'
@@ -75,6 +76,33 @@ async def check(port, password):
     async with sessions() as session:
         assert (await session.get(User, owner.id)).daily_queries_count == 1
     print('PASS: eight concurrent PostgreSQL requests consumed exactly one available slot')
+    from fastapi import HTTPException
+    from app.api.routes.auth import refresh_token, start_refresh_session
+    from app.models.models import IngestionJob
+    from app.schemas.schemas import RefreshRequest
+    from app.services.ingestion import claim
+
+    async with sessions() as db:
+        token = await start_refresh_session(owner.id, db)
+        db.add(IngestionJob(document_id=doc.id))
+        await db.commit()
+
+    async def renew():
+        async with sessions() as db:
+            try:
+                await refresh_token(RefreshRequest(refresh_token=token), db)
+                return True
+            except HTTPException as error:
+                assert error.status_code == 401
+                return False
+
+    async def acquire():
+        async with sessions() as db:
+            return await claim(db, doc.id) is not None
+
+    assert sum(await asyncio.gather(*(renew() for _ in range(4)))) == 1
+    assert sum(await asyncio.gather(*(acquire() for _ in range(4)))) == 1
+    print('PASS: one refresh rotation and one ingestion lease won separate four-way races')
     await engine.dispose()
 
 

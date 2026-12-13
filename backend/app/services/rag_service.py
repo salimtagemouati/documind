@@ -18,7 +18,7 @@ from uuid import UUID
 
 import litellm
 import numpy as np
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
@@ -129,65 +129,36 @@ async def embed_query(query: str) -> np.ndarray:
 
 
 # ─── pgvector Index Building ──────────────────────────────────────────────────
-async def build_document_index(db: AsyncSession, document_id: UUID, chunks: List[dict], *, commit: bool = True) -> None:
-    """
-    Embed all chunks and store them durably in PostgreSQL with pgvector.
-    Runs asynchronously during document processing.
-    """
-    if not chunks:
-        logger.warning("no_chunks_to_index", document_id=str(document_id))
-        return
-
-    is_sqlite = db.get_bind().dialect.name == "sqlite"
+async def prepare_index(db: AsyncSession, document_id: UUID, chunks: List[dict]) -> list[DocumentChunk]:
+    """Do remote work before opening the short transaction that publishes the index."""
     embeddings = None
-    if not is_sqlite:
-        texts = [c["content"] for c in chunks]
-        logger.info("generating_embeddings", document_id=str(document_id), chunk_count=len(chunks))
-        embeddings = await embed_texts(texts)
+    if chunks and db.get_bind().dialect.name != "sqlite":
+        embeddings = await embed_texts([chunk["content"] for chunk in chunks])
+    return [
+        DocumentChunk(
+            document_id=document_id,
+            chunk_index=chunk["chunk_index"],
+            content=chunk["content"],
+            token_count=chunk["token_count"],
+            page_number=chunk.get("page_number"),
+            embedding=None if embeddings is None else embeddings[i].tolist(),
+        )
+        for i, chunk in enumerate(chunks)
+    ]
 
-    # Fetch existing chunks or insert new ones
-    result = await db.execute(
-        select(DocumentChunk)
-        .where(DocumentChunk.document_id == document_id)
-        .order_by(DocumentChunk.chunk_index)
-    )
-    existing_chunks = result.scalars().all()
-    chunk_map = {c.chunk_index: c for c in existing_chunks}
 
-    incoming_indices = {chunk["chunk_index"] for chunk in chunks}
-    for old_chunk in existing_chunks:
-        if old_chunk.chunk_index not in incoming_indices:
-            await db.delete(old_chunk)
+async def replace_index(db: AsyncSession, document_id: UUID, rows: list[DocumentChunk]) -> None:
+    """Replace the complete index in the caller's transaction, including stale tail rows."""
+    await db.execute(delete(DocumentChunk).where(DocumentChunk.document_id == document_id))
+    db.add_all(rows)
+    await db.flush()
 
-    for idx, c_data in enumerate(chunks):
-        vec_list = None if embeddings is None else embeddings[idx].tolist()
-        chunk_obj = chunk_map.get(c_data["chunk_index"])
-        if chunk_obj:
-            chunk_obj.embedding = vec_list
-            chunk_obj.content = c_data["content"]
-            chunk_obj.token_count = c_data["token_count"]
-            chunk_obj.page_number = c_data.get("page_number")
-        else:
-            new_chunk = DocumentChunk(
-                document_id=document_id,
-                chunk_index=c_data["chunk_index"],
-                content=c_data["content"],
-                token_count=c_data["token_count"],
-                page_number=c_data.get("page_number"),
-                embedding=vec_list,
-            )
-            db.add(new_chunk)
 
+async def build_document_index(db: AsyncSession, document_id: UUID, chunks: List[dict], *, commit: bool = True) -> None:
+    rows = await prepare_index(db, document_id, chunks)
+    await replace_index(db, document_id, rows)
     if commit:
         await db.commit()
-    else:
-        await db.flush()
-    logger.info(
-        "document_index_built",
-        document_id=str(document_id),
-        chunks=len(chunks),
-        mode="sqlite-lexical" if is_sqlite else "pgvector",
-    )
 
 
 async def _retrieve_sqlite_chunks(

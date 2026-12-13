@@ -53,9 +53,13 @@ async def lifespan(app: FastAPI):
     vector_engine = "sqlite-lexical" if settings.DATABASE_URL.startswith("sqlite") else "pgvector"
     logger.info("vector_store_active", engine=vector_engine, table="document_chunks")
 
+    worker = asyncio.create_task(documents.recovery_loop())
     try:
         yield
     finally:
+        worker.cancel()
+        with suppress(asyncio.CancelledError):
+            await worker
         if retry_task is not None:
             retry_task.cancel()
             with suppress(asyncio.CancelledError):

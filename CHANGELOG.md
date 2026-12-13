@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Resume interrupted uploads from saved originals using persisted leases and atomic chunk replacement. Apply PostgreSQL migration 005 before upgrading.
+
 - Seed the sample library atomically and restore missing demo documents after partial initialization.
 
 - Rotate registered users’ refresh tokens and revoke the current session on logout. Apply PostgreSQL migration 004 before upgrading.
