@@ -56,3 +56,27 @@ async def test_delete_document(auth_client: AsyncClient):
 async def test_unauthorized_access(async_client: AsyncClient):
     response = await async_client.get("/api/v1/documents/")
     assert response.status_code in [401, 403]
+
+
+@pytest.mark.asyncio
+async def test_document_pages_have_stable_order_for_tied_dates(auth_client, db_session):
+    from datetime import datetime, timezone
+    from uuid import UUID
+
+    from sqlalchemy import select
+
+    from app.models.models import Document, DocumentStatus, User
+
+    user_id = await db_session.scalar(select(User.id).where(User.email == "doc@example.com"))
+    now = datetime.now(timezone.utc)
+    for number in range(1, 22):
+        filename = f"linden-{number}.txt"
+        db_session.add(Document(
+            id=UUID(int=number), user_id=user_id, filename=filename, original_filename=filename,
+            file_type="txt", file_size_bytes=10, storage_path=filename, status=DocumentStatus.ready, created_at=now,
+        ))
+    await db_session.commit()
+    first = (await auth_client.get("/api/v1/documents/")).json()
+    last = (await auth_client.get("/api/v1/documents/?page=2")).json()
+    assert first["total"] == 21 and first["pages"] == 2
+    assert [item["id"] for item in first["items"] + last["items"]] == [str(UUID(int=n)) for n in range(21, 0, -1)]

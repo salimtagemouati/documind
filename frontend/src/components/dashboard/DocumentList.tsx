@@ -13,6 +13,7 @@ interface Doc {
 
 interface Props {
   documents: Doc[]
+  total?: number
   loading: boolean
   selectedId?: string | null
   selectedIds?: string[]
@@ -54,6 +55,7 @@ function fmtSize(bytes: number) {
 
 export default function DocumentList({
   documents,
+  total = documents.length,
   loading,
   selectedId,
   selectedIds,
@@ -75,7 +77,7 @@ export default function DocumentList({
 
   if (!documents.length) {
     return (
-      <div style={{ padding: '24px 16px', textAlign: 'center', color: '#374151', fontSize: '0.8rem' }}>
+      <div style={{ padding: '24px 16px', textAlign: 'center', color: '#aab2c3', fontSize: '0.8rem' }}>
         No documents yet
       </div>
     )
@@ -86,8 +88,8 @@ export default function DocumentList({
   return (
     <div style={{ padding: '8px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 8px 8px' }}>
-        <div style={{ fontSize: '0.65rem', fontFamily: 'monospace', color: '#4b5563', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-          Documents ({documents.length})
+        <div style={{ fontSize: '0.65rem', fontFamily: 'monospace', color: '#aab2c3', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          Documents ({documents.length < total ? `${documents.length} of ${total}` : total})
         </div>
         {effectiveSelectedIds.length > 1 && (
           <span style={{
@@ -145,6 +147,9 @@ export default function DocumentList({
                   flexShrink: 0,
                   padding: 0,
                 }}
+                aria-label={`Compare ${doc.original_filename || doc.filename}`}
+                aria-pressed={isSelected}
+                disabled={!isSelected && effectiveSelectedIds.length >= 5}
                 title={isSelected ? "Deselect" : "Select for multi-document cross-query"}
               >
                 {isSelected ? '✓' : ''}
@@ -167,7 +172,7 @@ export default function DocumentList({
                     {statusLabel[doc.status] || doc.status}
                     {doc.status === 'processing' && !progress && <span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>…</span>}
                   </span>
-                  <span style={{ fontSize: '0.62rem', color: '#4b5563', fontFamily: 'monospace' }}>
+                  <span style={{ fontSize: '0.62rem', color: '#aab2c3', fontFamily: 'monospace' }}>
                     {doc.file_type.toUpperCase()} · {fmtSize(doc.file_size_bytes)}
                   </span>
                 </div>
@@ -225,7 +230,7 @@ export default function DocumentList({
                     {/* Percentage */}
                     <div style={{
                       fontSize: '0.55rem',
-                      color: '#4b5563',
+                      color: '#aab2c3',
                       marginTop: '2px',
                       fontFamily: 'monospace',
                       textAlign: 'right',
@@ -236,15 +241,19 @@ export default function DocumentList({
                 )}
 
                 {!hasProgress && (
-                  <div style={{ fontSize: '0.6rem', color: '#374151', marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.6rem', color: '#aab2c3', marginTop: '2px' }}>
                     {formatDistanceToNow(new Date(doc.created_at), { addSuffix: true })}
                   </div>
                 )}
               </div>
               {!readOnly && <button
-                onClick={e => { e.stopPropagation(); onDelete(doc.id) }}
+                aria-label={`Delete ${doc.original_filename || doc.filename}`}
+                onClick={e => {
+                  e.stopPropagation()
+                  if (window.confirm(`Delete “${doc.original_filename || doc.filename}” and its analysis and question history? This cannot be undone.`)) onDelete(doc.id)
+                }}
                 style={{
-                  background: 'transparent', border: 'none', color: '#4b5563',
+                  background: 'transparent', border: 'none', color: '#aab2c3',
                   cursor: 'pointer', padding: '2px 4px', fontSize: '0.75rem', borderRadius: '4px',
                   flexShrink: 0,
                 }}

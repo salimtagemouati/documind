@@ -380,7 +380,7 @@ async def list_documents(
     docs_result = await db.execute(
         select(Document)
         .where(Document.user_id == user_id)
-        .order_by(Document.created_at.desc())
+        .order_by(Document.created_at.desc(), Document.id.desc())
         .offset(offset)
         .limit(page_size)
     )

@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useCallback, useMemo, useState } from 'react'
+import { useInfiniteQuery, useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import { documentsApi, analyticsApi, billingApi } from '../services/api'
 import { showApiError } from '../services/toasts'
@@ -26,12 +26,24 @@ export default function Dashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(!user?.is_demo)
   const [startingQuestion, setStartingQuestion] = useState('')
 
-  // Fetch documents
-  const { data: docsData, isLoading: docsLoading, isError: docsError, refetch: reloadDocs } = useQuery({
+  const library = useInfiniteQuery({
     queryKey: ['documents'],
-    queryFn: () => documentsApi.list().then(r => r.data),
-    refetchInterval: 10_000,
+    initialPageParam: 1,
+    queryFn: async ({ pageParam }) => {
+      const { data } = await documentsApi.list(pageParam)
+      return data as { items: DocumentItem[]; page: number; pages: number; total: number }
+    },
+    getNextPageParam: last => last.page < last.pages ? last.page + 1 : undefined,
+    refetchInterval: query => query.state.data?.pages.some(page =>
+      page.items.some(doc => doc.status === 'pending' || doc.status === 'processing')
+    ) ? 10_000 : false,
+    refetchOnWindowFocus: 'always',
   })
+  // Uploads between page requests can shift a row onto both pages.
+  const documents = useMemo(() => {
+    const items = library.data?.pages.flatMap(page => page.items) ?? []
+    return [...new Map(items.map(doc => [doc.id, doc])).values()]
+  }, [library.data])
 
   // Fetch user stats
   const { data: stats } = useQuery({
@@ -48,17 +60,14 @@ export default function Dashboard() {
     staleTime: 60_000,
   })
 
-  const documents = docsData?.items || []
   const isPro = billingStatus?.is_pro ?? false
 
   // ─── WebSocket progress for all processing documents ───────────────────
-  const progressMap = useMultiDocumentProgress(
-    documents,
-    () => {
-      qc.invalidateQueries({ queryKey: ['documents'] })
-      qc.invalidateQueries({ queryKey: ['myStats'] })
-    },
-  )
+  const refreshProgress = useCallback(() => {
+    qc.invalidateQueries({ queryKey: ['documents'] })
+    qc.invalidateQueries({ queryKey: ['myStats'] })
+  }, [qc])
+  const progressMap = useMultiDocumentProgress(documents, refreshProgress)
 
   // Upload mutation
   const uploadMutation = useMutation({
@@ -86,7 +95,7 @@ export default function Dashboard() {
     onError: (error: unknown) => showApiError(error, 'Delete failed. Please retry.', 'document-delete-error'),
   })
 
-  const selectedDocs = (documents as DocumentItem[]).filter(document => selectedDocIds.includes(document.id))
+  const selectedDocs = documents.filter(document => selectedDocIds.includes(document.id))
 
   const handleSelectDoc = (id: string, prompt = '') => {
     setStartingQuestion(prompt)
@@ -168,7 +177,7 @@ export default function Dashboard() {
             background: 'transparent', border: '1px solid rgba(255,255,255,0.1)',
             color: '#9ca3af', cursor: 'pointer'
           }}>Billing</button>}
-          <span style={{ fontSize: '0.82rem', color: '#6b7280' }}>{user?.email}</span>
+          <span style={{ fontSize: '0.82rem', color: '#b5bdd0' }}>{user?.email}</span>
           <button onClick={logout} style={{
             fontSize: '0.8rem', padding: '6px 14px', borderRadius: '6px',
             background: 'transparent', border: '1px solid rgba(255,255,255,0.1)',
@@ -204,7 +213,8 @@ export default function Dashboard() {
           <div style={{ flex: 1, overflow: 'auto' }}>
             <DocumentList
               documents={documents}
-              loading={docsLoading}
+              loading={library.isLoading}
+              total={library.data?.pages[0].total}
               selectedIds={selectedDocIds}
               onSelect={handleSelectDoc}
               onToggleSelect={handleToggleSelect}
@@ -212,6 +222,12 @@ export default function Dashboard() {
               readOnly={isDemo}
               progressMap={progressMap}
             />
+            {library.hasNextPage && <button
+              className="workspace-link"
+              style={{ width: '100%', padding: '12px' }}
+              onClick={() => library.fetchNextPage()}
+              disabled={library.isFetching}
+            >{library.isFetchNextPageError ? 'Retry loading more' : library.isFetchingNextPage ? 'Loading…' : 'Load more documents'}</button>}
           </div>
         </aside>
 
@@ -227,9 +243,9 @@ export default function Dashboard() {
             />
           ) : selectedDocs.length === 1 ? (
             <DocumentViewer key={selectedDocs[0].id} doc={selectedDocs[0]} startingQuestion={startingQuestion} readOnly={isDemo} />
-          ) : docsError ? (
-            <div className="demo-library" role="alert"><h2>Couldn’t load the document library</h2><button onClick={() => reloadDocs()}>Try again</button></div>
-          ) : docsLoading ? (
+          ) : library.isLoadingError ? (
+            <div className="demo-library" role="alert"><h2>Couldn’t load the document library</h2><button onClick={() => library.refetch()}>Try again</button></div>
+          ) : library.isLoading ? (
             <p className="demo-library" role="status">Loading your documents…</p>
           ) : isDemo && documents.length > 0 ? (
             <SampleLibrary documents={documents} />
@@ -249,15 +265,15 @@ export default function Dashboard() {
 
 function EmptyState({ docCount }: { docCount: number }) {
   return (
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#374151', padding: '40px' }}>
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#aab2c3', padding: '40px' }}>
       <div style={{ fontSize: '4rem', marginBottom: '16px', opacity: 0.3 }}>📄</div>
-      <h2 style={{ fontSize: '1.1rem', fontWeight: 600, color: '#6b7280', marginBottom: '8px' }}>
+      <h2 style={{ fontSize: '1.1rem', fontWeight: 600, color: '#b5bdd0', marginBottom: '8px' }}>
         {docCount === 0 ? 'Upload your first document' : 'Select a document'}
       </h2>
-      <p style={{ fontSize: '0.85rem', color: '#374151', textAlign: 'center', maxWidth: '340px' }}>
+      <p style={{ fontSize: '0.85rem', color: '#aab2c3', textAlign: 'center', maxWidth: '340px' }}>
         {docCount === 0
           ? 'Drop a PDF, Word doc, or text file into the sidebar to get started'
-          : 'Click a document in the sidebar to view its AI analysis and ask questions'}
+          : 'Open a document to read its analysis or compare up to five files.'}
       </p>
     </div>
   )
