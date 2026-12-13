@@ -338,3 +338,32 @@ async def test_logout_only_invalidates_one_session(async_client, monkeypatch):
     assert (await async_client.post(refresh, json=old)).status_code == 401
     renewed = await async_client.post(refresh, json={"refresh_token": second["refresh_token"]})
     assert renewed.json()["expires_in"] == 420
+
+
+@pytest.mark.asyncio
+async def test_demo_seed_rolls_back_and_repairs_partial_library(db_session, monkeypatch):
+    from sqlalchemy import func, select
+
+    from app.models.models import Document
+    from app.services import demo_service as demo
+
+    index = demo.build_document_index
+
+    async def interrupt(*args, **kwargs):
+        await index(*args, **kwargs)
+        raise RuntimeError("Interrupted after first document")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(demo, "build_document_index", interrupt)
+        with pytest.raises(RuntimeError, match="Interrupted"):
+            await demo.ensure_demo_user(db_session)
+    await db_session.rollback()
+    assert await db_session.scalar(select(func.count(Document.id))) == 0
+    await demo.ensure_demo_user(db_session)
+    first = (await db_session.scalars(select(Document))).first()
+    await db_session.delete(first)
+    await db_session.commit()
+    await demo.ensure_demo_user(db_session)
+    assert set(await db_session.scalars(select(Document.id))) == {
+        demo.demo_document_id(item["filename"]) for item in demo.DEMO_DOCUMENTS
+    }

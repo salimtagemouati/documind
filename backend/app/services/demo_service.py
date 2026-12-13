@@ -8,7 +8,7 @@ import asyncio
 import secrets
 from uuid import NAMESPACE_URL, UUID, uuid5
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.logging import get_logger
@@ -186,12 +186,15 @@ _seed_lock = asyncio.Lock()
 async def ensure_demo_user(db: AsyncSession) -> User:
     """
     Finds or creates the demo user and pre-seeds the 3 benchmark documents
-    with pre-calculated pgvector embeddings for instant portfolio exploration.
+    with the configured retrieval backend.
 
     Seeding is serialized within a process and committed before the lock is released,
     so concurrent first requests on a fresh instance do not race to insert the same rows.
     """
     async with _seed_lock:
+        if db.get_bind().dialect.name == "postgresql":
+            # Serialize the shared sample library across worker processes too.
+            await db.execute(text("SELECT pg_advisory_xact_lock(17420031)"))
         user = await _ensure_demo_user(db)
         await db.commit()
         return user
@@ -221,13 +224,11 @@ async def _ensure_demo_user(db: AsyncSession) -> User:
             user.subscription_status = "active"
             await db.flush()
 
-    # Check if demo documents exist
-    doc_res = await db.execute(select(Document).where(Document.user_id == user.id))
-    existing_docs = doc_res.scalars().all()
-
-    if not existing_docs:
+    existing = set(await db.scalars(select(Document.filename).where(Document.user_id == user.id)))
+    missing = [sample for sample in DEMO_DOCUMENTS if sample["filename"] not in existing]
+    if missing:
         logger.info("seeding_demo_documents", user_id=str(user.id))
-        for doc_data in DEMO_DOCUMENTS:
+        for doc_data in missing:
             doc_id = demo_document_id(doc_data["filename"])
             raw_text = doc_data["content"]
             chunks = chunk_text(raw_text)
@@ -255,9 +256,8 @@ async def _ensure_demo_user(db: AsyncSession) -> User:
             await db.flush()
 
             # Store chunks and vector embeddings directly in pgvector
-            await build_document_index(db, doc.id, chunks)
+            await build_document_index(db, doc.id, chunks, commit=False)
 
-        await db.commit()
-        logger.info("demo_documents_seeded_successfully", count=len(DEMO_DOCUMENTS))
+        logger.info("demo_documents_prepared", count=len(missing))
 
     return user

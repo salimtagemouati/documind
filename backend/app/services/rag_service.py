@@ -129,7 +129,7 @@ async def embed_query(query: str) -> np.ndarray:
 
 
 # ─── pgvector Index Building ──────────────────────────────────────────────────
-async def build_document_index(db: AsyncSession, document_id: UUID, chunks: List[dict]) -> None:
+async def build_document_index(db: AsyncSession, document_id: UUID, chunks: List[dict], *, commit: bool = True) -> None:
     """
     Embed all chunks and store them durably in PostgreSQL with pgvector.
     Runs asynchronously during document processing.
@@ -178,7 +178,10 @@ async def build_document_index(db: AsyncSession, document_id: UUID, chunks: List
             )
             db.add(new_chunk)
 
-    await db.commit()
+    if commit:
+        await db.commit()
+    else:
+        await db.flush()
     logger.info(
         "document_index_built",
         document_id=str(document_id),
