@@ -22,7 +22,7 @@ export default function DemoPage() {
       try {
         await waitForApi(60_000, controller.signal)
         if (controller.signal.aborted) return
-        await loginAsDemo()
+        await loginAsDemo(controller.signal)
         if (!controller.signal.aborted) navigate('/dashboard', { replace: true })
       } catch (caught: unknown) {
         if (controller.signal.aborted) return
