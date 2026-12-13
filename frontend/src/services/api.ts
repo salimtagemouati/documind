@@ -31,13 +31,14 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
   if (!axios.isAxiosError(error)) return fallback
   if (!error.response) return 'Could not reach the server. Please try again.'
 
+  const detail = error.response.data?.detail
   if (error.response.status === 429) {
+    if (typeof detail === 'string' && /^(Free tier|AI service)/.test(detail)) return detail
     const retryAfter = Number(error.response.headers['retry-after'])
     const seconds = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.ceil(retryAfter) : 60
     return `Too many requests. Try again in ${seconds} seconds.`
   }
 
-  const detail = error.response?.data?.detail
   if (
     error.response.status === 403
     && typeof detail === 'string'
@@ -47,10 +48,6 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
   }
   if (typeof detail === 'string') return detail
   return fallback
-}
-
-export function getApiErrorStatus(error: unknown): number | undefined {
-  return axios.isAxiosError(error) ? error.response?.status : undefined
 }
 
 export async function prewarmApi(): Promise<void> {
@@ -206,6 +203,7 @@ export const billingApi = {
 
   /** Get current subscription status, tier, and usage limits */
   getStatus: () => api.get('/billing/status'),
+  sync: () => api.post('/billing/sync'),
 }
 
 export default api

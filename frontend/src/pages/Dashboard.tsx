@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
-import { documentsApi, analyticsApi, billingApi, getApiErrorStatus } from '../services/api'
+import { documentsApi, analyticsApi, billingApi } from '../services/api'
 import { showApiError } from '../services/toasts'
 import { useAuthStore } from '../store/authStore'
 import { useMultiDocumentProgress } from '../hooks/useDocumentProgress'
@@ -11,7 +11,6 @@ import DocumentViewer from '../components/dashboard/DocumentViewer'
 import MultiDocViewer from '../components/dashboard/MultiDocViewer'
 import EvalModal from '../components/dashboard/EvalModal'
 import StatsBar from '../components/dashboard/StatsBar'
-import UpgradePrompt from '../components/dashboard/UpgradePrompt'
 import toast from 'react-hot-toast'
 import type { DocumentItem } from '../types'
 
@@ -26,7 +25,6 @@ export default function Dashboard() {
   const [showEval, setShowEval] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(!user?.is_demo)
   const [startingQuestion, setStartingQuestion] = useState('')
-  const [upgradePrompt, setUpgradePrompt] = useState<'documents' | 'queries' | null>(null)
 
   // Fetch documents
   const { data: docsData, isLoading: docsLoading, isError: docsError, refetch: reloadDocs } = useQuery({
@@ -44,6 +42,7 @@ export default function Dashboard() {
 
   // Fetch billing status (for tier badge + limit checking)
   const { data: billingStatus } = useQuery({
+    enabled: !isDemo,
     queryKey: ['billingStatus'],
     queryFn: () => billingApi.getStatus().then(r => r.data),
     staleTime: 60_000,
@@ -61,7 +60,7 @@ export default function Dashboard() {
     },
   )
 
-  // Upload mutation — shows upgrade prompt on 429
+  // Upload mutation
   const uploadMutation = useMutation({
     mutationFn: (file: File) => documentsApi.upload(file),
     onSuccess: (res) => {
@@ -71,19 +70,15 @@ export default function Dashboard() {
       setSelectedDocIds([res.data.id])
       if (window.matchMedia('(max-width: 760px)').matches) setSidebarOpen(false)
     },
-    onError: (error: unknown) => {
-      if (getApiErrorStatus(error) === 429) {
-        setUpgradePrompt('documents')
-      } else {
-        showApiError(error, 'Upload failed', 'document-upload-error')
-      }
-    },
+    onError: (error: unknown) => showApiError(error, 'Upload failed', 'document-upload-error'),
   })
 
   // Delete mutation
   const deleteMutation = useMutation({
     mutationFn: (id: string) => documentsApi.delete(id),
     onSuccess: (_, deletedId) => {
+      qc.invalidateQueries({ queryKey: ['billingStatus'] })
+      qc.invalidateQueries({ queryKey: ['myStats'] })
       qc.invalidateQueries({ queryKey: ['documents'] })
       setSelectedDocIds(prev => prev.filter(id => id !== deletedId))
       toast.success('Document deleted')
@@ -153,7 +148,7 @@ export default function Dashboard() {
               border: '1px solid rgba(255,255,255,0.14)', color: '#d1d5db', cursor: 'pointer',
             }}
           >Documents</button>
-          {/* Scientific RAG Benchmark button */}
+          {/* Historical retrieval benchmark button */}
           <button
             onClick={() => setShowEval(true)}
             style={{
@@ -162,20 +157,13 @@ export default function Dashboard() {
               color: '#a5b4fc', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px',
               fontWeight: 500,
             }}
-            title="View quantitative RAG evaluation metrics"
+            title="View stored retrieval results"
           >
             <span>🔬</span>
-            <span>Quality Benchmark</span>
+            <span>Retrieval benchmark</span>
           </button>
 
-          {!isDemo && !isPro && (
-            <button onClick={() => navigate('/billing')} style={{
-              fontSize: '0.75rem', padding: '5px 12px', borderRadius: '6px',
-              background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-              border: 'none', color: '#fff', cursor: 'pointer', fontWeight: 600,
-            }}>Upgrade</button>
-          )}
-          {!isDemo && <button onClick={() => navigate('/billing')} style={{
+          {!isDemo && <button className="dashboard-billing" onClick={() => navigate('/billing')} style={{
             fontSize: '0.8rem', padding: '6px 14px', borderRadius: '6px',
             background: 'transparent', border: '1px solid rgba(255,255,255,0.1)',
             color: '#9ca3af', cursor: 'pointer'
@@ -251,12 +239,7 @@ export default function Dashboard() {
         </main>
       </div>
 
-      {/* Upgrade prompt modal */}
-      {upgradePrompt && (
-        <UpgradePrompt type={upgradePrompt} onClose={() => setUpgradePrompt(null)} />
-      )}
-
-      {/* Quality Benchmark modal */}
+      {/* Retrieval benchmark modal */}
       {showEval && (
         <EvalModal onClose={() => setShowEval(false)} />
       )}

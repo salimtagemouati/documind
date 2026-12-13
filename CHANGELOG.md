@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show confirmed plans and current usage on mobile and desktop. Report quota limits directly, hide unavailable payment actions and label the historical retrieval benchmark.
+
 - Reconcile signed billing events against current subscriptions, recover missed events on demand and count only retained documents toward usage. Checkout requires a configured webhook.
 
 - Use the hosting project’s signing key for future demo deployments. Configure it before deploying this version.

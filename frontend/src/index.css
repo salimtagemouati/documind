@@ -27,7 +27,7 @@ body { font-family: 'Spline Sans', 'Avenir Next', -apple-system, BlinkMacSystemF
 @media (max-width: 760px) {
   .dashboard-nav { padding: 0 12px !important; }
   .dashboard-nav-actions > span { display: none; }
-  .dashboard-nav-actions > button:not(.dashboard-sidebar-toggle):not(:last-child) { display: none !important; }
+  .dashboard-nav-actions > button:not(.dashboard-sidebar-toggle):not(.dashboard-billing):not(:last-child) { display: none !important; }
   .dashboard-sidebar-toggle { display: inline-flex; }
   .dashboard-main-layout { position: relative; }
   .dashboard-sidebar {
