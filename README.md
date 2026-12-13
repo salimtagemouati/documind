@@ -19,7 +19,7 @@ Both are free Vercel deployments. The hosted app runs in its keyless mode: SQLit
 ## What was hard
 
 1. **Answers that cite the right page, or say nothing.** Page numbers survive parsing and chunking. The generator sees retrieved passages as untrusted data, and deterministic checks reject malformed source IDs and wrong page references and abstain when evidence is unusable. A valid citation confirms the page matches a retrieved passage; it does not prove the claim.
-2. **Quota and processing that hold up under concurrency.** Each AI request claims its daily slot with one conditional `UPDATE … RETURNING`, and the slot is refunded if the request fails or is cancelled. Against real PostgreSQL, eight concurrent requests for the last slot consume exactly one. Document processing is guarded against duplicate delivery and recovers jobs interrupted by a restart.
+2. **Quota and processing that hold up under concurrency.** Each uncached registered query claims its daily slot with one conditional `UPDATE … RETURNING`, and the slot is refunded if the request fails or is cancelled. Against real PostgreSQL, eight concurrent requests for the last slot consume exactly one. With persistent storage, a worker can reclaim an interrupted upload after its lease expires.
 3. **Measuring retrieval honestly.** Instead of a demo that always works, `pagegold` scores ranked pages against gold evidence on a frozen benchmark with a held-out split scored once. It found a real weakness in this app: it misses evidence when the question and document are in different languages.
 
 Other engineering: hybrid retrieval (pgvector cosine + PostgreSQL full-text search fused with reciprocal rank fusion), row-level security and owner isolation tested on PostgreSQL, bounded uploads and parsing, CI with a container build and a real PostgreSQL integration job.
@@ -28,13 +28,13 @@ Other engineering: hybrid retrieval (pgvector cosine + PostgreSQL full-text sear
 
 Retrieval only, on [`documind-retrieval-v2`](eval/datasets/v2/README.md) (88 English and French questions over fictional documents, 11 categories), nDCG@3, selected-document scope. Configurations were tuned on dev and frozen; the test split was scored once ([experiment log](eval/EXPERIMENTS.md)).
 
-| Retriever | Dev (44) | Test (44, held out) |
+| Retriever | Dev (40 with evidence) | Test (40 with evidence, held out) |
 | --- | ---: | ---: |
 | Character 2–4-gram TF-IDF (reference) | 0.939 | 0.945 |
 | BM25 (reference) | 0.920 | 0.899 |
 | **DocuMind SQLite pipeline** | 0.854 | 0.850 |
 
-The gap is mostly cross-lingual questions, which the app loses on both splits. Labels were drafted with AI and have not been independently reviewed, and these numbers measure retrieval, not answer correctness.
+Each split also has four questions without gold pages, excluded from these means. The application missed cross-lingual evidence on both splits. Labels were drafted with AI and have not been independently reviewed, and these numbers measure retrieval, not answer correctness.
 
 ## Try it
 
@@ -97,7 +97,7 @@ From `frontend`, run `npm ci` and `npm run dev:reader`. To publish, run `npm run
 ```bash
 cd backend
 source .venv/bin/activate
-ruff check app/ tests/ --select E,F,I --ignore E501
+ruff check app/ tests/ ../scripts
 mypy app/services/rag_service.py app/services/rerank_service.py app/services/ai_service.py --follow-imports=skip --ignore-missing-imports
 pytest tests/ -q --cov=app --cov-report=term-missing --cov-fail-under=60
 python ../scripts/smoke_test.py
@@ -119,7 +119,7 @@ Backend tests use test configuration and mock AI and Supabase calls. The process
 
 ## Contribute
 
-Open milestones: independently reviewed evidence labels, restart-safe ingestion and deployment isolation. [Roadmap](docs/REVIEW_DEC_2026.md#next-three-milestones) · [Contributor guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md)
+Open milestones: independently reviewed evidence labels, hosted recovery tests and deployment isolation. [Roadmap](docs/REVIEW_DEC_2026.md#next-three-milestones) · [Contributor guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md)
 
 ## License
 

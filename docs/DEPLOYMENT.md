@@ -15,7 +15,7 @@ Official references:
 - A Google Cloud project with billing enabled.
 - Supabase migrations applied, including the 768-dimensional pgvector migration and HNSW index.
 - `backend/.env.production` present locally and ignored by Git.
-- A TLS production Redis URL (`rediss://`). Cloud Run can start without Redis, but cache and cross-instance WebSocket pub/sub degrade.
+- A TLS production Redis URL (`rediss://`). The deployment validator requires it and production readiness checks connectivity.
 - A dedicated Cloud Run service account.
 
 Create the service account and grant only the permissions it needs:
@@ -81,7 +81,7 @@ The deployment uses:
 - 60-minute request timeout and best-effort session affinity for WebSockets;
 - one asynchronous Uvicorn worker per container.
 
-These settings favor responsiveness over the lowest possible cost. In-process background tasks are still not durable across instance termination; use a durable worker before claiming reliable production processing. Tune them using Cloud Run latency, instance, CPU, memory, and billable-time metrics.
+These settings favor responsiveness over the lowest possible cost. Apply [migrations 004 and 005](LOCAL_DEV.md#supabase-postgresql-and-pgvector) before deploying. Recovery depends on persisted jobs, shared file storage and an active API instance. Drain old workers before cutover. Rehearse recovery before relying on it in production. Tune them using Cloud Run latency, instance, CPU, memory, and billable-time metrics.
 
 ## 4. Cut over the frontend
 

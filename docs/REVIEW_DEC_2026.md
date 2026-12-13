@@ -2,13 +2,14 @@
 
 ## Status update, 13 December 2026
 
-This assessment was written before the changes merged in PR #4. Where it disagrees with this section, this section is current.
+This section covers the review branch. The rest of this document records earlier measurements and priorities.
 
-- Daily quota is checked and incremented atomically, failed work is refunded, duplicate processing is guarded and interrupted uploads recover. `scripts/check_pgvector.py` passes against real PostgreSQL, including eight concurrent quota requests. Refresh-token revocation and payment reconciliation remain open.
-- The full application runs at https://documind-demo-one.vercel.app in keyless demo mode (`scripts/build_vercel_demo.py`): local excerpt answers, a per-instance SQLite database in `/tmp`, no provider keys. Data does not persist across instances and the first request after idle is slow. This is a demonstration, not the production deployment qualified in milestone 3.
-- pagegold 0.1.0rc1 and benchmark v2 are merged; results are in `eval/results/v2/` and `eval/EXPERIMENTS.md`. The evaluator is tested on Python 3.10, 3.11 and 3.13 in CI. It is not published to PyPI. v2 labels remain author-supplied and unreviewed.
-- 175 backend tests and 11 frontend tests pass; hosted CI runs backend, frontend, Docker and evaluator jobs on every pull request.
-- Production launch and live model comparison remain NO-GO for the reasons below.
+- The [main baseline CI run](https://github.com/salimtagemouati/documind/actions/runs/49122696793) passed at `eb09b79`. The branch passed 184 backend tests locally on Python 3.13 and in the Linux container on Python 3.11. The frontend passed 13 tests, lint, type checking and both builds.
+- The disposable PostgreSQL test applied migrations through 005. One request won the final quota slot out of eight. In separate four-way races, exactly one refresh rotation and one ingestion claim succeeded. Registered refresh sessions can be revoked. Public read-only demo sessions remain stateless.
+- The SQLite crash test killed a subprocess after inserting chunks and before commit, expired the lease in the test database and ran two recovery workers. The file reached ready with each chunk index present once and one processing credit. External provider calls may repeat. Hosted recovery and storage reconciliation are unverified.
+- The [guided local demo](demo/README.md) uses four fictional files and six questions. The [hosted application](https://documind-demo-one.vercel.app/demo) uses temporary per-instance storage. The new branch has not been deployed.
+- pagegold 0.1.0rc1 remains a source candidate. All 49 tests passed locally on 3.11 and 3.13. v1 and v2 development exports and v2 development benchmark files match the committed bytes. No held-out rerun. The AI-drafted v2 labels remain unreviewed.
+- Production launch and live model comparison remain **NO-GO**. Hosted isolation, billing reconciliation, dependency review and independent evidence adjudication still need work.
 
 ## Executive assessment
 

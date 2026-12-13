@@ -12,7 +12,8 @@ flowchart LR
     API --> Auth[Current-account and ownership checks]
     Auth --> DB[(SQLAlchemy: PostgreSQL or SQLite)]
     API --> Files[Private disk or Supabase Storage]
-    API --> Ingest[In-process background ingestion]
+    API --> Ingest[Persisted jobs claimed by API workers]
+    Ingest --> DB
     Ingest --> Parse[pypdf / python-docx / text decoding]
     Parse --> Chunks[Bounded chunks with PDF page metadata]
     Chunks --> Embed[LiteLLM embedding calls]
@@ -55,15 +56,14 @@ sequenceDiagram
     participant AI as Gemini
     UI->>API: Upload authenticated multipart file
     API->>API: Validate extension, size, nonempty body
-    API->>DB: Commit pending document
+    API->>DB: Commit pending document and job
     API-->>UI: 202 + document ID
-    API->>Job: Start in-process background task
+    API->>Job: Claim pending job with an expiring lease
     Job->>Job: Extract text / retain PDF page boundaries
     Job->>Job: Chunk within token and count limits
+    Job->>AI: Analyze passages when a provider is enabled
     Job->>AI: Embed passages (PostgreSQL mode)
-    Job->>DB: Store chunks and vectors
-    Job->>AI: Summary, entities, sentiment, keywords
-    Job->>DB: Mark ready or failed
+    Job->>DB: Consume matching lease, replace chunks and publish ready state atomically
     UI->>API: Question + up to three prior turns
     API->>DB: Check ownership and ready state
     API->>DB: Retrieve relevant evidence
@@ -100,12 +100,13 @@ Document deletion removes the stored original, chunks and saved single/multi-doc
 
 ## Reliability and deployment trade-offs
 
-- Background tasks run in the API process. They are not durable across process shutdown, crashes or scale-to-zero. Workspace reads mark jobs older than the processing deadline plus a 30-second grace interval as failed, scoped to the owner; the user can retry from the retained original. Long parser calls run off the event loop but do not have a separate process sandbox. A production deployment needs a persistent worker/queue and resource isolation for untrusted files.
+- API workers poll persisted jobs every ten seconds. A lease expires 30 seconds after the processing deadline. Recovery requires persistent originals and a shared database. Only the current lease can publish results. External provider calls may repeat. Older uploads without a job record retain manual retry. See [recovery details](LOCAL_DEV.md#ingestion-recovery).
+- PDF extraction runs in a separate Python process with a 20-second timeout, Unix CPU limits and a Linux address-space limit. The worker shares the host filesystem and network. DOCX and text extraction still run in threads.
 - Ingestion has a configurable 120-second deadline and persists a failed state on timeout. Query generation has a 90-second deadline; each provider attempt has a 20-second timeout and at most three transient retries. Daily-quota exhaustion and retry delays over 60 seconds fail immediately. The browser permits 120 seconds for Q&A responses.
 - Redis shares cache/progress across workers. The fallback cache has TTL, copy isolation and a 256-entry bound; it is process-local. Request limits share Redis state when Redis is configured; local mode uses process memory.
 - `/health` verifies database connectivity. In production, `/ready` additionally checks API schema columns and configured Redis connectivity; it does not attest to provider quota, hosted Storage access or durable execution.
-- The retained-document quota counts pending, failed and ready documents and locks the owner's row during upload on PostgreSQL. Deletion releases a slot; lifetime processing statistics remain unchanged. Daily query quotas still have check/increment races, and refresh tokens are not centrally revocable. Billing is implemented but payment/webhook behavior was not exercised live.
-- Local tests use temporary databases and synthetic documents. Production rollout requires migration/backup rehearsal, hosted ownership tests, shared rate limiting, durable jobs and a live readiness run.
+- The retained-document quota counts pending, failed and ready documents and locks the owner's row during upload on PostgreSQL. Deletion releases a slot; lifetime processing statistics remain unchanged. Daily query quotas use a conditional update and refund on handled failures. Registered sessions rotate refresh tokens on use and revoke them on logout. Demo tokens remain stateless. Billing is implemented but payment/webhook behavior was not exercised live.
+- Local tests use temporary databases and synthetic documents. Production rollout requires migration/backup rehearsal, hosted ownership tests, shared rate limiting, a recovery rehearsal and a live readiness run.
 
 ## Self-contained public preview
 
