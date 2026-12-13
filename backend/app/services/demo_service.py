@@ -23,6 +23,26 @@ DEMO_EMAIL = "demo@documind.app"
 
 DEMO_DOCUMENTS = [
     {
+        # Pre-extracted to avoid parsing on cold start. Smoke tests compare both physical pages.
+        "filename": "linden-agreement.pdf",
+        "file_type": "pdf",
+        "file_size_bytes": 30385,
+        "summary": "Linden Instruments covers installation, the setup fee and the warranty on parts and labor.",
+        "entities": {"organizations": ["Linden Instruments"], "monetary_values": ["$90"]},
+        "keywords": ["installation", "warranty", "calibration", "labor"],
+        "sentiment": None,
+        "content": """LINDEN INSTRUMENTS
+Service agreement
+Fictional sample for the DocuMind portfolio demo.
+1. Installation
+Installation includes an on-site setup visit and calibration.
+The standard setup fee is $90.\fLINDEN INSTRUMENTS
+Service agreement
+2. Coverage
+The warranty lasts 24 months from the installation date.
+Replacement parts and labor are included.""",
+    },
+    {
         "filename": "SaaS_Master_Services_Agreement_2025.txt",
         "file_type": "txt",
         "summary": "Master Services Agreement establishing enterprise cloud terms between CloudScale Systems and enterprise customers. Details 99.9% uptime SLA service credits, liability capped at 12 months fees ($500,000 max), mutual indemnification for IP infringement, and 30-day termination for cause under Delaware jurisdiction.",
@@ -185,7 +205,7 @@ _seed_lock = asyncio.Lock()
 
 async def ensure_demo_user(db: AsyncSession) -> User:
     """
-    Finds or creates the demo user and pre-seeds the 3 benchmark documents
+    Finds or creates the demo user and pre-seeds the fictional sample documents
     with the configured retrieval backend.
 
     Seeding is serialized within a process and committed before the lock is released,
@@ -239,13 +259,13 @@ async def _ensure_demo_user(db: AsyncSession) -> User:
                 filename=doc_data["filename"],
                 original_filename=doc_data["filename"],
                 file_type=doc_data["file_type"],
-                file_size_bytes=len(raw_text.encode("utf-8")),
+                file_size_bytes=doc_data.get("file_size_bytes", len(raw_text.encode("utf-8"))),
                 storage_path=f"demo/{doc_id}/{doc_data['filename']}",
                 status=DocumentStatus.ready,
                 raw_text=raw_text,
                 chunk_count=len(chunks),
                 token_count=sum(c["token_count"] for c in chunks),
-                page_count=1,
+                page_count=raw_text.count("\f") + 1,
                 summary=doc_data["summary"],
                 entities=doc_data["entities"],
                 keywords=doc_data["keywords"],

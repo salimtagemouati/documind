@@ -15,11 +15,7 @@ import UpgradePrompt from '../components/dashboard/UpgradePrompt'
 import toast from 'react-hot-toast'
 import type { DocumentItem } from '../types'
 
-const examples = [
-  { filename: 'ApexGlobal_Q4_Financial_Performance.txt', title: 'Quarterly earnings', question: 'How much revenue did ApexGlobal generate in Q4?' },
-  { filename: 'SaaS_Master_Services_Agreement_2025.txt', title: 'Cloud services agreement', question: 'What monthly uptime percentage does the provider guarantee?' },
-  { filename: 'QuantumDB_Distributed_Architecture_Spec.txt', title: 'Distributed database specification', question: 'How long are the Raft election timeouts?' },
-]
+import SampleLibrary from '../components/dashboard/SampleLibrary'
 
 export default function Dashboard() {
   const { user, logout } = useAuthStore()
@@ -233,6 +229,7 @@ export default function Dashboard() {
 
         {/* Main content */}
         <main style={{ minWidth: 0, flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+          {isDemo && selectedDocs.length > 0 && <button className="workspace-link" style={{alignSelf:'flex-start', padding:12}} onClick={handleClearAll}>← Sample library</button>}
           {selectedDocs.length > 1 ? (
             <MultiDocViewer
               key={selectedDocIds.slice().sort().join(',')}
@@ -247,19 +244,7 @@ export default function Dashboard() {
           ) : docsLoading ? (
             <p className="demo-library" role="status">Loading your documents…</p>
           ) : isDemo && documents.length > 0 ? (
-            <section className="demo-library">
-              <h1>Explore the sample library</h1>
-              <p>Choose a question, then trace the answer back to its source.</p>
-              {examples.map(example => {
-                const doc = documents.find((item: DocumentItem) => item.filename === example.filename)
-                return doc && (
-                  <button key={doc.id} onClick={() => handleSelectDoc(doc.id, example.question)}>
-                    <small>{example.title}</small><strong>{example.question}</strong>
-                    <span aria-hidden="true">→</span>
-                  </button>
-                )
-              })}
-            </section>
+            <SampleLibrary documents={documents} />
           ) : (
             <EmptyState docCount={documents.length} />
           )}

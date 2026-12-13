@@ -19,7 +19,7 @@ def main():
         dist = work / "dist"
         subprocess.run(
             ["npm", "run", "build", "--", "--outDir", str(dist)],
-            cwd=ROOT / "frontend", env={**os.environ, "VITE_API_URL": "/api/v1"}, check=True,
+            cwd=ROOT / "frontend", env={**os.environ, "VITE_API_URL": "/api/v1", "VITE_TEMPORARY_WORKSPACE": "true"}, check=True,
         )
         url = f"http://127.0.0.1:{args.port}"
         env = {k: os.environ[k] for k in ("PATH", "HOME", "TMPDIR", "LANG") if k in os.environ}

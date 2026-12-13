@@ -61,7 +61,7 @@ def requirement_name(line: str) -> str:
 
 def build() -> None:
     # Same-origin API; process env overrides any developer frontend/.env.
-    frontend_env = os.environ | {"VITE_API_URL": "/api/v1"}
+    frontend_env = os.environ | {"VITE_API_URL": "/api/v1", "VITE_TEMPORARY_WORKSPACE": "true"}
     subprocess.run(["npm", "run", "build"], cwd=ROOT / "frontend", env=frontend_env, check=True)
     if OUT.exists():
         shutil.rmtree(OUT)

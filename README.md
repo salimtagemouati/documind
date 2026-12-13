@@ -4,6 +4,10 @@
 
 **[Open the live app →](https://documind-demo-one.vercel.app/demo)** — the full React + FastAPI application, signed into a read-only sample workspace. Pick a question and trace the answer to its source passage. No account needed.
 
+**[Run the guided demo from this branch](docs/demo/README.md)** to check a PDF citation, compare two files and try a question with missing evidence. The hosted deployment may run an earlier revision.
+
+![Local demo highlighting the warranty clause on page 2](docs/screenshots/guided-citation.png)
+
 **[Try the browser reader →](https://documind-reader.vercel.app)** — search the sample agreement or open your own PDF, TXT or Markdown file; files never leave your browser.
 
 [![DocuMind reader answering "How long does the warranty last?" with the quoted sentence and its page 2 source highlighted](docs/screenshots/reader.png)](https://documind-reader.vercel.app)

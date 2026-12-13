@@ -58,7 +58,29 @@ def main() -> None:
                 docs_response = client.get('/api/v1/documents/')
                 docs_response.raise_for_status()
                 docs = docs_response.json()['items']
-                assert len(docs) == 3, 'Demo must contain three sample documents'
+                assert len(docs) == 4, "Demo must contain four sample documents"
+                samples = {doc["filename"]: doc["id"] for doc in docs}
+                linden = samples["linden-agreement.pdf"]
+                from pypdf import PdfReader
+                pdf = PdfReader(backend.parent / "frontend/src/samples/linden-agreement.pdf")
+                for question, page in [("How long does the warranty last?", 2), ("What is the setup fee?", 1)]:
+                    result = client.post("/api/v1/query/", json={"document_id": linden, "question": question})
+                    result.raise_for_status()
+                    data = result.json()
+                    assert f"[Source 1, Page {page}]" in data["answer"]
+                    assert " ".join(data["sources"][0]["content"].split()) == " ".join(
+                        pdf.pages[page - 1].extract_text().split()
+                    )
+                comparison = client.post("/api/v1/query/multi", json={
+                    "document_ids": [linden, samples["SaaS_Master_Services_Agreement_2025.txt"]],
+                    "question": "What is the setup fee and the monthly uptime percentage?",
+                })
+                comparison.raise_for_status()
+                assert all(value in comparison.json()["answer"] for value in ("$90", "99.9%"))
+                absent = client.post("/api/v1/query/", json={
+                    "document_id": linden, "question": "Which spaceship launched?",
+                })
+                assert absent.json()["sources"] == [] and "not found" in absent.json()["answer"]
                 for doc in docs:
                     analysis = client.get(f"/api/v1/documents/{doc['id']}/analysis")
                     analysis.raise_for_status()

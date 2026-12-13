@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Explore six guided questions, compare files and open the highlighted source page of the fictional Linden PDF. Explain cold starts and temporary storage.
+
 - Quote complementary passages for compound questions, preserving the source and page of each excerpt.
 
 - Resume interrupted uploads from saved originals using persisted leases and atomic chunk replacement. Apply PostgreSQL migration 005 before upgrading.

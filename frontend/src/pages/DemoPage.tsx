@@ -68,10 +68,13 @@ export default function DemoPage() {
       </h1>
       <p aria-live="polite" style={{ color: '#9ca3af', fontSize: '0.9rem', lineHeight: 1.5, maxWidth: '420px', textAlign: 'center', marginBottom: '20px' }}>
         {demoState === 'waking'
-          ? 'The server is waking up. We’ll keep trying for up to a minute.'
+          ? 'The server is waking up. The first visit can take 15–20 seconds. We’ll keep trying for up to a minute.'
           : error ?? 'Checking the API and preparing the seeded read-only workspace…'}
       </p>
 
+      <p style={{color:'#b6bdcd', maxWidth:420, textAlign:'center', fontSize:14, marginBottom:24}}>
+        The public demo uses fictional documents. Accounts and uploads reset when the server restarts.
+      </p>
       {isWaiting ? (
         <div
           role="status"

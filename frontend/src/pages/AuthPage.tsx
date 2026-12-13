@@ -57,6 +57,8 @@ export default function AuthPage({ mode }: { mode: Mode }) {
           </p>
         </div>
 
+        {mode === 'register' && import.meta.env.VITE_TEMPORARY_WORKSPACE === 'true' &&
+          <p style={{color:'#c7d2fe', marginBottom:16}}>Temporary workspace. Accounts and uploads reset when the server restarts. Use fictional files only.</p>}
         {/* Card */}
         <div style={{
           background: '#1a1d27', border: '1px solid rgba(255,255,255,0.07)',

@@ -306,7 +306,7 @@ async def test_concurrent_requests_on_fresh_instance_seed_demo_once(async_client
         async_client.get("/api/v1/billing/status", headers=headers),
     )
     assert [r.status_code for r in responses] == [200, 200, 200]
-    assert (await db_session.execute(select(func.count()).select_from(Document))).scalar_one() == 3
+    assert (await db_session.execute(select(func.count()).select_from(Document))).scalar_one() == 4
 
 
 def test_rate_limit_key_uses_trusted_proxy_header_only_when_configured(monkeypatch):
