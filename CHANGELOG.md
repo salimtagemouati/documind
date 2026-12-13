@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Quote complementary passages for compound questions, preserving the source and page of each excerpt.
+
 - Resume interrupted uploads from saved originals using persisted leases and atomic chunk replacement. Apply PostgreSQL migration 005 before upgrading.
 
 - Seed the sample library atomically and restore missing demo documents after partial initialization.

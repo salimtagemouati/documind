@@ -33,19 +33,40 @@ def analyze_locally(text: str) -> tuple[str, EntityExtractionResult, list[str]]:
     return summary, entities, [word for word, _ in keywords.most_common(10)]
 
 
+def _terms(text: str) -> set[str]:
+    # Keep this normalization local to answer selection, after retrieval.
+    return {word.removesuffix("s") if len(word) > 4 and not word.endswith(("ss", "is")) else word
+            for word in words(text)}
+
+
 def matching_excerpts(question: str, chunks: list[dict], abstention: str) -> str:
-    terms = set(words(question))
-    # Choose one matching passage per document and retain its original citation.
-    # On equal overlap a full sentence beats a short heading such as "Warranty".
-    best: dict[object, tuple[tuple[int, bool], str]] = {}
+    """Quote up to two complementary passages per document in evidence order."""
+    terms = _terms(question)
+    candidates: dict[object, list[tuple[int, str, set[str]]]] = {}
     for index, chunk in enumerate(chunks, 1):
-        doc_id = chunk.get("document_id")
         for passage in passages(chunk["content"]):
-            overlap = len(terms.intersection(words(passage)))
-            score = (overlap, len(passage.split()) >= _MIN_SENTENCE_WORDS)
-            if overlap == 0 or score <= best.get(doc_id, ((0, False), ""))[0]:
-                continue
-            page = chunk.get("page_number")
+            quote = passage[:1200]
+            overlap = terms & _terms(quote)
+            if overlap:
+                candidates.setdefault(chunk.get("document_id"), []).append((index, quote, overlap))
+
+    answers = []
+    for passages_in_doc in candidates.values():
+        remaining = terms.copy()
+        selected = []
+        for _ in range(2):
+            def score(item):
+                _, quote, overlap = item
+                return len(overlap & remaining), len(quote.split()) >= _MIN_SENTENCE_WORDS, len(overlap)
+
+            best = max(passages_in_doc, key=score)
+            index, quote, overlap = best
+            if not overlap & remaining or (selected and len(quote.split()) < _MIN_SENTENCE_WORDS):
+                break
+            remaining -= overlap
+            selected.append(best)
+        for index, quote, _ in sorted(selected, key=passages_in_doc.index):
+            page = chunks[index - 1].get("page_number")
             citation = f"[Source {index}, Page {page}]" if page is not None else f"[Source {index}]"
-            best[doc_id] = (score, f"{passage[:1200]} {citation}")
-    return "\n\n".join(answer for _, answer in best.values()) or abstention
+            answers.append(f"{quote} {citation}")
+    return "\n\n".join(answers) or abstention
