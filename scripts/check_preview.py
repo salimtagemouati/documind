@@ -10,8 +10,9 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 import httpx
-from live_gemini_smoke import pdf_fixture
 from websockets.sync.client import connect
+
+from live_gemini_smoke import pdf_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 

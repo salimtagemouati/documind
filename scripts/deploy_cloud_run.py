@@ -118,8 +118,7 @@ def _valid_endpoint(value: str, scheme: str, *, origin: bool = False) -> bool:
             return False
         if "*" in host or any(c.isspace() for c in value):
             return False
-        if origin and (parsed.username is not None or parsed.path or parsed.params
-                       or parsed.query or parsed.fragment):
+        if origin and (parsed.username is not None or parsed.path or parsed.params or parsed.query or parsed.fragment):
             return False
         return True
     except ValueError:
@@ -128,11 +127,7 @@ def _valid_endpoint(value: str, scheme: str, *, origin: bool = False) -> bool:
 
 def invalid_configuration_keys(values: dict[str, str]) -> list[str]:
     """Return names of missing, template, or local-only production settings."""
-    invalid = {
-        key
-        for key in REQUIRED_CONFIGURATION
-        if _is_placeholder(values.get(key, ""))
-    }
+    invalid = {key for key in REQUIRED_CONFIGURATION if _is_placeholder(values.get(key, ""))}
 
     if not _valid_endpoint(values.get("DATABASE_URL", ""), "postgresql+asyncpg"):
         invalid.add("DATABASE_URL")
@@ -147,10 +142,11 @@ def invalid_configuration_keys(values: dict[str, str]) -> list[str]:
     raw = values.get("ALLOWED_ORIGINS", "")
     try:
         origins = json.loads(raw) if raw.startswith("[") else [item.strip() for item in raw.split(",")]
-        if (not isinstance(origins, list) or frontend not in origins or any(
-            not isinstance(item, str) or not _valid_endpoint(item, "https", origin=True)
-            for item in origins
-        )):
+        if (
+            not isinstance(origins, list)
+            or frontend not in origins
+            or any(not isinstance(item, str) or not _valid_endpoint(item, "https", origin=True) for item in origins)
+        ):
             invalid.add("ALLOWED_ORIGINS")
     except ValueError:
         invalid.add("ALLOWED_ORIGINS")
@@ -168,7 +164,9 @@ def build_environment(values: dict[str, str]) -> dict[str, str]:
     return {
         **NON_SECRET_DEFAULTS,
         **{key: values[key] for key in allowed if values.get(key)},
-        "ENVIRONMENT": "production", "DEBUG": "false", "STORAGE_BACKEND": "supabase",
+        "ENVIRONMENT": "production",
+        "DEBUG": "false",
+        "STORAGE_BACKEND": "supabase",
     }
 
 
@@ -240,7 +238,9 @@ def ensure_secret(project: str, secret_name: str, secret_value: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project", default=None)
-    parser.add_argument("--env-file", type=Path, default=ENV_FILE, help="Private environment file; defaults to backend/.env.production")
+    parser.add_argument(
+        "--env-file", type=Path, default=ENV_FILE, help="Private environment file; defaults to backend/.env.production"
+    )
     parser.add_argument("--region", default=os.environ.get("CLOUD_RUN_REGION", "europe-west1"))
     parser.add_argument("--service", default="documind-api")
     parser.add_argument("--service-account", required=True)
@@ -303,8 +303,7 @@ def main() -> int:
             env_file.write(f"{key}: '{escaped}'\n")
 
     secret_bindings = ",".join(
-        f"{env_name}={secret_name}:{version}"
-        for env_name, (secret_name, version) in sorted(secret_versions.items())
+        f"{env_name}={secret_name}:{version}" for env_name, (secret_name, version) in sorted(secret_versions.items())
     )
     try:
         run(
