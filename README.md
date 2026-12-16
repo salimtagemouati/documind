@@ -6,8 +6,8 @@ Ask questions across PDF, DOCX, TXT and Markdown files. DocuMind shows the sourc
 
 | Start here | What you can do |
 | --- | --- |
-| [Guided demo for this branch](docs/demo/README.md) | Check a warranty on page 2, compare agreements and ask about a missing fact. |
-| [Hosted sample workspace](https://documind-demo-one.vercel.app/demo) | Explore fictional files without signing up. The hosted revision predates these branch changes. |
+| [Guided local demo](docs/demo/README.md) | Check a warranty on page 2, compare agreements and ask about a missing fact. |
+| [Hosted sample workspace](https://documind-demo-one.vercel.app/demo) | Explore fictional files without signing up. It runs an older revision than this code. |
 | [Browser reader](https://documind-reader.vercel.app) | Search a PDF, TXT or Markdown file in your browser. |
 | [pagegold evaluator](eval/README.md) | Compare ranked pages against labeled evidence with standard-library Python. |
 
