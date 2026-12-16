@@ -17,6 +17,7 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
+    UniqueConstraint,
 )
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy.dialects.postgresql import ARRAY, UUID
@@ -62,6 +63,15 @@ class DocumentStatus(str, enum.Enum):
 
 
 # ─── Users ───────────────────────────────────────────────────────────────────
+class RefreshSession(Base):
+    __tablename__ = "refresh_sessions"
+
+    id = Column(String(36), primary_key=True)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    token_digest = Column(String(64), nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False, index=True)
+
+
 class User(Base):
     __tablename__ = "users"
 
@@ -137,9 +147,19 @@ class Document(Base):
     queries = relationship("QueryHistory", back_populates="document")
 
 
+class IngestionJob(Base):
+    __tablename__ = "ingestion_jobs"
+
+    document_id = Column(UUID(as_uuid=True), ForeignKey("documents.id", ondelete="CASCADE"), primary_key=True)
+    lease_id = Column(UUID(as_uuid=True))
+    lease_until = Column(DateTime(timezone=True), index=True)
+    attempts = Column(Integer, nullable=False, default=0)
+
+
 # ─── Document Chunks (for RAG) ───────────────────────────────────────────────
 class DocumentChunk(Base):
     __tablename__ = "document_chunks"
+    __table_args__ = (UniqueConstraint("document_id", "chunk_index"),)
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     document_id = Column(UUID(as_uuid=True), ForeignKey("documents.id", ondelete="CASCADE"), nullable=False)

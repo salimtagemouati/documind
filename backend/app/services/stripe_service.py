@@ -1,19 +1,9 @@
-"""
-Stripe Billing Service — handles checkout sessions, webhooks, and subscription management.
+"""Stripe checkout, subscription reconciliation and local quota enforcement."""
 
-Integration flow:
-1. User clicks "Upgrade to Pro" → create_checkout_session() → redirect to Stripe
-2. Stripe processes payment → sends webhook → handle_webhook() updates user
-3. Frontend checks subscription status via get_subscription_status()
-
-Webhook events handled:
-- checkout.session.completed: new subscription created
-- customer.subscription.updated: plan change, renewal
-- customer.subscription.deleted: cancellation
-- invoice.payment_failed: payment issue
-"""
+import asyncio
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
+from time import time
 from uuid import UUID
 
 import stripe
@@ -27,97 +17,148 @@ from app.models.models import Document, User
 settings = get_settings()
 logger = get_logger(__name__)
 
-# Configure Stripe SDK
-if settings.STRIPE_SECRET_KEY:
-    stripe.api_key = settings.STRIPE_SECRET_KEY
-    stripe.api_version = "2026-03-25.dahlia"
+
+class BillingUnavailable(Exception):
+    """A temporary failure. Never return provider details to the caller."""
 
 
-async def create_checkout_session(
-    user_id: str,
-    user_email: str,
-    db: AsyncSession,
-) -> str:
-    """
-    Create a Stripe Checkout session for Pro subscription.
-    Returns the checkout URL to redirect the user to.
-    """
-    if not settings.STRIPE_SECRET_KEY:
-        raise ValueError("Stripe is not configured. Set STRIPE_SECRET_KEY in environment.")
+def payments_enabled() -> bool:
+    return bool(settings.STRIPE_SECRET_KEY and settings.STRIPE_PRICE_ID_PRO and settings.STRIPE_WEBHOOK_SECRET)
 
-    # Get or create Stripe customer
-    result = await db.execute(select(User).where(User.id == UUID(user_id)))
-    user = result.scalar_one_or_none()
+
+async def _provider(request):
+    try:
+        return await asyncio.wait_for(request, timeout=8)
+    except (stripe.StripeError, asyncio.TimeoutError) as exc:
+        logger.warning("billing_unavailable", error_type=type(exc).__name__)
+        raise BillingUnavailable from exc
+
+
+async def _current_subscription(customer_id: str) -> tuple[str | None, str]:
+    # Stripe's default list excludes canceled subscriptions. Prefer an active
+    # match even if a newer checkout is still awaiting payment.
+    subscriptions = await stripe.Subscription.list_async(
+        api_key=settings.STRIPE_SECRET_KEY,
+        customer=customer_id,
+        price=settings.STRIPE_PRICE_ID_PRO,
+        limit=100,
+    )
+    pending = (None, "inactive")
+    async for subscription in subscriptions.auto_paging_iter():
+        data = subscription.to_dict()
+        if data["customer"] != customer_id:
+            raise BillingUnavailable
+        if data["status"] in {"canceled", "incomplete_expired"}:
+            continue
+        if data["status"] == "active":
+            return data["id"], "active"
+        if pending[0] is None:
+            pending = (data["id"], data["status"])
+    return pending
+
+
+async def reconcile_customer(customer_id: str, db: AsyncSession) -> bool:
+    """Treat signed events as prompts to read current state, regardless of delivery order."""
+    if not payments_enabled():
+        raise BillingUnavailable
+    # Serialize refreshes for this customer on PostgreSQL. Bound the entire
+    # provider read (including pagination) so an outage releases the row lock.
+    user = await db.scalar(
+        select(User)
+        .where(User.stripe_customer_id == customer_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+    if not user:
+        return False
+    subscription_id, status = await _provider(_current_subscription(customer_id))
+    user.stripe_subscription_id = subscription_id
+    user.subscription_status = status
+    user.subscription_tier = "pro" if status == "active" else "free"
+    await db.commit()
+    return True
+
+
+async def sync_subscription(user_id: str, db: AsyncSession) -> dict:
+    customer_id = await db.scalar(select(User.stripe_customer_id).where(User.id == UUID(user_id)))
+    if customer_id:
+        await reconcile_customer(customer_id, db)
+    return await get_subscription_status(user_id, db)
+
+
+async def create_checkout_session(user_id: str, db: AsyncSession) -> str:
+    if not payments_enabled():
+        raise BillingUnavailable
+    user = await db.get(User, UUID(user_id))
     if not user:
         raise ValueError("User not found")
 
     customer_id = user.stripe_customer_id
-
-    if not customer_id:
-        # Create a new Stripe customer
-        customer = stripe.Customer.create(
-            email=user_email,
-            metadata={"documind_user_id": user_id},
+    if customer_id:
+        status = await sync_subscription(user_id, db)
+        if status["has_subscription"]:
+            raise ValueError("You already have a subscription. Manage it in the billing portal.")
+    else:
+        customer = await _provider(
+            stripe.Customer.create_async(
+                api_key=settings.STRIPE_SECRET_KEY,
+                email=user.email,
+                metadata={"documind_user_id": user_id},
+                idempotency_key=f"customer-{user_id}",
+            )
         )
         customer_id = customer.id
         user.stripe_customer_id = customer_id
         await db.commit()
-        logger.info("stripe_customer_created", user_id=user_id, customer_id=customer_id)
 
-    # Create checkout session (payment method types omitted to use dashboard configured dynamic payment methods)
-    session = stripe.checkout.Session.create(
-        customer=customer_id,
-        mode="subscription",
-        line_items=[{
-            "price": settings.STRIPE_PRICE_ID_PRO,
-            "quantity": 1,
-        }],
-        success_url=f"{settings.FRONTEND_URL}/billing?status=success",
-        cancel_url=f"{settings.FRONTEND_URL}/billing?status=canceled",
-        metadata={"documind_user_id": user_id},
-        subscription_data={
-            "metadata": {"documind_user_id": user_id},
-        },
+    session = await _provider(
+        stripe.checkout.Session.create_async(
+            api_key=settings.STRIPE_SECRET_KEY,
+            idempotency_key=f"checkout-{user_id}-{int(time()) // 60}",
+            customer=customer_id,
+            mode="subscription",
+            line_items=[{"price": settings.STRIPE_PRICE_ID_PRO, "quantity": 1}],
+            success_url=f"{settings.FRONTEND_URL}/billing?status=success",
+            cancel_url=f"{settings.FRONTEND_URL}/billing?status=canceled",
+            metadata={"documind_user_id": user_id},
+            subscription_data={"metadata": {"documind_user_id": user_id}},
+        )
     )
-
-    logger.info("checkout_session_created", user_id=user_id, session_id=session.id)
     return session.url
 
 
-async def handle_webhook(
-    payload: bytes,
-    sig_header: str,
-    db: AsyncSession,
-) -> dict:
-    """
-    Process incoming Stripe webhook events.
-    Returns a dict with the event type and any relevant data.
-    """
-    if not settings.STRIPE_WEBHOOK_SECRET:
-        raise ValueError("Stripe webhook secret not configured")
+SYNC_EVENTS = {
+    "checkout.session.completed",
+    "customer.subscription.created",
+    "customer.subscription.updated",
+    "customer.subscription.deleted",
+    "customer.subscription.paused",
+    "customer.subscription.resumed",
+    "invoice.paid",
+    "invoice.payment_failed",
+}
 
+
+async def handle_webhook(payload: bytes, sig_header: str, db: AsyncSession) -> dict:
+    if not payments_enabled():
+        raise BillingUnavailable
     try:
-        event = stripe.Webhook.construct_event(
-            payload, sig_header, settings.STRIPE_WEBHOOK_SECRET
-        )
-    except stripe.error.SignatureVerificationError:
-        raise ValueError("Invalid webhook signature")
+        event = stripe.Webhook.construct_event(payload, sig_header, settings.STRIPE_WEBHOOK_SECRET).to_dict()
+    except stripe.SignatureVerificationError:
+        raise ValueError("Invalid webhook signature") from None
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise ValueError("Invalid webhook payload") from None
 
-    event_type = event["type"]
-    data = event["data"]["object"]
-
-    logger.info("stripe_webhook_received", event_type=event_type)
-
-    if event_type == "checkout.session.completed":
-        await _handle_checkout_completed(data, db)
-    elif event_type == "customer.subscription.updated":
-        await _handle_subscription_updated(data, db)
-    elif event_type == "customer.subscription.deleted":
-        await _handle_subscription_deleted(data, db)
-    elif event_type == "invoice.payment_failed":
-        await _handle_payment_failed(data, db)
-
-    return {"event_type": event_type, "status": "processed"}
+    event_type = event.get("type")
+    processed = False
+    if isinstance(event_type, str) and event_type in SYNC_EVENTS:
+        try:
+            customer_id = event["data"]["object"].get("customer")
+        except (KeyError, TypeError, AttributeError):
+            raise ValueError("Invalid webhook payload") from None
+        if isinstance(customer_id, str) and customer_id:
+            processed = await reconcile_customer(customer_id, db)
+    return {"event_type": event_type, "status": "processed" if processed else "ignored"}
 
 
 async def get_subscription_status(user_id: str, db: AsyncSession) -> dict:
@@ -131,7 +172,7 @@ async def get_subscription_status(user_id: str, db: AsyncSession) -> dict:
         raise ValueError("User not found")
 
     # Calculate remaining quotas
-    docs_used = user.documents_processed or 0
+    docs_used = await db.scalar(select(func.count(Document.id)).where(Document.user_id == user.id))
     queries_today = _get_daily_query_count(user)
 
     is_pro = user.subscription_tier == "pro" and user.subscription_status == "active"
@@ -140,6 +181,7 @@ async def get_subscription_status(user_id: str, db: AsyncSession) -> dict:
         "tier": user.subscription_tier or "free",
         "status": user.subscription_status or "inactive",
         "stripe_customer_id": user.stripe_customer_id,
+        "has_subscription": bool(user.stripe_subscription_id),
         "limits": {
             "documents": {
                 "used": docs_used,
@@ -162,16 +204,19 @@ async def create_portal_session(user_id: str, db: AsyncSession) -> str:
     Returns the portal URL.
     """
     if not settings.STRIPE_SECRET_KEY:
-        raise ValueError("Stripe is not configured")
+        raise BillingUnavailable
 
     result = await db.execute(select(User).where(User.id == UUID(user_id)))
     user = result.scalar_one_or_none()
     if not user or not user.stripe_customer_id:
         raise ValueError("No Stripe customer found. Subscribe first.")
 
-    session = stripe.billing_portal.Session.create(
-        customer=user.stripe_customer_id,
-        return_url=f"{settings.FRONTEND_URL}/billing",
+    session = await _provider(
+        stripe.billing_portal.Session.create_async(
+            api_key=settings.STRIPE_SECRET_KEY,
+            customer=user.stripe_customer_id,
+            return_url=f"{settings.FRONTEND_URL}/billing",
+        )
     )
     return session.url
 
@@ -204,8 +249,7 @@ async def check_document_limit(user_id: str, db: AsyncSession) -> None:
     doc_count = await db.scalar(select(func.count(Document.id)).where(Document.user_id == user.id))
     if doc_count >= settings.STRIPE_FREE_DOC_LIMIT:
         raise ValueError(
-            f"Free tier limit reached: {settings.STRIPE_FREE_DOC_LIMIT} documents. "
-            f"Delete a document to free a slot."
+            f"Free tier limit reached: {settings.STRIPE_FREE_DOC_LIMIT} documents. Delete a document to free a slot."
         )
 
 
@@ -232,7 +276,7 @@ async def query_slot(user_id: UUID, db: AsyncSession):
         await db.rollback()
         raise QueryLimitReached(
             f"Free tier daily limit reached: {settings.STRIPE_FREE_QUERY_LIMIT} queries/day. "
-            "Upgrade to Pro for unlimited queries."
+            "Your daily allowance resets at midnight UTC."
         )
     await db.commit()
     try:
@@ -248,98 +292,3 @@ async def query_slot(user_id: UUID, db: AsyncSession):
         )
         await db.commit()
         raise
-
-
-# ─── Webhook handlers ────────────────────────────────────────────────────────
-async def _handle_checkout_completed(session_data: dict, db: AsyncSession) -> None:
-    """Handle successful checkout — activate Pro subscription."""
-    customer_id = session_data.get("customer")
-    subscription_id = session_data.get("subscription")
-    user_id = session_data.get("metadata", {}).get("documind_user_id")
-
-    if not customer_id:
-        logger.warning("checkout_missing_customer", session=session_data.get("id"))
-        return
-
-    # Find user by customer_id or metadata
-    if user_id:
-        result = await db.execute(select(User).where(User.id == UUID(user_id)))
-    else:
-        result = await db.execute(
-            select(User).where(User.stripe_customer_id == customer_id)
-        )
-    user = result.scalar_one_or_none()
-
-    if not user:
-        logger.error("checkout_user_not_found", customer_id=customer_id, user_id=user_id)
-        return
-
-    user.stripe_customer_id = customer_id
-    user.stripe_subscription_id = subscription_id
-    user.subscription_status = "active"
-    user.subscription_tier = "pro"
-    await db.commit()
-
-    logger.info(
-        "subscription_activated",
-        user_id=str(user.id),
-        customer_id=customer_id,
-        tier="pro",
-    )
-
-
-async def _handle_subscription_updated(subscription_data: dict, db: AsyncSession) -> None:
-    """Handle subscription updates (renewals, plan changes)."""
-    customer_id = subscription_data.get("customer")
-    status = subscription_data.get("status")  # active, past_due, canceled, etc.
-
-    result = await db.execute(
-        select(User).where(User.stripe_customer_id == customer_id)
-    )
-    user = result.scalar_one_or_none()
-    if not user:
-        logger.warning("subscription_update_user_not_found", customer_id=customer_id)
-        return
-
-    user.subscription_status = status
-    if status in ("canceled", "unpaid"):
-        user.subscription_tier = "free"
-
-    await db.commit()
-    logger.info("subscription_updated", user_id=str(user.id), status=status)
-
-
-async def _handle_subscription_deleted(subscription_data: dict, db: AsyncSession) -> None:
-    """Handle subscription cancellation."""
-    customer_id = subscription_data.get("customer")
-
-    result = await db.execute(
-        select(User).where(User.stripe_customer_id == customer_id)
-    )
-    user = result.scalar_one_or_none()
-    if not user:
-        return
-
-    user.subscription_status = "canceled"
-    user.subscription_tier = "free"
-    user.stripe_subscription_id = None
-    await db.commit()
-
-    logger.info("subscription_canceled", user_id=str(user.id))
-
-
-async def _handle_payment_failed(invoice_data: dict, db: AsyncSession) -> None:
-    """Handle failed payment — mark subscription as past_due."""
-    customer_id = invoice_data.get("customer")
-
-    result = await db.execute(
-        select(User).where(User.stripe_customer_id == customer_id)
-    )
-    user = result.scalar_one_or_none()
-    if not user:
-        return
-
-    user.subscription_status = "past_due"
-    await db.commit()
-
-    logger.info("payment_failed", user_id=str(user.id))

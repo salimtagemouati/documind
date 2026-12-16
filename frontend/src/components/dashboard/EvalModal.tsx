@@ -54,10 +54,10 @@ export default function EvalModal({ onClose }: Props) {
         }}>
           <div>
             <h2 id="benchmark-title" style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>
-              RAG quality benchmark
+              Historical retrieval benchmark
             </h2>
             <p id="benchmark-description" style={{ margin: '6px 0 0', fontSize: '0.82rem', color: muted }}>
-              In-memory dense retrieval compared with a larger dense candidate pool and one batched LLM rerank.
+              This stored experiment compares dense retrieval with reranking. It does not measure answer accuracy or the current demo.
             </p>
           </div>
           <button

@@ -15,7 +15,7 @@ Official references:
 - A Google Cloud project with billing enabled.
 - Supabase migrations applied, including the 768-dimensional pgvector migration and HNSW index.
 - `backend/.env.production` present locally and ignored by Git.
-- A TLS production Redis URL (`rediss://`). Cloud Run can start without Redis, but cache and cross-instance WebSocket pub/sub degrade.
+- A TLS production Redis URL (`rediss://`). The deployment validator requires it and production readiness checks connectivity.
 - A dedicated Cloud Run service account.
 
 Create the service account and grant only the permissions it needs:
@@ -43,6 +43,12 @@ Run `backend/.venv/bin/python scripts/setup_production.py` from the repository r
 - optional billing and monitoring settings.
 
 Do not paste secret values into `gcloud` arguments, CI variables, shell history, or tracked YAML. The deployment script reads `backend/.env.production` and streams each secret value to Secret Manager over stdin. Secret references, not values, are attached to Cloud Run.
+
+### Optional billing
+
+Keep payments disabled for the public demo. Checkout requires `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID_PRO` and `STRIPE_WEBHOOK_SECRET`. Use the same Stripe account and mode for all three. Configure snapshot events for `POST /api/v1/billing/webhook` using the [event list in the service](../backend/app/services/stripe_service.py).
+
+Each verified event prompts a fresh subscription lookup by linked customer and configured price. Only an active match grants Pro. Replays repeat the lookup. PostgreSQL serializes these updates per customer. Provider failures return 503 and preserve the last stored plan. Registered users can request the same check at `POST /api/v1/billing/sync`. There is no periodic billing sweep. Verify checkout, portal returns, retries and cancellation in an isolated Stripe test environment before enabling payments. The automated tests use local signatures and mocked provider responses.
 
 ## 3. Validate, then deploy
 
@@ -81,7 +87,7 @@ The deployment uses:
 - 60-minute request timeout and best-effort session affinity for WebSockets;
 - one asynchronous Uvicorn worker per container.
 
-These settings favor responsiveness over the lowest possible cost. In-process background tasks are still not durable across instance termination; use a durable worker before claiming reliable production processing. Tune them using Cloud Run latency, instance, CPU, memory, and billable-time metrics.
+These settings favor responsiveness over the lowest possible cost. Apply [migrations 004 and 005](LOCAL_DEV.md#supabase-postgresql-and-pgvector) before deploying. Recovery depends on persisted jobs, shared file storage and an active API instance. Drain old workers before cutover. Rehearse recovery before relying on it in production. Tune them using Cloud Run latency, instance, CPU, memory, and billable-time metrics.
 
 ## 4. Cut over the frontend
 
@@ -124,6 +130,6 @@ Keep Render available for rollback until production traffic and error rates are 
 
 ## Hosted demo on Vercel
 
-[documind-demo-one.vercel.app](https://documind-demo-one.vercel.app/demo) runs the full application without a database service or model provider. `python3 scripts/build_vercel_demo.py --deploy` builds the React app for same-origin `/api/v1`, bundles the backend as one Python function and deploys it to the `documind-demo` Vercel project with a freshly generated `SECRET_KEY`. It requires a signed-in Vercel CLI and the Hobby plan is sufficient. The repository-root `vercel.json` disables Git-triggered Vercel builds, because the deployable bundle exists only in the git-ignored `dist-demo/`; deploy with the script.
+[documind-demo-one.vercel.app](https://documind-demo-one.vercel.app/demo) runs the full application without a database service or model provider. `python3 scripts/build_vercel_demo.py --deploy` builds the React app for same-origin `/api/v1`, bundles the backend as one Python function and deploys it to the `documind-demo` Vercel project using the project’s production `SECRET_KEY`. Set a strong random value in the provider’s sensitive environment settings before the first deployment with this version. The script no longer generates a key or passes one as a command-line argument. It requires a signed-in Vercel CLI and the Hobby plan is sufficient. The repository-root `vercel.json` disables Git-triggered Vercel builds, because the deployable bundle exists only in the git-ignored `dist-demo/`; deploy with the script.
 
-Each serverless instance keeps its own SQLite file in `/tmp`, so data resets when an instance is recycled. The public demo account and its documents use fixed identifiers and are re-seeded on demand, so a demo token issued by one instance works on another. Accounts and uploads created by visitors last only as long as the instance that holds them. Rate limits are keyed on Vercel's `x-real-ip` header (`TRUSTED_CLIENT_IP_HEADER`) and are per instance. Live WebSocket progress is unavailable on Vercel; the dashboard still picks up status changes through its 10-second refresh. The first request after a period of inactivity is a cold start of a few seconds.
+Each serverless instance keeps its own SQLite file in `/tmp`, so data resets when an instance is recycled. The public demo account and its documents use fixed identifiers and are re-seeded on demand, so a demo token issued by one instance works on another. Accounts and uploads created by visitors last only as long as the instance that holds them. Rate limits are keyed on Vercel's `x-real-ip` header (`TRUSTED_CLIENT_IP_HEADER`) and are per instance. Live WebSocket progress is unavailable on Vercel; the dashboard still picks up status changes through its 10-second refresh. The first request after a period of inactivity may take 15–20 seconds. This estimate varies by instance.

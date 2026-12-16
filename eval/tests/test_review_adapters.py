@@ -40,7 +40,8 @@ class ReviewTests(unittest.TestCase):
         packet = (self.dir / "blind/packet.md").read_text()
         self.assertNotIn("Proposed pages", packet)
         self.assertIn("### `a:2`", packet)
-        rows = list(csv.DictReader((self.dir / "blind/form.csv").open()))
+        with (self.dir / "blind/form.csv").open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
         self.assertEqual({r["proposed_pages"] for r in rows}, {""})
         export_packet(self.ds, "dev", self.dir / "verify", "verify")
         self.assertIn("a:1; b:1", (self.dir / "verify/form.csv").read_text())

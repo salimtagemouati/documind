@@ -5,6 +5,7 @@ from uuid import uuid4
 import pytest
 from docx import Document as DocxDocument
 
+from app.models.models import IngestionJob
 from app.services.document_processor import chunk_text, count_tokens, extract_text, validate_file
 
 
@@ -24,10 +25,11 @@ def test_pdf_blank_pages_preserve_numbering():
     pages = [MagicMock(), MagicMock(), MagicMock()]
     for page, text in zip(pages, ['Contract begins.', '', 'Warranty lasts 24 months.']):
         page.extract_text.return_value = text
-    with patch('app.services.document_processor.PdfReader') as reader:
+    from app.services.pdf_worker import parse
+    with patch('app.services.pdf_worker.PdfReader') as reader:
         reader.return_value.pages = pages
         reader.return_value.is_encrypted = False
-        text, count = extract_text(b'fixture', 'pdf')
+        text, count = parse(b'fixture')
     assert count == 3
     assert [c['page_number'] for c in chunk_text(text)] == [1, 3]
 
@@ -84,6 +86,8 @@ async def test_all_primary_analysis_failures_do_not_mark_ready(db_session, monke
     doc = Document(user_id=user.id, filename='terms.txt', original_filename='terms.txt',
                    file_type='txt', file_size_bytes=20, storage_path='unused', status=DocumentStatus.pending)
     db_session.add(doc)
+    await db_session.flush()
+    db_session.add(IngestionJob(document_id=doc.id))
     await db_session.commit()
     for name in ['summarize_document', 'extract_entities', 'analyze_sentiment']:
         monkeypatch.setattr(documents, name, AsyncMock(side_effect=RuntimeError('provider failed')))
@@ -165,6 +169,8 @@ async def test_pipeline_timeout_is_persisted(db_session, monkeypatch):
     doc = Document(user_id=user.id, filename='terms.txt', original_filename='terms.txt',
                    file_type='txt', file_size_bytes=20, storage_path='unused', status=DocumentStatus.pending)
     db_session.add(doc)
+    await db_session.flush()
+    db_session.add(IngestionJob(document_id=doc.id))
     await db_session.commit()
     async def slow(*args, **kwargs):
         await asyncio.sleep(10)
@@ -320,6 +326,8 @@ async def test_cancelled_pipeline_is_retryable_and_duplicate_delivery_is_ignored
     doc = Document(user_id=user.id, filename='terms.txt', original_filename='terms.txt',
                    file_type='txt', file_size_bytes=20, storage_path='unused', status=DocumentStatus.pending)
     db_session.add(doc)
+    await db_session.flush()
+    db_session.add(IngestionJob(document_id=doc.id))
     await db_session.commit()
 
     progress = AsyncMock(side_effect=asyncio.CancelledError())
@@ -327,8 +335,10 @@ async def test_cancelled_pipeline_is_retryable_and_duplicate_delivery_is_ignored
     with pytest.raises(asyncio.CancelledError):
         await documents.process_document_pipeline(doc.id, b'test', TestingSessionLocal)
     await db_session.refresh(doc)
-    assert doc.status == DocumentStatus.failed
-    assert 'interrupted' in doc.error_message
+    assert doc.status == DocumentStatus.processing
+    job = await db_session.get(IngestionJob, doc.id)
+    assert job.lease_id is None and job.lease_until is None
+    await db_session.delete(job)
 
     for state in (DocumentStatus.failed, DocumentStatus.processing, DocumentStatus.ready):
         doc.status = state
@@ -337,3 +347,22 @@ async def test_cancelled_pipeline_is_retryable_and_duplicate_delivery_is_ignored
         await db_session.refresh(doc)
         assert doc.status == state
     progress.assert_awaited_once()
+
+
+def test_pdf_worker_timeout_then_next_request():
+    import subprocess
+
+    from pypdf import PdfWriter
+
+    from app.services.document_processor import extract_text_from_pdf
+
+    with patch("app.services.document_processor.subprocess.run",
+               side_effect=subprocess.TimeoutExpired("worker", 20)):
+        with pytest.raises(ValueError, match="resource limit"):
+            extract_text_from_pdf(b"fixture")
+
+    stream = io.BytesIO()
+    writer = PdfWriter()
+    writer.add_blank_page(width=100, height=100)
+    writer.write(stream)
+    assert extract_text_from_pdf(stream.getvalue()) == ("", 1)

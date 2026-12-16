@@ -1,5 +1,7 @@
 # DocuMind live preview — 22 October 2026
 
+> Historical preview notes. For a keyless local demo use the [guided tour](demo/README.md). See the [current status](REVIEW_DEC_2026.md#status-update-13-december-2026) before planning a deployment.
+
 DocuMind can now run through a temporary public HTTPS URL using the existing
 Gemini credential and this Mac. No new account, hosted database or paid resource
 was required. Permanent, unattended cloud hosting is not configured.

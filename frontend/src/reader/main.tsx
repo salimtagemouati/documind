@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { search, type Source } from './search'
 import { readFile } from './read'
-import agreement from '../../../docs/demo/linden-agreement.pdf?url'
+import agreement from '../samples/linden-agreement.pdf?url'
 import './style.css'
 
 const sample: Source = {

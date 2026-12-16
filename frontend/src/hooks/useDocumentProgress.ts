@@ -138,61 +138,42 @@ export function useMultiDocumentProgress(
   onDocumentComplete?: () => void,
 ) {
   const [progressMap, setProgressMap] = useState<Record<string, ProgressEvent>>({})
-  const wsMapRef = useRef<Record<string, WebSocket>>({})
-  const cleanedUpRef = useRef(new Set<string>())
+  // Only a change in the processing set should replace the subscriptions.
+  const ids = documents.filter(d => d.status === 'pending' || d.status === 'processing')
+    .map(d => d.id).sort().join(',')
 
   useEffect(() => {
-    const processingDocs = documents.filter(
-      (d) => (d.status === 'pending' || d.status === 'processing') && !cleanedUpRef.current.has(d.id)
-    )
-
     const token = localStorage.getItem('access_token')
-    if (!token) return
-
-    // Build WebSocket base URL
-    const wsBase = websocketBase(import.meta.env.VITE_API_URL || '', window.location.origin)
-
-    for (const doc of processingDocs) {
-      // Skip if already connected
-      if (wsMapRef.current[doc.id]) continue
-
-      const wsUrl = `${wsBase}/ws/documents/${doc.id}?token=${token}`
+    if (!ids || !token) return
+    const base = websocketBase(import.meta.env.VITE_API_URL || '', window.location.origin)
+    const sockets: WebSocket[] = []
+    for (const id of ids.split(',')) {
       try {
-        const ws = new WebSocket(wsUrl)
-        wsMapRef.current[doc.id] = ws
-
-        ws.onmessage = (e) => {
-          try {
-            const data: ProgressEvent = JSON.parse(e.data)
-            setProgressMap((prev) => ({ ...prev, [doc.id]: data }))
-
-            if (data.stage === 'complete') {
-              onDocumentComplete?.()
-              cleanedUpRef.current.add(doc.id)
-            } else if (data.stage === 'error') {
-              cleanedUpRef.current.add(doc.id)
-            }
-          } catch {
-            // ignore
+        const ws = new WebSocket(`${base}/ws/documents/${id}?token=${token}`)
+        sockets.push(ws)
+        ws.onmessage = event => {
+          let data: ProgressEvent
+          try { data = JSON.parse(event.data) } catch { return }
+          if (!data?.stage) return
+          if (data.stage === 'complete' || data.stage === 'error') {
+            ws.onmessage = null
+            onDocumentComplete?.()
+          } else {
+            setProgressMap(prev => ({ ...prev, [id]: data }))
           }
         }
-
-        ws.onclose = () => {
-          delete wsMapRef.current[doc.id]
-        }
       } catch {
-        // ignore
+        // The dashboard also polls while uploads are in progress.
       }
     }
-
     return () => {
-      // Close all WebSocket connections on unmount
-      Object.values(wsMapRef.current).forEach((ws) => {
-        try { ws.close(1000) } catch { /* ignore */ }
-      })
-      wsMapRef.current = {}
+      for (const ws of sockets) {
+        ws.onmessage = null
+        ws.close(1000)
+      }
+      setProgressMap({})
     }
-  }, [documents, onDocumentComplete])
+  }, [ids, onDocumentComplete])
 
   return progressMap
 }

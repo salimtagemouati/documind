@@ -2,23 +2,24 @@
 
 [![CI](https://github.com/salimtagemouati/documind/actions/workflows/ci.yml/badge.svg)](https://github.com/salimtagemouati/documind/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?logo=fastapi&logoColor=white) ![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791?logo=postgresql&logoColor=white) ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-**Ask a document a question and get the exact passage back, with the physical page it came from.** DocuMind is a FastAPI + React document Q&A application with page-level citations, plus [`pagegold`](eval/README.md), a dependency-free evaluator that measures whether retrieval found the pages a question needs and fails CI when it stops finding them.
+Ask questions across PDF, DOCX, TXT and Markdown files. DocuMind shows the source passages and physical PDF pages behind each answer. The React workspace and FastAPI backend run locally without a model key.
 
-**[Open the live app →](https://documind-demo-one.vercel.app/demo)** — the full React + FastAPI application, signed into a read-only sample workspace. Pick a question and trace the answer to its source passage. No account needed.
+| Start here | What you can do |
+| --- | --- |
+| [Guided demo for this branch](docs/demo/README.md) | Check a warranty on page 2, compare agreements and ask about a missing fact. |
+| [Hosted sample workspace](https://documind-demo-one.vercel.app/demo) | Explore fictional files without signing up. The hosted revision predates these branch changes. |
+| [Browser reader](https://documind-reader.vercel.app) | Search a PDF, TXT or Markdown file in your browser. |
+| [pagegold evaluator](eval/README.md) | Compare ranked pages against labeled evidence with standard-library Python. |
 
-**[Try the browser reader →](https://documind-reader.vercel.app)** — search the sample agreement or open your own PDF, TXT or Markdown file; files never leave your browser.
+The hosted sample app uses SQLite and quotes excerpts. Each instance has its own temporary data. Accounts and uploads can disappear when instances change. Use fictional files only.
 
-[![DocuMind reader answering "How long does the warranty last?" with the quoted sentence and its page 2 source highlighted](docs/screenshots/reader.png)](https://documind-reader.vercel.app)
+![Local demo highlighting the warranty clause on page 2](docs/screenshots/guided-citation.png)
 
-Both are free Vercel deployments. The hosted app runs in its keyless mode: SQLite with lexical retrieval and quoted excerpts instead of generated answers, on serverless instances whose data resets when they recycle, so accounts and uploads made there are temporary. The PostgreSQL hybrid retrieval and Gemini generation paths run locally ([setup](#try-it)); they are not hosted.
+## How DocuMind handles evidence and failures
 
-![DocuMind application answering a question about the sample services agreement with the matching excerpt and its retrieved source](docs/screenshots/app-demo.png)
-
-## What was hard
-
-1. **Answers that cite the right page, or say nothing.** Page numbers survive parsing and chunking. The generator sees retrieved passages as untrusted data, and deterministic checks reject malformed source IDs and wrong page references and abstain when evidence is unusable. A valid citation confirms the page matches a retrieved passage; it does not prove the claim.
-2. **Quota and processing that hold up under concurrency.** Each AI request claims its daily slot with one conditional `UPDATE … RETURNING`, and the slot is refunded if the request fails or is cancelled. Against real PostgreSQL, eight concurrent requests for the last slot consume exactly one. Document processing is guarded against duplicate delivery and recovers jobs interrupted by a restart.
-3. **Measuring retrieval honestly.** Instead of a demo that always works, `pagegold` scores ranked pages against gold evidence on a frozen benchmark with a held-out split scored once. It found a real weakness in this app: it misses evidence when the question and document are in different languages.
+1. **Page references.** Page numbers survive parsing and chunking. The generator sees retrieved passages as untrusted data, and deterministic checks reject malformed source IDs and wrong page references and abstain when evidence is unusable. A valid page reference still requires a reader to check the claim.
+2. **Quota and processing that hold up under concurrency.** Each uncached registered query claims its daily slot with one conditional `UPDATE … RETURNING`, and the slot is refunded if the request fails or is cancelled. Against real PostgreSQL, eight concurrent requests for the last slot consume exactly one. With persistent storage, a worker can reclaim an interrupted upload after its lease expires.
+3. **Retrieval evaluation.** `pagegold` scores ranked pages against a frozen benchmark and can fail CI when a supporting page disappears. The SQLite pipeline missed some evidence when the question and document were in different languages.
 
 Other engineering: hybrid retrieval (pgvector cosine + PostgreSQL full-text search fused with reciprocal rank fusion), row-level security and owner isolation tested on PostgreSQL, bounded uploads and parsing, CI with a container build and a real PostgreSQL integration job.
 
@@ -26,15 +27,23 @@ Other engineering: hybrid retrieval (pgvector cosine + PostgreSQL full-text sear
 
 Retrieval only, on [`documind-retrieval-v2`](eval/datasets/v2/README.md) (88 English and French questions over fictional documents, 11 categories), nDCG@3, selected-document scope. Configurations were tuned on dev and frozen; the test split was scored once ([experiment log](eval/EXPERIMENTS.md)).
 
-| Retriever | Dev (44) | Test (44, held out) |
+| Retriever | Dev (40 with evidence) | Test (40 with evidence, held out) |
 | --- | ---: | ---: |
 | Character 2–4-gram TF-IDF (reference) | 0.939 | 0.945 |
 | BM25 (reference) | 0.920 | 0.899 |
 | **DocuMind SQLite pipeline** | 0.854 | 0.850 |
 
-The gap is mostly cross-lingual questions, which the app loses on both splits. Labels were drafted with AI and have not been independently reviewed, and these numbers measure retrieval, not answer correctness.
+Each split also has four questions without gold pages, excluded from these means. The application missed cross-lingual evidence on both splits. Labels were drafted with AI and have not been independently reviewed, and these numbers measure retrieval, not answer correctness.
 
 ## Try it
+
+**Temporary workspace** with [dependencies installed](docs/demo/README.md#start)
+
+```sh
+backend/.venv/bin/python scripts/portfolio_demo.py
+```
+
+Open [the local sample library](http://127.0.0.1:8774/demo). Stop the process with Ctrl-C to discard the temporary workspace.
 
 **The evaluator** (Python 3.10+, nothing to install):
 
@@ -95,7 +104,7 @@ From `frontend`, run `npm ci` and `npm run dev:reader`. To publish, run `npm run
 ```bash
 cd backend
 source .venv/bin/activate
-ruff check app/ tests/ --select E,F,I --ignore E501
+ruff check app/ tests/ ../scripts
 mypy app/services/rag_service.py app/services/rerank_service.py app/services/ai_service.py --follow-imports=skip --ignore-missing-imports
 pytest tests/ -q --cov=app --cov-report=term-missing --cov-fail-under=60
 python ../scripts/smoke_test.py
@@ -103,21 +112,26 @@ python ../scripts/smoke_test.py
 cd ../frontend
 npm run lint
 npm test
+npx tsc --noEmit
 npm run build
+npm run build:reader
+
+cd ..
+python3 -m unittest discover -s eval/tests -t eval/tests
 ```
 
 Backend tests use test configuration and mock AI and Supabase calls. The process smoke test uses disposable SQLite. A separate local PostgreSQL integration check, `backend/.venv/bin/python scripts/check_pgvector.py`, requires Docker and uses a disposable container and deterministic vectors. CI runs backend and frontend checks, the local smoke and retrieval checks, PostgreSQL integration, and a container build. Passing these checks does not establish live-provider quality or deployed service health.
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md) · [Local development](docs/LOCAL_DEV.md) · [Deployment](docs/DEPLOYMENT.md) · [Go-live checklist](docs/GO_LIVE.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Local development](docs/LOCAL_DEV.md) · [Deployment](docs/DEPLOYMENT.md) · [Optional billing](docs/DEPLOYMENT.md#optional-billing)
 - [Evaluator guide](eval/README.md) · [Metrics](eval/METRICS.md) · [Format](eval/FORMAT.md) · [Experiments](eval/EXPERIMENTS.md)
-- Status and open problems: [application review](docs/REVIEW_DEC_2026.md) · [evaluator assessment](docs/PAGEGOLD_RC_ASSESSMENT.md)
-- Earlier audits and evaluation records: [docs/history](docs/history/) and raw evidence in [docs/verification](docs/verification/)
+- Current status · [application review](docs/REVIEW_DEC_2026.md) · [evaluator assessment](docs/PAGEGOLD_RC_ASSESSMENT.md)
+- Historical records · [October preview](docs/GO_LIVE.md), [docs/history](docs/history/) and raw evidence in [docs/verification](docs/verification/)
 
 ## Contribute
 
-Open milestones: independently reviewed evidence labels, restart-safe ingestion and deployment isolation. [Roadmap](docs/REVIEW_DEC_2026.md#next-three-milestones) · [Contributor guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md)
+Open work includes independent label review and hosted recovery and isolation tests. [Current status](docs/REVIEW_DEC_2026.md#status-update-13-december-2026) · [Contributor guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md)
 
 ## Author
 

@@ -8,14 +8,17 @@ Chunking strategy:
 - Token counting via tiktoken (same tokenizer as OpenAI embeddings)
 """
 import io
+import json
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 from typing import List, Tuple
 from zipfile import BadZipFile, ZipFile
 
 import tiktoken
 from docx import Document as DocxDocument
-from pypdf import PdfReader
 
 from app.core.config import get_settings
 from app.core.logging import get_logger
@@ -30,17 +33,18 @@ _tokenizer = tiktoken.get_encoding("cl100k_base")
 # ─── Text extraction ──────────────────────────────────────────────────────────
 def extract_text_from_pdf(file_bytes: bytes) -> Tuple[str, int]:
     """Extract full text from PDF. Returns (text, page_count)."""
-    reader = PdfReader(io.BytesIO(file_bytes))
-    if reader.is_encrypted:
-        raise ValueError("Encrypted PDFs are not supported. Upload an unlocked copy.")
-    if len(reader.pages) > 500:
-        raise ValueError("PDF exceeds the 500-page processing limit.")
-    pages = []
-    for page in reader.pages:
-        text = page.extract_text() or ""
-        pages.append(text.strip())
-    full_text = "\f".join(pages)
-    return full_text, len(reader.pages)
+    try:
+        result = subprocess.run(
+            [sys.executable, "-I", str(Path(__file__).with_name("pdf_worker.py"))],
+            input=file_bytes, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            timeout=20, check=True, env={"PATH": os.defpath, "PYTHONIOENCODING": "utf-8"},
+        )
+    except (OSError, subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
+        raise ValueError("PDF processing failed or exceeded its resource limit.") from exc
+    response = json.loads(result.stdout)
+    if "error" in response:
+        raise ValueError(response["error"])
+    return response["text"], response["pages"]
 
 
 def extract_text_from_docx(file_bytes: bytes) -> str:

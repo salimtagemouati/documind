@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useCallback, useMemo, useState } from 'react'
+import { useInfiniteQuery, useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
-import { documentsApi, analyticsApi, billingApi, getApiErrorStatus } from '../services/api'
+import { documentsApi, analyticsApi, billingApi } from '../services/api'
 import { showApiError } from '../services/toasts'
 import { useAuthStore } from '../store/authStore'
 import { useMultiDocumentProgress } from '../hooks/useDocumentProgress'
@@ -11,15 +11,10 @@ import DocumentViewer from '../components/dashboard/DocumentViewer'
 import MultiDocViewer from '../components/dashboard/MultiDocViewer'
 import EvalModal from '../components/dashboard/EvalModal'
 import StatsBar from '../components/dashboard/StatsBar'
-import UpgradePrompt from '../components/dashboard/UpgradePrompt'
 import toast from 'react-hot-toast'
 import type { DocumentItem } from '../types'
 
-const examples = [
-  { filename: 'ApexGlobal_Q4_Financial_Performance.txt', title: 'Quarterly earnings', question: 'How much revenue did ApexGlobal generate in Q4?' },
-  { filename: 'SaaS_Master_Services_Agreement_2025.txt', title: 'Cloud services agreement', question: 'What monthly uptime percentage does the provider guarantee?' },
-  { filename: 'QuantumDB_Distributed_Architecture_Spec.txt', title: 'Distributed database specification', question: 'How long are the Raft election timeouts?' },
-]
+import SampleLibrary from '../components/dashboard/SampleLibrary'
 
 export default function Dashboard() {
   const { user, logout } = useAuthStore()
@@ -30,14 +25,25 @@ export default function Dashboard() {
   const [showEval, setShowEval] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(!user?.is_demo)
   const [startingQuestion, setStartingQuestion] = useState('')
-  const [upgradePrompt, setUpgradePrompt] = useState<'documents' | 'queries' | null>(null)
 
-  // Fetch documents
-  const { data: docsData, isLoading: docsLoading, isError: docsError, refetch: reloadDocs } = useQuery({
+  const library = useInfiniteQuery({
     queryKey: ['documents'],
-    queryFn: () => documentsApi.list().then(r => r.data),
-    refetchInterval: 10_000,
+    initialPageParam: 1,
+    queryFn: async ({ pageParam }) => {
+      const { data } = await documentsApi.list(pageParam)
+      return data as { items: DocumentItem[]; page: number; pages: number; total: number }
+    },
+    getNextPageParam: last => last.page < last.pages ? last.page + 1 : undefined,
+    refetchInterval: query => query.state.data?.pages.some(page =>
+      page.items.some(doc => doc.status === 'pending' || doc.status === 'processing')
+    ) ? 10_000 : false,
+    refetchOnWindowFocus: 'always',
   })
+  // Uploads between page requests can shift a row onto both pages.
+  const documents = useMemo(() => {
+    const items = library.data?.pages.flatMap(page => page.items) ?? []
+    return [...new Map(items.map(doc => [doc.id, doc])).values()]
+  }, [library.data])
 
   // Fetch user stats
   const { data: stats } = useQuery({
@@ -48,24 +54,22 @@ export default function Dashboard() {
 
   // Fetch billing status (for tier badge + limit checking)
   const { data: billingStatus } = useQuery({
+    enabled: !isDemo,
     queryKey: ['billingStatus'],
     queryFn: () => billingApi.getStatus().then(r => r.data),
     staleTime: 60_000,
   })
 
-  const documents = docsData?.items || []
   const isPro = billingStatus?.is_pro ?? false
 
   // ─── WebSocket progress for all processing documents ───────────────────
-  const progressMap = useMultiDocumentProgress(
-    documents,
-    () => {
-      qc.invalidateQueries({ queryKey: ['documents'] })
-      qc.invalidateQueries({ queryKey: ['myStats'] })
-    },
-  )
+  const refreshProgress = useCallback(() => {
+    qc.invalidateQueries({ queryKey: ['documents'] })
+    qc.invalidateQueries({ queryKey: ['myStats'] })
+  }, [qc])
+  const progressMap = useMultiDocumentProgress(documents, refreshProgress)
 
-  // Upload mutation — shows upgrade prompt on 429
+  // Upload mutation
   const uploadMutation = useMutation({
     mutationFn: (file: File) => documentsApi.upload(file),
     onSuccess: (res) => {
@@ -75,19 +79,15 @@ export default function Dashboard() {
       setSelectedDocIds([res.data.id])
       if (window.matchMedia('(max-width: 760px)').matches) setSidebarOpen(false)
     },
-    onError: (error: unknown) => {
-      if (getApiErrorStatus(error) === 429) {
-        setUpgradePrompt('documents')
-      } else {
-        showApiError(error, 'Upload failed', 'document-upload-error')
-      }
-    },
+    onError: (error: unknown) => showApiError(error, 'Upload failed', 'document-upload-error'),
   })
 
   // Delete mutation
   const deleteMutation = useMutation({
     mutationFn: (id: string) => documentsApi.delete(id),
     onSuccess: (_, deletedId) => {
+      qc.invalidateQueries({ queryKey: ['billingStatus'] })
+      qc.invalidateQueries({ queryKey: ['myStats'] })
       qc.invalidateQueries({ queryKey: ['documents'] })
       setSelectedDocIds(prev => prev.filter(id => id !== deletedId))
       toast.success('Document deleted')
@@ -95,7 +95,7 @@ export default function Dashboard() {
     onError: (error: unknown) => showApiError(error, 'Delete failed. Please retry.', 'document-delete-error'),
   })
 
-  const selectedDocs = (documents as DocumentItem[]).filter(document => selectedDocIds.includes(document.id))
+  const selectedDocs = documents.filter(document => selectedDocIds.includes(document.id))
 
   const handleSelectDoc = (id: string, prompt = '') => {
     setStartingQuestion(prompt)
@@ -157,7 +157,7 @@ export default function Dashboard() {
               border: '1px solid rgba(255,255,255,0.14)', color: '#d1d5db', cursor: 'pointer',
             }}
           >Documents</button>
-          {/* Scientific RAG Benchmark button */}
+          {/* Historical retrieval benchmark button */}
           <button
             onClick={() => setShowEval(true)}
             style={{
@@ -166,25 +166,18 @@ export default function Dashboard() {
               color: '#a5b4fc', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px',
               fontWeight: 500,
             }}
-            title="View quantitative RAG evaluation metrics"
+            title="View stored retrieval results"
           >
             <span>🔬</span>
-            <span>Quality Benchmark</span>
+            <span>Retrieval benchmark</span>
           </button>
 
-          {!isDemo && !isPro && (
-            <button onClick={() => navigate('/billing')} style={{
-              fontSize: '0.75rem', padding: '5px 12px', borderRadius: '6px',
-              background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-              border: 'none', color: '#fff', cursor: 'pointer', fontWeight: 600,
-            }}>Upgrade</button>
-          )}
-          {!isDemo && <button onClick={() => navigate('/billing')} style={{
+          {!isDemo && <button className="dashboard-billing" onClick={() => navigate('/billing')} style={{
             fontSize: '0.8rem', padding: '6px 14px', borderRadius: '6px',
             background: 'transparent', border: '1px solid rgba(255,255,255,0.1)',
             color: '#9ca3af', cursor: 'pointer'
           }}>Billing</button>}
-          <span style={{ fontSize: '0.82rem', color: '#6b7280' }}>{user?.email}</span>
+          <span style={{ fontSize: '0.82rem', color: '#b5bdd0' }}>{user?.email}</span>
           <button onClick={logout} style={{
             fontSize: '0.8rem', padding: '6px 14px', borderRadius: '6px',
             background: 'transparent', border: '1px solid rgba(255,255,255,0.1)',
@@ -210,7 +203,7 @@ export default function Dashboard() {
         }}>
           {isDemo ? (
             <div style={{ padding: '16px', color: '#c7d2fe', fontSize: '0.78rem', lineHeight: 1.5, borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
-              These sample files are read-only. <button className="workspace-link" onClick={() => { logout(); navigate('/register') }}>Create a workspace</button> to upload your own.
+              These sample files are read-only. <button className="workspace-link" onClick={() => navigate('/register')}>Create a workspace</button> to upload your own.
             </div>
           ) : (
             <div style={{ padding: '16px', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
@@ -220,7 +213,8 @@ export default function Dashboard() {
           <div style={{ flex: 1, overflow: 'auto' }}>
             <DocumentList
               documents={documents}
-              loading={docsLoading}
+              loading={library.isLoading}
+              total={library.data?.pages[0].total}
               selectedIds={selectedDocIds}
               onSelect={handleSelectDoc}
               onToggleSelect={handleToggleSelect}
@@ -228,11 +222,18 @@ export default function Dashboard() {
               readOnly={isDemo}
               progressMap={progressMap}
             />
+            {library.hasNextPage && <button
+              className="workspace-link"
+              style={{ width: '100%', padding: '12px' }}
+              onClick={() => library.fetchNextPage()}
+              disabled={library.isFetching}
+            >{library.isFetchNextPageError ? 'Retry loading more' : library.isFetchingNextPage ? 'Loading…' : 'Load more documents'}</button>}
           </div>
         </aside>
 
         {/* Main content */}
         <main style={{ minWidth: 0, flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+          {isDemo && selectedDocs.length > 0 && <button className="workspace-link" style={{alignSelf:'flex-start', padding:12}} onClick={handleClearAll}>← Sample library</button>}
           {selectedDocs.length > 1 ? (
             <MultiDocViewer
               key={selectedDocIds.slice().sort().join(',')}
@@ -242,36 +243,19 @@ export default function Dashboard() {
             />
           ) : selectedDocs.length === 1 ? (
             <DocumentViewer key={selectedDocs[0].id} doc={selectedDocs[0]} startingQuestion={startingQuestion} readOnly={isDemo} />
-          ) : docsError ? (
-            <div className="demo-library" role="alert"><h2>Couldn’t load the document library</h2><button onClick={() => reloadDocs()}>Try again</button></div>
-          ) : docsLoading ? (
+          ) : library.isLoadingError ? (
+            <div className="demo-library" role="alert"><h2>Couldn’t load the document library</h2><button onClick={() => library.refetch()}>Try again</button></div>
+          ) : library.isLoading ? (
             <p className="demo-library" role="status">Loading your documents…</p>
           ) : isDemo && documents.length > 0 ? (
-            <section className="demo-library">
-              <h1>Explore the sample library</h1>
-              <p>Choose a question, then trace the answer back to its source.</p>
-              {examples.map(example => {
-                const doc = documents.find((item: DocumentItem) => item.filename === example.filename)
-                return doc && (
-                  <button key={doc.id} onClick={() => handleSelectDoc(doc.id, example.question)}>
-                    <small>{example.title}</small><strong>{example.question}</strong>
-                    <span aria-hidden="true">→</span>
-                  </button>
-                )
-              })}
-            </section>
+            <SampleLibrary documents={documents} />
           ) : (
             <EmptyState docCount={documents.length} />
           )}
         </main>
       </div>
 
-      {/* Upgrade prompt modal */}
-      {upgradePrompt && (
-        <UpgradePrompt type={upgradePrompt} onClose={() => setUpgradePrompt(null)} />
-      )}
-
-      {/* Quality Benchmark modal */}
+      {/* Retrieval benchmark modal */}
       {showEval && (
         <EvalModal onClose={() => setShowEval(false)} />
       )}
@@ -281,15 +265,15 @@ export default function Dashboard() {
 
 function EmptyState({ docCount }: { docCount: number }) {
   return (
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#374151', padding: '40px' }}>
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#aab2c3', padding: '40px' }}>
       <div style={{ fontSize: '4rem', marginBottom: '16px', opacity: 0.3 }}>📄</div>
-      <h2 style={{ fontSize: '1.1rem', fontWeight: 600, color: '#6b7280', marginBottom: '8px' }}>
+      <h2 style={{ fontSize: '1.1rem', fontWeight: 600, color: '#b5bdd0', marginBottom: '8px' }}>
         {docCount === 0 ? 'Upload your first document' : 'Select a document'}
       </h2>
-      <p style={{ fontSize: '0.85rem', color: '#374151', textAlign: 'center', maxWidth: '340px' }}>
+      <p style={{ fontSize: '0.85rem', color: '#aab2c3', textAlign: 'center', maxWidth: '340px' }}>
         {docCount === 0
           ? 'Drop a PDF, Word doc, or text file into the sidebar to get started'
-          : 'Click a document in the sidebar to view its AI analysis and ask questions'}
+          : 'Open a document to read its analysis or compare up to five files.'}
       </p>
     </div>
   )

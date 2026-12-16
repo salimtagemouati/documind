@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Create a blinded review packet or convert reviewed packets back to runner format."""
+
 import argparse
 import hashlib
 import json
@@ -9,7 +10,16 @@ from pathlib import Path
 
 
 def item_hash(item):
-    fields = ("blind_id", "question", "context", "answer", "expected_answer", "expected_abstention", "supporting_evidence", "status")
+    fields = (
+        "blind_id",
+        "question",
+        "context",
+        "answer",
+        "expected_answer",
+        "expected_abstention",
+        "supporting_evidence",
+        "status",
+    )
     text = json.dumps({k: item[k] for k in fields}, sort_keys=True, ensure_ascii=True, separators=(",", ":"))
     return hashlib.sha256(text.encode()).hexdigest()
 
@@ -31,11 +41,21 @@ def export(results, packet, key):
         if row["status"] not in ("completed", "partial", "no_evidence"):
             continue
         blind_id = secrets.token_hex(16)
-        item = {"blind_id": blind_id, "question": row["question"], "context": row["context"],
-                      "answer": row["answer"], "expected_answer": row["expected_answer"],
-                      "expected_abstention": row["expected_abstention"], "supporting_evidence": row["supporting_evidence"],
-                      "status": row["status"], "reviewer": None, "correctness_human": None,
-                      "abstention_correct_human": None, "claim_review": [], "notes": ""}
+        item = {
+            "blind_id": blind_id,
+            "question": row["question"],
+            "context": row["context"],
+            "answer": row["answer"],
+            "expected_answer": row["expected_answer"],
+            "expected_abstention": row["expected_abstention"],
+            "supporting_evidence": row["supporting_evidence"],
+            "status": row["status"],
+            "reviewer": None,
+            "correctness_human": None,
+            "abstention_correct_human": None,
+            "claim_review": [],
+            "notes": "",
+        }
         mapping[blind_id] = {**{k: row[k] for k in ("case_id", "model_key", "repeat")}, "item_sha256": item_hash(item)}
         items.append(item)
     secrets.SystemRandom().shuffle(items)
@@ -65,10 +85,16 @@ def convert(reviewed, key, output):
             raise ValueError("Reviewed question, evidence, or answer was altered")
         seen.add(blind_id)
         identity = {k: mapping[blind_id][k] for k in ("case_id", "model_key", "repeat")}
-        result.append({**identity, "reviewer": item.get("reviewer"),
-                       "correctness_human": item.get("correctness_human"),
-                       "abstention_correct_human": item.get("abstention_correct_human"),
-                       "claim_review": item.get("claim_review", []), "review_notes": item.get("notes", "")})
+        result.append(
+            {
+                **identity,
+                "reviewer": item.get("reviewer"),
+                "correctness_human": item.get("correctness_human"),
+                "abstention_correct_human": item.get("abstention_correct_human"),
+                "claim_review": item.get("claim_review", []),
+                "review_notes": item.get("notes", ""),
+            }
+        )
     if seen != set(mapping):
         raise ValueError("Review packet does not contain every blind ID")
     write_new(output, result)

@@ -48,6 +48,9 @@ jobs:
       - name: Lint with ruff
         run: ruff check app/ tests/ --select E,F,I --ignore E501
 
+      - name: Lint scripts
+        run: ruff check ../scripts
+
       - name: Check Python syntax (AST parse)
         run: |
           python -c "

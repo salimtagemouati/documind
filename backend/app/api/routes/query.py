@@ -127,7 +127,7 @@ async def query_document(
     query_id = uuid.uuid4()
     config = get_settings()
     primary_model = config.GROQ_GPT_OSS_MODEL if config.ENABLE_GROQ_GPT_OSS else config.LLM_MODEL
-    cache_question = f"v4:{primary_model}:{payload.max_tokens}:" + payload.question
+    cache_question = f"v5:{primary_model}:{payload.max_tokens}:" + payload.question
     cached = await get_cached_answer(str(payload.document_id), cache_question) if not payload.history else None
     if cached:
         logger.info("query_cache_hit", document_id=str(payload.document_id))

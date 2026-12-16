@@ -25,7 +25,7 @@ from fastapi import (
     UploadFile,
     status,
 )
-from sqlalchemy import func, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
@@ -33,7 +33,7 @@ from app.core.logging import get_logger
 from app.core.security import get_current_user
 from app.db import database
 from app.db.database import get_db
-from app.models.models import Document, DocumentStatus, QueryHistory, User
+from app.models.models import Document, DocumentStatus, IngestionJob, QueryHistory, User
 from app.schemas.schemas import (
     DocumentAnalysis,
     DocumentMeta,
@@ -43,6 +43,7 @@ from app.schemas.schemas import (
     PaginatedResponse,
     SentimentResult,
 )
+from app.services import ingestion
 from app.services.ai_service import (
     analyze_document,
     analyze_sentiment,
@@ -56,7 +57,7 @@ from app.services.cache_service import (
 from app.services.document_processor import chunk_text, extract_text, validate_file
 from app.services.local_excerpts import analyze_locally
 from app.services.progress_service import publish_progress
-from app.services.rag_service import build_document_index, delete_document_index
+from app.services.rag_service import delete_document_index, prepare_index, replace_index
 from app.services.stripe_service import check_document_limit
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
@@ -68,38 +69,56 @@ INTERRUPTED_MESSAGE = "Processing was interrupted. Retry processing to use the s
 
 
 # ─── Background processing pipeline ──────────────────────────────────────────
-async def process_document_pipeline(document_id: UUID, file_bytes: bytes, db_session_factory) -> None:
-    """
-    Full async processing pipeline — runs in background after upload response is sent.
-    Now publishes real-time progress events via Redis pub/sub.
-
-    Steps:
-    1. Extract text from file
-    2. Chunk text into RAG-ready segments
-    3. Store chunks in DB
-    4. Persist pgvector embeddings
-    5. Run AI analysis (summary, entities, sentiment, keywords)
-    6. Update document status → ready
-    """
-    doc_id_str = str(document_id)
-
-    async with db_session_factory() as db:
-        # A repeated delivery must not rerun analysis or overwrite a finished job.
-        result = await db.execute(
-            update(Document)
-            .where(Document.id == document_id, Document.status == DocumentStatus.pending)
-            .values(status=DocumentStatus.processing)
-            .returning(Document)
+async def _read_original(doc: Document) -> bytes:
+    if _uses_local_storage():
+        def read_original():
+            with _local_storage_path(doc.storage_path).open("rb") as source:
+                return source.read(settings.MAX_FILE_SIZE_MB * 1024 * 1024 + 1)
+        file_bytes = await asyncio.to_thread(read_original)
+    else:
+        file_bytes = await asyncio.to_thread(
+            database.get_supabase_admin().storage.from_(settings.SUPABASE_BUCKET).download,
+            doc.storage_path,
         )
-        doc = result.scalar_one_or_none()
-        if not doc:
-            logger.info("pipeline_not_pending", document_id=doc_id_str)
-            return
+    validate_file(doc.original_filename, len(file_bytes), doc.file_type)
+    return file_bytes
 
-        pipeline_stage = "extracting"
+
+async def recover_jobs(db_session_factory) -> None:
+    """Sweep abandoned leases even when nobody opens the dashboard."""
+    async with db_session_factory() as db:
+        ids = await ingestion.pending_jobs(db)
+    for document_id in ids:
+        await process_document_pipeline(document_id, None, db_session_factory)
+
+
+async def recovery_loop():
+    while True:
         try:
-            await db.commit()
+            if database.is_database_available():
+                await recover_jobs(database.AsyncSessionLocal)
+        except Exception as exc:
+            logger.warning("ingestion_recovery_failed", error_type=type(exc).__name__)
+        await asyncio.sleep(10)
+
+
+_processing_slots = asyncio.Semaphore(2)
+
+
+async def process_document_pipeline(document_id: UUID, file_bytes: bytes | None, db_session_factory) -> None:
+    """Process a stored upload. Only the owner of the current lease can publish results."""
+    doc_id_str = str(document_id)
+    async with _processing_slots, db_session_factory() as db:
+        claimed = await ingestion.claim(db, document_id)
+        if not claimed:
+            return
+        doc, lease = claimed
+        pipeline_stage = "storage"
+        try:
             async with asyncio.timeout(settings.DOCUMENT_PROCESSING_TIMEOUT_SECONDS):
+                if file_bytes is None:
+                    file_bytes = await _read_original(doc)
+                pipeline_stage = "extracting"
                 # ── Stage 1: Extract text ─────────────────────────────────────
                 await publish_progress(doc_id_str, "extracting", 10, "Extracting text from document...")
                 logger.info("pipeline_extracting_text", document_id=doc_id_str)
@@ -125,16 +144,8 @@ async def process_document_pipeline(document_id: UUID, file_bytes: bytes, db_ses
                     f"Created {len(chunks_data)} chunks ({doc.token_count:,} tokens)"
                 )
 
-                pipeline_stage = "embedding"
-                # ── Stage 3: Generate embeddings & persist to pgvector ─────────
-                await publish_progress(doc_id_str, "embedding", 50, "Indexing document passages...")
-                logger.info("pipeline_building_pgvector_index", document_id=doc_id_str)
-                await build_document_index(db, document_id, chunks_data)
-
-                await publish_progress(doc_id_str, "embedding", 65, "Document passages indexed")
-
                 pipeline_stage = "analysis"
-                # ── Stage 5: AI analysis (run concurrently for speed) ─────────
+
                 await publish_progress(doc_id_str, "analyzing", 70, "Analyzing document passages...")
                 logger.info("pipeline_running_ai", document_id=doc_id_str)
 
@@ -159,7 +170,7 @@ async def process_document_pipeline(document_id: UUID, file_bytes: bytes, db_ses
                         return_exceptions=True,
                     )
 
-                await publish_progress(doc_id_str, "analyzing", 90, "Finalizing analysis results...")
+                await publish_progress(doc_id_str, "analyzing", 80, "Finalizing analysis results...")
 
                 if all(isinstance(value, Exception) for value in (summary, entities, sentiment)):
                     raise next(value for value in (summary, entities, sentiment) if isinstance(value, Exception))
@@ -174,7 +185,13 @@ async def process_document_pipeline(document_id: UUID, file_bytes: bytes, db_ses
                 if isinstance(keywords, list):
                     doc.keywords = keywords
 
-                # ── Stage 6: Mark ready ───────────────────────────────────────
+                pipeline_stage = "embedding"
+                await publish_progress(doc_id_str, "embedding", 90, "Indexing document passages...")
+                rows = await prepare_index(db, document_id, chunks_data)
+                if not await ingestion.finish(db, document_id, lease):
+                    await db.rollback()
+                    return
+                await replace_index(db, document_id, rows)
                 doc.status = DocumentStatus.ready
                 doc.processed_at = datetime.now(timezone.utc)
 
@@ -184,17 +201,18 @@ async def process_document_pipeline(document_id: UUID, file_bytes: bytes, db_ses
                 await db.commit()
 
         except asyncio.CancelledError:
-            # A graceful shutdown can expose Retry immediately. Hard kills still
-            # fall back to the stale-job check on the next workspace read.
+            # The next worker can retry immediately on graceful shutdown.
             await db.rollback()
-            await db.execute(update(Document).where(
-                Document.id == document_id, Document.status == DocumentStatus.processing,
-            ).values(status=DocumentStatus.failed, error_message=INTERRUPTED_MESSAGE))
+            await db.execute(update(IngestionJob).where(
+                IngestionJob.document_id == document_id, IngestionJob.lease_id == lease,
+            ).values(lease_until=None, lease_id=None))
             await db.commit()
             raise
         except Exception as e:
-            logger.error("pipeline_failed", document_id=doc_id_str, stage=pipeline_stage, error_type=type(e).__name__, provider_status_code=getattr(e, "status_code", None))
+            logger.error("pipeline_failed", document_id=doc_id_str, stage=pipeline_stage, error_type=type(e).__name__)
             await db.rollback()
+            if not await ingestion.finish(db, document_id, lease):
+                return
             doc = await db.get(Document, document_id)
             if doc is None or doc.status != DocumentStatus.processing:
                 return
@@ -290,6 +308,7 @@ async def upload_document(
     db.add(doc)
     await db.flush()
 
+    db.add(IngestionJob(document_id=doc.id))
     # Background tasks use a separate session; make the record visible first.
     await db.commit()
 
@@ -327,22 +346,13 @@ async def retry_document(
     if doc.status != DocumentStatus.failed:
         raise HTTPException(status_code=409, detail="Only failed documents can be retried.")
     try:
-        if _uses_local_storage():
-            def read_original():
-                with _local_storage_path(doc.storage_path).open("rb") as source:
-                    return source.read(settings.MAX_FILE_SIZE_MB * 1024 * 1024 + 1)
-            file_bytes = await asyncio.to_thread(read_original)
-        else:
-            file_bytes = await asyncio.to_thread(
-                database.get_supabase_admin().storage.from_(settings.SUPABASE_BUCKET).download,
-                doc.storage_path,
-            )
-        validate_file(doc.original_filename, len(file_bytes), doc.file_type)
+        file_bytes = await _read_original(doc)
     except Exception as exc:
         logger.warning("retry_original_unavailable", error_type=type(exc).__name__)
         raise HTTPException(status_code=503, detail="Could not read the stored original. Please retry later or upload it again.") from None
     doc.status = DocumentStatus.pending
     doc.error_message = None
+    db.add(IngestionJob(document_id=doc.id))
     await db.commit()
     from app.db.database import AsyncSessionLocal
     background_tasks.add_task(process_document_pipeline, doc.id, file_bytes, AsyncSessionLocal)
@@ -370,7 +380,7 @@ async def list_documents(
     docs_result = await db.execute(
         select(Document)
         .where(Document.user_id == user_id)
-        .order_by(Document.created_at.desc())
+        .order_by(Document.created_at.desc(), Document.id.desc())
         .offset(offset)
         .limit(page_size)
     )
@@ -475,6 +485,7 @@ async def delete_document(
     await db.flush()
 
     # Delete DB record and cascaded chunks
+    await db.execute(delete(IngestionJob).where(IngestionJob.document_id == document_id))
     await db.delete(doc)
     await db.commit()
 
@@ -521,6 +532,7 @@ async def _recover_stalled_documents(db: AsyncSession, user_id: UUID) -> None:
         Document.user_id == user_id,
         Document.status.in_([DocumentStatus.pending, DocumentStatus.processing]),
         Document.updated_at < cutoff,
+        ~select(IngestionJob).where(IngestionJob.document_id == Document.id).exists(),
     ).values(status=DocumentStatus.failed, error_message=INTERRUPTED_MESSAGE))
 
 

@@ -6,10 +6,10 @@ from httpx import AsyncClient
 async def test_public_billing_config_reports_payments_disabled(
     async_client: AsyncClient, monkeypatch
 ):
-    import app.api.routes.billing as billing_route
+    from app.services import stripe_service
 
-    monkeypatch.setattr(billing_route.settings, "STRIPE_SECRET_KEY", "")
-    monkeypatch.setattr(billing_route.settings, "STRIPE_PRICE_ID_PRO", "")
+    monkeypatch.setattr(stripe_service.settings, "STRIPE_SECRET_KEY", "")
+    monkeypatch.setattr(stripe_service.settings, "STRIPE_PRICE_ID_PRO", "")
 
     response = await async_client.get("/api/v1/billing/config")
 
@@ -59,6 +59,10 @@ async def test_refresh_success(async_client: AsyncClient):
     assert refresh_resp.status_code == 200
     assert "access_token" in refresh_resp.json()
     assert "refresh_token" in refresh_resp.json()
+    assert (await async_client.post("/api/v1/auth/refresh", json={"refresh_token": refresh_token})).status_code == 401
+    rotated = {"refresh_token": refresh_resp.json()["refresh_token"]}
+    assert (await async_client.post("/api/v1/auth/logout", json=rotated)).status_code == 204
+    assert (await async_client.post("/api/v1/auth/refresh", json=rotated)).status_code == 401
 
 
 @pytest.mark.asyncio
@@ -150,6 +154,7 @@ async def test_demo_user_billing_write_rejected(async_client: AsyncClient):
 
     assert checkout_resp.status_code == 403
     assert portal_resp.status_code == 403
+    assert (await async_client.post("/api/v1/billing/sync", headers=headers)).status_code == 403
 
 
 @pytest.mark.asyncio
@@ -302,7 +307,7 @@ async def test_concurrent_requests_on_fresh_instance_seed_demo_once(async_client
         async_client.get("/api/v1/billing/status", headers=headers),
     )
     assert [r.status_code for r in responses] == [200, 200, 200]
-    assert (await db_session.execute(select(func.count()).select_from(Document))).scalar_one() == 3
+    assert (await db_session.execute(select(func.count()).select_from(Document))).scalar_one() == 4
 
 
 def test_rate_limit_key_uses_trusted_proxy_header_only_when_configured(monkeypatch):
@@ -315,3 +320,51 @@ def test_rate_limit_key_uses_trusted_proxy_header_only_when_configured(monkeypat
     assert limiter.client_address(request) == "10.0.0.1"
     monkeypatch.setattr(limiter.settings, "TRUSTED_CLIENT_IP_HEADER", "x-real-ip")
     assert limiter.client_address(request) == "203.0.113.7"
+
+
+@pytest.mark.asyncio
+async def test_logout_only_invalidates_one_session(async_client, monkeypatch):
+    from app.core.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "ACCESS_TOKEN_EXPIRE_MINUTES", 7)
+    payload = {"email": "session@example.com", "password": "SecurePwd123!"}
+    first = (await async_client.post("/api/v1/auth/register", json=payload)).json()
+    assert first["expires_in"] == 420
+    second = (await async_client.post("/api/v1/auth/login", json=payload)).json()
+    logout = "/api/v1/auth/logout"
+    refresh = "/api/v1/auth/refresh"
+    assert (await async_client.post(logout, json={"refresh_token": first["access_token"]})).status_code == 401
+    old = {"refresh_token": first["refresh_token"]}
+    assert (await async_client.post(logout, json=old)).status_code == 204
+    assert (await async_client.post(refresh, json=old)).status_code == 401
+    renewed = await async_client.post(refresh, json={"refresh_token": second["refresh_token"]})
+    assert renewed.json()["expires_in"] == 420
+
+
+@pytest.mark.asyncio
+async def test_demo_seed_rolls_back_and_repairs_partial_library(db_session, monkeypatch):
+    from sqlalchemy import func, select
+
+    from app.models.models import Document
+    from app.services import demo_service as demo
+
+    index = demo.build_document_index
+
+    async def interrupt(*args, **kwargs):
+        await index(*args, **kwargs)
+        raise RuntimeError("Interrupted after first document")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(demo, "build_document_index", interrupt)
+        with pytest.raises(RuntimeError, match="Interrupted"):
+            await demo.ensure_demo_user(db_session)
+    await db_session.rollback()
+    assert await db_session.scalar(select(func.count(Document.id))) == 0
+    await demo.ensure_demo_user(db_session)
+    first = (await db_session.scalars(select(Document))).first()
+    await db_session.delete(first)
+    await db_session.commit()
+    await demo.ensure_demo_user(db_session)
+    assert set(await db_session.scalars(select(Document.id))) == {
+        demo.demo_document_id(item["filename"]) for item in demo.DEMO_DOCUMENTS
+    }

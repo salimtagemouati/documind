@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import './MultiDocViewer.css'
 import { getApiErrorMessage, queryApi } from '../../services/api'
 import { showErrorToast } from '../../services/toasts'
 import type { DocumentItem, MultiQueryAnswer } from '../../types'
@@ -22,11 +24,14 @@ export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll
   const [history, setHistory] = useState<MultiQueryAnswer[]>([])
   const [queryError, setQueryError] = useState<string | null>(null)
 
+  const client = useQueryClient()
+  const results = useRef<HTMLDivElement>(null)
+  const ready = selectedDocs.every(doc => doc.status === 'ready')
   const docIds = selectedDocs.map(d => d.id)
 
   const handleAsk = async (queryText?: string) => {
     const q = (queryText || question).trim()
-    if (!q || asking) return
+    if (!q || asking || !ready) return
     setAsking(true)
     setQueryError(null)
     if (!queryText) setQuestion('')
@@ -34,6 +39,9 @@ export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll
     try {
       const { data } = await queryApi.askMulti(docIds, q)
       setHistory(prev => [data, ...prev])
+      if (results.current) results.current.scrollTop = 0
+      void client.invalidateQueries({ queryKey: ['myStats'] })
+      void client.invalidateQueries({ queryKey: ['billingStatus'] })
     } catch (error: unknown) {
       const message = getApiErrorMessage(error, 'Multi-document query failed. Check the API and try again.')
       if (!queryText) setQuestion(q)
@@ -44,210 +52,57 @@ export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll
     }
   }
 
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: '#0f1117' }}>
-      {/* Header */}
-      <div style={{
-        padding: '16px 24px', borderBottom: '1px solid rgba(255,255,255,0.07)',
-        background: '#131620'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '1.1rem' }}>📑</span>
-              <h2 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 700, color: '#fff' }}>
-                Multi-Document Synthesis &amp; Cross-Query
-              </h2>
-              <span style={{
-                fontSize: '0.65rem', background: 'rgba(99,102,241,0.2)', color: '#818cf8',
-                border: '1px solid rgba(99,102,241,0.4)', padding: '2px 8px', borderRadius: '12px',
-                fontWeight: 600, textTransform: 'uppercase'
-              }}>Active ({selectedDocs.length} Docs)</span>
-            </div>
-            <p style={{ margin: '4px 0 0', fontSize: '0.78rem', color: '#9ca3af' }}>
-              Synthesizing evidence across multiple documents with balanced retrieval and provenance tracking.
-            </p>
-          </div>
-          <button
-            onClick={onClearAll}
-            style={{
-              padding: '6px 12px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
-              borderRadius: '6px', color: '#9ca3af', fontSize: '0.75rem', cursor: 'pointer'
-            }}
-          >Clear Selection</button>
-        </div>
+  return <section className="comparison" aria-label="Document comparison">
+    <header>
+      <h2>Compare {selectedDocs.length} files</h2>
+      <button onClick={onClearAll}>Clear selection</button>
+      <ul aria-label="Selected files">
+        {selectedDocs.map(doc => {
+          const name = doc.original_filename || doc.filename
+          return <li key={doc.id}>
+            <span title={name}>{name}</span>
+            <button onClick={() => onDeselectDoc(doc.id)} aria-label={`Remove ${name} from selection`}>×</button>
+          </li>
+        })}
+      </ul>
+    </header>
 
-        {/* Document Pills */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '12px' }}>
-          {selectedDocs.map(doc => (
-            <div
-              key={doc.id}
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: '6px',
-                background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.3)',
-                borderRadius: '20px', padding: '4px 10px', fontSize: '0.75rem', color: '#c7d2fe'
-              }}
-            >
-              <span>📄</span>
-              <span style={{ maxWidth: '180px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {doc.original_filename || doc.filename}
-              </span>
-              <button
-                onClick={() => onDeselectDoc(doc.id)}
-                aria-label={`Remove ${doc.original_filename || doc.filename} from selection`}
-                style={{
-                  background: 'none', border: 'none', color: '#818cf8', cursor: 'pointer',
-                  padding: 0, fontSize: '0.9rem', lineHeight: 1, display: 'flex', alignItems: 'center',
-                  justifyContent: 'center', width: '32px', height: '32px'
-                }}
-              >×</button>
-            </div>
+    <div className="comparison-results" ref={results} aria-live="polite">
+      {!ready && <p role="status">Wait for processing to finish or remove files that aren’t ready.</p>}
+      {queryError && <p role="alert">{queryError}</p>}
+      {history.map(item => (
+        <article key={item.query_id}>
+          <h3>{item.question}</h3>
+          <small>{item.model_used === 'local/excerpts' ? 'Matching excerpts' : 'Answer'}</small>
+          <p>{item.answer}</p>
+          {item.sources.map((source, i) => (
+            <details key={i}>
+              <summary>Source {i + 1} · {source.document_name}{source.page_number ? ` · Page ${source.page_number}` : ''}</summary>
+              <p>{source.content}</p>
+            </details>
           ))}
-        </div>
-      </div>
-
-      {/* Suggested Prompts */}
-      <div style={{
-        padding: '12px 24px', borderBottom: '1px solid rgba(255,255,255,0.05)',
-        background: '#0f1117', display: 'flex', alignItems: 'center', gap: '8px', overflowX: 'auto'
-      }}>
-        <span style={{ fontSize: '0.7rem', color: '#6b7280', textTransform: 'uppercase', letterSpacing: '0.05em', flexShrink: 0 }}>
-          Suggested:
-        </span>
-        {SUGGESTED_QUERIES.map((sq, i) => (
-          <button
-            key={i}
-            disabled={asking}
-            onClick={() => handleAsk(sq)}
-            style={{
-              padding: '4px 10px', borderRadius: '16px', fontSize: '0.72rem',
-              background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
-              color: '#9ca3af', cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.1s'
-            }}
-          >
-            {sq}
-          </button>
+          <footer>{item.model_used} · {item.latency_ms} ms{item.reranked && ' · Reranked'}</footer>
+        </article>
+      ))}
+      <details className="comparison-prompts" open={!history.length}>
+        <summary>Suggested questions</summary>
+        {SUGGESTED_QUERIES.map(prompt => (
+          <button key={prompt} disabled={!ready || asking} onClick={() => handleAsk(prompt)}>{prompt}</button>
         ))}
-      </div>
-
-      {/* Chat / Results Stream */}
-      <div style={{ flex: 1, overflowY: 'auto', padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-        {queryError && (
-          <div role="alert" style={{ padding: '12px 14px', color: '#fca5a5', background: 'rgba(239,68,68,0.12)', borderRadius: '8px' }}>
-            {queryError}
-          </div>
-        )}
-        {history.length === 0 && (
-          <div style={{
-            textAlign: 'center', padding: '60px 20px', color: '#4b5563',
-            display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'
-          }}>
-            <div style={{ fontSize: '2.5rem', marginBottom: '12px', opacity: 0.4 }}>⚖️</div>
-            <h3 style={{ fontSize: '0.95rem', fontWeight: 600, color: '#9ca3af', margin: '0 0 6px' }}>
-              Ask a Comparative Cross-Document Question
-            </h3>
-            <p style={{ fontSize: '0.8rem', maxWidth: '420px', margin: 0 }}>
-              Ask about a term or figure shared by the selected files. Open a source below the answer to read the passage in context.
-            </p>
-          </div>
-        )}
-
-        {history.map((item, idx) => (
-          <div key={idx} style={{
-            background: '#161922', border: '1px solid rgba(255,255,255,0.07)',
-            borderRadius: '12px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px'
-          }}>
-            {/* Question */}
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-              <span style={{ fontSize: '1rem' }}>💬</span>
-              <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#f3f4f6' }}>{item.question}</div>
-            </div>
-
-            {/* Answer */}
-            <div style={{
-              fontSize: '0.85rem', lineHeight: 1.6, color: '#d1d5db',
-              whiteSpace: 'pre-wrap', paddingLeft: '24px', borderLeft: '2px solid #6366f1'
-            }}>
-              {item.answer}
-            </div>
-
-            {/* Provenance Sources */}
-            {item.sources?.length > 0 && (
-              <div style={{ marginTop: '8px', paddingLeft: '24px' }}>
-                <div style={{ fontSize: '0.72rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', marginBottom: '8px' }}>
-                  Source Citations &amp; Provenance ({item.sources.length} excerpts)
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '8px' }}>
-                  {item.sources.map((src, sIdx) => (
-                    <details key={sIdx} style={{
-                      background: '#0f1117', border: '1px solid rgba(255,255,255,0.06)',
-                      borderRadius: '8px', padding: '10px', fontSize: '0.72rem'
-                    }}>
-                      <summary style={{ cursor: 'pointer', overflowWrap: 'anywhere' }}>
-                        <span style={{ color: '#818cf8', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '160px' }}>
-                          Source {sIdx + 1} · {src.document_name}{src.page_number ? ` · Page ${src.page_number}` : ''}
-                        </span>
-                      </summary>
-                      <div style={{ color: '#9ca3af', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginTop: '8px' }}>
-                        "{src.content}"
-                      </div>
-                    </details>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Meta tags */}
-            <div style={{
-              display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.7rem',
-              color: '#6b7280', borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '10px'
-            }}>
-              <span>Model: {item.model_used}</span>
-              <span>Latency: {item.latency_ms}ms</span>
-              {item.reranked && (
-                <span style={{ color: '#10b981', fontWeight: 600 }}>⚡ Two-Stage Reranked</span>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Input Box */}
-      <div style={{
-        padding: '16px 24px', borderTop: '1px solid rgba(255,255,255,0.07)',
-        background: '#131620'
-      }}>
-        <form onSubmit={(e) => { e.preventDefault(); handleAsk(); }} style={{ display: 'flex', gap: '10px' }}>
-          <label htmlFor="multi-document-question" style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
-            Comparative question
-          </label>
-          <input
-            id="multi-document-question"
-            type="text"
-            placeholder={`Ask a comparative question across all ${selectedDocs.length} documents...`}
-            maxLength={2000}
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            disabled={asking}
-            style={{
-              flex: 1, minWidth: 0, padding: '12px 16px', background: '#0f1117',
-              border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px',
-              color: '#fff', fontSize: '0.85rem', outline: 'none'
-            }}
-          />
-          <button
-            type="submit"
-            disabled={asking || !question.trim()}
-            style={{
-              minHeight: '44px', padding: '0 20px', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-              border: 'none', borderRadius: '8px', color: '#fff', fontSize: '0.85rem',
-              fontWeight: 600, cursor: asking ? 'not-allowed' : 'pointer', opacity: asking ? 0.6 : 1
-            }}
-          >
-            {asking ? 'Synthesizing...' : 'Synthesize'}
-          </button>
-        </form>
-      </div>
+      </details>
     </div>
-  )
+
+    <form onSubmit={event => { event.preventDefault(); void handleAsk() }}>
+      <input
+        id="multi-document-question"
+        aria-label="Comparative question"
+        placeholder="Ask across files…"
+        maxLength={2000}
+        value={question}
+        onChange={event => setQuestion(event.target.value)}
+        disabled={!ready || asking}
+      />
+      <button disabled={!ready || asking || !question.trim()}>{asking ? 'Searching…' : 'Ask'}</button>
+    </form>
+  </section>
 }

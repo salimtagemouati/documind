@@ -1,10 +1,10 @@
 # pagegold 0.1.0rc1: evaluator release candidate assessment
 
-Date: 2026-12-12. Scope: Phase 2 of the December 2026 assessment ([REVIEW_DEC_2026.md](REVIEW_DEC_2026.md)): make the retrieval evaluator independently useful. Nothing was committed, pushed, published or released, and no paid API or external model was called.
+Date: 2026-12-12. Scope: Phase 2 of the December 2026 assessment ([REVIEW_DEC_2026.md](REVIEW_DEC_2026.md)): make the retrieval evaluator independently useful. This document records the original assessment. The evaluator subsequently merged in PR #4. See the [current verification notes](REVIEW_DEC_2026.md#status-update-13-december-2026).
 
 ## Verdict
 
-**Ready as a source release candidate for developers who clone the repository. Not ready for PyPI or a public release announcement.** The scoring engine is verified exhaustively against an independent formulation, the regression CLI works as a CI gate, and three different retrievers run through the same contract with reproducible results. The blocking gap is scientific, not technical: every benchmark label is author-supplied (v2 AI-drafted) and no independent human review exists. The changes are on pull request #4; hosted CI results are on that pull request.
+**Ready as a source release candidate for developers who clone the repository. Not ready for PyPI or a public release announcement.** The scoring engine is verified exhaustively against an independent formulation, the regression CLI works as a CI gate, and three different retrievers run through the same contract with reproducible results. The blocking gap is scientific, not technical: every benchmark label is author-supplied (v2 AI-drafted) and no independent human review exists.
 
 ## 1. Audit of the starting evaluator
 
@@ -75,7 +75,7 @@ Unsuccessful or rejected work, recorded rather than hidden: stopword removal (âˆ
 ## 6. Remaining blockers
 
 1. **Independent label review.** At least two people outside the authoring process, working blind ([eval/REVIEW.md](../eval/REVIEW.md)), then adjudication and a reviewed dataset version. Until then, v2 results describe the tooling and failure modes, not validated retrieval quality.
-2. **Hosted CI.** The evaluator job (Python 3.10, 3.11 and 3.13, wheel build with `python -m build`) and the v2 regression gate run on pull request #4. The first run failed only because Python 3.9 is unavailable on the runner image; see that pull request for current results.
+2. **Hosted CI resolved on main.** The [baseline run](https://github.com/salimtagemouati/documind/actions/runs/49122696793) passed on Python 3.10, 3.11 and 3.13.
 3. **Package metadata for PyPI.** The package README uses repository-relative links that will break on PyPI, and there are no `project.urls`. No sdist has been built or inspected. Needs a decision on whether pagegold stays in this repository.
 4. **Framework adapters.** They need an integration test against installed LangChain, LlamaIndex and Haystack versions, which requires approval to download those packages.
 5. **No dense or reranking retriever measured**, including DocuMind's PostgreSQL hybrid path, and no real-document benchmark. A v3 from redistributable real documents (for example US federal public-domain publications) needs source URLs, retrieval dates and checksums.
@@ -84,4 +84,4 @@ Unsuccessful or rejected work, recorded rather than hidden: stopword removal (âˆ
 
 ## 7. What was not done
 
-No PyPI or TestPyPI upload, git commit, push, tag or GitHub release. No paid model API, embedding model download or third-party framework installation. Claims about stars, downloads, users or external adoption would be false, and none are made.
+No PyPI or TestPyPI publication or GitHub release was part of this assessment. No paid model API, embedding model download or third-party framework installation. Claims about stars, downloads, users or external adoption would be false, and none are made.

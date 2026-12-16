@@ -46,6 +46,7 @@ export default function DocumentViewer({ doc, startingQuestion = '', readOnly = 
       setAnswers(prev => [data, ...prev])
       void queryClient.invalidateQueries({ queryKey: ['queryHistory', doc.id] })
       void queryClient.invalidateQueries({ queryKey: ['myStats'] })
+      void queryClient.invalidateQueries({ queryKey: ['billingStatus'] })
     } catch (error: unknown) {
       setQuestion(q)
       showApiError(error, 'Query failed', `document-query-error-${doc.id}`)
