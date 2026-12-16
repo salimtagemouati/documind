@@ -1,5 +1,7 @@
 # DocuMind
 
+[![CI](https://github.com/salimtagemouati/documind/actions/workflows/ci.yml/badge.svg)](https://github.com/salimtagemouati/documind/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?logo=fastapi&logoColor=white) ![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791?logo=postgresql&logoColor=white) ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
 **Ask a document a question and get the exact passage back, with the physical page it came from.** DocuMind is a FastAPI + React document Q&A application with page-level citations, plus [`pagegold`](eval/README.md), a dependency-free evaluator that measures whether retrieval found the pages a question needs and fails CI when it stops finding them.
 
 **[Open the live app →](https://documind-demo-one.vercel.app/demo)** — the full React + FastAPI application, signed into a read-only sample workspace. Pick a question and trace the answer to its source passage. No account needed.
@@ -116,6 +118,10 @@ Backend tests use test configuration and mock AI and Supabase calls. The process
 ## Contribute
 
 Open milestones: independently reviewed evidence labels, restart-safe ingestion and deployment isolation. [Roadmap](docs/REVIEW_DEC_2026.md#next-three-milestones) · [Contributor guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md)
+
+## Author
+
+Built by [Salim Tagemouati](https://salimtagemouati.dev) · [LinkedIn](https://www.linkedin.com/in/salim-tagemouati/) · [GitHub](https://github.com/salimtagemouati)
 
 ## License
 
