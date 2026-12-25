@@ -6,10 +6,7 @@ import { queryClient } from './services/queryClient'
 import LandingPage from './pages/LandingPage'
 import AuthPage from './pages/AuthPage'
 import Dashboard from './pages/Dashboard'
-import BillingPage from './pages/BillingPage'
 import DemoPage from './pages/DemoPage'
-
-
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuthStore()
@@ -31,7 +28,6 @@ export default function App() {
           <Route path="/login" element={<PublicRoute><AuthPage mode="login" /></PublicRoute>} />
           <Route path="/register" element={<PublicRoute><AuthPage mode="register" /></PublicRoute>} />
           <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
-          <Route path="/billing" element={<PrivateRoute><BillingPage /></PrivateRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
@@ -39,9 +35,9 @@ export default function App() {
         position="bottom-right"
         toastOptions={{
           duration: 5000,
-          style: { background: '#1a1d27', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', fontSize: '0.85rem' },
-          success: { iconTheme: { primary: '#10b981', secondary: '#fff' } },
-          error: { iconTheme: { primary: '#ef4444', secondary: '#fff' } },
+          style: { background: 'var(--ink)', color: '#fff', borderRadius: 5, fontSize: '0.9375rem', maxWidth: 420 },
+          success: { iconTheme: { primary: '#fff', secondary: '#14181b' } },
+          error: { iconTheme: { primary: '#ff9d94', secondary: '#14181b' } },
         }}
       />
     </QueryClientProvider>

@@ -1,0 +1,93 @@
+import { useCallback, useRef, useState, type ReactNode } from 'react'
+import type { MultiQueryAnswer, QueryAnswer, SourceChunk } from '../types'
+import { locateAll, parseAnswer, quotesFor } from './cite'
+import { originalUrl } from './originals'
+import PdfPage from './PdfPage'
+import './evidence.css'
+
+interface Props {
+  result: QueryAnswer | MultiQueryAnswer
+  /** The file behind a single-document answer. Multi-document sources name their own. */
+  file: { id: string; name: string }
+  isDemo?: boolean
+  /** Older answers in a conversation start with their evidence closed. */
+  startClosed?: boolean
+}
+
+const label = (name: string) => name.replace(/_/g, ' ')
+
+function Marked({ text, quotes }: { text: string; quotes: string[] }) {
+  const nodes: ReactNode[] = []
+  let from = 0
+  locateAll(quotes, text).forEach(([start, end]) => {
+    nodes.push(text.slice(from, start), <mark key={start}>{text.slice(start, end)}</mark>)
+    from = end
+  })
+  return <>{nodes}{text.slice(from)}</>
+}
+
+export default function Answer({ result, file, isDemo = false, startClosed = false }: Props) {
+  const cited = [...new Set(parseAnswer(result.answer).flat().flatMap(part => part.sources))]
+    .filter(n => n >= 1 && n <= result.sources.length)
+  const [active, setActive] = useState(cited[0] ?? 1)
+  const [open, setOpen] = useState(!startClosed)
+  const [asText, setAsText] = useState(false)
+  const [failed, setFailed] = useState<string[]>([])
+  const proof = useRef<HTMLElement>(null)
+
+  const nameOf = (source: SourceChunk) => 'document_name' in source ? String(source.document_name) : file.name
+  const idOf = (source: SourceChunk) => 'document_id' in source ? String(source.document_id) : file.id
+  const several = 'documents_queried' in result || new Set(result.sources.map(nameOf)).size > 1
+  const quotedAnswer = result.model_used === 'local/excerpts'
+
+  const source = result.sources[active - 1]
+  const original = source && originalUrl(idOf(source), nameOf(source), isDemo)
+  const url = original && !failed.includes(original) ? original : undefined
+  const page = source?.page_number ?? 1
+  const quotes = source ? quotesFor(result.answer, active) : []
+  const onFail = useCallback(() => { if (url) setFailed(list => [...list, url]) }, [url])
+
+  function show(n: number) {
+    setActive(n)
+    setOpen(true)
+    // On a narrow screen the page sits below the answer.
+    window.requestAnimationFrame(() => proof.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }))
+  }
+
+  return <article className={`answer ${open && source ? 'has-proof' : ''}`}>
+    <div className="answer-body">
+      <h3>{result.question}</h3>
+      <p className="answer-kind">{!source ? 'No matching evidence' : quotedAnswer ? 'Quoted from the source' : 'Answer'}</p>
+      {parseAnswer(result.answer).map((parts, i) => <p className="answer-text" key={i}>
+        {parts.map((part, j) => <span key={j}>{part.text}{part.sources.map(n => result.sources[n - 1] &&
+          <button key={n} type="button" className="cite" aria-pressed={open && active === n} onClick={() => show(n)}
+            aria-label={`Show source ${n}, ${label(nameOf(result.sources[n - 1]))}${result.sources[n - 1].page_number ? `, page ${result.sources[n - 1].page_number}` : ''}`}>
+            {result.sources[n - 1].page_number ? `p. ${result.sources[n - 1].page_number}` : `source ${n}`}
+          </button>)}</span>)}
+      </p>)}
+      {!source && <p className="answer-hint">DocuMind only answers from a passage it can show. Try words that appear in the {several ? 'files' : 'file'}.</p>}
+      <p className="answer-meta">
+        <span>{source ? 'Found' : 'Searched'} in {result.latency_ms} ms{result.from_cache && ', from cache'}
+        {!quotedAnswer && result.tokens_used ? `, about ${result.tokens_used.toLocaleString()} tokens` : ''}</span>
+        {source && !open && <button type="button" className="link" onClick={() => show(active)}>Show the evidence</button>}
+      </p>
+    </div>
+
+    {open && source && <section className="proof" ref={proof} aria-label="Evidence">
+      {result.sources.length > 1 && <div className="proof-sources" role="group" aria-label="Sources">
+        {result.sources.map((item, i) => <button key={i} type="button" aria-pressed={active === i + 1} onClick={() => show(i + 1)}>
+          <span>Source {i + 1}{several ? ` · ${label(nameOf(item))}` : ''}{item.page_number ? ` · Page ${item.page_number}` : ''}</span>
+          {cited.includes(i + 1) && <i className="cited" title="Cited in the answer"><span className="sr-only">cited</span></i>}
+        </button>)}
+      </div>}
+      {url && !asText
+        ? <PdfPage key={active} url={url} page={page} quotes={quotes} onFail={onFail} />
+        : <div className="sheet sheet-text"><Marked text={source.content} quotes={quotes} /></div>}
+      <footer>
+        <span>{label(nameOf(source))}{source.page_number ? `, page ${source.page_number}` : ''}</span>
+        {url && <button type="button" className="link" onClick={() => setAsText(value => !value)}>{asText ? 'Show the page' : 'Show extracted text'}</button>}
+        {url && <a className="link" target="_blank" rel="noreferrer" href={`${url}#page=${page}`}>Open the PDF</a>}
+      </footer>
+    </section>}
+  </article>
+}

@@ -66,53 +66,9 @@ export interface QueryHistoryItem {
   from_cache: boolean
 }
 
-export interface BenchmarkMetric {
-  name: string
-  baseline: number
-  reranked: number
-  delta: number
-  description: string
-}
-
-export interface BenchmarkCaseResult {
-  case_id: string
-  question: string
-  category: string
-  is_negative: boolean
-  baseline: BenchmarkRunResult
-  reranked: BenchmarkRunResult
-}
-
-interface BenchmarkRunResult {
-  precision_at_k: number
-  recall_at_k: number
-  mrr: number
-  groundedness: number
-  latency_sec: number
-  answer_preview: string
-}
-
-export interface BenchmarkReport {
-  timestamp: string
-  mode: string
-  methodology_version: string
-  results_validated: boolean
-  evaluated_models: {
-    chat_model: string
-    embedding_model: string
-  }
-  parameters: {
-    k: number
-    candidates: number
-    enable_rerank: boolean
-    cases_evaluated: number
-  }
-  stats: {
-    llm_calls_made: number
-    baseline_avg_latency_sec: number
-    reranked_avg_latency_sec: number
-  }
-  total_cases: number
-  metrics: BenchmarkMetric[]
-  details: BenchmarkCaseResult[]
+export interface UsageStats {
+  documents_stored: number
+  document_limit: number
+  queries_today: number
+  daily_query_limit: number
 }

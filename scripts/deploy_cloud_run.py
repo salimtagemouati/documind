@@ -31,8 +31,6 @@ OPTIONAL_SECRETS = {
     "ANTHROPIC_API_KEY": "documind-anthropic-api-key",
     "GROQ_API_KEY": "documind-groq-api-key",
     "REDIS_URL": "documind-redis-url",
-    "STRIPE_SECRET_KEY": "documind-stripe-secret-key",
-    "STRIPE_WEBHOOK_SECRET": "documind-stripe-webhook-secret",
     "SENTRY_DSN": "documind-sentry-dsn",
 }
 
@@ -76,10 +74,8 @@ PASSTHROUGH_NON_SECRETS = {
     "AI_RATE_LIMIT_REQUESTS",
     "AI_RATE_LIMIT_WINDOW",
     "CACHE_TTL_SECONDS",
-    "STRIPE_PUBLISHABLE_KEY",
-    "STRIPE_PRICE_ID_PRO",
-    "STRIPE_FREE_DOC_LIMIT",
-    "STRIPE_FREE_QUERY_LIMIT",
+    "MAX_DOCUMENTS_PER_USER",
+    "MAX_QUERIES_PER_DAY",
     "FRONTEND_URL",
 }
 

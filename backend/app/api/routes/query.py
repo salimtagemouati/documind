@@ -29,7 +29,7 @@ from app.schemas.schemas import (
 )
 from app.services.ai_service import answer_question, synthesize_multi_document_query
 from app.services.cache_service import get_cached_answer, set_cached_answer
-from app.services.stripe_service import QueryLimitReached, query_slot
+from app.services.quota_service import QueryLimitReached, query_slot
 
 router = APIRouter(prefix="/query", tags=["Q&A"])
 logger = get_logger(__name__)

@@ -10,7 +10,6 @@ vi.mock('../services/api', () => ({
   queryApi: { askMulti: vi.fn() },
   documentsApi: { list: vi.fn(), delete: vi.fn() },
   analyticsApi: { myStats: async () => ({ data: null }) },
-  billingApi: { getStatus: async () => ({ data: { is_pro: true } }) },
 }))
 vi.mock('../store/authStore', () => ({ useAuthStore: () => ({ user: { is_demo: false } }) }))
 vi.mock('../components/dashboard/DocumentViewer', () => ({ default: () => <div>Single view</div> }))
@@ -42,8 +41,8 @@ it('loads older files, keeps the selection and asks before deleting', async () =
   } } as never)
   fireEvent.change(screen.getByLabelText('Comparative question'), { target: { value: 'Setup fee?' } })
   fireEvent.click(screen.getByText('Ask'))
-  fireEvent.click(await screen.findByText('Source 1 · old.txt · Page 2'))
-  expect(screen.getByText('Installation costs $90.')).toBeVisible()
+  expect(await screen.findByText('Installation costs $90.')).toBeVisible()
+  expect(screen.getByText('old.txt, page 2')).toBeVisible()
   expect(queryApi.askMulti).toHaveBeenCalledWith(['new', 'old'], 'Setup fee?')
   expect(screen.getByLabelText('Compare new.txt')).toHaveAttribute('aria-pressed', 'true')
   fireEvent.click(screen.getByLabelText('Delete old.txt'))

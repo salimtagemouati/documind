@@ -1,108 +1,71 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import './MultiDocViewer.css'
+import Answer from '../../evidence/Answer'
 import { getApiErrorMessage, queryApi } from '../../services/api'
-import { showErrorToast } from '../../services/toasts'
 import type { DocumentItem, MultiQueryAnswer } from '../../types'
+import AskForm from './AskForm'
 
 interface Props {
   selectedDocs: DocumentItem[]
   onDeselectDoc: (id: string) => void
   onClearAll: () => void
+  isDemo?: boolean
 }
 
-const SUGGESTED_QUERIES = [
-  "Compare liability, SLA, and termination terms across these documents.",
-  "What are the main points of consensus and contradiction between them?",
-  "Synthesize the key architectural and performance metrics mentioned across the files.",
-  "Identify all monetary values, financial targets, and obligations described."
+const suggestions = [
+  'What notice period applies to ending the agreement?',
+  'What fees and amounts are mentioned?',
+  'Who is responsible for support?',
 ]
 
-export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll }: Props) {
+export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll, isDemo = false }: Props) {
   const [question, setQuestion] = useState('')
   const [asking, setAsking] = useState(false)
-  const [history, setHistory] = useState<MultiQueryAnswer[]>([])
-  const [queryError, setQueryError] = useState<string | null>(null)
-
+  const [answers, setAnswers] = useState<MultiQueryAnswer[]>([])
+  const [error, setError] = useState('')
   const client = useQueryClient()
-  const results = useRef<HTMLDivElement>(null)
   const ready = selectedDocs.every(doc => doc.status === 'ready')
-  const docIds = selectedDocs.map(d => d.id)
 
-  const handleAsk = async (queryText?: string) => {
-    const q = (queryText || question).trim()
-    if (!q || asking || !ready) return
+  const ask = async (prompt = question) => {
+    const q = prompt.trim()
+    if (q.length < 5 || asking || !ready) return
     setAsking(true)
-    setQueryError(null)
-    if (!queryText) setQuestion('')
-
+    setError('')
+    setQuestion(q)
     try {
-      const { data } = await queryApi.askMulti(docIds, q)
-      setHistory(prev => [data, ...prev])
-      if (results.current) results.current.scrollTop = 0
+      const { data } = await queryApi.askMulti(selectedDocs.map(doc => doc.id), q)
+      setAnswers(prev => [data, ...prev])
+      setQuestion('')
       void client.invalidateQueries({ queryKey: ['myStats'] })
-      void client.invalidateQueries({ queryKey: ['billingStatus'] })
-    } catch (error: unknown) {
-      const message = getApiErrorMessage(error, 'Multi-document query failed. Check the API and try again.')
-      if (!queryText) setQuestion(q)
-      setQueryError(message)
-      showErrorToast(message, 'multi-document-query-error')
+    } catch (failure: unknown) {
+      setError(getApiErrorMessage(failure, 'The question didn’t go through. Check your connection and ask again.'))
     } finally {
       setAsking(false)
     }
   }
 
-  return <section className="comparison" aria-label="Document comparison">
-    <header>
-      <h2>Compare {selectedDocs.length} files</h2>
-      <button onClick={onClearAll}>Clear selection</button>
-      <ul aria-label="Selected files">
+  return <section className="viewer" aria-label="Document comparison">
+    <header className="viewer-head">
+      <h1>Compare {selectedDocs.length} files</h1>
+      <ul className="picked" aria-label="Selected files">
         {selectedDocs.map(doc => {
           const name = doc.original_filename || doc.filename
-          return <li key={doc.id}>
-            <span title={name}>{name}</span>
-            <button onClick={() => onDeselectDoc(doc.id)} aria-label={`Remove ${name} from selection`}>×</button>
-          </li>
+          return <li key={doc.id}><span>{name.replace(/_/g, ' ')}</span>
+            <button type="button" onClick={() => onDeselectDoc(doc.id)} aria-label={`Remove ${name} from selection`}>×</button></li>
         })}
+        <li><button type="button" className="link" onClick={onClearAll}>Clear selection</button></li>
       </ul>
     </header>
 
-    <div className="comparison-results" ref={results} aria-live="polite">
-      {!ready && <p role="status">Wait for processing to finish or remove files that aren’t ready.</p>}
-      {queryError && <p role="alert">{queryError}</p>}
-      {history.map(item => (
-        <article key={item.query_id}>
-          <h3>{item.question}</h3>
-          <small>{item.model_used === 'local/excerpts' ? 'Matching excerpts' : 'Answer'}</small>
-          <p>{item.answer}</p>
-          {item.sources.map((source, i) => (
-            <details key={i}>
-              <summary>Source {i + 1} · {source.document_name}{source.page_number ? ` · Page ${source.page_number}` : ''}</summary>
-              <p>{source.content}</p>
-            </details>
-          ))}
-          <footer>{item.model_used} · {item.latency_ms} ms{item.reranked && ' · Reranked'}</footer>
-        </article>
-      ))}
-      <details className="comparison-prompts" open={!history.length}>
-        <summary>Suggested questions</summary>
-        {SUGGESTED_QUERIES.map(prompt => (
-          <button key={prompt} disabled={!ready || asking} onClick={() => handleAsk(prompt)}>{prompt}</button>
-        ))}
-      </details>
+    <AskForm label="Comparative question" placeholder="Ask across these files" value={question} onChange={setQuestion} onAsk={() => void ask()} busy={asking} disabled={!ready} maxLength={2000} />
+    {!ready && <p className="files-note" role="status">Wait until every file is ready, or remove the ones that aren’t.</p>}
+    {error && <p className="notice is-bad" role="alert">{error}</p>}
+    {!answers.length && ready && <div className="starters">
+      <p>Or start with one of these</p>
+      {suggestions.map(prompt => <button key={prompt} type="button" disabled={asking} onClick={() => void ask(prompt)}>{prompt}</button>)}
+    </div>}
+    <div className="answers" aria-live="polite">
+      {answers.map((answer, i) => <Answer key={`${answer.query_id}-${answers.length - i}`} result={answer} file={{ id: '', name: '' }} isDemo={isDemo} startClosed={i > 0} />)}
     </div>
-
-    <form onSubmit={event => { event.preventDefault(); void handleAsk() }}>
-      <input
-        id="multi-document-question"
-        aria-label="Comparative question"
-        placeholder="Ask across files…"
-        maxLength={2000}
-        value={question}
-        onChange={event => setQuestion(event.target.value)}
-        disabled={!ready || asking}
-      />
-      <button disabled={!ready || asking || !question.trim()}>{asking ? 'Searching…' : 'Ask'}</button>
-    </form>
   </section>
 }

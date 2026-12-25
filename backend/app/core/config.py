@@ -117,13 +117,10 @@ class Settings(BaseSettings):
     TRUSTED_CLIENT_IP_HEADER: str = ""
     CACHE_TTL_SECONDS: int = 3600        # 1 hour default TTL
 
-    # ─── Stripe (billing) ───────────────────────────────────────────────────
-    STRIPE_SECRET_KEY: str = ""
-    STRIPE_PUBLISHABLE_KEY: str = ""
-    STRIPE_WEBHOOK_SECRET: str = ""
-    STRIPE_PRICE_ID_PRO: str = ""       # Monthly Pro plan price ID
-    STRIPE_FREE_DOC_LIMIT: int = 3
-    STRIPE_FREE_QUERY_LIMIT: int = 20   # Per day
+    # ─── Account limits ─────────────────────────────────────────────────────
+    MAX_DOCUMENTS_PER_USER: int = 3
+    MAX_QUERIES_PER_DAY: int = 20
+
     FRONTEND_URL: str = "http://localhost:5173"
 
     # ─── Monitoring ─────────────────────────────────────────────────────────

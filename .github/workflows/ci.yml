@@ -83,9 +83,6 @@ jobs:
           DATABASE_URL: "sqlite+aiosqlite:///:memory:"
           REDIS_URL: "redis://localhost:6379"
           ENVIRONMENT: test
-          STRIPE_SECRET_KEY: ""
-          STRIPE_PUBLISHABLE_KEY: ""
-          STRIPE_WEBHOOK_SECRET: ""
         run: pytest tests/ -q --cov=app --cov-report=term-missing --cov-fail-under=60
 
       - name: Fresh-process local smoke test

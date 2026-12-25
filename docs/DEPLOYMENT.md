@@ -40,15 +40,13 @@ Run `backend/.venv/bin/python scripts/setup_production.py` from the repository r
 - Google provider key;
 - frontend URL and allowed origins (include that exact HTTPS origin without a trailing slash);
 - production Redis URL;
-- optional billing and monitoring settings.
+- optional monitoring settings.
 
 Do not paste secret values into `gcloud` arguments, CI variables, shell history, or tracked YAML. The deployment script reads `backend/.env.production` and streams each secret value to Secret Manager over stdin. Secret references, not values, are attached to Cloud Run.
 
-### Optional billing
+### Usage limits
 
-Keep payments disabled for the public demo. Checkout requires `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID_PRO` and `STRIPE_WEBHOOK_SECRET`. Use the same Stripe account and mode for all three. Configure snapshot events for `POST /api/v1/billing/webhook` using the [event list in the service](../backend/app/services/stripe_service.py).
-
-Each verified event prompts a fresh subscription lookup by linked customer and configured price. Only an active match grants Pro. Replays repeat the lookup. PostgreSQL serializes these updates per customer. Provider failures return 503 and preserve the last stored plan. Registered users can request the same check at `POST /api/v1/billing/sync`. There is no periodic billing sweep. Verify checkout, portal returns, retries and cancellation in an isolated Stripe test environment before enabling payments. The automated tests use local signatures and mocked provider responses.
+`MAX_DOCUMENTS_PER_USER` (default 3) and `MAX_QUERIES_PER_DAY` (default 20) apply to every registered account. The app has no payments. Databases created before billing was removed keep their unused billing columns until you apply `006_remove_billing.sql`. That migration permanently deletes the stored customer and subscription IDs. Skip it if you still need them.
 
 ## 3. Validate, then deploy
 
@@ -113,9 +111,8 @@ Then verify manually:
 2. Registration, login, token refresh, and the public demo work.
 3. Uploading a document reaches `ready` and progress reconnects after a forced WebSocket disconnect.
 4. Single- and multi-document questions return grounded citations.
-5. Demo upload, delete, and billing writes remain forbidden; the 11th demo query from one IP is rate-limited.
-6. Stripe webhooks target the new Cloud Run endpoint and pass signature verification.
-7. Vercel uses the Cloud Run API URL and browser CORS succeeds.
+5. Demo upload and delete remain forbidden; the 11th demo query from one IP is rate-limited.
+6. Vercel uses the Cloud Run API URL and browser CORS succeeds.
 8. Cloud Run logs contain no secret values or raw provider exceptions.
 
 Keep Render available for rollback until production traffic and error rates are stable. The deleted `infra/render.yaml` remains recoverable from Git history.

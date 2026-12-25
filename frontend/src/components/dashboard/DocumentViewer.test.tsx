@@ -27,18 +27,22 @@ it('shows every complete evidence passage with physical page labels', async () =
     sources: [1, 2, 3, 4].map(n => ({ content: `Evidence passage ${n}`, chunk_index: n, page_number: n, similarity_score: .8 })),
     tokens_used: 20, latency_ms: 50, from_cache: false } } as never)
   renderViewer()
-  fireEvent.click(screen.getByRole('button', { name: /Q&A/ }))
   fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Warranty duration?' } })
   fireEvent.click(screen.getByRole('button', { name: 'Ask' }))
+  // The cited passage opens first; every other retrieved passage stays one click away.
   expect(await screen.findByText('Evidence passage 4')).toBeVisible()
-  expect(screen.getByText('Source 4 · Page 4')).toBeVisible()
-  expect(screen.getByText(/estimated tokens/)).toBeVisible()
+  for (const n of [1, 2, 3]) {
+    fireEvent.click(screen.getByRole('button', { name: `Source ${n} · Page ${n}` }))
+    expect(screen.getByText(`Evidence passage ${n}`)).toBeVisible()
+  }
+  fireEvent.click(screen.getByRole('button', { name: /Show source 4.*page 4/ }))
+  expect(screen.getByText('Evidence passage 4')).toBeVisible()
+  expect(screen.getByText(/about 20 tokens/)).toBeVisible()
 })
 
 it('preserves a question after a failed request and rejects short questions', async () => {
   vi.mocked(queryApi.ask).mockRejectedValue(new Error('service unavailable'))
   renderViewer()
-  fireEvent.click(screen.getByRole('button', { name: /Q&A/ }))
   const input = screen.getByRole('textbox')
   fireEvent.change(input, { target: { value: 'Hi' } })
   expect(screen.getByRole('button', { name: 'Ask' })).toBeDisabled()

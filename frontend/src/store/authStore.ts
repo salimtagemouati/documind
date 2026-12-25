@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { authApi } from '../services/api'
 import { queryClient } from '../services/queryClient'
+import { forgetOriginals } from '../evidence/originals'
 
 interface User {
   id: string
@@ -45,6 +46,7 @@ export const useAuthStore = create<AuthState>()(
             throw new DOMException('Sign-in canceled', 'AbortError')
           }
           queryClient.clear()
+          forgetOriginals()
           localStorage.setItem('access_token', data.access_token)
           localStorage.setItem('refresh_token', data.refresh_token)
           set({ user, isAuthenticated: true, isLoading: false })
@@ -67,6 +69,7 @@ export const useAuthStore = create<AuthState>()(
           const token = localStorage.getItem('refresh_token')
           if (token) void authApi.logout(token).catch(() => console.warn('Could not revoke the remote session'))
           queryClient.clear()
+          forgetOriginals()
           localStorage.removeItem('access_token')
           localStorage.removeItem('refresh_token')
           set({ user: null, isAuthenticated: false, isLoading: false })

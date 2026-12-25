@@ -123,7 +123,7 @@ def serve(share):
                "ENVIRONMENT": "production", "DEBUG": "false", "STORAGE_BACKEND": "local",
                "LOCAL_UPLOAD_DIR": str(DATA / "uploads"), "REDIS_URL": "",
                "FRONTEND_DIST_DIR": str(ROOT / "frontend/dist"), "ANALYSIS_MODE": "combined",
-               "STRIPE_SECRET_KEY": "", "SENTRY_DSN": "", "LITELLM_LOCAL_MODEL_COST_MAP": "True",
+               "SENTRY_DSN": "", "LITELLM_LOCAL_MODEL_COST_MAP": "True",
                "SUPABASE_URL": "https://unused.invalid", "SUPABASE_ANON_KEY": "", "SUPABASE_SERVICE_KEY": "",
                "PYTHONPATH": str(ROOT / "backend"), "FRONTEND_URL": runtime["local_url"],
                "ALLOWED_ORIGINS": json.dumps([runtime["local_url"]])}

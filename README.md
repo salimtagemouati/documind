@@ -7,7 +7,7 @@ Ask questions across PDF, DOCX, TXT and Markdown files. DocuMind shows the sourc
 | Start here | What you can do |
 | --- | --- |
 | [Guided local demo](docs/demo/README.md) | Check a warranty on page 2, compare agreements and ask about a missing fact. |
-| [Hosted sample workspace](https://documind-demo-one.vercel.app/demo) | Explore fictional files without signing up. It runs an older revision than this code. |
+| [Hosted sample workspace](https://documind-demo-one.vercel.app/demo) | Explore fictional files without signing up. |
 | [Browser reader](https://documind-reader.vercel.app) | Search a PDF, TXT or Markdown file in your browser. |
 | [pagegold evaluator](eval/README.md) | Compare ranked pages against labeled evidence with standard-library Python. |
 
@@ -97,7 +97,7 @@ From `frontend`, run `npm ci` and `npm run dev:reader`. To publish, run `npm run
 
 ## Docker
 
-`python3 scripts/setup_local.py` followed by `docker compose up --build` runs the full application with SQLite and a persistent local volume. Hosted PostgreSQL, Supabase Storage, Redis and Stripe need extra configuration: see [deployment](docs/DEPLOYMENT.md).
+`python3 scripts/setup_local.py` followed by `docker compose up --build` runs the full application with SQLite and a persistent local volume. Hosted PostgreSQL, Supabase Storage and Redis need extra configuration: see [deployment](docs/DEPLOYMENT.md).
 
 ## Tests and local checks
 
@@ -124,7 +124,7 @@ Backend tests use test configuration and mock AI and Supabase calls. The process
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md) · [Local development](docs/LOCAL_DEV.md) · [Deployment](docs/DEPLOYMENT.md) · [Optional billing](docs/DEPLOYMENT.md#optional-billing)
+- [Architecture](docs/ARCHITECTURE.md) · [Local development](docs/LOCAL_DEV.md) · [Deployment](docs/DEPLOYMENT.md)
 - [Evaluator guide](eval/README.md) · [Metrics](eval/METRICS.md) · [Format](eval/FORMAT.md) · [Experiments](eval/EXPERIMENTS.md)
 - Current status · [application review](docs/REVIEW_DEC_2026.md) · [evaluator assessment](docs/PAGEGOLD_RC_ASSESSMENT.md)
 - Historical records · [October preview](docs/GO_LIVE.md), [docs/history](docs/history/) and raw evidence in [docs/verification](docs/verification/)

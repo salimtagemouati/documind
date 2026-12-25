@@ -3,14 +3,14 @@ from uuid import uuid4
 import pytest
 
 from app.models.models import Document, DocumentStatus, User
+from app.services import quota_service
 from app.services.model_options import sampling_options
-from app.services.stripe_service import check_document_limit
+from app.services.quota_service import check_document_limit
 
 
 @pytest.mark.asyncio
 async def test_document_limit_counts_retained_files_not_lifetime_analyses(db_session, monkeypatch):
-    from app.services import stripe_service
-    monkeypatch.setattr(stripe_service.settings, 'STRIPE_FREE_DOC_LIMIT', 2)
+    monkeypatch.setattr(quota_service.settings, 'MAX_DOCUMENTS_PER_USER', 2)
     owner = User(id=uuid4(), email='slots@example.com', hashed_password='test', documents_processed=100)
     db_session.add(owner)
     await db_session.flush()
@@ -25,8 +25,8 @@ async def test_document_limit_counts_retained_files_not_lifetime_analyses(db_ses
     await db_session.delete(docs[0])
     await db_session.flush()
     await check_document_limit(str(owner.id), db_session)
-    limits = (await stripe_service.get_subscription_status(str(owner.id), db_session))["limits"]
-    assert limits["documents"] == {"used": 1, "remaining": 1, "limit": 2}
+    usage = await quota_service.get_usage(owner, db_session)
+    assert (usage["documents_stored"], usage["document_limit"], usage["queries_today"]) == (1, 2, 0)
     assert owner.documents_processed == 100
 
 

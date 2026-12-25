@@ -57,8 +57,8 @@ from app.services.cache_service import (
 from app.services.document_processor import chunk_text, extract_text, validate_file
 from app.services.local_excerpts import analyze_locally
 from app.services.progress_service import publish_progress
+from app.services.quota_service import check_document_limit
 from app.services.rag_service import delete_document_index, prepare_index, replace_index
-from app.services.stripe_service import check_document_limit
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
 settings = get_settings()
@@ -271,7 +271,7 @@ async def upload_document(
     from uuid import UUID as UUIDType
     user_id = UUIDType(current_user["sub"])
 
-    # ── Tier enforcement: check document limit ────────────────────────
+    # ── Account limit ─────────────────────────────────────────────────
     try:
         await check_document_limit(str(user_id), db)
     except ValueError as e:
