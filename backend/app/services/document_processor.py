@@ -7,6 +7,7 @@ Chunking strategy:
 - Overlap between chunks preserves context for RAG retrieval
 - Token counting via tiktoken (same tokenizer as OpenAI embeddings)
 """
+import importlib.util
 import io
 import json
 import os
@@ -33,9 +34,12 @@ _tokenizer = tiktoken.get_encoding("cl100k_base")
 # ─── Text extraction ──────────────────────────────────────────────────────────
 def extract_text_from_pdf(file_bytes: bytes) -> Tuple[str, int]:
     """Extract full text from PDF. Returns (text, page_count)."""
+    # Isolated mode ignores PYTHONPATH, and hosts such as Vercel keep packages outside
+    # the interpreter's own site-packages, so name the parser's directory explicitly.
+    package_dir = Path(importlib.util.find_spec("pypdf").origin).parents[1]
     try:
         result = subprocess.run(
-            [sys.executable, "-I", str(Path(__file__).with_name("pdf_worker.py"))],
+            [sys.executable, "-I", str(Path(__file__).with_name("pdf_worker.py")), str(package_dir)],
             input=file_bytes, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             timeout=20, check=True, env={"PATH": os.defpath, "PYTHONIOENCODING": "utf-8"},
         )

@@ -366,3 +366,24 @@ def test_pdf_worker_timeout_then_next_request():
     writer.add_blank_page(width=100, height=100)
     writer.write(stream)
     assert extract_text_from_pdf(stream.getvalue()) == ("", 1)
+
+
+def test_pdf_worker_finds_parser_outside_interpreter_site_packages(tmp_path, monkeypatch):
+    """Serverless hosts expose packages through sys.path, not the interpreter's site-packages."""
+    import subprocess
+    import sys
+    import venv
+    from io import BytesIO
+
+    from pypdf import PdfWriter
+
+    from app.services.document_processor import extract_text_from_pdf
+
+    venv.create(tmp_path / "bare", with_pip=False)
+    bare_python = str(tmp_path / "bare" / "bin" / "python")
+    assert subprocess.run([bare_python, "-I", "-c", "import pypdf"], capture_output=True).returncode != 0
+    monkeypatch.setattr(sys, "executable", bare_python)
+    writer, stream = PdfWriter(), BytesIO()
+    writer.add_blank_page(width=72, height=72)
+    writer.write(stream)
+    assert extract_text_from_pdf(stream.getvalue()) == ("", 1)

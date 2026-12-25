@@ -4,6 +4,7 @@
 
 ### Workspace and demo
 
+- Fix: PDF uploads work on hosts that keep Python packages outside the interpreter's site-packages, such as Vercel. The isolated PDF worker could not import its parser there.
 - Wrap long source names on phones and keep document comparisons available while reading evidence. Refresh usage after questions and distinguish lifetime processing from stored file counts.
 - Open registration directly from the sample library. Returning to the demo keeps an existing personal workspace signed in.
 - Load older documents in the dashboard, keep selections across pages, ask before deletion and keep progress connections open during updates.

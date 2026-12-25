@@ -3,7 +3,10 @@ import io
 import json
 import sys
 
-from pypdf import PdfReader
+if __name__ == "__main__":
+    sys.path.append(sys.argv[1])  # Directory containing pypdf, chosen by the parent process.
+
+from pypdf import PdfReader  # noqa: E402
 
 
 def parse(file_bytes: bytes):
