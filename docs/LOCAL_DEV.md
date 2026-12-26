@@ -77,11 +77,13 @@ Apply migrations in order with a PostgreSQL client. `psql` expects a `postgresql
 
 ```bash
 psql "$PSQL_DATABASE_URL" -f scripts/001_init_schema.sql
-psql "$PSQL_DATABASE_URL" -f backend/migrations/002_add_billing.sql
+psql "$PSQL_DATABASE_URL" -f backend/migrations/002_daily_quota.sql
 psql "$PSQL_DATABASE_URL" -f backend/migrations/003_pgvector.sql
 psql "$PSQL_DATABASE_URL" -f backend/migrations/004_refresh_sessions.sql
 psql "$PSQL_DATABASE_URL" -f backend/migrations/005_ingestion_jobs.sql
 ```
+
+Databases that applied the old `002_add_billing.sql` can also drop its columns with `006_remove_billing.sql`. This deletes any stored customer and subscription IDs and cannot be undone. New databases do not need it.
 
 The pgvector migration must match `EMBEDDING_DIM=768`. SQLite is a local compatibility mode and does not validate PostgreSQL extensions, RLS policies, HNSW indexes, or Supabase Storage.
 
@@ -152,7 +154,7 @@ GEMINI_FALLBACK_MODEL=gemini/gemini-3.5-flash-lite
 
 Setting `ENABLE_GEMINI_FALLBACK=true` allows one Gemini fallback attempt after a transient Groq failure; the primary provider's limiter may retry first. Keep the Google key available for Gemini embeddings and any configured fallback. Reranking uses `LLM_MODEL` separately. This optional route has mock regression tests but has not been validated by a live GPT-OSS benchmark. Do not change the embedding model or vector dimensions for an existing index without planning re-embedding and migration.
 
-Hosted PostgreSQL, Supabase Storage, Redis and Stripe require additional configuration. See [deployment](DEPLOYMENT.md) and [go-live notes](GO_LIVE.md). Service credentials and database URLs are server-side only.
+Hosted PostgreSQL, Supabase Storage and Redis require additional configuration. See [deployment](DEPLOYMENT.md) and [go-live notes](GO_LIVE.md). Service credentials and database URLs are server-side only.
 
 ## Tests and local checks
 

@@ -19,6 +19,9 @@ def words(text: str) -> list[str]:
 
 
 def passages(text: str) -> list[str]:
+    # PDF text breaks lines at the page margin. Rejoin a sentence that continues in lower case
+    # so a quote is not cut in half; headings and list items start their own passage.
+    text = re.sub(r"(?<=[^\s.!?:;])[ \t]*\r?\n[ \t]*(?=[a-z])", " ", text)
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+|[\r\n\f]+", text) if s.strip()]
 
 

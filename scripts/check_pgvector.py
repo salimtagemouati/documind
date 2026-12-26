@@ -30,10 +30,11 @@ async def check(port, password):
             "uuid LANGUAGE sql STABLE AS 'SELECT NULL::uuid';"
         )
         await raw.driver_connection.execute((ROOT / "scripts/001_init_schema.sql").read_text())
-        await raw.driver_connection.execute((ROOT / "backend/migrations/002_add_billing.sql").read_text())
+        await raw.driver_connection.execute((ROOT / "backend/migrations/002_daily_quota.sql").read_text())
         await raw.driver_connection.execute((ROOT / "backend/migrations/003_pgvector.sql").read_text())
         await raw.driver_connection.execute((ROOT / "backend/migrations/004_refresh_sessions.sql").read_text())
         await raw.driver_connection.execute((ROOT / "backend/migrations/005_ingestion_jobs.sql").read_text())
+        await raw.driver_connection.execute((ROOT / "backend/migrations/006_remove_billing.sql").read_text())
         for role in ["anon", "authenticated"]:
             allowed = await conn.scalar(text("SELECT has_table_privilege(:role, 'users', 'SELECT')"), {"role": role})
             assert allowed is False, "Browser role must not read application credentials"
@@ -81,10 +82,10 @@ async def check(port, password):
             "PASS: real PostgreSQL, SQL bootstrap + migrations, browser-role revocations, RLS, HNSW/GIN, cosine "
             "search, FTS, RRF, owner isolation"
         )
-    # Separate connections race for the final free slot, as on Cloud Run.
-    from app.services.stripe_service import QueryLimitReached, query_slot, settings
+    # Separate connections race for the final daily slot, as on Cloud Run.
+    from app.services.quota_service import QueryLimitReached, query_slot, settings
 
-    settings.STRIPE_FREE_QUERY_LIMIT = 1
+    settings.MAX_QUERIES_PER_DAY = 1
     sessions = async_sessionmaker(engine, expire_on_commit=False)
 
     async def reserve():

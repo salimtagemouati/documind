@@ -63,7 +63,7 @@ it('shares one refresh for concurrent failures in a single tab', async () => {
     if (config.headers.Authorization !== `Bearer ${next.access_token}`) throw { config, response: { status: 401 } }
     return { data: [], headers: {}, config, status: 200, statusText: 'OK' }
   }
-  await Promise.all([api.get('/documents/', { adapter }), api.get('/billing/status', { adapter })])
+  await Promise.all([api.get('/documents/', { adapter }), api.get('/analytics/me', { adapter })])
   expect(refresh).toHaveBeenCalledOnce()
 })
 
@@ -77,7 +77,7 @@ it('keeps the current session if loading a new profile fails', async () => {
 })
 
 it('distinguishes a full workspace from a temporary rate limit', () => {
-  const detail = 'Free tier limit reached. Delete a document to free a slot.'
+  const detail = 'Document limit reached: 3 documents. Delete a document to free a slot.'
   const err = new AxiosError('Quota', undefined, undefined, undefined, { status: 429, headers: {}, data: { detail } } as never)
   expect(getApiErrorMessage(err, 'Retry')).toBe(detail)
 })

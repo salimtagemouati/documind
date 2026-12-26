@@ -50,9 +50,6 @@ sentry-sdk[fastapi]==2.69.2
 # Rate limiting
 slowapi==0.1.10
 
-# Billing
-stripe==15.6.1
-
 # Testing
 pytest==9.1.1
 pytest-asyncio==1.4.0

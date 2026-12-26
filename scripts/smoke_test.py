@@ -40,8 +40,6 @@ def main() -> None:
             "OPENAI_API_KEY": "",
             "ANTHROPIC_API_KEY": "",
             "GROQ_API_KEY": "",
-            "STRIPE_SECRET_KEY": "",
-            "STRIPE_WEBHOOK_SECRET": "",
             "SENTRY_DSN": "",
         }
         # Start outside the checkout: the developer's .env must never affect this test.

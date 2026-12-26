@@ -1,92 +1,82 @@
-import { useState } from 'react'
-import { ArrowLeft, ArrowUpRight, BookOpen, FileSearch, Files, Search, SearchX } from 'lucide-react'
-import agreement from '../../samples/linden-agreement.pdf?url'
+import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import Answer from '../../evidence/Answer'
+import { SAMPLE_PDF as pdf } from '../../evidence/originals'
 import { getApiErrorMessage, queryApi } from '../../services/api'
-import type { DocumentItem, QueryAnswer, MultiQueryAnswer } from '../../types'
-import './SampleLibrary.css'
+import type { DocumentItem, MultiQueryAnswer, QueryAnswer } from '../../types'
+import AskForm from './AskForm'
 
-const pdf = 'linden-agreement.pdf'
 const contract = 'SaaS_Master_Services_Agreement_2025.txt'
 const examples = [
-  { files: [pdf], title: 'Check a page citation', question: 'How long does the warranty last?', icon: BookOpen },
-  { files: [pdf, contract], title: 'Compare two agreements', question: 'What is the setup fee and the monthly uptime percentage?', icon: Files },
-  { files: [pdf], title: 'Try a missing fact', question: 'Which spaceship launched?', icon: SearchX },
-  { files: ['ApexGlobal_Q4_Financial_Performance.txt'], title: 'Quarterly earnings', question: 'How much revenue did ApexGlobal generate in Q4?', icon: Search },
-  { files: ['QuantumDB_Distributed_Architecture_Spec.txt'], title: 'Database design', question: 'How long are the Raft election timeouts?', icon: FileSearch },
-  { files: [contract], title: 'Cloud services', question: 'What monthly uptime percentage does the provider guarantee?', icon: Search },
+  { files: [pdf], title: 'Check a page citation', question: 'How long does the warranty last?' },
+  { files: [pdf, contract], title: 'Compare two agreements', question: 'What is the setup fee and the monthly uptime percentage?' },
+  { files: [pdf], title: 'Try a missing fact', question: 'Which spaceship launched?' },
+  { files: ['ApexGlobal_Q4_Financial_Performance.txt'], title: 'Read a financial report', question: 'How much revenue did ApexGlobal generate in Q4?' },
+  { files: ['QuantumDB_Distributed_Architecture_Spec.txt'], title: 'Search a technical spec', question: 'How long are the Raft election timeouts?' },
+  { files: [contract], title: 'Look up a service level', question: 'What monthly uptime percentage does the provider guarantee?' },
 ]
-
-function Evidence({ result, filename }: { result: QueryAnswer | MultiQueryAnswer; filename: string }) {
-  const quoted = result.model_used === 'local/excerpts'
-  return <section className="sample-results" aria-label="Search results">
-    <small>{result.sources.length ? (quoted ? 'Matching excerpts' : 'Answer') : 'No matching evidence'}</small>
-    <p>{result.answer}</p>
-    {!result.sources.length && <p>Try another question using terms from the selected files.</p>}
-    {result.sources.map((source, i) => {
-      const name = 'document_name' in source ? String(source.document_name) : filename
-      const quote = quoted && result.answer.split('\n\n').find(line => line.includes(`[Source ${i + 1}]`) || line.includes(`[Source ${i + 1},`))?.split(' [Source ')[0]
-      const start = quote ? source.content.indexOf(quote) : -1
-      return <details key={i} open={start >= 0 && name === pdf}>
-        <summary>Source {i + 1} · {name.replace(/_/g, ' ')}{source.page_number && ` · Page ${source.page_number}`}</summary>
-        <div>{quote && start >= 0 ? <>{source.content.slice(0, start)}<mark>{quote}</mark>{source.content.slice(start + quote.length)}</> : source.content}</div>
-        {name === pdf && <a target="_blank" rel="noreferrer" href={`${agreement}#page=${source.page_number ?? 1}`}>Check original PDF ↗</a>}
-      </details>
-    })}
-  </section>
-}
+type Example = typeof examples[number]
+const label = (name: string) => name.replace(/_/g, ' ')
 
 export default function SampleLibrary({ documents }: { documents: DocumentItem[] }) {
-  const [example, setExample] = useState<typeof examples[number]>()
+  const [example, setExample] = useState<Example>()
   const [question, setQuestion] = useState('')
-  const [answer, setAnswer] = useState<QueryAnswer | MultiQueryAnswer>()
+  const [answer, setAnswer] = useState<{ id: number; data: QueryAnswer | MultiQueryAnswer }>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const top = useRef<HTMLElement>(null)
 
-  async function ask(item: typeof examples[number], prompt: string) {
+  async function ask(item: Example, prompt: string) {
     if (busy || prompt.trim().length < 5) return
     setExample(item)
     setQuestion(prompt)
     setAnswer(undefined)
     setError('')
     setBusy(true)
+    top.current?.scrollIntoView?.({ block: 'start' })
     try {
       const ids = item.files.map(name => documents.find(doc => doc.filename === name)?.id)
       if (!ids.every((id): id is string => Boolean(id))) throw new Error()
-      const response = ids.length === 1 ? await queryApi.ask(ids[0], prompt.trim()) : await queryApi.askMulti(ids, prompt.trim())
-      setAnswer(response.data)
+      const { data } = ids.length === 1 ? await queryApi.ask(ids[0], prompt.trim()) : await queryApi.askMulti(ids, prompt.trim())
+      setQuestion('')
+      setAnswer(previous => ({ id: (previous?.id ?? 0) + 1, data }))
     } catch (failure) {
-      setError(getApiErrorMessage(failure, 'Could not load the sample. Reopen the demo or try again.'))
+      setError(getApiErrorMessage(failure, 'The sample didn’t load. Ask again, or reopen the demo.'))
     } finally {
       setBusy(false)
     }
   }
 
-  return <section className="samples" key={example?.title ?? 'library'}>
+  const rows = (list: Example[]) => <ul className="samples-list">
+    {list.map(item => <li key={item.title}><button type="button" disabled={busy} onClick={() => ask(item, item.question)}>
+      <small>{item.title}</small><strong>{item.question}</strong><span>{item.files.map(label).join(' + ')}</span>
+    </button></li>)}
+  </ul>
+
+  return <section className="viewer samples" ref={top}>
     {!example ? <>
-      <small>Read-only demo · {documents.length} fictional documents</small>
-      <h1>Trace an answer to its source</h1>
-      <p>Choose a question to run it against the sample library. Open a source to check the wording.</p>
-      <div className="sample-grid">
-        {examples.map(({icon: Icon, ...item}, i) => (
-          <button key={item.title} onClick={() => ask(examples[i], item.question)}>
-            <Icon size={22} aria-hidden="true"/><ArrowUpRight size={17} aria-hidden="true"/>
-            <small>{item.title}</small><strong>{item.question}</strong>
-          </button>
-        ))}
-      </div>
-      <p>On the public demo, accounts and uploads reset when the server restarts. Use fictional files only.</p>
+      <header className="viewer-head">
+        <h1>Pick a question. Check the page.</h1>
+        <p>These run live against {documents.length} fictional files. Each answer opens beside its source, with the sentence marked.</p>
+      </header>
+      {rows(examples)}
+      <p className="files-note">Want to try your own? <Link className="link" to="/register">Create a temporary workspace</Link> and upload a file.</p>
     </> : <>
-      <button className="sample-back" onClick={() => setExample(undefined)} disabled={busy}><ArrowLeft size={16}/> Sample library</button>
-      <h1>{example.title}</h1>
-      <p>{example.files.map(name => name.replace(/_/g, ' ')).join(' · ')}</p>
-      <form onSubmit={event => {event.preventDefault(); void ask(example, question)}}>
-        <input aria-label="Question about the selected files" maxLength={1000} value={question} onChange={event => setQuestion(event.target.value)} disabled={busy}/>
-        <button disabled={busy || question.trim().length < 5}>{busy ? 'Searching…' : 'Ask'}</button>
-      </form>
-      <div aria-live="polite">
-        {error && <p role="alert">{error}</p>}
-        {answer && <><h2>{answer.question}</h2><Evidence result={answer} filename={example.files[0]} /></>}
+      <button type="button" className="link back" onClick={() => setExample(undefined)} disabled={busy}>Sample library</button>
+      <header className="viewer-head">
+        <h1>{example.title}</h1>
+        <p>{example.files.map(label).join(' + ')}</p>
+      </header>
+      <AskForm label="Question about the selected files" placeholder="Ask something else" value={question} onChange={setQuestion} onAsk={() => void ask(example, question)} busy={busy} />
+      <div className="answers" aria-live="polite">
+        {error && <p className="notice is-bad" role="alert">{error}</p>}
+        {busy && <p className="files-note" role="status">Searching the pages…</p>}
+        {answer && <Answer key={answer.id} result={answer.data} file={{ id: '', name: example.files[0] }} isDemo />}
       </div>
+      {answer && <section className="samples-next">
+        <h2>Try another</h2>
+        {rows(examples.filter(item => item !== example).slice(0, 3))}
+      </section>}
     </>}
   </section>
 }

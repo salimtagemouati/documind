@@ -136,7 +136,6 @@ def run(extended=False):
             "SUPABASE_URL": "https://unused.invalid",
             "SUPABASE_ANON_KEY": "",
             "SUPABASE_SERVICE_KEY": "",
-            "STRIPE_SECRET_KEY": "",
             "SENTRY_DSN": "",
             "ENABLE_RERANKING": "false",
             "ANALYSIS_MODE": "combined",

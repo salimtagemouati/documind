@@ -44,3 +44,10 @@ def test_multiple_files_retain_page_and_source_numbers():
 def test_never_cite_truncated_away_match():
     chunk = {"document_id": "a", "content": "x" * 1300 + " warranty"}
     assert matching_excerpts("warranty", [chunk], "none") == "none"
+
+
+def test_quote_continues_across_a_wrapped_pdf_line():
+    chunk = {"document_id": "d1", "page_number": 3,
+             "content": "Coverage\nThe warranty lasts 24 months from the\ninstallation date.\nParts are included."}
+    answer = matching_excerpts("How long is the warranty?", [chunk], "none")
+    assert answer == "The warranty lasts 24 months from the installation date. [Source 1, Page 3]"

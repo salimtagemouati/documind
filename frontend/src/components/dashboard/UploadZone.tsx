@@ -22,29 +22,10 @@ export default function UploadZone({ onDrop, loading }: Props) {
     disabled: loading,
   })
 
-  return (
-    <div
-      {...getRootProps({ role: 'button', 'aria-label': 'Upload document' })}
-      style={{
-        border: `2px dashed ${isDragActive ? '#6366f1' : 'rgba(255,255,255,0.1)'}`,
-        borderRadius: '10px',
-        padding: '20px 16px',
-        textAlign: 'center',
-        cursor: loading ? 'not-allowed' : 'pointer',
-        background: isDragActive ? 'rgba(99,102,241,0.08)' : 'transparent',
-        transition: 'all 0.15s',
-        opacity: loading ? 0.6 : 1,
-      }}
-    >
-      <input {...getInputProps({ 'aria-label': 'Choose document file' })} />
-      <div style={{ fontSize: '1.5rem', marginBottom: '8px' }}>{loading ? '⏳' : '📤'}</div>
-      <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#9ca3af', marginBottom: '4px' }}>
-        {loading ? 'Uploading...' : isDragActive ? 'Drop it!' : 'Upload Document'}
-      </div>
-      <div style={{ fontSize: '0.65rem', color: '#4b5563', fontFamily: 'monospace' }}>
-        PDF · DOCX · TXT · MD · max 20MB
-      </div>
-      {error && <p role="alert" style={{ color: '#fca5a5', fontSize: '0.8rem', marginTop: '10px' }}>{error}</p>}
-    </div>
-  )
+  return <div {...getRootProps({ role: 'button', 'aria-label': 'Upload document', 'aria-disabled': loading, className: `upload ${isDragActive ? 'is-over' : ''}` })}>
+    <input {...getInputProps({ 'aria-label': 'Choose document file' })} />
+    <strong>{loading ? 'Uploading…' : isDragActive ? 'Drop to upload' : 'Add a file'}</strong>
+    <small>PDF, Word, text or Markdown, up to 20 MB</small>
+    {error && <p role="alert">{error}</p>}
+  </div>
 }

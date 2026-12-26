@@ -274,6 +274,10 @@ class UserStats(BaseModel):
     ai_tokens_used: int
     avg_query_latency_ms: Optional[float]
     cache_hit_rate: Optional[float]
+    documents_stored: int
+    document_limit: int
+    queries_today: int
+    daily_query_limit: int
 
 
 class AdminStats(BaseModel):

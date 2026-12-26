@@ -3,21 +3,6 @@ from httpx import AsyncClient
 
 
 @pytest.mark.asyncio
-async def test_public_billing_config_reports_payments_disabled(
-    async_client: AsyncClient, monkeypatch
-):
-    from app.services import stripe_service
-
-    monkeypatch.setattr(stripe_service.settings, "STRIPE_SECRET_KEY", "")
-    monkeypatch.setattr(stripe_service.settings, "STRIPE_PRICE_ID_PRO", "")
-
-    response = await async_client.get("/api/v1/billing/config")
-
-    assert response.status_code == 200
-    assert response.json() == {"payments_enabled": False}
-
-
-@pytest.mark.asyncio
 async def test_register_success(async_client: AsyncClient):
     payload = {"email": "test@example.com", "password": "SecurePwd123!", "full_name": "Test User"}
     response = await async_client.post("/api/v1/auth/register", json=payload)
@@ -142,19 +127,6 @@ async def test_demo_user_delete_rejected(async_client: AsyncClient):
     del_resp = await async_client.delete(f"/api/v1/documents/{uuid4()}", headers=headers)
     assert del_resp.status_code == 403
     assert "Demo accounts are read-only" in del_resp.json()["detail"]
-
-
-@pytest.mark.asyncio
-async def test_demo_user_billing_write_rejected(async_client: AsyncClient):
-    demo_resp = await async_client.post("/api/v1/auth/demo")
-    headers = {"Authorization": f"Bearer {demo_resp.json()['access_token']}"}
-
-    checkout_resp = await async_client.post("/api/v1/billing/checkout", headers=headers)
-    portal_resp = await async_client.post("/api/v1/billing/portal", headers=headers)
-
-    assert checkout_resp.status_code == 403
-    assert portal_resp.status_code == 403
-    assert (await async_client.post("/api/v1/billing/sync", headers=headers)).status_code == 403
 
 
 @pytest.mark.asyncio
@@ -304,7 +276,7 @@ async def test_concurrent_requests_on_fresh_instance_seed_demo_once(async_client
     responses = await asyncio.gather(
         async_client.get("/api/v1/auth/me", headers=headers),
         async_client.get("/api/v1/documents/", headers=headers),
-        async_client.get("/api/v1/billing/status", headers=headers),
+        async_client.get("/api/v1/analytics/me", headers=headers),
     )
     assert [r.status_code for r in responses] == [200, 200, 200]
     assert (await db_session.execute(select(func.count()).select_from(Document))).scalar_one() == 4

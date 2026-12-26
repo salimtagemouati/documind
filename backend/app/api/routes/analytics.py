@@ -15,6 +15,7 @@ from app.db.database import get_db
 from app.models.models import Document, QueryHistory, User
 from app.schemas.schemas import AdminStats, BenchmarkSummary, UserStats
 from app.services.cache_service import get_cache_stats
+from app.services.quota_service import get_usage
 
 router = APIRouter(prefix="/analytics", tags=["Analytics"])
 logger = get_logger(__name__)
@@ -89,6 +90,7 @@ async def get_my_stats(
         ai_tokens_used=user.ai_tokens_used or 0,
         avg_query_latency_ms=round(avg_latency, 1) if avg_latency else None,
         cache_hit_rate=cache_hit_rate,
+        **await get_usage(user, db),
     )
 
 

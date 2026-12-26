@@ -33,7 +33,7 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
 
   const detail = error.response.data?.detail
   if (error.response.status === 429) {
-    if (typeof detail === 'string' && /^(Free tier|AI service)/.test(detail)) return detail
+    if (typeof detail === 'string' && /^(Document limit|Daily question limit|AI service)/.test(detail)) return detail
     const retryAfter = Number(error.response.headers['retry-after'])
     const seconds = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.ceil(retryAfter) : 60
     return `Too many requests. Try again in ${seconds} seconds.`
@@ -86,7 +86,7 @@ const api: AxiosInstance = axios.create({
 })
 
 // A login stays the same through token rotation. Never replay a pending
-// upload, question or billing request into another browser session.
+// upload or question into another browser session.
 type SessionRequest = InternalAxiosRequestConfig & { loginId?: string | null }
 const loginId = () => localStorage.getItem('login_id')
 
@@ -136,11 +136,13 @@ api.interceptors.response.use(
         } catch (failure) {
           if (localStorage.getItem('refresh_token') !== refresh ||
               !axios.isAxiosError(failure) || failure.response?.status !== 401) return Promise.reject(error)
+          // A returning demo visitor has no password to sign in with: reopen the demo instead.
+          const wasDemo = (localStorage.getItem('auth-storage') ?? '').includes('"is_demo":true')
           localStorage.removeItem('access_token')
           localStorage.removeItem('refresh_token')
           localStorage.removeItem('auth-storage')
           localStorage.removeItem('login_id')
-          window.location.href = '/login'
+          window.location.href = wasDemo ? '/demo' : '/login?ended'
         }
       }
     }
@@ -206,23 +208,6 @@ export const queryApi = {
 export const analyticsApi = {
   myStats: () => api.get('/analytics/me'),
   adminStats: () => api.get('/analytics/admin'),
-  evalBenchmark: () => api.get('/analytics/eval'),
-}
-
-// ─── Billing ──────────────────────────────────────────────────────────────────
-export const billingApi = {
-  /** Public, non-secret billing availability */
-  getConfig: () => api.get<{ payments_enabled: boolean }>('/billing/config'),
-
-  /** Create Stripe checkout session → returns { checkout_url } */
-  createCheckout: () => api.post('/billing/checkout'),
-
-  /** Create Stripe customer portal session → returns { portal_url } */
-  createPortal: () => api.post('/billing/portal'),
-
-  /** Get current subscription status, tier, and usage limits */
-  getStatus: () => api.get('/billing/status'),
-  sync: () => api.post('/billing/sync'),
 }
 
 export default api

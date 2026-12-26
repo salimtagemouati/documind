@@ -26,21 +26,38 @@ DEMO_DOCUMENTS = [
         # Pre-extracted to avoid parsing on cold start. Smoke tests compare both physical pages.
         "filename": "linden-agreement.pdf",
         "file_type": "pdf",
-        "file_size_bytes": 30385,
-        "summary": "Linden Instruments covers installation, the setup fee and the warranty on parts and labor.",
-        "entities": {"organizations": ["Linden Instruments"], "monetary_values": ["$90"]},
-        "keywords": ["installation", "warranty", "calibration", "labor"],
+        "file_size_bytes": 107666,
+        "summary": "Service agreement for one laboratory spectrometer. Covers installation and its fee, payment terms, a warranty on parts and labor, support and how either party can end the agreement.",
+        "entities": {"organizations": ["Linden Instruments", "Harrow Street Laboratory"], "monetary_values": ["$90"]},
+        "keywords": ["installation", "warranty", "calibration", "payment", "notice"],
         "sentiment": None,
-        "content": """LINDEN INSTRUMENTS
+        "content": """Linden Instruments Service agreement
 Service agreement
 Fictional sample for the DocuMind portfolio demo.
-1. Installation
+This agreement is between Linden Instruments and Harrow Street Laboratory.
+1. Equipment
+The agreement covers one LX-40 spectrometer and its reference standard.
+The equipment stays at the laboratory.
+2. Installation
 Installation includes an on-site setup visit and calibration.
-The standard setup fee is $90.\fLINDEN INSTRUMENTS
-Service agreement
-2. Coverage
+The standard setup fee is $90.
+Linden schedules the visit within 10 business days of delivery.
+3. Payment
+Invoices are due within 30 days of issue.
+Late balances carry interest of 1.5% per month.
+Page 1 of 2\fLinden Instruments Service agreement
+4. Coverage
 The warranty lasts 24 months from the installation date.
-Replacement parts and labor are included.""",
+Replacement parts and labor are included.
+Damage caused by unapproved modifications is not covered.
+5. Support
+Support requests receive a reply within one business day.
+The laboratory receives one calibration visit each year at no charge.
+6. Ending the agreement
+Either party may end this agreement with 60 days of written notice.
+Prepaid service fees are refunded for the unused period.
+Signed for Linden Instruments Signed for Harrow Street Laboratory
+Page 2 of 2""",
     },
     {
         "filename": "SaaS_Master_Services_Agreement_2025.txt",
@@ -230,19 +247,12 @@ async def _ensure_demo_user(db: AsyncSession) -> User:
             hashed_password=hash_password(secrets.token_urlsafe(48)),
             full_name="DocuMind Demo Guest",
             role=UserRole.premium,
-            subscription_tier="pro",
-            subscription_status="active",
             is_verified=True,
             is_active=True,
         )
         db.add(user)
         await db.flush()
         logger.info("demo_user_created", user_id=str(user.id))
-    else:
-        if user.subscription_tier != "pro":
-            user.subscription_tier = "pro"
-            user.subscription_status = "active"
-            await db.flush()
 
     existing = set(await db.scalars(select(Document.filename).where(Document.user_id == user.id)))
     missing = [sample for sample in DEMO_DOCUMENTS if sample["filename"] not in existing]

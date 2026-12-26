@@ -4,19 +4,25 @@
 
 ### Workspace and demo
 
+- Redesign the landing page, demo, sign-in and workspace. Answers open beside the cited PDF page with the quoted sentence marked. Text files, and PDFs that are no longer in the browser session, show the extracted passage instead.
+- Quote whole sentences when a PDF wraps them across lines.
+- Replace the sample agreement with a typeset two-page contract. The warranty and setup fee facts are unchanged.
+- Remove the in-app benchmark window, which only showed expired results. Current retrieval results are on the landing page.
+- Return expired demo visitors to the demo instead of a sign-in form.
 - Fix: PDF uploads work on hosts that keep Python packages outside the interpreter's site-packages, such as Vercel. The isolated PDF worker could not import its parser there.
 - Wrap long source names on phones and keep document comparisons available while reading evidence. Refresh usage after questions and distinguish lifetime processing from stored file counts.
 - Open registration directly from the sample library. Returning to the demo keeps an existing personal workspace signed in.
 - Load older documents in the dashboard, keep selections across pages, ask before deletion and keep progress connections open during updates.
-- Show confirmed plans and current usage on mobile and desktop. Report quota limits directly, hide unavailable payment actions and label the historical retrieval benchmark.
+- Show stored files and questions asked today in the file list. Report limits directly.
 - Explore six guided questions, compare files and open the highlighted source page of the fictional Linden PDF. Explain cold starts and temporary storage.
 - Quote complementary passages for compound questions, preserving the source and page of each excerpt.
 - Seed the sample library atomically and restore missing demo documents after partial initialization.
 
-### Accounts and billing
+### Accounts
 
+- **Breaking:** remove billing, including the Stripe settings and `/billing` routes. Every account has the same limits. Rename `STRIPE_FREE_DOC_LIMIT` to `MAX_DOCUMENTS_PER_USER` and `STRIPE_FREE_QUERY_LIMIT` to `MAX_QUERIES_PER_DAY`. PostgreSQL migration 002 is now `002_daily_quota.sql`; optional migration 006 drops the old billing columns and cannot be undone.
+- Count only retained documents toward usage.
 - Discard late responses after logout or account changes. Verify the profile before opening a new workspace and reuse an already refreshed session for delayed requests.
-- Reconcile signed billing events against current subscriptions, recover missed events on demand and count only retained documents toward usage. Checkout requires a configured webhook.
 - Rotate registered users’ refresh tokens and revoke the current session on logout. Apply PostgreSQL migration 004 before upgrading.
 
 ### Processing and deployment

@@ -108,10 +108,10 @@ async def test_query_cache_miss_and_hit(auth_client: AsyncClient, db_session, mo
     assert data2["reranked"] is True
     await db_session.refresh(user)
     assert (user.daily_queries_count, user.queries_made, user.ai_tokens_used) == (1, 1, 100)
-    monkeypatch.setattr(query_route.get_settings(), "STRIPE_FREE_QUERY_LIMIT", 1)
+    monkeypatch.setattr(query_route.get_settings(), "MAX_QUERIES_PER_DAY", 1)
     blocked = await auth_client.post("/api/v1/query/", json={**payload, "question": "Another question?"})
     assert blocked.status_code == 429
-    assert "daily limit" in blocked.json()["detail"]
+    assert "question limit" in blocked.json()["detail"]
 
 
 @pytest.mark.asyncio
@@ -331,13 +331,13 @@ async def test_multi_query_rerank_disabled(auth_client: AsyncClient, db_session,
 
 
 @pytest.mark.asyncio
-async def test_daily_slot_rollover_pro_and_cancellation(db_session, monkeypatch):
+async def test_daily_slot_rollover_limit_and_cancellation(db_session, monkeypatch):
     import asyncio
     from datetime import datetime, timedelta, timezone
 
-    from app.services.stripe_service import query_slot, settings
+    from app.services.quota_service import QueryLimitReached, query_slot, settings
 
-    monkeypatch.setattr(settings, "STRIPE_FREE_QUERY_LIMIT", 1)
+    monkeypatch.setattr(settings, "MAX_QUERIES_PER_DAY", 1)
     user = User(email="daily@example.com", hashed_password="unused", daily_queries_count=4,
                 daily_queries_date=datetime.now(timezone.utc) - timedelta(days=1))
     db_session.add(user)
@@ -350,11 +350,10 @@ async def test_daily_slot_rollover_pro_and_cancellation(db_session, monkeypatch)
     await db_session.refresh(user)
     assert user.daily_queries_count == 0
 
-    user.subscription_tier = "pro"
-    user.subscription_status = "active"
-    await db_session.commit()
-    for _ in range(2):
+    async with query_slot(user.id, db_session):
+        pass
+    with pytest.raises(QueryLimitReached, match="resets at midnight UTC"):
         async with query_slot(user.id, db_session):
             pass
     await db_session.refresh(user)
-    assert user.daily_queries_count == 2
+    assert user.daily_queries_count == 1
