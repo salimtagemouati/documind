@@ -21,6 +21,7 @@
 
 - Fix: a form feed inside a PDF page no longer shifts the page numbers after it.
 - Serve fonts from the application instead of Google.
+- Update axios to 1.23 and parse5 to 8.1.1 for their security advisories.
 - Remove file names and email addresses from two log messages.
 
 ### Workspace and demo
