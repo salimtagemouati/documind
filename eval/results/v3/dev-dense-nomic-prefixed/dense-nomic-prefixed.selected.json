@@ -1,0 +1,3140 @@
+{
+ "dataset_sha256": "a38bf8ae9fa2fe4df225258305f27cb3ed61f442996e825f8073114a5b005de5",
+ "split": "dev",
+ "scope": "selected",
+ "run_metadata": {
+  "name": "dense-nomic-prefixed",
+  "retriever": "eval/retrievers/dense.py",
+  "unit": "page",
+  "top": 10,
+  "model": "text-embedding-nomic-embed-text-v1.5",
+  "dimensions": 768,
+  "options": {
+   "query_instruction": "search_query: ",
+   "similarity": "cosine",
+   "passage_instruction": "search_document: "
+  }
+ },
+ "rankings": {
+  "d01-similar-contracts": [
+   {
+    "document_id": "alder",
+    "page": 3,
+    "score": 0.815655
+   },
+   {
+    "document_id": "alder",
+    "page": 4,
+    "score": 0.777137
+   },
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.77407
+   },
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.769587
+   },
+   {
+    "document_id": "alder",
+    "page": 9,
+    "score": 0.753788
+   },
+   {
+    "document_id": "alder",
+    "page": 31,
+    "score": 0.751325
+   },
+   {
+    "document_id": "alder",
+    "page": 30,
+    "score": 0.750355
+   },
+   {
+    "document_id": "alder",
+    "page": 12,
+    "score": 0.747284
+   },
+   {
+    "document_id": "alder",
+    "page": 24,
+    "score": 0.747212
+   },
+   {
+    "document_id": "alder",
+    "page": 28,
+    "score": 0.746265
+   }
+  ],
+  "d02-similar-contracts": [
+   {
+    "document_id": "birch",
+    "page": 28,
+    "score": 0.823816
+   },
+   {
+    "document_id": "birch",
+    "page": 8,
+    "score": 0.803678
+   },
+   {
+    "document_id": "birch",
+    "page": 3,
+    "score": 0.793099
+   },
+   {
+    "document_id": "birch",
+    "page": 29,
+    "score": 0.773686
+   },
+   {
+    "document_id": "birch",
+    "page": 5,
+    "score": 0.771945
+   },
+   {
+    "document_id": "birch",
+    "page": 20,
+    "score": 0.771333
+   },
+   {
+    "document_id": "birch",
+    "page": 9,
+    "score": 0.771247
+   },
+   {
+    "document_id": "birch",
+    "page": 17,
+    "score": 0.768019
+   },
+   {
+    "document_id": "birch",
+    "page": 11,
+    "score": 0.765447
+   },
+   {
+    "document_id": "birch",
+    "page": 21,
+    "score": 0.763121
+   }
+  ],
+  "d03-similar-contracts": [
+   {
+    "document_id": "birch",
+    "page": 20,
+    "score": 0.758088
+   },
+   {
+    "document_id": "birch",
+    "page": 8,
+    "score": 0.713655
+   },
+   {
+    "document_id": "birch",
+    "page": 24,
+    "score": 0.703845
+   },
+   {
+    "document_id": "birch",
+    "page": 30,
+    "score": 0.701676
+   },
+   {
+    "document_id": "birch",
+    "page": 25,
+    "score": 0.696638
+   },
+   {
+    "document_id": "birch",
+    "page": 5,
+    "score": 0.692732
+   },
+   {
+    "document_id": "birch",
+    "page": 9,
+    "score": 0.692522
+   },
+   {
+    "document_id": "birch",
+    "page": 17,
+    "score": 0.691671
+   },
+   {
+    "document_id": "birch",
+    "page": 22,
+    "score": 0.691081
+   },
+   {
+    "document_id": "birch",
+    "page": 28,
+    "score": 0.68926
+   }
+  ],
+  "d04-similar-contracts": [
+   {
+    "document_id": "alder",
+    "page": 25,
+    "score": 0.836845
+   },
+   {
+    "document_id": "alder",
+    "page": 24,
+    "score": 0.778886
+   },
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.768894
+   },
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.760195
+   },
+   {
+    "document_id": "alder",
+    "page": 10,
+    "score": 0.758099
+   },
+   {
+    "document_id": "alder",
+    "page": 9,
+    "score": 0.754322
+   },
+   {
+    "document_id": "alder",
+    "page": 5,
+    "score": 0.752952
+   },
+   {
+    "document_id": "alder",
+    "page": 12,
+    "score": 0.750684
+   },
+   {
+    "document_id": "alder",
+    "page": 6,
+    "score": 0.748941
+   },
+   {
+    "document_id": "alder",
+    "page": 29,
+    "score": 0.748121
+   }
+  ],
+  "d05-similar-contracts": [
+   {
+    "document_id": "birch",
+    "page": 26,
+    "score": 0.71495
+   },
+   {
+    "document_id": "alder",
+    "page": 26,
+    "score": 0.704456
+   },
+   {
+    "document_id": "birch",
+    "page": 11,
+    "score": 0.69996
+   },
+   {
+    "document_id": "birch",
+    "page": 17,
+    "score": 0.693572
+   },
+   {
+    "document_id": "birch",
+    "page": 3,
+    "score": 0.691205
+   },
+   {
+    "document_id": "birch",
+    "page": 29,
+    "score": 0.688744
+   },
+   {
+    "document_id": "birch",
+    "page": 9,
+    "score": 0.685878
+   },
+   {
+    "document_id": "birch",
+    "page": 15,
+    "score": 0.685365
+   },
+   {
+    "document_id": "birch",
+    "page": 21,
+    "score": 0.68436
+   },
+   {
+    "document_id": "birch",
+    "page": 8,
+    "score": 0.681035
+   }
+  ],
+  "d06-similar-contracts": [
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.885707
+   },
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.771706
+   },
+   {
+    "document_id": "alder",
+    "page": 7,
+    "score": 0.762929
+   },
+   {
+    "document_id": "alder",
+    "page": 18,
+    "score": 0.762098
+   },
+   {
+    "document_id": "alder",
+    "page": 17,
+    "score": 0.755491
+   },
+   {
+    "document_id": "alder",
+    "page": 26,
+    "score": 0.754821
+   },
+   {
+    "document_id": "alder",
+    "page": 21,
+    "score": 0.754786
+   },
+   {
+    "document_id": "alder",
+    "page": 24,
+    "score": 0.752766
+   },
+   {
+    "document_id": "alder",
+    "page": 30,
+    "score": 0.751982
+   },
+   {
+    "document_id": "alder",
+    "page": 3,
+    "score": 0.748101
+   }
+  ],
+  "d07-similar-contracts": [
+   {
+    "document_id": "birch",
+    "page": 19,
+    "score": 0.720122
+   },
+   {
+    "document_id": "birch",
+    "page": 7,
+    "score": 0.682689
+   },
+   {
+    "document_id": "birch",
+    "page": 30,
+    "score": 0.67959
+   },
+   {
+    "document_id": "birch",
+    "page": 20,
+    "score": 0.67656
+   },
+   {
+    "document_id": "birch",
+    "page": 21,
+    "score": 0.67653
+   },
+   {
+    "document_id": "birch",
+    "page": 1,
+    "score": 0.66766
+   },
+   {
+    "document_id": "birch",
+    "page": 22,
+    "score": 0.666817
+   },
+   {
+    "document_id": "birch",
+    "page": 27,
+    "score": 0.662322
+   },
+   {
+    "document_id": "birch",
+    "page": 5,
+    "score": 0.657584
+   },
+   {
+    "document_id": "birch",
+    "page": 26,
+    "score": 0.656798
+   }
+  ],
+  "d08-similar-contracts": [
+   {
+    "document_id": "birch",
+    "page": 6,
+    "score": 0.630546
+   },
+   {
+    "document_id": "birch",
+    "page": 26,
+    "score": 0.606487
+   },
+   {
+    "document_id": "birch",
+    "page": 11,
+    "score": 0.602162
+   },
+   {
+    "document_id": "birch",
+    "page": 8,
+    "score": 0.601975
+   },
+   {
+    "document_id": "birch",
+    "page": 17,
+    "score": 0.597314
+   },
+   {
+    "document_id": "birch",
+    "page": 12,
+    "score": 0.589088
+   },
+   {
+    "document_id": "alder",
+    "page": 6,
+    "score": 0.588059
+   },
+   {
+    "document_id": "birch",
+    "page": 27,
+    "score": 0.587561
+   },
+   {
+    "document_id": "birch",
+    "page": 20,
+    "score": 0.587338
+   },
+   {
+    "document_id": "birch",
+    "page": 9,
+    "score": 0.584228
+   }
+  ],
+  "d09-paraphrase": [
+   {
+    "document_id": "alder",
+    "page": 17,
+    "score": 0.774171
+   },
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.760556
+   },
+   {
+    "document_id": "alder",
+    "page": 21,
+    "score": 0.754643
+   },
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.751568
+   },
+   {
+    "document_id": "alder",
+    "page": 9,
+    "score": 0.749441
+   },
+   {
+    "document_id": "alder",
+    "page": 30,
+    "score": 0.740141
+   },
+   {
+    "document_id": "alder",
+    "page": 24,
+    "score": 0.739278
+   },
+   {
+    "document_id": "alder",
+    "page": 16,
+    "score": 0.738366
+   },
+   {
+    "document_id": "alder",
+    "page": 18,
+    "score": 0.73558
+   },
+   {
+    "document_id": "alder",
+    "page": 7,
+    "score": 0.734388
+   }
+  ],
+  "d10-paraphrase": [
+   {
+    "document_id": "birch",
+    "page": 3,
+    "score": 0.763183
+   },
+   {
+    "document_id": "birch",
+    "page": 27,
+    "score": 0.749002
+   },
+   {
+    "document_id": "birch",
+    "page": 11,
+    "score": 0.737869
+   },
+   {
+    "document_id": "birch",
+    "page": 21,
+    "score": 0.734152
+   },
+   {
+    "document_id": "birch",
+    "page": 13,
+    "score": 0.733086
+   },
+   {
+    "document_id": "birch",
+    "page": 19,
+    "score": 0.723574
+   },
+   {
+    "document_id": "birch",
+    "page": 18,
+    "score": 0.722728
+   },
+   {
+    "document_id": "birch",
+    "page": 8,
+    "score": 0.72267
+   },
+   {
+    "document_id": "birch",
+    "page": 15,
+    "score": 0.717134
+   },
+   {
+    "document_id": "birch",
+    "page": 9,
+    "score": 0.714118
+   }
+  ],
+  "d11-paraphrase": [
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.694346
+   },
+   {
+    "document_id": "alder",
+    "page": 21,
+    "score": 0.685716
+   },
+   {
+    "document_id": "alder",
+    "page": 23,
+    "score": 0.672814
+   },
+   {
+    "document_id": "alder",
+    "page": 18,
+    "score": 0.670067
+   },
+   {
+    "document_id": "alder",
+    "page": 13,
+    "score": 0.665768
+   },
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.663445
+   },
+   {
+    "document_id": "alder",
+    "page": 14,
+    "score": 0.658805
+   },
+   {
+    "document_id": "alder",
+    "page": 5,
+    "score": 0.65054
+   },
+   {
+    "document_id": "alder",
+    "page": 30,
+    "score": 0.649192
+   },
+   {
+    "document_id": "alder",
+    "page": 17,
+    "score": 0.648975
+   }
+  ],
+  "d12-paraphrase": [
+   {
+    "document_id": "birch",
+    "page": 5,
+    "score": 0.663219
+   },
+   {
+    "document_id": "birch",
+    "page": 22,
+    "score": 0.651024
+   },
+   {
+    "document_id": "birch",
+    "page": 21,
+    "score": 0.628459
+   },
+   {
+    "document_id": "birch",
+    "page": 11,
+    "score": 0.62496
+   },
+   {
+    "document_id": "birch",
+    "page": 8,
+    "score": 0.617418
+   },
+   {
+    "document_id": "birch",
+    "page": 25,
+    "score": 0.617353
+   },
+   {
+    "document_id": "birch",
+    "page": 12,
+    "score": 0.608772
+   },
+   {
+    "document_id": "birch",
+    "page": 29,
+    "score": 0.608406
+   },
+   {
+    "document_id": "birch",
+    "page": 17,
+    "score": 0.60665
+   },
+   {
+    "document_id": "birch",
+    "page": 9,
+    "score": 0.606046
+   }
+  ],
+  "d13-paraphrase": [
+   {
+    "document_id": "birch",
+    "page": 29,
+    "score": 0.673933
+   },
+   {
+    "document_id": "birch",
+    "page": 3,
+    "score": 0.661025
+   },
+   {
+    "document_id": "birch",
+    "page": 27,
+    "score": 0.65616
+   },
+   {
+    "document_id": "birch",
+    "page": 14,
+    "score": 0.655683
+   },
+   {
+    "document_id": "birch",
+    "page": 11,
+    "score": 0.654389
+   },
+   {
+    "document_id": "birch",
+    "page": 9,
+    "score": 0.650549
+   },
+   {
+    "document_id": "birch",
+    "page": 17,
+    "score": 0.650412
+   },
+   {
+    "document_id": "birch",
+    "page": 8,
+    "score": 0.64837
+   },
+   {
+    "document_id": "birch",
+    "page": 15,
+    "score": 0.647022
+   },
+   {
+    "document_id": "birch",
+    "page": 28,
+    "score": 0.644423
+   }
+  ],
+  "d14-paraphrase": [
+   {
+    "document_id": "alder",
+    "page": 27,
+    "score": 0.761196
+   },
+   {
+    "document_id": "alder",
+    "page": 18,
+    "score": 0.757945
+   },
+   {
+    "document_id": "alder",
+    "page": 21,
+    "score": 0.755437
+   },
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.753567
+   },
+   {
+    "document_id": "alder",
+    "page": 17,
+    "score": 0.751977
+   },
+   {
+    "document_id": "alder",
+    "page": 14,
+    "score": 0.751338
+   },
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.749474
+   },
+   {
+    "document_id": "alder",
+    "page": 26,
+    "score": 0.748952
+   },
+   {
+    "document_id": "alder",
+    "page": 30,
+    "score": 0.748873
+   },
+   {
+    "document_id": "alder",
+    "page": 3,
+    "score": 0.745398
+   }
+  ],
+  "d15-paraphrase": [
+   {
+    "document_id": "lys",
+    "page": 10,
+    "score": 0.715994
+   },
+   {
+    "document_id": "lys",
+    "page": 24,
+    "score": 0.699073
+   },
+   {
+    "document_id": "lys",
+    "page": 18,
+    "score": 0.698955
+   },
+   {
+    "document_id": "lys",
+    "page": 14,
+    "score": 0.697948
+   },
+   {
+    "document_id": "lys",
+    "page": 22,
+    "score": 0.695461
+   },
+   {
+    "document_id": "lys",
+    "page": 8,
+    "score": 0.695136
+   },
+   {
+    "document_id": "lys",
+    "page": 19,
+    "score": 0.694059
+   },
+   {
+    "document_id": "lys",
+    "page": 23,
+    "score": 0.692769
+   },
+   {
+    "document_id": "lys",
+    "page": 6,
+    "score": 0.692064
+   },
+   {
+    "document_id": "lys",
+    "page": 5,
+    "score": 0.691516
+   }
+  ],
+  "d16-paraphrase": [
+   {
+    "document_id": "lys",
+    "page": 30,
+    "score": 0.730608
+   },
+   {
+    "document_id": "lys",
+    "page": 6,
+    "score": 0.727632
+   },
+   {
+    "document_id": "lys",
+    "page": 10,
+    "score": 0.724671
+   },
+   {
+    "document_id": "lys",
+    "page": 24,
+    "score": 0.723951
+   },
+   {
+    "document_id": "lys",
+    "page": 12,
+    "score": 0.721961
+   },
+   {
+    "document_id": "lys",
+    "page": 17,
+    "score": 0.721599
+   },
+   {
+    "document_id": "lys",
+    "page": 14,
+    "score": 0.720748
+   },
+   {
+    "document_id": "lys",
+    "page": 8,
+    "score": 0.72015
+   },
+   {
+    "document_id": "lys",
+    "page": 18,
+    "score": 0.719008
+   },
+   {
+    "document_id": "lys",
+    "page": 26,
+    "score": 0.718591
+   }
+  ],
+  "d17-paraphrase": [
+   {
+    "document_id": "lys",
+    "page": 22,
+    "score": 0.700259
+   },
+   {
+    "document_id": "lys",
+    "page": 14,
+    "score": 0.69125
+   },
+   {
+    "document_id": "lys",
+    "page": 10,
+    "score": 0.688278
+   },
+   {
+    "document_id": "lys",
+    "page": 19,
+    "score": 0.687676
+   },
+   {
+    "document_id": "lys",
+    "page": 8,
+    "score": 0.687306
+   },
+   {
+    "document_id": "lys",
+    "page": 18,
+    "score": 0.686964
+   },
+   {
+    "document_id": "lys",
+    "page": 30,
+    "score": 0.684383
+   },
+   {
+    "document_id": "lys",
+    "page": 25,
+    "score": 0.683786
+   },
+   {
+    "document_id": "lys",
+    "page": 5,
+    "score": 0.682242
+   },
+   {
+    "document_id": "lys",
+    "page": 21,
+    "score": 0.680665
+   }
+  ],
+  "d18-paraphrase": [
+   {
+    "document_id": "cedres",
+    "page": 1,
+    "score": 0.684122
+   },
+   {
+    "document_id": "cedres",
+    "page": 11,
+    "score": 0.670767
+   },
+   {
+    "document_id": "cedres",
+    "page": 3,
+    "score": 0.666188
+   },
+   {
+    "document_id": "cedres",
+    "page": 16,
+    "score": 0.665279
+   },
+   {
+    "document_id": "cedres",
+    "page": 14,
+    "score": 0.664822
+   },
+   {
+    "document_id": "cedres",
+    "page": 8,
+    "score": 0.661695
+   },
+   {
+    "document_id": "cedres",
+    "page": 10,
+    "score": 0.657758
+   },
+   {
+    "document_id": "cedres",
+    "page": 18,
+    "score": 0.655719
+   },
+   {
+    "document_id": "cedres",
+    "page": 2,
+    "score": 0.653903
+   },
+   {
+    "document_id": "cedres",
+    "page": 19,
+    "score": 0.651773
+   }
+  ],
+  "d19-paraphrase": [
+   {
+    "document_id": "ops",
+    "page": 82,
+    "score": 0.754066
+   },
+   {
+    "document_id": "ops",
+    "page": 6,
+    "score": 0.697283
+   },
+   {
+    "document_id": "ops",
+    "page": 74,
+    "score": 0.696874
+   },
+   {
+    "document_id": "ops",
+    "page": 26,
+    "score": 0.690553
+   },
+   {
+    "document_id": "ops",
+    "page": 46,
+    "score": 0.686059
+   },
+   {
+    "document_id": "ops",
+    "page": 10,
+    "score": 0.676552
+   },
+   {
+    "document_id": "ops",
+    "page": 70,
+    "score": 0.674241
+   },
+   {
+    "document_id": "ops",
+    "page": 30,
+    "score": 0.673495
+   },
+   {
+    "document_id": "ops",
+    "page": 58,
+    "score": 0.67171
+   },
+   {
+    "document_id": "ops",
+    "page": 50,
+    "score": 0.671032
+   }
+  ],
+  "d20-paraphrase": [
+   {
+    "document_id": "ops",
+    "page": 25,
+    "score": 0.731634
+   },
+   {
+    "document_id": "ops",
+    "page": 49,
+    "score": 0.722001
+   },
+   {
+    "document_id": "ops",
+    "page": 57,
+    "score": 0.705664
+   },
+   {
+    "document_id": "ops",
+    "page": 5,
+    "score": 0.702353
+   },
+   {
+    "document_id": "ops",
+    "page": 17,
+    "score": 0.697286
+   },
+   {
+    "document_id": "ops",
+    "page": 81,
+    "score": 0.694393
+   },
+   {
+    "document_id": "ops",
+    "page": 69,
+    "score": 0.693285
+   },
+   {
+    "document_id": "ops",
+    "page": 65,
+    "score": 0.692419
+   },
+   {
+    "document_id": "ops",
+    "page": 73,
+    "score": 0.688965
+   },
+   {
+    "document_id": "ops",
+    "page": 29,
+    "score": 0.681657
+   }
+  ],
+  "d21-amended": [
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.783034
+   },
+   {
+    "document_id": "memo",
+    "page": 3,
+    "score": 0.779243
+   },
+   {
+    "document_id": "alder",
+    "page": 3,
+    "score": 0.753749
+   },
+   {
+    "document_id": "memo",
+    "page": 4,
+    "score": 0.749984
+   },
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.738539
+   },
+   {
+    "document_id": "alder",
+    "page": 9,
+    "score": 0.73549
+   },
+   {
+    "document_id": "alder",
+    "page": 21,
+    "score": 0.732303
+   },
+   {
+    "document_id": "alder",
+    "page": 5,
+    "score": 0.731308
+   },
+   {
+    "document_id": "memo",
+    "page": 6,
+    "score": 0.72605
+   },
+   {
+    "document_id": "alder",
+    "page": 30,
+    "score": 0.725266
+   }
+  ],
+  "d22-amended": [
+   {
+    "document_id": "memo",
+    "page": 4,
+    "score": 0.832046
+   },
+   {
+    "document_id": "alder",
+    "page": 5,
+    "score": 0.82043
+   },
+   {
+    "document_id": "memo",
+    "page": 2,
+    "score": 0.742877
+   },
+   {
+    "document_id": "memo",
+    "page": 10,
+    "score": 0.730239
+   },
+   {
+    "document_id": "alder",
+    "page": 6,
+    "score": 0.722538
+   },
+   {
+    "document_id": "memo",
+    "page": 3,
+    "score": 0.722387
+   },
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.715822
+   },
+   {
+    "document_id": "alder",
+    "page": 21,
+    "score": 0.705374
+   },
+   {
+    "document_id": "alder",
+    "page": 12,
+    "score": 0.70443
+   },
+   {
+    "document_id": "alder",
+    "page": 30,
+    "score": 0.702326
+   }
+  ],
+  "d23-amended": [
+   {
+    "document_id": "alder",
+    "page": 12,
+    "score": 0.769437
+   },
+   {
+    "document_id": "memo",
+    "page": 5,
+    "score": 0.768516
+   },
+   {
+    "document_id": "alder",
+    "page": 18,
+    "score": 0.764311
+   },
+   {
+    "document_id": "memo",
+    "page": 10,
+    "score": 0.760104
+   },
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.757226
+   },
+   {
+    "document_id": "alder",
+    "page": 5,
+    "score": 0.754092
+   },
+   {
+    "document_id": "alder",
+    "page": 25,
+    "score": 0.751226
+   },
+   {
+    "document_id": "memo",
+    "page": 2,
+    "score": 0.750185
+   },
+   {
+    "document_id": "alder",
+    "page": 24,
+    "score": 0.747767
+   },
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.747107
+   }
+  ],
+  "d24-amended": [
+   {
+    "document_id": "memo",
+    "page": 6,
+    "score": 0.76865
+   },
+   {
+    "document_id": "alder",
+    "page": 30,
+    "score": 0.764533
+   },
+   {
+    "document_id": "alder",
+    "page": 3,
+    "score": 0.736422
+   },
+   {
+    "document_id": "memo",
+    "page": 3,
+    "score": 0.73017
+   },
+   {
+    "document_id": "alder",
+    "page": 21,
+    "score": 0.726949
+   },
+   {
+    "document_id": "memo",
+    "page": 4,
+    "score": 0.72604
+   },
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.725824
+   },
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.719983
+   },
+   {
+    "document_id": "alder",
+    "page": 4,
+    "score": 0.718483
+   },
+   {
+    "document_id": "alder",
+    "page": 17,
+    "score": 0.718053
+   }
+  ],
+  "d25-conflicting": [
+   {
+    "document_id": "alder",
+    "page": 13,
+    "score": 0.791237
+   },
+   {
+    "document_id": "memo",
+    "page": 7,
+    "score": 0.782828
+   },
+   {
+    "document_id": "alder",
+    "page": 21,
+    "score": 0.744429
+   },
+   {
+    "document_id": "memo",
+    "page": 2,
+    "score": 0.721907
+   },
+   {
+    "document_id": "alder",
+    "page": 23,
+    "score": 0.717685
+   },
+   {
+    "document_id": "memo",
+    "page": 4,
+    "score": 0.717201
+   },
+   {
+    "document_id": "alder",
+    "page": 14,
+    "score": 0.716072
+   },
+   {
+    "document_id": "alder",
+    "page": 27,
+    "score": 0.7142
+   },
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.712157
+   },
+   {
+    "document_id": "memo",
+    "page": 5,
+    "score": 0.709474
+   }
+  ],
+  "d26-conflicting": [
+   {
+    "document_id": "memo",
+    "page": 8,
+    "score": 0.744841
+   },
+   {
+    "document_id": "alder",
+    "page": 21,
+    "score": 0.732326
+   },
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.732283
+   },
+   {
+    "document_id": "alder",
+    "page": 16,
+    "score": 0.72621
+   },
+   {
+    "document_id": "memo",
+    "page": 3,
+    "score": 0.726051
+   },
+   {
+    "document_id": "alder",
+    "page": 14,
+    "score": 0.719453
+   },
+   {
+    "document_id": "memo",
+    "page": 5,
+    "score": 0.718867
+   },
+   {
+    "document_id": "alder",
+    "page": 18,
+    "score": 0.718557
+   },
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.715225
+   },
+   {
+    "document_id": "memo",
+    "page": 4,
+    "score": 0.714532
+   }
+  ],
+  "d27-conflicting": [
+   {
+    "document_id": "alder",
+    "page": 15,
+    "score": 0.754972
+   },
+   {
+    "document_id": "memo",
+    "page": 9,
+    "score": 0.73968
+   },
+   {
+    "document_id": "memo",
+    "page": 3,
+    "score": 0.720823
+   },
+   {
+    "document_id": "memo",
+    "page": 4,
+    "score": 0.714242
+   },
+   {
+    "document_id": "memo",
+    "page": 2,
+    "score": 0.712458
+   },
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.701566
+   },
+   {
+    "document_id": "alder",
+    "page": 5,
+    "score": 0.700697
+   },
+   {
+    "document_id": "alder",
+    "page": 18,
+    "score": 0.700586
+   },
+   {
+    "document_id": "memo",
+    "page": 1,
+    "score": 0.700288
+   },
+   {
+    "document_id": "alder",
+    "page": 14,
+    "score": 0.694904
+   }
+  ],
+  "d28-conflicting": [
+   {
+    "document_id": "alder",
+    "page": 24,
+    "score": 0.6836
+   },
+   {
+    "document_id": "memo",
+    "page": 10,
+    "score": 0.678902
+   },
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.666373
+   },
+   {
+    "document_id": "alder",
+    "page": 21,
+    "score": 0.66496
+   },
+   {
+    "document_id": "memo",
+    "page": 7,
+    "score": 0.663222
+   },
+   {
+    "document_id": "memo",
+    "page": 4,
+    "score": 0.661404
+   },
+   {
+    "document_id": "alder",
+    "page": 7,
+    "score": 0.658235
+   },
+   {
+    "document_id": "alder",
+    "page": 1,
+    "score": 0.657711
+   },
+   {
+    "document_id": "alder",
+    "page": 30,
+    "score": 0.654777
+   },
+   {
+    "document_id": "memo",
+    "page": 9,
+    "score": 0.654184
+   }
+  ],
+  "d29-multi-page": [
+   {
+    "document_id": "alder",
+    "page": 3,
+    "score": 0.831184
+   },
+   {
+    "document_id": "alder",
+    "page": 4,
+    "score": 0.806664
+   },
+   {
+    "document_id": "alder",
+    "page": 2,
+    "score": 0.782965
+   },
+   {
+    "document_id": "alder",
+    "page": 28,
+    "score": 0.782062
+   },
+   {
+    "document_id": "alder",
+    "page": 25,
+    "score": 0.77752
+   },
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.777184
+   },
+   {
+    "document_id": "alder",
+    "page": 12,
+    "score": 0.775948
+   },
+   {
+    "document_id": "alder",
+    "page": 29,
+    "score": 0.774865
+   },
+   {
+    "document_id": "alder",
+    "page": 6,
+    "score": 0.771473
+   },
+   {
+    "document_id": "alder",
+    "page": 30,
+    "score": 0.769749
+   }
+  ],
+  "d30-multi-page": [
+   {
+    "document_id": "birch",
+    "page": 9,
+    "score": 0.765949
+   },
+   {
+    "document_id": "birch",
+    "page": 8,
+    "score": 0.745997
+   },
+   {
+    "document_id": "birch",
+    "page": 3,
+    "score": 0.741995
+   },
+   {
+    "document_id": "birch",
+    "page": 7,
+    "score": 0.731579
+   },
+   {
+    "document_id": "birch",
+    "page": 5,
+    "score": 0.728485
+   },
+   {
+    "document_id": "birch",
+    "page": 15,
+    "score": 0.722256
+   },
+   {
+    "document_id": "birch",
+    "page": 17,
+    "score": 0.718601
+   },
+   {
+    "document_id": "birch",
+    "page": 21,
+    "score": 0.718513
+   },
+   {
+    "document_id": "birch",
+    "page": 11,
+    "score": 0.715587
+   },
+   {
+    "document_id": "birch",
+    "page": 16,
+    "score": 0.715074
+   }
+  ],
+  "d31-multi-page": [
+   {
+    "document_id": "birch",
+    "page": 8,
+    "score": 0.750468
+   },
+   {
+    "document_id": "birch",
+    "page": 3,
+    "score": 0.74238
+   },
+   {
+    "document_id": "birch",
+    "page": 29,
+    "score": 0.736517
+   },
+   {
+    "document_id": "birch",
+    "page": 28,
+    "score": 0.735896
+   },
+   {
+    "document_id": "birch",
+    "page": 30,
+    "score": 0.728115
+   },
+   {
+    "document_id": "birch",
+    "page": 19,
+    "score": 0.72528
+   },
+   {
+    "document_id": "birch",
+    "page": 4,
+    "score": 0.724467
+   },
+   {
+    "document_id": "birch",
+    "page": 20,
+    "score": 0.721236
+   },
+   {
+    "document_id": "birch",
+    "page": 17,
+    "score": 0.716584
+   },
+   {
+    "document_id": "birch",
+    "page": 9,
+    "score": 0.711049
+   }
+  ],
+  "d32-multi-page": [
+   {
+    "document_id": "alder",
+    "page": 17,
+    "score": 0.769827
+   },
+   {
+    "document_id": "birch",
+    "page": 17,
+    "score": 0.758529
+   },
+   {
+    "document_id": "alder",
+    "page": 8,
+    "score": 0.745406
+   },
+   {
+    "document_id": "alder",
+    "page": 11,
+    "score": 0.737597
+   },
+   {
+    "document_id": "birch",
+    "page": 8,
+    "score": 0.732378
+   },
+   {
+    "document_id": "alder",
+    "page": 26,
+    "score": 0.727584
+   },
+   {
+    "document_id": "alder",
+    "page": 21,
+    "score": 0.727109
+   },
+   {
+    "document_id": "alder",
+    "page": 24,
+    "score": 0.725288
+   },
+   {
+    "document_id": "alder",
+    "page": 12,
+    "score": 0.722873
+   },
+   {
+    "document_id": "alder",
+    "page": 30,
+    "score": 0.722606
+   }
+  ],
+  "d33-multi-page": [
+   {
+    "document_id": "cedres",
+    "page": 1,
+    "score": 0.745956
+   },
+   {
+    "document_id": "cedres",
+    "page": 11,
+    "score": 0.739809
+   },
+   {
+    "document_id": "cedres",
+    "page": 18,
+    "score": 0.727108
+   },
+   {
+    "document_id": "cedres",
+    "page": 2,
+    "score": 0.726329
+   },
+   {
+    "document_id": "cedres",
+    "page": 3,
+    "score": 0.725093
+   },
+   {
+    "document_id": "cedres",
+    "page": 7,
+    "score": 0.723188
+   },
+   {
+    "document_id": "cedres",
+    "page": 9,
+    "score": 0.717253
+   },
+   {
+    "document_id": "cedres",
+    "page": 21,
+    "score": 0.717147
+   },
+   {
+    "document_id": "cedres",
+    "page": 15,
+    "score": 0.717073
+   },
+   {
+    "document_id": "cedres",
+    "page": 8,
+    "score": 0.716895
+   }
+  ],
+  "d34-multi-page": [
+   {
+    "document_id": "lys",
+    "page": 10,
+    "score": 0.736341
+   },
+   {
+    "document_id": "lys",
+    "page": 14,
+    "score": 0.72765
+   },
+   {
+    "document_id": "lys",
+    "page": 22,
+    "score": 0.724617
+   },
+   {
+    "document_id": "lys",
+    "page": 29,
+    "score": 0.723975
+   },
+   {
+    "document_id": "lys",
+    "page": 6,
+    "score": 0.718765
+   },
+   {
+    "document_id": "lys",
+    "page": 5,
+    "score": 0.717107
+   },
+   {
+    "document_id": "lys",
+    "page": 21,
+    "score": 0.71476
+   },
+   {
+    "document_id": "lys",
+    "page": 18,
+    "score": 0.714571
+   },
+   {
+    "document_id": "lys",
+    "page": 26,
+    "score": 0.713902
+   },
+   {
+    "document_id": "lys",
+    "page": 8,
+    "score": 0.712949
+   }
+  ],
+  "d35-multi-page": [
+   {
+    "document_id": "cedres",
+    "page": 4,
+    "score": 0.686025
+   },
+   {
+    "document_id": "cedres",
+    "page": 6,
+    "score": 0.685021
+   },
+   {
+    "document_id": "cedres",
+    "page": 1,
+    "score": 0.65717
+   },
+   {
+    "document_id": "cedres",
+    "page": 19,
+    "score": 0.656179
+   },
+   {
+    "document_id": "cedres",
+    "page": 8,
+    "score": 0.653842
+   },
+   {
+    "document_id": "cedres",
+    "page": 2,
+    "score": 0.653017
+   },
+   {
+    "document_id": "cedres",
+    "page": 7,
+    "score": 0.651082
+   },
+   {
+    "document_id": "cedres",
+    "page": 3,
+    "score": 0.645587
+   },
+   {
+    "document_id": "cedres",
+    "page": 15,
+    "score": 0.644976
+   },
+   {
+    "document_id": "cedres",
+    "page": 18,
+    "score": 0.643642
+   }
+  ],
+  "d36-multi-page": [
+   {
+    "document_id": "ops",
+    "page": 47,
+    "score": 0.740446
+   },
+   {
+    "document_id": "ops",
+    "page": 51,
+    "score": 0.724939
+   },
+   {
+    "document_id": "ops",
+    "page": 15,
+    "score": 0.717657
+   },
+   {
+    "document_id": "ops",
+    "page": 31,
+    "score": 0.706841
+   },
+   {
+    "document_id": "ops",
+    "page": 75,
+    "score": 0.705944
+   },
+   {
+    "document_id": "ops",
+    "page": 55,
+    "score": 0.703938
+   },
+   {
+    "document_id": "ops",
+    "page": 71,
+    "score": 0.701586
+   },
+   {
+    "document_id": "ops",
+    "page": 11,
+    "score": 0.698482
+   },
+   {
+    "document_id": "ops",
+    "page": 59,
+    "score": 0.697976
+   },
+   {
+    "document_id": "ops",
+    "page": 49,
+    "score": 0.697789
+   }
+  ],
+  "d37-near-duplicate-pages": [
+   {
+    "document_id": "ops",
+    "page": 10,
+    "score": 0.818824
+   },
+   {
+    "document_id": "ops",
+    "page": 8,
+    "score": 0.729269
+   },
+   {
+    "document_id": "ops",
+    "page": 11,
+    "score": 0.725933
+   },
+   {
+    "document_id": "ops",
+    "page": 9,
+    "score": 0.716919
+   },
+   {
+    "document_id": "ops",
+    "page": 26,
+    "score": 0.713535
+   },
+   {
+    "document_id": "ops",
+    "page": 82,
+    "score": 0.708298
+   },
+   {
+    "document_id": "ops",
+    "page": 70,
+    "score": 0.700809
+   },
+   {
+    "document_id": "ops",
+    "page": 34,
+    "score": 0.695544
+   },
+   {
+    "document_id": "ops",
+    "page": 22,
+    "score": 0.692009
+   },
+   {
+    "document_id": "ops",
+    "page": 74,
+    "score": 0.688576
+   }
+  ],
+  "d38-near-duplicate-pages": [
+   {
+    "document_id": "ops",
+    "page": 12,
+    "score": 0.769593
+   },
+   {
+    "document_id": "ops",
+    "page": 13,
+    "score": 0.713865
+   },
+   {
+    "document_id": "ops",
+    "page": 15,
+    "score": 0.687789
+   },
+   {
+    "document_id": "ops",
+    "page": 64,
+    "score": 0.674826
+   },
+   {
+    "document_id": "ops",
+    "page": 76,
+    "score": 0.673166
+   },
+   {
+    "document_id": "ops",
+    "page": 14,
+    "score": 0.671078
+   },
+   {
+    "document_id": "ops",
+    "page": 24,
+    "score": 0.667706
+   },
+   {
+    "document_id": "ops",
+    "page": 72,
+    "score": 0.662068
+   },
+   {
+    "document_id": "ops",
+    "page": 44,
+    "score": 0.654034
+   },
+   {
+    "document_id": "ops",
+    "page": 40,
+    "score": 0.648307
+   }
+  ],
+  "d39-near-duplicate-pages": [
+   {
+    "document_id": "ops",
+    "page": 19,
+    "score": 0.778547
+   },
+   {
+    "document_id": "ops",
+    "page": 17,
+    "score": 0.710407
+   },
+   {
+    "document_id": "ops",
+    "page": 16,
+    "score": 0.708315
+   },
+   {
+    "document_id": "ops",
+    "page": 18,
+    "score": 0.690081
+   },
+   {
+    "document_id": "ops",
+    "page": 7,
+    "score": 0.684821
+   },
+   {
+    "document_id": "ops",
+    "page": 71,
+    "score": 0.678044
+   },
+   {
+    "document_id": "ops",
+    "page": 27,
+    "score": 0.677617
+   },
+   {
+    "document_id": "ops",
+    "page": 47,
+    "score": 0.672381
+   },
+   {
+    "document_id": "ops",
+    "page": 6,
+    "score": 0.664928
+   },
+   {
+    "document_id": "ops",
+    "page": 15,
+    "score": 0.659668
+   }
+  ],
+  "d40-near-duplicate-pages": [
+   {
+    "document_id": "ops",
+    "page": 33,
+    "score": 0.761991
+   },
+   {
+    "document_id": "ops",
+    "page": 9,
+    "score": 0.723794
+   },
+   {
+    "document_id": "ops",
+    "page": 73,
+    "score": 0.717592
+   },
+   {
+    "document_id": "ops",
+    "page": 57,
+    "score": 0.71474
+   },
+   {
+    "document_id": "ops",
+    "page": 53,
+    "score": 0.705045
+   },
+   {
+    "document_id": "ops",
+    "page": 69,
+    "score": 0.700279
+   },
+   {
+    "document_id": "ops",
+    "page": 65,
+    "score": 0.696743
+   },
+   {
+    "document_id": "ops",
+    "page": 49,
+    "score": 0.695755
+   },
+   {
+    "document_id": "ops",
+    "page": 29,
+    "score": 0.694561
+   },
+   {
+    "document_id": "ops",
+    "page": 37,
+    "score": 0.69423
+   }
+  ],
+  "d41-near-duplicate-pages": [
+   {
+    "document_id": "ops",
+    "page": 66,
+    "score": 0.772358
+   },
+   {
+    "document_id": "ops",
+    "page": 74,
+    "score": 0.705081
+   },
+   {
+    "document_id": "ops",
+    "page": 64,
+    "score": 0.703497
+   },
+   {
+    "document_id": "ops",
+    "page": 70,
+    "score": 0.69707
+   },
+   {
+    "document_id": "ops",
+    "page": 67,
+    "score": 0.691948
+   },
+   {
+    "document_id": "ops",
+    "page": 30,
+    "score": 0.68705
+   },
+   {
+    "document_id": "ops",
+    "page": 65,
+    "score": 0.685894
+   },
+   {
+    "document_id": "ops",
+    "page": 6,
+    "score": 0.682402
+   },
+   {
+    "document_id": "ops",
+    "page": 46,
+    "score": 0.678423
+   },
+   {
+    "document_id": "ops",
+    "page": 26,
+    "score": 0.671222
+   }
+  ],
+  "d42-near-duplicate-pages": [
+   {
+    "document_id": "ops",
+    "page": 36,
+    "score": 0.716908
+   },
+   {
+    "document_id": "ops",
+    "page": 64,
+    "score": 0.694827
+   },
+   {
+    "document_id": "ops",
+    "page": 72,
+    "score": 0.690173
+   },
+   {
+    "document_id": "ops",
+    "page": 39,
+    "score": 0.675278
+   },
+   {
+    "document_id": "ops",
+    "page": 52,
+    "score": 0.673922
+   },
+   {
+    "document_id": "ops",
+    "page": 12,
+    "score": 0.672502
+   },
+   {
+    "document_id": "ops",
+    "page": 56,
+    "score": 0.666489
+   },
+   {
+    "document_id": "ops",
+    "page": 44,
+    "score": 0.665981
+   },
+   {
+    "document_id": "ops",
+    "page": 40,
+    "score": 0.661861
+   },
+   {
+    "document_id": "ops",
+    "page": 80,
+    "score": 0.661455
+   }
+  ],
+  "d43-near-duplicate-pages": [
+   {
+    "document_id": "ops",
+    "page": 79,
+    "score": 0.769981
+   },
+   {
+    "document_id": "ops",
+    "page": 76,
+    "score": 0.734597
+   },
+   {
+    "document_id": "ops",
+    "page": 59,
+    "score": 0.731882
+   },
+   {
+    "document_id": "ops",
+    "page": 71,
+    "score": 0.729172
+   },
+   {
+    "document_id": "ops",
+    "page": 77,
+    "score": 0.713867
+   },
+   {
+    "document_id": "ops",
+    "page": 78,
+    "score": 0.711332
+   },
+   {
+    "document_id": "ops",
+    "page": 19,
+    "score": 0.710674
+   },
+   {
+    "document_id": "ops",
+    "page": 75,
+    "score": 0.703143
+   },
+   {
+    "document_id": "ops",
+    "page": 11,
+    "score": 0.700275
+   },
+   {
+    "document_id": "ops",
+    "page": 7,
+    "score": 0.700231
+   }
+  ],
+  "d44-near-duplicate-pages": [
+   {
+    "document_id": "ops",
+    "page": 53,
+    "score": 0.748479
+   },
+   {
+    "document_id": "ops",
+    "page": 57,
+    "score": 0.707111
+   },
+   {
+    "document_id": "ops",
+    "page": 73,
+    "score": 0.698975
+   },
+   {
+    "document_id": "ops",
+    "page": 69,
+    "score": 0.690439
+   },
+   {
+    "document_id": "ops",
+    "page": 33,
+    "score": 0.687769
+   },
+   {
+    "document_id": "ops",
+    "page": 65,
+    "score": 0.684135
+   },
+   {
+    "document_id": "ops",
+    "page": 37,
+    "score": 0.684
+   },
+   {
+    "document_id": "ops",
+    "page": 5,
+    "score": 0.681683
+   },
+   {
+    "document_id": "ops",
+    "page": 13,
+    "score": 0.680596
+   },
+   {
+    "document_id": "ops",
+    "page": 77,
+    "score": 0.679902
+   }
+  ],
+  "d45-same-language-fr": [
+   {
+    "document_id": "lys",
+    "page": 6,
+    "score": 0.751774
+   },
+   {
+    "document_id": "lys",
+    "page": 14,
+    "score": 0.725167
+   },
+   {
+    "document_id": "lys",
+    "page": 27,
+    "score": 0.710354
+   },
+   {
+    "document_id": "lys",
+    "page": 3,
+    "score": 0.708798
+   },
+   {
+    "document_id": "lys",
+    "page": 12,
+    "score": 0.708702
+   },
+   {
+    "document_id": "lys",
+    "page": 29,
+    "score": 0.707881
+   },
+   {
+    "document_id": "lys",
+    "page": 18,
+    "score": 0.707086
+   },
+   {
+    "document_id": "lys",
+    "page": 22,
+    "score": 0.705216
+   },
+   {
+    "document_id": "lys",
+    "page": 19,
+    "score": 0.704747
+   },
+   {
+    "document_id": "lys",
+    "page": 30,
+    "score": 0.700784
+   }
+  ],
+  "d46-same-language-fr": [
+   {
+    "document_id": "cedres",
+    "page": 14,
+    "score": 0.747588
+   },
+   {
+    "document_id": "cedres",
+    "page": 1,
+    "score": 0.686898
+   },
+   {
+    "document_id": "cedres",
+    "page": 2,
+    "score": 0.685048
+   },
+   {
+    "document_id": "cedres",
+    "page": 18,
+    "score": 0.672099
+   },
+   {
+    "document_id": "cedres",
+    "page": 3,
+    "score": 0.655893
+   },
+   {
+    "document_id": "cedres",
+    "page": 9,
+    "score": 0.649921
+   },
+   {
+    "document_id": "cedres",
+    "page": 11,
+    "score": 0.647463
+   },
+   {
+    "document_id": "cedres",
+    "page": 15,
+    "score": 0.645012
+   },
+   {
+    "document_id": "cedres",
+    "page": 20,
+    "score": 0.642454
+   },
+   {
+    "document_id": "cedres",
+    "page": 8,
+    "score": 0.641714
+   }
+  ],
+  "d47-same-language-fr": [
+   {
+    "document_id": "lys",
+    "page": 23,
+    "score": 0.727767
+   },
+   {
+    "document_id": "lys",
+    "page": 10,
+    "score": 0.7203
+   },
+   {
+    "document_id": "lys",
+    "page": 19,
+    "score": 0.719777
+   },
+   {
+    "document_id": "lys",
+    "page": 8,
+    "score": 0.718788
+   },
+   {
+    "document_id": "lys",
+    "page": 27,
+    "score": 0.717857
+   },
+   {
+    "document_id": "lys",
+    "page": 24,
+    "score": 0.717555
+   },
+   {
+    "document_id": "lys",
+    "page": 18,
+    "score": 0.71613
+   },
+   {
+    "document_id": "lys",
+    "page": 30,
+    "score": 0.715489
+   },
+   {
+    "document_id": "lys",
+    "page": 7,
+    "score": 0.714441
+   },
+   {
+    "document_id": "lys",
+    "page": 22,
+    "score": 0.712765
+   }
+  ],
+  "d48-same-language-fr": [
+   {
+    "document_id": "cedres",
+    "page": 7,
+    "score": 0.690388
+   },
+   {
+    "document_id": "cedres",
+    "page": 20,
+    "score": 0.673309
+   },
+   {
+    "document_id": "cedres",
+    "page": 17,
+    "score": 0.670283
+   },
+   {
+    "document_id": "cedres",
+    "page": 12,
+    "score": 0.66996
+   },
+   {
+    "document_id": "cedres",
+    "page": 10,
+    "score": 0.668427
+   },
+   {
+    "document_id": "cedres",
+    "page": 16,
+    "score": 0.666199
+   },
+   {
+    "document_id": "cedres",
+    "page": 8,
+    "score": 0.665554
+   },
+   {
+    "document_id": "cedres",
+    "page": 11,
+    "score": 0.66309
+   },
+   {
+    "document_id": "cedres",
+    "page": 18,
+    "score": 0.662279
+   },
+   {
+    "document_id": "cedres",
+    "page": 13,
+    "score": 0.65959
+   }
+  ],
+  "d49-cross-lingual": [
+   {
+    "document_id": "lys",
+    "page": 14,
+    "score": 0.544507
+   },
+   {
+    "document_id": "lys",
+    "page": 30,
+    "score": 0.544454
+   },
+   {
+    "document_id": "lys",
+    "page": 31,
+    "score": 0.542987
+   },
+   {
+    "document_id": "lys",
+    "page": 7,
+    "score": 0.536953
+   },
+   {
+    "document_id": "lys",
+    "page": 6,
+    "score": 0.534402
+   },
+   {
+    "document_id": "lys",
+    "page": 9,
+    "score": 0.53428
+   },
+   {
+    "document_id": "lys",
+    "page": 4,
+    "score": 0.532814
+   },
+   {
+    "document_id": "lys",
+    "page": 15,
+    "score": 0.530689
+   },
+   {
+    "document_id": "lys",
+    "page": 24,
+    "score": 0.530347
+   },
+   {
+    "document_id": "lys",
+    "page": 17,
+    "score": 0.5295
+   }
+  ],
+  "d50-cross-lingual": [
+   {
+    "document_id": "lys",
+    "page": 4,
+    "score": 0.576159
+   },
+   {
+    "document_id": "lys",
+    "page": 31,
+    "score": 0.565418
+   },
+   {
+    "document_id": "lys",
+    "page": 15,
+    "score": 0.55964
+   },
+   {
+    "document_id": "lys",
+    "page": 30,
+    "score": 0.552842
+   },
+   {
+    "document_id": "lys",
+    "page": 25,
+    "score": 0.551274
+   },
+   {
+    "document_id": "lys",
+    "page": 7,
+    "score": 0.548215
+   },
+   {
+    "document_id": "lys",
+    "page": 17,
+    "score": 0.547837
+   },
+   {
+    "document_id": "lys",
+    "page": 21,
+    "score": 0.543463
+   },
+   {
+    "document_id": "lys",
+    "page": 14,
+    "score": 0.541667
+   },
+   {
+    "document_id": "lys",
+    "page": 18,
+    "score": 0.540256
+   }
+  ],
+  "d51-cross-lingual": [
+   {
+    "document_id": "cedres",
+    "page": 2,
+    "score": 0.704146
+   },
+   {
+    "document_id": "cedres",
+    "page": 1,
+    "score": 0.6933
+   },
+   {
+    "document_id": "cedres",
+    "page": 18,
+    "score": 0.664513
+   },
+   {
+    "document_id": "cedres",
+    "page": 14,
+    "score": 0.664463
+   },
+   {
+    "document_id": "cedres",
+    "page": 3,
+    "score": 0.664234
+   },
+   {
+    "document_id": "cedres",
+    "page": 15,
+    "score": 0.660308
+   },
+   {
+    "document_id": "cedres",
+    "page": 5,
+    "score": 0.652806
+   },
+   {
+    "document_id": "cedres",
+    "page": 19,
+    "score": 0.649992
+   },
+   {
+    "document_id": "cedres",
+    "page": 10,
+    "score": 0.649741
+   },
+   {
+    "document_id": "cedres",
+    "page": 9,
+    "score": 0.647443
+   }
+  ],
+  "d52-cross-lingual": [
+   {
+    "document_id": "cedres",
+    "page": 1,
+    "score": 0.697015
+   },
+   {
+    "document_id": "cedres",
+    "page": 2,
+    "score": 0.692174
+   },
+   {
+    "document_id": "cedres",
+    "page": 3,
+    "score": 0.672497
+   },
+   {
+    "document_id": "cedres",
+    "page": 20,
+    "score": 0.669544
+   },
+   {
+    "document_id": "cedres",
+    "page": 12,
+    "score": 0.667842
+   },
+   {
+    "document_id": "cedres",
+    "page": 15,
+    "score": 0.663598
+   },
+   {
+    "document_id": "cedres",
+    "page": 11,
+    "score": 0.659872
+   },
+   {
+    "document_id": "cedres",
+    "page": 21,
+    "score": 0.65984
+   },
+   {
+    "document_id": "cedres",
+    "page": 8,
+    "score": 0.657128
+   },
+   {
+    "document_id": "cedres",
+    "page": 16,
+    "score": 0.656148
+   }
+  ],
+  "d53-cross-lingual": [
+   {
+    "document_id": "lys",
+    "page": 6,
+    "score": 0.535101
+   },
+   {
+    "document_id": "lys",
+    "page": 31,
+    "score": 0.533886
+   },
+   {
+    "document_id": "lys",
+    "page": 2,
+    "score": 0.530977
+   },
+   {
+    "document_id": "lys",
+    "page": 8,
+    "score": 0.524997
+   },
+   {
+    "document_id": "lys",
+    "page": 7,
+    "score": 0.518059
+   },
+   {
+    "document_id": "lys",
+    "page": 18,
+    "score": 0.516372
+   },
+   {
+    "document_id": "lys",
+    "page": 24,
+    "score": 0.515703
+   },
+   {
+    "document_id": "lys",
+    "page": 10,
+    "score": 0.514748
+   },
+   {
+    "document_id": "lys",
+    "page": 14,
+    "score": 0.513621
+   },
+   {
+    "document_id": "lys",
+    "page": 9,
+    "score": 0.511953
+   }
+  ],
+  "d54-cross-lingual": [
+   {
+    "document_id": "ops",
+    "page": 28,
+    "score": 0.644543
+   },
+   {
+    "document_id": "ops",
+    "page": 72,
+    "score": 0.642159
+   },
+   {
+    "document_id": "ops",
+    "page": 40,
+    "score": 0.637263
+   },
+   {
+    "document_id": "ops",
+    "page": 36,
+    "score": 0.630867
+   },
+   {
+    "document_id": "ops",
+    "page": 12,
+    "score": 0.629804
+   },
+   {
+    "document_id": "ops",
+    "page": 64,
+    "score": 0.627772
+   },
+   {
+    "document_id": "ops",
+    "page": 44,
+    "score": 0.624946
+   },
+   {
+    "document_id": "ops",
+    "page": 68,
+    "score": 0.624428
+   },
+   {
+    "document_id": "ops",
+    "page": 24,
+    "score": 0.624137
+   },
+   {
+    "document_id": "ops",
+    "page": 8,
+    "score": 0.622462
+   }
+  ],
+  "d55-cross-lingual": [
+   {
+    "document_id": "ops",
+    "page": 74,
+    "score": 0.634487
+   },
+   {
+    "document_id": "ops",
+    "page": 26,
+    "score": 0.612422
+   },
+   {
+    "document_id": "ops",
+    "page": 66,
+    "score": 0.60974
+   },
+   {
+    "document_id": "ops",
+    "page": 30,
+    "score": 0.608541
+   },
+   {
+    "document_id": "ops",
+    "page": 50,
+    "score": 0.601225
+   },
+   {
+    "document_id": "ops",
+    "page": 62,
+    "score": 0.600144
+   },
+   {
+    "document_id": "ops",
+    "page": 82,
+    "score": 0.598127
+   },
+   {
+    "document_id": "ops",
+    "page": 54,
+    "score": 0.598028
+   },
+   {
+    "document_id": "ops",
+    "page": 46,
+    "score": 0.597584
+   },
+   {
+    "document_id": "ops",
+    "page": 73,
+    "score": 0.596337
+   }
+  ],
+  "d56-unanswerable": [
+   {
+    "document_id": "alder",
+    "page": 1,
+    "score": 0.760097
+   },
+   {
+    "document_id": "alder",
+    "page": 18,
+    "score": 0.727561
+   },
+   {
+    "document_id": "alder",
+    "page": 23,
+    "score": 0.712591
+   },
+   {
+    "document_id": "alder",
+    "page": 5,
+    "score": 0.712208
+   },
+   {
+    "document_id": "alder",
+    "page": 27,
+    "score": 0.707925
+   },
+   {
+    "document_id": "alder",
+    "page": 21,
+    "score": 0.706231
+   },
+   {
+    "document_id": "alder",
+    "page": 7,
+    "score": 0.705044
+   },
+   {
+    "document_id": "alder",
+    "page": 30,
+    "score": 0.703932
+   },
+   {
+    "document_id": "alder",
+    "page": 28,
+    "score": 0.703168
+   },
+   {
+    "document_id": "alder",
+    "page": 14,
+    "score": 0.700623
+   }
+  ],
+  "d57-unanswerable": [
+   {
+    "document_id": "ops",
+    "page": 11,
+    "score": 0.732976
+   },
+   {
+    "document_id": "ops",
+    "page": 8,
+    "score": 0.728034
+   },
+   {
+    "document_id": "ops",
+    "page": 9,
+    "score": 0.712541
+   },
+   {
+    "document_id": "ops",
+    "page": 10,
+    "score": 0.701134
+   },
+   {
+    "document_id": "ops",
+    "page": 68,
+    "score": 0.622036
+   },
+   {
+    "document_id": "ops",
+    "page": 12,
+    "score": 0.622024
+   },
+   {
+    "document_id": "ops",
+    "page": 71,
+    "score": 0.619617
+   },
+   {
+    "document_id": "ops",
+    "page": 27,
+    "score": 0.612258
+   },
+   {
+    "document_id": "ops",
+    "page": 72,
+    "score": 0.608779
+   },
+   {
+    "document_id": "ops",
+    "page": 59,
+    "score": 0.606505
+   }
+  ],
+  "d58-unanswerable": [
+   {
+    "document_id": "lys",
+    "page": 6,
+    "score": 0.686911
+   },
+   {
+    "document_id": "lys",
+    "page": 8,
+    "score": 0.686159
+   },
+   {
+    "document_id": "lys",
+    "page": 29,
+    "score": 0.683274
+   },
+   {
+    "document_id": "lys",
+    "page": 5,
+    "score": 0.683055
+   },
+   {
+    "document_id": "lys",
+    "page": 26,
+    "score": 0.680242
+   },
+   {
+    "document_id": "lys",
+    "page": 22,
+    "score": 0.679937
+   },
+   {
+    "document_id": "lys",
+    "page": 19,
+    "score": 0.677799
+   },
+   {
+    "document_id": "lys",
+    "page": 14,
+    "score": 0.676954
+   },
+   {
+    "document_id": "lys",
+    "page": 12,
+    "score": 0.67558
+   },
+   {
+    "document_id": "lys",
+    "page": 21,
+    "score": 0.672658
+   }
+  ],
+  "d59-unanswerable": [
+   {
+    "document_id": "cedres",
+    "page": 1,
+    "score": 0.653514
+   },
+   {
+    "document_id": "cedres",
+    "page": 2,
+    "score": 0.638187
+   },
+   {
+    "document_id": "cedres",
+    "page": 14,
+    "score": 0.626749
+   },
+   {
+    "document_id": "cedres",
+    "page": 3,
+    "score": 0.625164
+   },
+   {
+    "document_id": "cedres",
+    "page": 7,
+    "score": 0.614266
+   },
+   {
+    "document_id": "cedres",
+    "page": 18,
+    "score": 0.613764
+   },
+   {
+    "document_id": "cedres",
+    "page": 4,
+    "score": 0.611776
+   },
+   {
+    "document_id": "cedres",
+    "page": 21,
+    "score": 0.610198
+   },
+   {
+    "document_id": "cedres",
+    "page": 11,
+    "score": 0.609954
+   },
+   {
+    "document_id": "cedres",
+    "page": 15,
+    "score": 0.609288
+   }
+  ],
+  "d60-unanswerable": [
+   {
+    "document_id": "birch",
+    "page": 5,
+    "score": 0.716002
+   },
+   {
+    "document_id": "birch",
+    "page": 8,
+    "score": 0.710647
+   },
+   {
+    "document_id": "birch",
+    "page": 24,
+    "score": 0.671231
+   },
+   {
+    "document_id": "birch",
+    "page": 19,
+    "score": 0.671114
+   },
+   {
+    "document_id": "birch",
+    "page": 20,
+    "score": 0.66521
+   },
+   {
+    "document_id": "birch",
+    "page": 7,
+    "score": 0.665147
+   },
+   {
+    "document_id": "birch",
+    "page": 17,
+    "score": 0.663483
+   },
+   {
+    "document_id": "birch",
+    "page": 9,
+    "score": 0.662081
+   },
+   {
+    "document_id": "birch",
+    "page": 15,
+    "score": 0.661733
+   },
+   {
+    "document_id": "birch",
+    "page": 6,
+    "score": 0.661417
+   }
+  ]
+ }
+}

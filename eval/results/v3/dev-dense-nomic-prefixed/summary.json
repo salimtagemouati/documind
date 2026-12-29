@@ -1,0 +1,295 @@
+{
+ "dataset_sha256": "a38bf8ae9fa2fe4df225258305f27cb3ed61f442996e825f8073114a5b005de5",
+ "dataset_version": "documind-retrieval-v3",
+ "split": "dev",
+ "rows": [
+  {
+   "run": "dense-nomic-prefixed",
+   "scope": "selected",
+   "k": 1,
+   "means": {
+    "precision": 0.7272727272727273,
+    "recall": 0.6090909090909091,
+    "success": 0.7272727272727273,
+    "complete": 0.4909090909090909,
+    "rr": 0.7272727272727273,
+    "ndcg": 0.7272727272727273
+   },
+   "by_category": {
+    "amended": 1.0,
+    "conflicting": 1.0,
+    "cross_lingual": 0.2857142857142857,
+    "multi_page": 0.625,
+    "near_duplicate_pages": 1.0,
+    "paraphrase": 0.4166666666666667,
+    "same_language_fr": 1.0,
+    "similar_contracts": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "dense-nomic-prefixed",
+   "scope": "selected",
+   "k": 3,
+   "means": {
+    "precision": 0.33939393939393936,
+    "recall": 0.7727272727272727,
+    "success": 0.8181818181818182,
+    "complete": 0.7272727272727273,
+    "rr": 0.7666666666666666,
+    "ndcg": 0.7534091518173488
+   },
+   "by_category": {
+    "amended": 1.0,
+    "conflicting": 0.9032867981913646,
+    "cross_lingual": 0.2857142857142857,
+    "multi_page": 0.7116783004521589,
+    "near_duplicate_pages": 1.0,
+    "paraphrase": 0.5109108127976215,
+    "same_language_fr": 1.0,
+    "similar_contracts": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "dense-nomic-prefixed",
+   "scope": "selected",
+   "k": 5,
+   "means": {
+    "precision": 0.22545454545454546,
+    "recall": 0.8545454545454545,
+    "success": 0.8727272727272727,
+    "complete": 0.8363636363636363,
+    "rr": 0.7803030303030303,
+    "ndcg": 0.7913043162162207
+   },
+   "by_category": {
+    "amended": 1.0,
+    "conflicting": 0.9693038288345124,
+    "cross_lingual": 0.4087647308781123,
+    "multi_page": 0.7776953310953065,
+    "near_duplicate_pages": 1.0,
+    "paraphrase": 0.5468005259704042,
+    "same_language_fr": 1.0,
+    "similar_contracts": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "hybrid-bm25-nomic-prefixed",
+   "scope": "selected",
+   "k": 1,
+   "means": {
+    "precision": 0.7090909090909091,
+    "recall": 0.5909090909090909,
+    "success": 0.7090909090909091,
+    "complete": 0.4727272727272727,
+    "rr": 0.7090909090909091,
+    "ndcg": 0.7090909090909091
+   },
+   "by_category": {
+    "amended": 1.0,
+    "conflicting": 0.75,
+    "cross_lingual": 0.2857142857142857,
+    "multi_page": 0.75,
+    "near_duplicate_pages": 1.0,
+    "paraphrase": 0.3333333333333333,
+    "same_language_fr": 1.0,
+    "similar_contracts": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "hybrid-bm25-nomic-prefixed",
+   "scope": "selected",
+   "k": 3,
+   "means": {
+    "precision": 0.32121212121212117,
+    "recall": 0.7272727272727273,
+    "success": 0.7636363636363637,
+    "complete": 0.6909090909090909,
+    "rr": 0.7303030303030302,
+    "ndcg": 0.7161834931093821
+   },
+   "by_category": {
+    "amended": 0.9799301972870469,
+    "conflicting": 0.8266433990956823,
+    "cross_lingual": 0.2857142857142857,
+    "multi_page": 0.6916084977392057,
+    "near_duplicate_pages": 1.0,
+    "paraphrase": 0.38591081279762146,
+    "same_language_fr": 1.0,
+    "similar_contracts": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "hybrid-bm25-nomic-prefixed",
+   "scope": "selected",
+   "k": 5,
+   "means": {
+    "precision": 0.20727272727272728,
+    "recall": 0.7818181818181819,
+    "success": 0.8,
+    "complete": 0.7636363636363637,
+    "rr": 0.7384848484848485,
+    "ndcg": 0.740650140572166
+   },
+   "by_category": {
+    "amended": 0.9799301972870469,
+    "conflicting": 0.8926604297388301,
+    "cross_lingual": 0.347239508296199,
+    "multi_page": 0.7246170130607796,
+    "near_duplicate_pages": 1.0,
+    "paraphrase": 0.4181485467338333,
+    "same_language_fr": 1.0,
+    "similar_contracts": 1.0,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "dense-nomic-prefixed",
+   "scope": "corpus",
+   "k": 1,
+   "means": {
+    "precision": 0.6545454545454545,
+    "recall": 0.5454545454545454,
+    "success": 0.6545454545454545,
+    "complete": 0.43636363636363634,
+    "rr": 0.6545454545454545,
+    "ndcg": 0.6545454545454545
+   },
+   "by_category": {
+    "amended": 1.0,
+    "conflicting": 0.75,
+    "cross_lingual": 0.0,
+    "multi_page": 0.625,
+    "near_duplicate_pages": 1.0,
+    "paraphrase": 0.4166666666666667,
+    "same_language_fr": 1.0,
+    "similar_contracts": 0.875,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "dense-nomic-prefixed",
+   "scope": "corpus",
+   "k": 3,
+   "means": {
+    "precision": 0.3090909090909091,
+    "recall": 0.7,
+    "success": 0.7454545454545455,
+    "complete": 0.6545454545454545,
+    "rr": 0.696969696969697,
+    "ndcg": 0.6830624200641026
+   },
+   "by_category": {
+    "amended": 1.0,
+    "conflicting": 0.6532867981913646,
+    "cross_lingual": 0.09013282193877965,
+    "multi_page": 0.7116783004521589,
+    "near_duplicate_pages": 1.0,
+    "paraphrase": 0.46924414613095483,
+    "same_language_fr": 1.0,
+    "similar_contracts": 0.875,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "dense-nomic-prefixed",
+   "scope": "corpus",
+   "k": 5,
+   "means": {
+    "precision": 0.2,
+    "recall": 0.7454545454545455,
+    "success": 0.7636363636363637,
+    "complete": 0.7272727272727273,
+    "rr": 0.7015151515151515,
+    "ndcg": 0.705296618714851
+   },
+   "by_category": {
+    "amended": 1.0,
+    "conflicting": 0.7193038288345124,
+    "cross_lingual": 0.09013282193877965,
+    "multi_page": 0.7776953310953065,
+    "near_duplicate_pages": 1.0,
+    "paraphrase": 0.5051338593037376,
+    "same_language_fr": 1.0,
+    "similar_contracts": 0.875,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "hybrid-bm25-nomic-prefixed",
+   "scope": "corpus",
+   "k": 1,
+   "means": {
+    "precision": 0.6727272727272727,
+    "recall": 0.5545454545454546,
+    "success": 0.6727272727272727,
+    "complete": 0.43636363636363634,
+    "rr": 0.6727272727272727,
+    "ndcg": 0.6727272727272727
+   },
+   "by_category": {
+    "amended": 1.0,
+    "conflicting": 0.75,
+    "cross_lingual": 0.14285714285714285,
+    "multi_page": 0.75,
+    "near_duplicate_pages": 1.0,
+    "paraphrase": 0.3333333333333333,
+    "same_language_fr": 1.0,
+    "similar_contracts": 0.875,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "hybrid-bm25-nomic-prefixed",
+   "scope": "corpus",
+   "k": 3,
+   "means": {
+    "precision": 0.303030303030303,
+    "recall": 0.6818181818181818,
+    "success": 0.7090909090909091,
+    "complete": 0.6545454545454545,
+    "rr": 0.6878787878787879,
+    "ndcg": 0.6742457913569689
+   },
+   "by_category": {
+    "amended": 0.9799301972870469,
+    "conflicting": 0.75,
+    "cross_lingual": 0.14285714285714285,
+    "multi_page": 0.6916084977392057,
+    "near_duplicate_pages": 1.0,
+    "paraphrase": 0.38591081279762146,
+    "same_language_fr": 1.0,
+    "similar_contracts": 0.875,
+    "unanswerable": null
+   }
+  },
+  {
+   "run": "hybrid-bm25-nomic-prefixed",
+   "scope": "corpus",
+   "k": 5,
+   "means": {
+    "precision": 0.18545454545454548,
+    "recall": 0.7,
+    "success": 0.7272727272727273,
+    "complete": 0.6727272727272727,
+    "rr": 0.6924242424242425,
+    "ndcg": 0.6820762742310307
+   },
+   "by_category": {
+    "amended": 0.9799301972870469,
+    "conflicting": 0.75,
+    "cross_lingual": 0.20438236543905616,
+    "multi_page": 0.6916084977392057,
+    "near_duplicate_pages": 1.0,
+    "paraphrase": 0.38591081279762146,
+    "same_language_fr": 1.0,
+    "similar_contracts": 0.875,
+    "unanswerable": null
+   }
+  }
+ ]
+}

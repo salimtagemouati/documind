@@ -128,3 +128,54 @@ Measured on 2026-12-29 through LM Studio 0.4.32 with two models: `text-embedding
 ### 3e. Duplicates, overlapping passages, repeated headers: not implemented
 
 The development documents have no duplicate page, no line repeated across pages, and no page long enough to be split into overlapping chunks. A benefit cannot be measured on them, so nothing was added.
+
+## 4. Long documents: documind-retrieval-v3
+
+Dataset SHA-256 `a38bf8ae9fa2fe4df225258305f27cb3ed61f442996e825f8073114a5b005de5`: 12 fictional documents of 11 to 84 pages, 120 questions, labels unreviewed. It was committed (`09de26a`) before any retriever was run on it. See [its README](datasets/v3/README.md).
+
+### 4a. Development (60 questions, 55 with evidence), 2026-12-29
+
+Selected scope, K=3. Every run and the category table: [results/v3/dev/comparison.md](results/v3/dev/comparison.md).
+
+| Configuration | Recall@3 | nDCG@3 | Better / worse than private keywords |
+| --- | ---: | ---: | --- |
+| SQLite demo | 0.5182 | 0.4495 | 5 / 16 |
+| Private application, keywords only | 0.6545 | 0.5534 | reference |
+| BM25 (reference) | 0.6545 | 0.5906 | 10 / 7 |
+| Character TF-IDF (reference) | 0.6818 | 0.6198 | 12 / 10 |
+| Nomic alone, no prefixes | 0.7545 | 0.7091 | 22 / 8 |
+| Nomic alone, documented prefixes | 0.7727 | 0.7534 | 20 / 1 |
+| Qwen alone | 0.8455 | 0.7860 | 26 / 8 |
+| Private application, keywords + Nomic | 0.6909 | 0.6410 | 12 / 1 |
+| Private application, keywords + Qwen | 0.7182 | 0.6627 | 14 / 0 |
+
+- **Long documents change the conclusion of 3d.** Embeddings had no effect on two- and three-page documents. Here they help every pipeline, mostly on paraphrases (Qwen alone 0.75, private keywords 0.18) and questions in the other language (0.73 against 0.16).
+- **Fusion gives part of that back.** Keywords + Qwen is below Qwen alone in the reference retrievers (0.7121 against 0.7860), because plain RRF lets a poor keyword ranking count as much as a good dense one.
+- **Qwen alone is worst where wording matters**: clauses changed by a later document (0.56) and conflicting documents (0.44), against 1.00 and 0.83 for the private application. Those rows have four questions each.
+- Tables of contents are a real distractor: Qwen puts one first in 10 of 55 questions, BM25 in 7, the private application with Qwen in 1.
+- Nomic's documented prefixes matter (0.7534 against 0.7091). The application does not send them.
+
+### 4b. Who should win an RRF tie?
+
+`retrievers/fusion.py`, BM25 with Qwen, nDCG@3, selected scope:
+
+| Rule | v3 dev, long documents | v2 dev, short documents |
+| --- | ---: | ---: |
+| Ties to keywords (the application) | 0.7028 | 0.9161 |
+| Ties to embeddings | 0.7121 | 0.8678 |
+| Embeddings weighted x2 | 0.7461 | 0.8678 |
+| Embeddings weighted x3 | 0.7737 | 0.8678 |
+
+An exact tie reaches the first places in 6 of 55 questions on long documents and 19 of 40 on short ones. On long documents the tie rule moves nDCG by 0.01, with two questions better and one worse. On short documents it decides the result, and keywords should win. **Ties therefore stay with keywords.** Weight is the stronger lever, but it helps long documents about as much as it hurts short ones, so it is not adopted on this evidence.
+
+### Freeze record, 2026-12-29, before scoring `heldout`
+
+Configurations, all as run on development and with no change afterwards: SQLite demo; private application with keywords only, with Nomic and with Qwen; `bm25`; `chargram-3-5`; dense and hybrid Qwen; dense and hybrid Nomic, with and without prefixes; and the rules "ties to embeddings" and "embeddings x2" for Qwen and prefixed Nomic. Main measure: nDCG@3, selected scope, with a two-sided sign test.
+
+Expected, and what would contradict it:
+
+1. Private keywords + Qwen beats private keywords only. Contradicted if fewer questions improve than degrade.
+2. Qwen alone beats prefixed Nomic alone on questions in the other language.
+3. "Embeddings x2" beats plain RRF for both models.
+
+Decision fixed in advance: **the application's ranking does not change in this pull request, whatever the result.** Expectation 3 is known to fail on short documents, so a weight would need a rule for document length, and that needs its own development data. Prefixes for Nomic are not added either, because the owner chose Qwen. The held-out split is spent for these configurations after this run.

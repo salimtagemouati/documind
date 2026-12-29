@@ -503,7 +503,8 @@ def main():
             os.environ.clear()
             os.environ.update(env)
             sys.path.insert(0, str(ROOT / "backend"))
-            asyncio.run(export_run(target, bool(args.runtime), dataset, args.split) if target else check(runtime, port, env))
+            asyncio.run(export_run(target, bool(args.runtime), dataset, args.split) if target
+                        else check(runtime, port, env))
     finally:
         runtime.shutdown()
         if container:
