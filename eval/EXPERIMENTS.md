@@ -57,3 +57,74 @@ What held up and what did not:
 - **Unanswerable questions still retrieve pages** (two to five per question in BM25, selected scope). This is expected for retrieval and is why answer-level abstention must be judged separately.
 
 The held-out split must not now be used to choose between these configurations. A new held-out split is needed for any further tuning claim.
+
+## 3. Why the SQLite ranking loses, and retrieval for private mode (development split only)
+
+Run on 2026-12-29 on `documind-retrieval-v2`, split `dev`, 44 cases, 40 with gold pages, selected scope and K=3 unless stated. The `test` split was not read or scored. No comparison below is significant on 40 cases; intervals are bootstrap 95% intervals of the mean ΔnDCG@3.
+
+### 3a. Ablation of the SQLite rules
+
+`python3 eval/retrievers/ablation.py --out eval/results/v2/dev-ablation`. The page-level re-implementation of the application rules scores exactly like the committed application run, and with all rules switched it scores like the frozen BM25. Table with every case ID: [results/v2/dev-ablation/ablation.md](results/v2/dev-ablation/ablation.md).
+
+| Rules | Recall@3 | MRR@3 | nDCG@3 | Better / worse than the application |
+| --- | ---: | ---: | ---: | --- |
+| Application: share of distinct question words longer than two letters | 0.9500 | 0.8167 | 0.8543 | |
+| only accent folding | 0.9500 | 0.8167 | 0.8543 | 0 / 0 |
+| only keeping short words | 0.9500 | 0.8042 | 0.8451 | 1 / 3 |
+| only inverse page frequency | 0.9500 | 0.8625 | 0.8814 | 5 / 0 |
+| only term frequency with length normalization | 0.9500 | 0.8708 | 0.8874 | 5 / 1 |
+| only ranking selected documents together | 0.9500 | 0.8167 | 0.8523 | 0 / 1 |
+| folding + short words | 0.9750 | 0.8125 | 0.8576 | 2 / 3 |
+| folding + short words + inverse page frequency | 1.0000 | 0.8792 | 0.9064 | 6 / 0 |
+| the above + term frequency | 1.0000 | 0.9000 | 0.9222 | 8 / 1 |
+| all five (equals BM25) | 1.0000 | 0.9000 | 0.9202 | 8 / 2 |
+
+- **Equal word weights are the main cause.** Every matching word counts the same, so "the" and "deposit" are worth as much as each other, many pages tie, and ties go to the earlier page. Weighting by rarity fixes five cases and breaks none.
+- **The two missing pages are cross-lingual** (`d-multi-03`, `d-multi-05`), and BM25 finds them by coincidence. After folding, the French "à" equals the English "a", and "la" occurs in the name La Verrière; those are the only words the question and the gold page share. In a three-page document any shared word is enough for the top 3. This is not cross-lingual matching and should not be counted on; it is the case for embeddings. Keeping short words without weighting them makes other cases worse.
+- **Balancing documents is not a cause.** Removing it does not help.
+- **Character n-grams** beat BM25 in selected scope on `d-multi-01`, `d-multi-03` and `d-single-05` and lose `d-multi-04` (ΔnDCG@3 +0.0185 [−0.0185, +0.0554]). They match parts of words, so related forms and French/English cognates count. In corpus scope the difference is +0.0406 [−0.0092, +0.0906].
+
+### 3b. BM25 inside the SQLite pipeline: proposed, not adopted
+
+One-off run of the unchanged application pipeline with only the ranking function replaced by BM25 (k1=1.2, b=0.75, accent folding, statistics of the selected document). The committed snapshot and `rag_service.py` keep the current SQLite ranking until this is decided.
+
+| Dataset, K | Application | With BM25 | Gained | Lost |
+| --- | ---: | ---: | --- | --- |
+| v2 dev, nDCG@3 | 0.8543 | 0.9132 | `d-ambig-03`, `d-multi-03`, `d-multi-05`, `d-num-02`, `d-para-02`, `d-para-05`, `d-table-04` | `d-multi-01`, `d-num-01` |
+| v2 dev, Recall@3 | 0.9500 | 1.0000 | gold page newly found: `d-multi-03`, `d-multi-05` | none newly missing |
+| v1 dev, nDCG@2 | 0.9379 | 0.9730 | `cedar-04`, `delta-04`, `delta-07` | `cedar-03` |
+
+v2 ΔnDCG@3 +0.0589 [+0.0057, +0.1220], sign test p = 0.18. The two newly found pages are the coincidental matches described in 3a, so the credible gain is the better order of the other five cases against two losses.
+
+### 3c. PostgreSQL keyword search
+
+Runs in [results/v2/dev-private](results/v2/dev-private). `documind-private-bm25` reproduces with `backend/.venv/bin/python scripts/check_private_retrieval.py --export-dev eval/results/v2/dev-private` (needs Docker).
+
+| Configuration | Recall@3 | MRR@3 | nDCG@3 | Decision |
+| --- | ---: | ---: | ---: | --- |
+| `english` + `plainto_tsquery` (keyword half of cloud mode) | 0.1500 | 0.1500 | 0.1500 | Rejected for private mode: every word must occur, so most questions match nothing. Unchanged in cloud mode, where embeddings carry the ranking |
+| Bilingual BM25 (`lexical_search.py`) | 1.0000 | 0.8958 | 0.9189 | **Used in private mode** |
+
+Against the SQLite pipeline, bilingual BM25 improves eight cases and degrades `d-multi-04` and `d-num-01` (ΔnDCG@3 +0.0646 [+0.0104, +0.1253]). Against the frozen page-level BM25 it is level: three better, three worse. Stemming and the number, date and elision rules were written from their specification and not tuned on these cases, and this dataset does not show a benefit from them.
+
+### 3d. Dense and hybrid retrieval
+
+Measured on 2026-12-29 through LM Studio 0.4.32 with two models: `text-embedding-qwen3-embedding-0.6b` (Q8_0, 1,024 dimensions, with its documented query instruction) and `text-embedding-nomic-embed-text-v1.5` (768 dimensions, **without** its recommended prefixes, so possibly understated). Runs: [dev-dense](results/v2/dev-dense), [dev-dense-nomic](results/v2/dev-dense-nomic), [dev-private](results/v2/dev-private), [dev-private-nomic](results/v2/dev-private-nomic).
+
+| Configuration, K=3 | Selected: Recall / MRR / nDCG | Corpus: Recall / MRR / nDCG |
+| --- | --- | --- |
+| Qwen alone (reference) | 0.9875 / 0.8208 / 0.8658 | 0.9250 / 0.7833 / 0.8165 |
+| Nomic alone (reference) | 0.9875 / 0.8583 / 0.8887 | 0.8750 / 0.8083 / 0.8176 |
+| Qwen + BM25, RRF (reference) | 0.9875 / 0.8250 / 0.8678 | 0.9375 / 0.8167 / 0.8407 |
+| Nomic + BM25, RRF (reference) | 0.9875 / 0.8625 / 0.8920 | 0.9125 / 0.8333 / 0.8431 |
+| Private application, keywords only | 1.0000 / 0.8958 / 0.9189 | not run |
+| Private application, keywords + Qwen | 1.0000 / 0.8958 / 0.9189 | not run |
+| Private application, keywords + Nomic | 1.0000 / 0.8958 / 0.9189 | not run |
+
+- **Qwen is not better than Nomic here.** Selected scope: improved `d-multi-05` and `d-para-02`; degraded `d-cross-02`, `d-para-04`, `d-single-05` and `d-table-03`; ΔnDCG@3 −0.0228 [−0.0643, +0.0125], sign test p = 0.69. On the five multilingual cases nDCG is 0.7786 against 0.7524.
+- **The application rows are identical for all 40 cases**, although 17 rankings changed. Most documents have two or three pages, so the two searches usually disagree by one swap and RRF gives both pages the same score. The application then keeps the keyword order; the reference retriever keeps the dense order. This dataset cannot show whether embeddings help the application. That needs longer documents and questions sharing no words with their answer.
+- Embeddings stay enabled at about 60 ms per question including keyword search. They did not lower the result; that is not evidence of a benefit.
+
+### 3e. Duplicates, overlapping passages, repeated headers: not implemented
+
+The development documents have no duplicate page, no line repeated across pages, and no page long enough to be split into overlapping chunks. A benefit cannot be measured on them, so nothing was added.

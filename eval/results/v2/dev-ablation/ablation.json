@@ -1,0 +1,217 @@
+{
+ "dataset_sha256": "dcfab1b8c451dd6eab0fcea4fadba220e526eb84117801a37e3f26dd6acf3ad6",
+ "split": "dev",
+ "scope": "selected",
+ "k": 3,
+ "rules": {
+  "fold": "fold accents and compatibility characters",
+  "short": "keep words of one or two characters",
+  "idf": "weight words by inverse page frequency instead of equally",
+  "tf": "count repeated words, saturated and normalised by page length",
+  "merge": "rank the selected documents together instead of one page per document first"
+ },
+ "rows": [
+  {
+   "rules": "application (committed run)",
+   "means": {
+    "precision": 0.4,
+    "recall": 0.95,
+    "success": 0.95,
+    "complete": 0.95,
+    "rr": 0.8166666666666667,
+    "ndcg": 0.8543107832165822
+   },
+   "better": [],
+   "worse": []
+  },
+  {
+   "rules": "application rules",
+   "means": {
+    "precision": 0.4,
+    "recall": 0.95,
+    "success": 0.95,
+    "complete": 0.95,
+    "rr": 0.8166666666666667,
+    "ndcg": 0.8543107832165822
+   },
+   "better": [],
+   "worse": []
+  },
+  {
+   "rules": "only fold",
+   "means": {
+    "precision": 0.4,
+    "recall": 0.95,
+    "success": 0.95,
+    "complete": 0.95,
+    "rr": 0.8166666666666667,
+    "ndcg": 0.8543107832165822
+   },
+   "better": [],
+   "worse": []
+  },
+  {
+   "rules": "only short",
+   "means": {
+    "precision": 0.4,
+    "recall": 0.95,
+    "success": 0.95,
+    "complete": 0.95,
+    "rr": 0.8041666666666666,
+    "ndcg": 0.8450840270558686
+   },
+   "better": [
+    "d-multi-05"
+   ],
+   "worse": [
+    "d-num-01",
+    "d-long-01",
+    "d-para-05"
+   ]
+  },
+  {
+   "rules": "only idf",
+   "means": {
+    "precision": 0.4,
+    "recall": 0.95,
+    "success": 0.95,
+    "complete": 0.95,
+    "rr": 0.8625,
+    "ndcg": 0.8813987463324144
+   },
+   "better": [
+    "d-table-04",
+    "d-num-03",
+    "d-ambig-03",
+    "d-para-02",
+    "d-para-05"
+   ],
+   "worse": []
+  },
+  {
+   "rules": "only tf",
+   "means": {
+    "precision": 0.4,
+    "recall": 0.95,
+    "success": 0.95,
+    "complete": 0.95,
+    "rr": 0.8708333333333333,
+    "ndcg": 0.8873522586538416
+   },
+   "better": [
+    "d-num-02",
+    "d-num-03",
+    "d-ambig-03",
+    "d-para-02",
+    "d-para-05"
+   ],
+   "worse": [
+    "d-num-01"
+   ]
+  },
+  {
+   "rules": "only merge",
+   "means": {
+    "precision": 0.4,
+    "recall": 0.95,
+    "success": 0.95,
+    "complete": 0.95,
+    "rr": 0.8166666666666667,
+    "ndcg": 0.8523038029452868
+   },
+   "better": [],
+   "worse": [
+    "d-cross-01"
+   ]
+  },
+  {
+   "rules": "+ fold, short",
+   "means": {
+    "precision": 0.4083333333333333,
+    "recall": 0.975,
+    "success": 0.975,
+    "complete": 0.975,
+    "rr": 0.8125,
+    "ndcg": 0.8575840270558686
+   },
+   "better": [
+    "d-multi-03",
+    "d-multi-05"
+   ],
+   "worse": [
+    "d-num-01",
+    "d-long-01",
+    "d-para-05"
+   ]
+  },
+  {
+   "rules": "+ fold, short, idf",
+   "means": {
+    "precision": 0.41666666666666663,
+    "recall": 1.0,
+    "success": 1.0,
+    "complete": 1.0,
+    "rr": 0.8791666666666667,
+    "ndcg": 0.9063987463324145
+   },
+   "better": [
+    "d-table-04",
+    "d-num-03",
+    "d-ambig-03",
+    "d-para-02",
+    "d-multi-03",
+    "d-multi-05"
+   ],
+   "worse": []
+  },
+  {
+   "rules": "+ fold, short, idf, tf",
+   "means": {
+    "precision": 0.41666666666666663,
+    "recall": 1.0,
+    "success": 1.0,
+    "complete": 1.0,
+    "rr": 0.9,
+    "ndcg": 0.9221719901717009
+   },
+   "better": [
+    "d-table-04",
+    "d-num-02",
+    "d-num-03",
+    "d-ambig-03",
+    "d-para-02",
+    "d-para-05",
+    "d-multi-03",
+    "d-multi-05"
+   ],
+   "worse": [
+    "d-multi-01"
+   ]
+  },
+  {
+   "rules": "+ fold, short, idf, tf, merge",
+   "means": {
+    "precision": 0.41666666666666663,
+    "recall": 1.0,
+    "success": 1.0,
+    "complete": 1.0,
+    "rr": 0.9,
+    "ndcg": 0.9201650099004055
+   },
+   "better": [
+    "d-table-04",
+    "d-num-02",
+    "d-num-03",
+    "d-ambig-03",
+    "d-para-02",
+    "d-para-05",
+    "d-multi-03",
+    "d-multi-05"
+   ],
+   "worse": [
+    "d-cross-02",
+    "d-multi-01"
+   ]
+  }
+ ]
+}
