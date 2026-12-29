@@ -5,7 +5,7 @@ Handles: file validation, text extraction (PDF/DOCX/TXT), smart chunking.
 Chunking strategy:
 - Respect sentence/paragraph boundaries (not raw token splits)
 - Overlap between chunks preserves context for RAG retrieval
-- Token counting via tiktoken (same tokenizer as OpenAI embeddings)
+- Token counting via tiktoken (same tokenizer as OpenAI embeddings), or an offline estimate in private mode
 """
 import importlib.util
 import io
@@ -27,8 +27,11 @@ from app.core.logging import get_logger
 settings = get_settings()
 logger = get_logger(__name__)
 
-# Use the embedding model's tokenizer for accurate counts
-_tokenizer = tiktoken.get_encoding("cl100k_base")
+# tiktoken downloads its vocabulary on first use, which private mode must never do.
+_tokenizer = None if settings.is_private else tiktoken.get_encoding("cl100k_base")
+# Offline estimate: five letters, two digits or one other symbol per token. On the evaluation texts it
+# stays between 1% under and 34% over cl100k_base; runs of long numbers can be 20% under.
+_TOKEN_ESTIMATE = re.compile(r"[A-Za-z]{1,5}|\d{1,2}|[^\sA-Za-z\d]")
 
 
 # ─── Text extraction ──────────────────────────────────────────────────────────
@@ -110,6 +113,8 @@ def extract_text(file_bytes: bytes, file_type: str) -> Tuple[str, int]:
 
 # ─── Chunking ────────────────────────────────────────────────────────────────
 def count_tokens(text: str) -> int:
+    if _tokenizer is None:
+        return len(_TOKEN_ESTIMATE.findall(text))
     return len(_tokenizer.encode(text, disallowed_special=()))
 
 
