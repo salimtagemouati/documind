@@ -2,28 +2,76 @@
 
 [![CI](https://github.com/salimtagemouati/documind/actions/workflows/ci.yml/badge.svg)](https://github.com/salimtagemouati/documind/actions/workflows/ci.yml)
 
-Ask questions across PDF, DOCX, TXT and Markdown files. DocuMind shows the source passages and physical PDF pages behind each answer. The React workspace and FastAPI backend run locally without a model key.
+Ask questions about your documents and see the exact page and sentence behind each answer. DocuMind can run entirely on your own computer, with a local AI model, so document text is not sent to an outside AI provider. When the documents don't contain the answer, it is built to say so.
 
-| Start here | What you can do |
-| --- | --- |
-| [Guided local demo](docs/demo/README.md) | Check a warranty on page 2, compare agreements and ask about a missing fact. |
-| [Hosted sample workspace](https://documind-demo-one.vercel.app/demo) | Explore fictional files without signing up. |
-| [Browser reader](https://documind-reader.vercel.app) | Search a PDF, TXT or Markdown file in your browser. |
-| [pagegold evaluator](eval/README.md) | Compare ranked pages against labeled evidence with standard-library Python. |
+**[Try the public demo](https://documind-demo-one.vercel.app/demo)** (fictional files, no account, no AI model) · [Browser reader](https://documind-reader.vercel.app) · [90-second demonstration](docs/DEMO_SCRIPT.md)
 
-The hosted sample app uses SQLite and quotes excerpts. Each instance has its own temporary data. Accounts and uploads can disappear when instances change. Use fictional files only.
+![Private mode: a question about a warranty, the answer, and the cited sentence highlighted on page 3](docs/screenshots/private/02-cited-answer.png)
 
-![Local demo highlighting the warranty clause on page 2](docs/screenshots/guided-citation.png)
+## What it does
 
-## How DocuMind handles evidence and failures
+- **Cited answers.** The server accepts an answer only if its quotes occur in the source and its figures occur in a quote.
+- **English and French**, including a question in one language about a document in the other.
+- **Private by permission.** Files are shared with people or groups. Administrators and auditors get no hidden access, and removing access also hides earlier answers.
+- **Audit log** of who did what, without questions, answers or file names.
+- **Measured, not assumed.** Committed evaluations cover both page retrieval and answers, including the failures.
 
-1. **Page references.** Page numbers survive parsing and chunking. The generator sees retrieved passages as untrusted data, and deterministic checks reject malformed source IDs and wrong page references and abstain when evidence is unusable. A valid page reference still requires a reader to check the claim.
-2. **Quota and processing that hold up under concurrency.** Each uncached registered query claims its daily slot with one conditional `UPDATE … RETURNING`, and the slot is refunded if the request fails or is cancelled. Against real PostgreSQL, eight concurrent requests for the last slot consume exactly one. With persistent storage, a worker can reclaim an interrupted upload after its lease expires.
-3. **Retrieval evaluation.** `pagegold` scores ranked pages against a frozen benchmark and can fail CI when a supporting page disappears. The SQLite pipeline missed some evidence when the question and document were in different languages.
+## Three modes
 
-Other engineering: hybrid retrieval (pgvector cosine + PostgreSQL full-text search fused with reciprocal rank fusion), row-level security and owner isolation tested on PostgreSQL, bounded uploads and parsing, CI with a container build and a real PostgreSQL integration job.
+| Mode | Where text goes | For |
+| --- | --- | --- |
+| Private | Your machine: LM Studio or Ollama, PostgreSQL | Confidential documents |
+| Demo | The server running the demo; quotes excerpts, no AI model | Trying it out |
+| Cloud | The AI provider you configure | Hosted use |
+
+DocuMind never switches from private to cloud by itself.
+
+## Run it privately
+
+You need Docker and [LM Studio](https://lmstudio.ai) with one chat and one embedding model.
+
+```bash
+make doctor         # what is missing
+make private-up     # http://127.0.0.1:8088
+make seed-demo      # optional fictional organization
+```
+
+Installation, model choice, upgrades and troubleshooting: [private deployment](docs/PRIVATE_DEPLOYMENT.md).
+
+```mermaid
+flowchart LR
+    B[Browser] --> W[nginx + React]
+    subgraph internal [Docker network without internet access]
+        G[ASP.NET Core<br/>organizations, permissions, audit]
+        A[FastAPI<br/>documents, search, answers]
+        P[(PostgreSQL + pgvector<br/>row-level security)]
+    end
+    W --> G --> A
+    G --> P
+    A --> P
+    A --> R[Relay, one destination] --> L[LM Studio or Ollama<br/>on the host]
+```
+
+Each service checks permissions itself, and the database checks them again. Contracts: [private architecture](docs/private-platform/ARCHITECTURE.md). Demo and cloud modes: [architecture](docs/ARCHITECTURE.md).
 
 ## Results
+
+All test documents are fictional and **the expected answers are AI-drafted and unreviewed**. Full report: [evaluation](docs/EVALUATION_REPORT.md).
+
+### Answers in private mode
+
+Qwen 3.5 9B (4-bit) on a MacBook Air M5 with 16 GB, `documind-answers-v1`, 30 held-out questions scored once with the right documents supplied:
+
+| Measure | Result |
+| --- | --- |
+| Every expected fact present | 24 of 25 |
+| Unanswerable questions declined | 5 of 5 |
+| Conflicting documents reported | 0 of 1 |
+| Time per answer, median / 95th percentile | 4.3 s / 6.7 s |
+
+Qwen 3.5 9B is the only model measured so far. Why it was chosen, and how to compare others: [model selection](docs/MODEL_SELECTION.md).
+
+### Page retrieval in the demo
 
 Retrieval only, on [`documind-retrieval-v2`](eval/datasets/v2/README.md) (88 English and French questions over fictional documents, 11 categories), nDCG@3, selected-document scope. Configurations were tuned on dev and frozen; the test split was scored once ([experiment log](eval/EXPERIMENTS.md)).
 
@@ -35,7 +83,18 @@ Retrieval only, on [`documind-retrieval-v2`](eval/datasets/v2/README.md) (88 Eng
 
 Each split also has four questions without gold pages, excluded from these means. The application missed cross-lingual evidence on both splits. Labels were drafted with AI and have not been independently reviewed, and these numbers measure retrieval, not answer correctness.
 
-## Try it
+## Security and limitations
+
+- A valid quote proves the text exists, **not that the answer is right**. Check the page before relying on it.
+- Private mode is a tested prototype for one machine. It has not had an independent security review. It has no TLS, single sign-on or automatic backups, and registration is open to anyone who can reach it.
+- The audit log is not tamper-proof: the database owner can change it.
+- One answer is generated at a time. Long documents and many users were not measured.
+- Embeddings have not yet shown a benefit over keyword search on the test set. Neither Qwen3-Embedding nor Nomic changed the score.
+- Scanned PDFs need OCR first.
+
+What is enforced, what is assumed and the known gaps: [security model](docs/SECURITY_MODEL.md).
+
+## Try the demo locally
 
 **Temporary workspace** with [dependencies installed](docs/demo/README.md#start)
 
@@ -70,27 +129,6 @@ cd frontend && npm ci && npm run dev
 
 Open `http://localhost:5173/demo` for a seeded read-only workspace, or register to upload your own files. The default local mode uses SQLite and quoted excerpts; add a Gemini key for generated answers. The [two-minute demo](docs/demo/README.md) walks through a citation check and an unanswerable question. Configuration, PostgreSQL, providers and offline model evaluation: [local development](docs/LOCAL_DEV.md).
 
-## How it works
-
-1. The API validates an upload, stores the original, extracts text, chunks it, and generates analysis in an in-process background task. PDF pages and DOCX tables are retained where possible; scanned PDFs need OCR before upload.
-2. PostgreSQL retrieval combines cosine similarity from 768-dimensional pgvector embeddings with an independent English full-text search using reciprocal rank fusion. SQLite uses a local lexical fallback. Optional LLM reranking is disabled by default.
-3. The generator receives retrieved passages as untrusted data and is asked to answer with source references. Deterministic checks reject malformed source IDs and incorrect page references, insert known omitted pages, and return an abstention or retry message when evidence or references are unusable.
-4. The API returns the answer and ordered source excerpts. A valid reference confirms only that its number and page match a retrieved chunk; it does **not** prove that a claim is supported. Prompt separation is a defense in depth, not a guarantee against injection.
-
-```mermaid
-flowchart LR
-    UI[React / TypeScript] --> API[FastAPI / application JWT]
-    API --> DB[(SQLite or PostgreSQL + pgvector)]
-    API --> Files[Local disk or Supabase Storage]
-    API --> Retrieval[SQLite lexical or PostgreSQL dense + FTS + RRF]
-    Retrieval --> Rerank[Optional reranking]
-    Rerank --> LLM[LiteLLM generation]
-    LLM --> Validation[Citation-reference checks]
-    Validation --> Answer[Answer and source excerpts]
-```
-
-The UI includes document upload and analysis, single-document chat with bounded history, cross-document questions, and a read-only demo with seeded fictional documents. API routes and retrieval queries check document ownership. Database RLS and storage controls require deployment-specific verification; the local tests are not a production security attestation.
-
 ## Run the browser reader locally
 
 From `frontend`, run `npm ci` and `npm run dev:reader`. To publish, run `npm run build:reader` and deploy only `dist-reader/` with `reader/vercel.json` copied into its root. The reader accepts up to 10 MB, 150 PDF pages and 500,000 extracted characters. Scanned PDFs require OCR first.
@@ -118,12 +156,21 @@ npm run build:reader
 
 cd ..
 python3 -m unittest discover -s eval/tests -t eval/tests
+python3 -m unittest discover -s eval/answers/tests -t eval/answers/tests
+
+# Private mode (needs Docker)
+backend/.venv/bin/python scripts/check_access_control.py
+backend/.venv/bin/python scripts/check_private_retrieval.py
+business-api/test.sh
+backend/.venv/bin/python scripts/private_e2e.py    # needs the running stack
 ```
 
 Backend tests use test configuration and mock AI and Supabase calls. The process smoke test uses disposable SQLite. A separate local PostgreSQL integration check, `backend/.venv/bin/python scripts/check_pgvector.py`, requires Docker and uses a disposable container and deterministic vectors. CI runs backend and frontend checks, the local smoke and retrieval checks, PostgreSQL integration, and a container build. Passing these checks does not establish live-provider quality or deployed service health.
 
 ## Documentation
 
+- Private mode · [deployment](docs/PRIVATE_DEPLOYMENT.md) · [security model](docs/SECURITY_MODEL.md) · [model selection](docs/MODEL_SELECTION.md) · [evaluation](docs/EVALUATION_REPORT.md) · [decisions](docs/private-platform/DECISIONS.md) · [status](docs/private-platform/STATUS.md)
+- Demo · [guided local demo](docs/demo/README.md) · [90-second script](docs/DEMO_SCRIPT.md)
 - [Architecture](docs/ARCHITECTURE.md) · [Local development](docs/LOCAL_DEV.md) · [Deployment](docs/DEPLOYMENT.md)
 - [Evaluator guide](eval/README.md) · [Metrics](eval/METRICS.md) · [Format](eval/FORMAT.md) · [Experiments](eval/EXPERIMENTS.md)
 - Current status · [application review](docs/REVIEW_DEC_2026.md) · [evaluator assessment](docs/PAGEGOLD_RC_ASSESSMENT.md)

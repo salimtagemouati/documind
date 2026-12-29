@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+### Private mode
+
+- Run DocuMind on one machine with a local model: `make private-up` starts the interface, an ASP.NET Core gateway, FastAPI, PostgreSQL and a relay to LM Studio or Ollama. The services have no route to the internet. See `docs/PRIVATE_DEPLOYMENT.md`.
+- Private mode refuses to start with cloud keys, cloud model names or hosts outside its list, and never falls back to a cloud provider.
+- Accept a local model's answer only if its quotes occur in the source and its figures occur in a quote. Otherwise try once more, then show the original passage.
+- Share files inside an organization with people or groups. Removing access hides earlier answers. Administrators and auditors have no implicit access to files.
+- Add an audit log with CSV export, and pages for people, groups and evaluation results.
+- Search with bilingual keywords and versioned embedding indexes. `make reindex` changes the model without mixing vectors, and can roll back.
+- Evaluate answers with `eval/answers`: 66 fictional questions with unreviewed labels, scored separately from retrieval.
+
+### Upgrade notes
+
+- **Existing PostgreSQL deployments must apply migrations 007 and 008 before this version**, in every mode. Migrations 000 and 009 are only for the private stack.
+- A limit of 0 for documents or daily questions now means no limit.
+
+### Fixes
+
+- Fix: a form feed inside a PDF page no longer shifts the page numbers after it.
+- Serve fonts from the application instead of Google.
+- Remove file names and email addresses from two log messages.
+
 ### Workspace and demo
 
 - Redesign the landing page, demo, sign-in and workspace. Answers open beside the cited PDF page with the quoted sentence marked. Text files, and PDFs that are no longer in the browser session, show the extracted passage instead.
