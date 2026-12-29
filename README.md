@@ -69,7 +69,28 @@ Qwen 3.5 9B (4-bit) on a MacBook Air M5 with 16 GB, `documind-answers-v1`, 30 he
 | Conflicting documents reported | 0 of 1 |
 | Time per answer, median / 95th percentile | 4.3 s / 6.7 s |
 
-Qwen 3.5 9B is the only model measured so far. Why it was chosen, and how to compare others: [model selection](docs/MODEL_SELECTION.md).
+On 144 harder questions about long documents, with six pages of search results as evidence (`documind-answers-v2`):
+
+| Measure | Qwen 3.5 9B (default) | Qwen 3.5 4B |
+| --- | ---: | ---: |
+| Every expected fact present | 93 of 110 | 90 of 110 |
+| Declined when the answer was not there | 32 of 34 | 30 of 34 |
+| Conflicting documents reported | 4 of 8 | 4 of 8 |
+| Time per answer, median / 95th percentile | 11.8 s / 20.9 s | 5.0 s / 9.8 s |
+
+About 1 answer in 7 is incomplete or wrong here, so check the cited page. Why 9B stays the default: [model selection](docs/MODEL_SELECTION.md).
+
+### Page search in long documents
+
+[`documind-retrieval-v3`](eval/datasets/v3/README.md): fictional contracts, guides and manuals of 11 to 84 pages in English and French. 55 held-out questions with evidence, scored once, selected documents, K=3:
+
+| Search | Right page in the first three (recall) | nDCG@3 |
+| --- | ---: | ---: |
+| **Private mode, keywords and Qwen3 embeddings** | 0.691 | 0.623 |
+| Private mode, keywords only | 0.618 | 0.557 |
+| Demo (SQLite) | 0.518 | 0.456 |
+
+Embeddings help here, but reworded questions still often miss. The rankings change by a few questions, so treat small differences as noise.
 
 ### Page retrieval in the demo
 
@@ -88,8 +109,8 @@ Each split also has four questions without gold pages, excluded from these means
 - A valid quote proves the text exists, **not that the answer is right**. Check the page before relying on it.
 - Private mode is a tested prototype for one machine. It has not had an independent security review. It has no TLS, single sign-on or automatic backups, and registration is open to anyone who can reach it.
 - The audit log is not tamper-proof: the database owner can change it.
-- One answer is generated at a time. Long documents and many users were not measured.
-- Embeddings have not yet shown a benefit over keyword search on the test set. Neither Qwen3-Embedding nor Nomic changed the score.
+- One answer is generated at a time. Many users at once were not measured.
+- In long documents, search misses the right page in its first three results for about 3 questions in 10. When you know the document's own wording, use it.
 - Scanned PDFs need OCR first.
 
 What is enforced, what is assumed and the known gaps: [security model](docs/SECURITY_MODEL.md).

@@ -11,7 +11,8 @@
 - Share files inside an organization with people or groups. Removing access hides earlier answers. Administrators and auditors have no implicit access to files.
 - Add an audit log with CSV export, and pages for people, groups and evaluation results.
 - Search with bilingual keywords and versioned embedding indexes. `make reindex` changes the model without mixing vectors, and can roll back.
-- Evaluate answers with `eval/answers`: 66 fictional questions with unreviewed labels, scored separately from retrieval.
+- Add `documind-retrieval-v3`, a benchmark of 120 questions on fictional documents of 11 to 84 pages. Embeddings improve the private search on it.
+- Evaluate answers with `eval/answers`: 66 fictional questions, and 144 more on long documents to compare models. Labels are unreviewed. Scored separately from retrieval.
 
 ### Upgrade notes
 

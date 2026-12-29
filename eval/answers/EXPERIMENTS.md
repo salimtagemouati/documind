@@ -71,3 +71,34 @@ Version 1 cannot compare models fairly: its development questions shaped the rul
 Rule fixed in advance: **9B stays the default** unless 4B is at least level on expected facts, on declining, and on conflicts. If 4B is slightly worse but much faster, it is described as an option for machines with less memory, not as the default. The two-sided sign test is over cases that one model gets right and the other wrong.
 
 This set is spent for prompt or rule tuning once its misses have been read.
+
+### Result
+
+Commit `b095c6e` holds the freeze. Results: [results/v2/comparison](results/v2/comparison). 9B ran first, then 4B, on a MacBook Air M5 with 16 GB.
+
+| Measure | 9B | 4B | Only 9B right / only 4B right, p |
+| --- | ---: | ---: | --- |
+| Every expected fact present | 93 of 110 | 90 of 110 | 11 / 8, 0.65 |
+| English / French | 71 of 80 / 22 of 30 | 66 of 80 / 24 of 30 | |
+| Declined when it should | 32 of 34 | 30 of 34 | 4 / 2, 0.69 |
+| Conflicts: both versions reported | 4 of 8 | 4 of 8 | 2 / 2, 1.00 |
+| Declined although the page was there | 5 of 110 | 8 of 110 | |
+| Quotes contain the expected facts | 93 of 105 | 90 of 102 | |
+| Quote present on the cited page | 107 of 107 | 106 of 106 | enforced by the application |
+| Extractive fallbacks | 12 | 12 | |
+| Latency p50 / p95 | 11.8 s / 20.9 s | 5.0 s / 9.8 s | |
+| Free memory, median / lowest | 20% / 11% | 30% / 16% | |
+| Swap used, start / highest | 5.8 / 8.1 GB | 6.9 / 6.9 GB | |
+
+**By the rule fixed in advance, 9B stays the default**: 4B is not level on facts or on declining. The differences are small enough to be chance, so this does not show that 9B is better.
+
+Reading the misses:
+
+- **4B gave another company's figure as the answer in two of the 24 withheld cases** (`h01`, `h04`): asked about Heron, it quoted Osprey's contract. 9B gave no wrong figure there; its two misses were a hedged reply and a useless fallback passage.
+- 9B gave two wrong answers with valid quotes: `h17` (three days instead of forty-five minutes) and `h21` (the old lead time instead of the amended one). 4B gave two as well: `h24` and `h27`, each reporting only one of two versions.
+- **The extractive fallback is a weakness of the application, not of a model.** After a rejected reply it can quote the wrong contract (`d05`) or only a page header (`d28`, `d51`). All four conflicts missed by 9B ended there. The rule that rejects a reply with an unsupported figure caused most of these; the rejected text is not stored, so whether it was right is unknown.
+- Paraphrases were often declined although the page was supplied: 5 times by 9B and 7 times by 4B.
+
+Limits: memory and swap are for the whole machine, with Docker, the embedding model and other applications running. 9B ran first and pushed other programs into swap, which may have slowed it and left more room for 4B. Prompts and rules were developed with 9B, which favours it. The facts are matched as words, so a right word in a wrong sentence passes.
+
+Nothing was changed in response. These questions must not be reused as a test after a fix.

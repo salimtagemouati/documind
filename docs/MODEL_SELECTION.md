@@ -1,6 +1,6 @@
 # Model selection
 
-Status on 2026-12-29: one generation model was measured. **There is no comparison yet**, so nothing here says Qwen 3.5 9B is the best choice, only that it is adequate on this test.
+Status on 2026-12-29: two generation models were compared. **Qwen 3.5 9B stays the default. Qwen 3.5 4B is a usable choice when memory or speed matters more.**
 
 ## Constraints
 
@@ -24,36 +24,60 @@ Chosen by the project owner as the starting point. Measured on `documind-answers
 - **Thinking must be off** (`reasoning_effort: "none"`); otherwise the structured reply is empty. DocuMind sets this.
 - **Known weakness**: it sometimes alters a word when quoting. The server rejects the quote and shows the original passage instead.
 
+## Qwen 3.5 4B against 9B
+
+`documind-answers-v2`: 144 new questions on long documents, six pages supplied each, the same settings, one model at a time. The rule for choosing was written down first.
+
+| Measure | 9B | 4B |
+| --- | ---: | ---: |
+| Every expected fact present | 93 of 110 | 90 of 110 |
+| Declined when the answer was not supplied | 32 of 34 | 30 of 34 |
+| Conflicts, both versions reported | 4 of 8 | 4 of 8 |
+| Latency p50 / p95 | 11.8 s / 20.9 s | 5.0 s / 9.8 s |
+| Free memory, median / lowest | 20% / 11% | 30% / 16% |
+| Highest swap use | 8.1 GB | 6.9 GB |
+| Size on disk | 5.98 GB | about 3 GB |
+
+- The differences in quality are within chance. 9B stays because 4B did not match it, and because of the kind of error below.
+- **When the right contract was missing, 4B twice gave the figure of another company's contract.** 9B did not.
+- 4B was better in French (24 of 30 against 22 of 30), which is also within chance.
+- Swap was in use in both runs. **16 GB is tight for 9B with Docker and a browser open.**
+
+To try 4B: `lms get qwen/qwen3.5-4b`, set `PRIVATE_LLM_MODEL=qwen/qwen3.5-4b` in `deploy/private.env`, load it with an 8,192-token context, then `make private-up`.
+
 ## Not measured
 
 | Model | LM Studio | Ollama | Why it is interesting |
 | --- | --- | --- | --- |
-| Qwen 3.5 4B | `lms get qwen/qwen3.5-4b` | `ollama pull qwen3.5:4b` | Less memory; may be enough |
 | Ministral 3 8B | `lms get mistralai/ministral-3-8b` | `ollama pull ministral-3:8b` | A French vendor's model of similar size |
 | Gemma 4 12B | `lms get google/gemma-4-12b` | `ollama pull gemma4:12b` | Larger; may be tight on 16 GB next to Docker |
 
 The names were checked against both catalogs on 2026-12-29. Install only what you want to test, then compare on the development split:
 
 ```bash
-make benchmark MODELS="qwen/qwen3.5-9b qwen/qwen3.5-4b"
+make benchmark MODELS="qwen/qwen3.5-9b mistralai/ministral-3-8b"
 ```
 
 Pick by facts, abstention and conflicts first, then latency and memory. Do not choose between models on the held-out split.
 
 ## Embeddings: `text-embedding-qwen3-embedding-0.6b`, Q8_0
 
-Chosen by the project owner. **It has not shown an advantage.** Measured on `documind-retrieval-v2`, dev, 40 questions with evidence, K=3:
+Chosen by the project owner. **On long documents it helps, and more than Nomic.** On short ones neither model changes the application's result.
 
-| nDCG@3 | Selected documents | Whole collection |
+`documind-retrieval-v3`, held-out, 55 questions with evidence, selected documents, K=3, scored once:
+
+| nDCG@3 | Alone | In the private application, with keywords |
 | --- | ---: | ---: |
-| Qwen3-Embedding alone (1,024 dimensions) | 0.8658 | 0.8165 |
-| Nomic v1.5 alone (768 dimensions) | 0.8887 | 0.8176 |
-| Private application, keywords + either model | 0.9189 | not measured |
-| Private application, keywords only | 0.9189 | not measured |
+| Qwen3-Embedding (1,024 dimensions) | 0.7028 | 0.6233 (10 questions better, 2 worse than keywords) |
+| Nomic v1.5 (768 dimensions), documented prefixes | 0.6787 | not measured |
+| Nomic v1.5, no prefixes, as the application sends it | 0.5772 | 0.5788 (11 better, 8 worse) |
+| Keywords only | - | 0.5565 |
 
-- Qwen against Nomic, selected documents: 2 questions better, 4 worse, p = 0.69. On the 5 multilingual questions Qwen scored higher (0.779 against 0.752), which is too few to conclude anything.
-- Nomic was run without its recommended prefixes, so it may be understated.
-- The test documents are too short to change the application's result; see [eval/EXPERIMENTS.md, 3d](../eval/EXPERIMENTS.md).
+- On the seven questions asked in the other language, Qwen scored 0.66 and prefixed Nomic 0.47.
+- DocuMind does not send Nomic's prefixes, so Nomic is understated inside the application.
+- On the short documents of `documind-retrieval-v2`, every private configuration scored 0.9189.
+
+Full results: [eval/EXPERIMENTS.md, sections 3d and 4](../eval/EXPERIMENTS.md).
 
 Nomic takes 84 MB instead of 639 MB. If memory is tight, it is a reasonable choice: set `PRIVATE_EMBEDDING_MODEL`, then `make private-up` and `make reindex`.
 
