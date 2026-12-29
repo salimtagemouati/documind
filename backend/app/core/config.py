@@ -6,12 +6,21 @@ import ast
 import json
 from functools import lru_cache
 from typing import Any, List, Literal
+from urllib.parse import urlsplit
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings
+
+CLOUD_MODEL_PREFIXES = ("gemini/", "openai/", "anthropic/", "groq/", "gpt-", "claude-")
 
 
 class Settings(BaseSettings):
+    # ─── Operating mode ─────────────────────────────────────────────────────
+    # demo | private | cloud. Empty keeps the behaviour of deployments that predate modes:
+    # LLM_MODEL=local/excerpts resolves to demo, everything else to cloud. It never resolves
+    # to private, and private never falls back to another mode.
+    DOCUMIND_MODE: Literal["", "demo", "private", "cloud"] = ""
+
     # ─── App ────────────────────────────────────────────────────────────────
     APP_NAME: str = "DocuMind"
     APP_VERSION: str = "1.0.0"
@@ -36,7 +45,7 @@ class Settings(BaseSettings):
         "https://documind.vercel.app",
     ]
 
-    @field_validator("ALLOWED_ORIGINS", "ALLOWED_EXTENSIONS", mode="before")
+    @field_validator("ALLOWED_ORIGINS", "ALLOWED_EXTENSIONS", "PRIVATE_ALLOWED_INFERENCE_HOSTS", mode="before")
     @classmethod
     def parse_list_vars(cls, v: Any) -> List[str]:
         if isinstance(v, str):
@@ -54,10 +63,13 @@ class Settings(BaseSettings):
         return v
 
     # ─── Database (Supabase / PostgreSQL) ───────────────────────────────────
-    SUPABASE_URL: str
-    SUPABASE_ANON_KEY: str
-    SUPABASE_SERVICE_KEY: str              # Server-side admin key
+    SUPABASE_URL: str = ""
+    SUPABASE_ANON_KEY: str = ""
+    SUPABASE_SERVICE_KEY: str = ""         # Server-side admin key
     DATABASE_URL: str = "sqlite+aiosqlite:///./dev.db"
+    # Private mode: sign-in, ingestion and reindexing run before or outside a user context, so
+    # they use a second role. Request handling uses DATABASE_URL, whose role is subject to RLS.
+    SYSTEM_DATABASE_URL: str = ""
 
     # ─── Storage ────────────────────────────────────────────────────────────
     STORAGE_BACKEND: Literal["auto", "local", "supabase"] = "auto"
@@ -94,6 +106,34 @@ class Settings(BaseSettings):
     GEMINI_CHAT_MODEL: str = "gemini-3.5-flash-lite"
     GEMINI_EMBEDDING_MODEL: str = "gemini-embedding-001"
 
+    # ─── Private mode: local inference ──────────────────────────────────────
+    # Model names are the identifiers the runtime reports (GET /v1/models for LM Studio,
+    # /api/tags for Ollama). Empty means: use the only installed model of the right type, and
+    # report a diagnostic instead of guessing when there are none or several.
+    PRIVATE_LLM_PROVIDER: Literal["lmstudio", "ollama", "extractive"] = "lmstudio"
+    PRIVATE_LLM_MODEL: str = ""
+    LMSTUDIO_API_BASE: str = "http://localhost:1234/v1"
+    # Exact hostnames a private-mode process may call for inference. Anything else is refused.
+    PRIVATE_ALLOWED_INFERENCE_HOSTS: Any = ["localhost", "127.0.0.1", "::1", "host.docker.internal", "ollama"]
+    LOCAL_LLM_TEMPERATURE: float = 0.0
+    LOCAL_LLM_CONTEXT_TOKENS: int = 8192
+    LOCAL_LLM_MAX_OUTPUT_TOKENS: int = 512
+    LOCAL_LLM_THINKING: bool = False
+    LOCAL_LLM_MAX_CONCURRENCY: int = 1
+    LOCAL_LLM_MAX_QUEUE: int = 8
+    LOCAL_LLM_TIMEOUT_SECONDS: int = 120
+    LOCAL_LLM_KEEP_ALIVE: str = "5m"
+
+    # ─── Private mode: local embeddings ─────────────────────────────────────
+    PRIVATE_EMBEDDING_PROVIDER: Literal["lmstudio", "ollama", "none"] = "lmstudio"
+    PRIVATE_EMBEDDING_MODEL: str = ""
+    LOCAL_EMBEDDING_BATCH_SIZE: int = 16
+    LOCAL_EMBEDDING_TIMEOUT_SECONDS: int = 120
+
+    # ─── Private mode: service trust ────────────────────────────────────────
+    # Shared by the business API and this service only; must differ from SECRET_KEY.
+    INTERNAL_SERVICE_KEY: str = ""
+
     # ─── RAG / Retrieval & Re-ranking ───────────────────────────────────────
     CHUNK_SIZE: int = 800                 # tokens per chunk
     CHUNK_OVERLAP: int = 100             # overlap between consecutive chunks
@@ -125,6 +165,57 @@ class Settings(BaseSettings):
 
     # ─── Monitoring ─────────────────────────────────────────────────────────
     SENTRY_DSN: str = ""
+
+    # ─── Mode helpers ───────────────────────────────────────────────────────
+    @property
+    def mode(self) -> str:
+        """The mode that is actually in force, never merely the one requested."""
+        if self.DOCUMIND_MODE:
+            return self.DOCUMIND_MODE
+        return "demo" if self.local_excerpts else "cloud"
+
+    @property
+    def is_private(self) -> bool:
+        return self.DOCUMIND_MODE == "private"
+
+    @property
+    def external_processing(self) -> bool:
+        """True when document text can leave the deployment for generation or embeddings."""
+        return self.mode == "cloud"
+
+    @model_validator(mode="after")
+    def check_mode(self) -> "Settings":
+        """Fail at startup on contradictory settings instead of guessing which one was meant."""
+        errors: list[str] = []
+        if self.DOCUMIND_MODE == "demo" and not self.local_excerpts:
+            errors.append("demo mode requires LLM_MODEL=local/excerpts and ENABLE_GROQ_GPT_OSS=false")
+        if self.DOCUMIND_MODE == "private":
+            for name in ("GOOGLE_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GROQ_API_KEY", "SENTRY_DSN",
+                         "SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_KEY"):
+                if getattr(self, name):
+                    errors.append(f"{name} must be empty in private mode")
+            for name in ("ENABLE_GROQ_GPT_OSS", "ENABLE_GEMINI_FALLBACK", "ENABLE_RERANKING"):
+                if getattr(self, name):
+                    errors.append(f"{name} must be false in private mode")
+            if self.PRIVATE_LLM_MODEL.startswith(CLOUD_MODEL_PREFIXES):
+                errors.append("PRIVATE_LLM_MODEL names a cloud provider")
+            if self.STORAGE_BACKEND != "local":
+                errors.append("STORAGE_BACKEND must be local in private mode")
+            if not self.DATABASE_URL.startswith("postgresql"):
+                errors.append("DATABASE_URL must be PostgreSQL in private mode")
+            if not self.SYSTEM_DATABASE_URL.startswith("postgresql"):
+                errors.append("SYSTEM_DATABASE_URL must be PostgreSQL in private mode")
+            if len(self.INTERNAL_SERVICE_KEY) < 32:
+                errors.append("INTERNAL_SERVICE_KEY must have at least 32 characters in private mode")
+            elif self.INTERNAL_SERVICE_KEY == self.SECRET_KEY:
+                errors.append("INTERNAL_SERVICE_KEY must differ from SECRET_KEY")
+            for name in ("OLLAMA_API_BASE", "LMSTUDIO_API_BASE"):
+                host = urlsplit(getattr(self, name)).hostname
+                if host not in self.PRIVATE_ALLOWED_INFERENCE_HOSTS:
+                    errors.append(f"{name} host is not in PRIVATE_ALLOWED_INFERENCE_HOSTS")
+        if errors:
+            raise ValueError("Invalid configuration: " + "; ".join(errors))
+        return self
 
     class Config:
         env_file = ".env"

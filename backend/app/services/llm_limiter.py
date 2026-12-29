@@ -109,6 +109,8 @@ async def call_with_limits(coro_factory: Callable[[], Coroutine[Any, Any, T]], m
     Usage:
         result = await call_with_limits(lambda: litellm.acompletion(...))
     """
+    if settings.is_private:
+        raise RuntimeError("Cloud providers cannot be called in private mode")
     sem = get_llm_semaphore()
     smart_wait = SmartWait()
 

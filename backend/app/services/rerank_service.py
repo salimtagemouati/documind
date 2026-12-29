@@ -50,7 +50,8 @@ async def rerank_chunks(
         _rerank_status.set("skipped")
         return []
 
-    if not settings.ENABLE_RERANKING or len(chunks) == 1:
+    # Reranking always calls a cloud provider, so private mode never does it, whatever the flag says.
+    if not settings.ENABLE_RERANKING or settings.is_private or len(chunks) == 1:
         _rerank_status.set("skipped")
         for c in chunks:
             c.setdefault("rerank_score", c.get("similarity_score", 0.0))
