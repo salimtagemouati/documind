@@ -81,7 +81,7 @@ def request_vectors(base_url: str, model: str, texts: list[str]) -> list[list[fl
     return [item["embedding"] for item in data]
 
 
-def open_cache(path: Path, model: str | None, instruction: str | None) -> dict:
+def open_cache(path: Path, model: str | None, instruction: str | None, passage: str = "") -> dict:
     """Read or start a cache, refusing one that was made with something else."""
     cache = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     if cache is None:
@@ -90,8 +90,11 @@ def open_cache(path: Path, model: str | None, instruction: str | None) -> dict:
         if instruction is None:
             instruction = QWEN3_QUERY if "qwen3-embedding" in model.lower() else ""
         cache = {"model": model, "dimensions": None, "query_instruction": instruction, "vectors": {}}
-    if model and model != cache["model"] or instruction is not None and instruction != cache["query_instruction"]:
-        raise SystemExit("dense.py: the cache belongs to another model or query instruction; use another --cache file")
+        if passage:
+            cache["passage_instruction"] = passage
+    if model and model != cache["model"] or instruction is not None and instruction != cache["query_instruction"] \
+            or passage and passage != cache.get("passage_instruction", ""):
+        raise SystemExit("dense.py: the cache belongs to another model or instruction; use another --cache file")
     return cache
 
 
@@ -132,6 +135,7 @@ def main(argv=None):
     parser.add_argument("--model", help="identifier from GET /v1/models; not needed with a complete cache")
     parser.add_argument("--query-instruction", help="text placed before each question "
                         "(default: the documented one for Qwen3-Embedding, otherwise none)")
+    parser.add_argument("--passage-instruction", default="", help="text placed before each page (default: none)")
     parser.add_argument("--base-url", default="http://localhost:1234/v1")
     parser.add_argument("--name", default="", help="suffix for the run names")
     parser.add_argument("--top", type=int, default=10)
@@ -142,11 +146,12 @@ def main(argv=None):
     dataset = load_dataset(args.dataset)
     view = dataset.public_view(args.split)
     pages = [(doc["id"], page["page"], page["text"]) for doc in view["documents"] for page in doc["pages"]]
-    cache = open_cache(args.cache, args.model, args.query_instruction)
+    cache = open_cache(args.cache, args.model, args.query_instruction, args.passage_instruction)
+    prefix = cache.get("passage_instruction", "")
     questions = {q["id"]: cache["query_instruction"] + q["question"] for q in view["queries"]}
-    fill(cache, args.cache, [text for _, _, text in pages] + list(questions.values()), args.base_url)
+    fill(cache, args.cache, [prefix + text for _, _, text in pages] + list(questions.values()), args.base_url)
     vector = {key: decode(value) for key, value in cache["vectors"].items()}
-    page_vectors = [(doc, page, vector[digest(text)]) for doc, page, text in pages]
+    page_vectors = [(doc, page, vector[digest(prefix + text)]) for doc, page, text in pages]
     method, options = CONFIGS["bm25"]
     args.out.mkdir(parents=True, exist_ok=True)
     runs = []
@@ -166,6 +171,7 @@ def main(argv=None):
                 "name": name, "retriever": "eval/retrievers/dense.py", "unit": "page", "top": args.top,
                 "model": cache["model"], "dimensions": cache["dimensions"], "options": {
                     "query_instruction": cache["query_instruction"], "similarity": "cosine",
+                    **({"passage_instruction": prefix} if prefix else {}),
                     **({"fusion": f"RRF k={RRF_K}", "lexical": options} if name.startswith("hybrid") else {})}},
                    "rankings": rankings}
             (args.out / f"{name}.{scope}.json").write_text(

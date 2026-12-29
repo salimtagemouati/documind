@@ -195,6 +195,29 @@ class BenchmarkDatasetTests(unittest.TestCase):
             self.assertTrue({"en", "fr"} <= {c["language"] for c in cases})
             self.assertTrue(all(ref.get("quote") for c in cases for ref in c["supporting_evidence"]))
 
+    def test_v3_is_reproducible_and_valid(self):
+        import importlib.util
+        path = EVAL / "datasets/v3/build_dataset.py"
+        spec = importlib.util.spec_from_file_location("build_v3", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertEqual(module.render().encode("utf-8"), (EVAL / "datasets/v3/dataset.json").read_bytes())
+        ds = load_dataset(EVAL / "datasets/v3/dataset.json")
+        self.assertEqual(ds.sha256, (EVAL / "datasets/v3/SHA256").read_text().split()[0])
+        self.assertEqual(ds.warnings, [])
+        texts = {key: page["text"] for key, page in ds.pages.items()}
+        for split in ("dev", "heldout"):
+            cases = ds.split_cases(split)
+            self.assertEqual(len(cases), 60)
+            self.assertEqual(sum(1 for c in cases if ds.gold(c)), 55)
+            self.assertTrue(all(c["review_status"] == "unreviewed" for c in cases))
+            for case in cases:
+                for ref in case["supporting_evidence"]:
+                    holders = [key for key, text in texts.items() if ref["quote"] in text]
+                    self.assertEqual(holders, [(ref["document_id"], ref["page"])], case["id"])
+        for document in ds.documents.values():
+            self.assertGreaterEqual(len(document["pages"]), 10)
+
     def test_v1_remains_frozen(self):
         raw = (EVAL / "datasets/v1/dataset.json").read_bytes()
         import hashlib

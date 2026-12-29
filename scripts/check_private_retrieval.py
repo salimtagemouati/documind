@@ -401,8 +401,8 @@ async def check(runtime, port, env):
         await engine.dispose()
 
 
-async def export_dev(target, real):
-    """The application's private pipeline on the development split. Never the held-out one."""
+async def export_run(target, real, path, split):
+    """The application's private pipeline on one split. ``main`` guards the held-out ones."""
     sys.path.insert(0, str(ROOT / "eval"))
     from app.db import database
     from app.models.models import Document, EmbeddingIndex, User
@@ -413,8 +413,8 @@ async def export_dev(target, real):
     from sqlalchemy import select
 
     await bootstrap()
-    dataset = load_dataset(ROOT / "eval/datasets/v2/dataset.json")
-    view = dataset.public_view("dev")
+    dataset = load_dataset(path)
+    view = dataset.public_view(split)
     ids = {}
     async with database.system_session() as db:
         user = User(email="evaluation@example.com", hashed_password="unused")
@@ -447,7 +447,7 @@ async def export_dev(target, real):
             rankings[query["id"]] = [{"document_id": names[row["document_id"]], "page": row["page_number"]}
                                      for row in rows[:10]]
     name = "documind-private-hybrid" if real else "documind-private-bm25"
-    run = {"dataset_sha256": dataset.sha256, "split": "dev", "scope": "selected", "run_metadata": {
+    run = {"dataset_sha256": dataset.sha256, "split": split, "scope": "selected", "run_metadata": {
         "name": name, "retriever": "scripts/check_private_retrieval.py --export-dev",
         "pipeline": "application chunk_text, PostgreSQL bilingual BM25" + (", dense index and RRF" if real else ""),
         "unit": "chunk mapped to its page",
@@ -462,9 +462,15 @@ async def export_dev(target, real):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--export-dev", type=Path, metavar="DIR")
+    parser.add_argument("--dataset", type=Path, default=ROOT / "eval/datasets/v2/dataset.json")
+    parser.add_argument("--split", default="dev")
+    parser.add_argument("--allow-heldout", action="store_true", help="score a frozen configuration once")
     parser.add_argument("--runtime", help="real LM Studio address, for example http://localhost:1234/v1")
     parser.add_argument("--model", default="")
     args = parser.parse_args()
+    if args.split != "dev" and not args.allow_heldout:
+        parser.error(f"split '{args.split}' is held out; pass --allow-heldout to score it once")
+    dataset = args.dataset.resolve()
     target = args.export_dev and args.export_dev.resolve()
     name, password = "documind-retrieval-" + secrets.token_hex(4), secrets.token_hex(24)
     runtime, container = Runtime(), None
@@ -497,7 +503,7 @@ def main():
             os.environ.clear()
             os.environ.update(env)
             sys.path.insert(0, str(ROOT / "backend"))
-            asyncio.run(export_dev(target, bool(args.runtime)) if target else check(runtime, port, env))
+            asyncio.run(export_run(target, bool(args.runtime), dataset, args.split) if target else check(runtime, port, env))
     finally:
         runtime.shutdown()
         if container:

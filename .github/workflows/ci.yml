@@ -138,6 +138,7 @@ jobs:
       - name: Benchmark dataset and development runs reproduce byte for byte
         run: |
           python eval/datasets/v2/build_dataset.py
+          python eval/datasets/v3/build_dataset.py
           python eval/retrievers/benchmark.py --split dev --out eval/results/v2/dev \
             --extra documind-sqlite=eval/results/v2/dev/documind-sqlite.selected.json
           git diff --exit-code -- eval/datasets eval/results
