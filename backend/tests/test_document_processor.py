@@ -69,3 +69,15 @@ def test_single_short_sentence():
     chunks = chunk_text("Hello world.", chunk_size=100, chunk_overlap=20)
     assert len(chunks) == 1
     assert "Hello world" in chunks[0]["content"]
+
+
+def test_form_feed_inside_a_pdf_page_does_not_shift_page_numbers(monkeypatch):
+    """PDF text may contain a form feed, which is also the separator between extracted pages."""
+    from types import SimpleNamespace
+
+    from app.services import pdf_worker
+
+    pages = [SimpleNamespace(extract_text=lambda text=text: text) for text in ("Before\fafter", "Second page")]
+    monkeypatch.setattr(pdf_worker, "PdfReader", lambda _: SimpleNamespace(is_encrypted=False, pages=pages))
+    text, count = pdf_worker.parse(b"")
+    assert text.split("\f") == ["Before\nafter", "Second page"] and count == 2

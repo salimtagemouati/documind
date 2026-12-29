@@ -22,7 +22,8 @@ def parse(file_bytes: bytes):
         characters += len(text) + 1
         if characters > 2_000_001:
             raise ValueError("Extracted text exceeds the 2 million character limit.")
-        pages.append(text.strip())
+        # A form feed separates pages below; one inside a page would shift every later page number.
+        pages.append(text.replace("\f", "\n").strip())
     full_text = "\f".join(pages)
     return full_text, len(reader.pages)
 
