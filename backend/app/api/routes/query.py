@@ -27,19 +27,45 @@ from app.schemas.schemas import (
     QueryRequest,
     QueryResponse,
 )
+from app.services import audit
 from app.services.ai_service import answer_question, synthesize_multi_document_query
+from app.services.authorization import accessible_document_ids, require_document, require_documents
 from app.services.cache_service import get_cached_answer, set_cached_answer
+from app.services.providers import ProviderError, cancel_on_disconnect
 from app.services.quota_service import QueryLimitReached, query_slot
 
 router = APIRouter(prefix="/query", tags=["Q&A"])
 logger = get_logger(__name__)
 
 
-async def _run_query(db, user_id, is_demo, generate, **kwargs):
-    """Apply identical quota, provider error and accounting rules to both routes."""
+async def _audit_query(db, action, user_id, subjects, **fields):
+    """One event per document, so each organization sees the use of its own documents."""
+    for document_id, organization_id in subjects:
+        await audit.record(db, action, actor=user_id, organization_id=organization_id, resource_type="document",
+                           resource_id=document_id, document_count=len(subjects), **fields)
+
+
+def _generate(request, work):
+    """Bound the wait. A local model is slower, and stops when the client leaves."""
+    config = get_settings()
+    if not config.is_private:
+        return asyncio.wait_for(work, timeout=90)
+    # One generation, one repair attempt and some queueing. The business API gives up after 300 s.
+    return asyncio.wait_for(cancel_on_disconnect(request, work), min(2 * config.LOCAL_LLM_TIMEOUT_SECONDS + 30, 285))
+
+
+async def _run_query(request, db, user_id, docs, is_demo, generate, **kwargs):
+    """Apply identical permission, quota, provider error and accounting rules to both routes."""
+    provider = get_settings().PRIVATE_LLM_PROVIDER
+    # Plain values: the rollback after a failure expires the ORM objects.
+    subjects = [(doc.id, doc.organization_id) for doc in docs]
     try:
         async with nullcontext() if is_demo else query_slot(user_id, db):
-            response = await asyncio.wait_for(generate(db=db, user_id=user_id, **kwargs), timeout=90)
+            await _audit_query(db, "query.ask", user_id, subjects)
+            await db.commit()
+            response = await _generate(request, generate(db=db, user_id=user_id, **kwargs))
+            # Generation can take minutes. Access revoked in the meantime discards the answer.
+            await require_documents(db, user_id, [document_id for document_id, _ in subjects], "query")
             if not is_demo:
                 document_ids = kwargs.get("document_ids")
                 db.add(QueryHistory(
@@ -59,8 +85,19 @@ async def _run_query(db, user_id, is_demo, generate, **kwargs):
                     queries_made=func.coalesce(User.queries_made, 0) + 1,
                     ai_tokens_used=func.coalesce(User.ai_tokens_used, 0) + response.tokens_used,
                 ))
+                answer_status = getattr(response, "status", None)
+                await _audit_query(
+                    db, "query.abstain" if answer_status == "insufficient_evidence" else "query.answer", user_id,
+                    subjects, provider=provider, model=response.model_used, latency_ms=response.latency_ms,
+                    answer_status=answer_status,
+                )
                 await db.commit()
             return response
+    except ProviderError as exc:
+        await _audit_query(db, "query.answer", user_id, subjects, outcome="failure", provider=provider,
+                           error_category=exc.code)
+        await db.commit()
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from None
     except QueryLimitReached as exc:
         raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=str(exc)) from None
     except (litellm.AuthenticationError, litellm.BadRequestError, litellm.NotFoundError):
@@ -97,7 +134,7 @@ async def query_document(
     RAG-powered question answering over a specific document.
 
     Flow:
-    1. Verify document ownership and readiness
+    1. Verify the query permission and readiness
     2. Check cache for identical question
     3. If cache miss: run RAG pipeline with pgvector + re-ranking
     4. Persist to query history
@@ -106,16 +143,8 @@ async def query_document(
     from uuid import UUID as UUIDType
     user_id = UUIDType(current_user["sub"])
 
-    # Verify document exists and is owned by user
-    result = await db.execute(
-        select(Document).where(
-            Document.id == payload.document_id,
-            Document.user_id == user_id,
-        )
-    )
-    doc = result.scalar_one_or_none()
-    if not doc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found")
+    # Before the cache: a stored answer must not outlive the permission.
+    doc = await require_document(db, user_id, payload.document_id, "query")
 
     if doc.status != DocumentStatus.ready:
         raise HTTPException(
@@ -127,7 +156,9 @@ async def query_document(
     query_id = uuid.uuid4()
     config = get_settings()
     primary_model = config.GROQ_GPT_OSS_MODEL if config.ENABLE_GROQ_GPT_OSS else config.LLM_MODEL
-    cache_question = f"v5:{primary_model}:{payload.max_tokens}:" + payload.question
+    cache_question = (
+        f"v6:{user_id}:{primary_model}:{config.EMBEDDING_MODEL}:{payload.max_tokens}:" + payload.question
+    )
     cached = await get_cached_answer(str(payload.document_id), cache_question) if not payload.history else None
     if cached:
         logger.info("query_cache_hit", document_id=str(payload.document_id))
@@ -137,7 +168,7 @@ async def query_document(
 
     is_demo = bool(current_user.get("is_demo"))
     response = await _run_query(
-        db, user_id, is_demo, answer_question,
+        request, db, user_id, [doc], is_demo, answer_question,
         document_id=payload.document_id,
         question=payload.question,
         query_id=query_id,
@@ -182,21 +213,7 @@ async def query_multiple_documents(
     from uuid import UUID as UUIDType
     user_id = UUIDType(current_user["sub"])
 
-    # Verify all documents exist, are owned by user, and are ready
-    result = await db.execute(
-        select(Document).where(
-            Document.id.in_(payload.document_ids),
-            Document.user_id == user_id,
-        )
-    )
-    docs = result.scalars().all()
-    if len(docs) != len(payload.document_ids):
-        found_ids = {d.id for d in docs}
-        missing = [str(did) for did in payload.document_ids if did not in found_ids]
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"One or more documents not found or unauthorized: {', '.join(missing)}",
-        )
+    docs = await require_documents(db, user_id, payload.document_ids, "query")
 
     for d in docs:
         if d.status != DocumentStatus.ready:
@@ -206,7 +223,7 @@ async def query_multiple_documents(
             )
 
     return await _run_query(
-        db, user_id, bool(current_user.get("is_demo")), synthesize_multi_document_query,
+        request, db, user_id, docs, bool(current_user.get("is_demo")), synthesize_multi_document_query,
         document_ids=payload.document_ids,
         question=payload.question,
         query_id=uuid.uuid4(),
@@ -214,6 +231,24 @@ async def query_multiple_documents(
         max_tokens=payload.max_tokens,
         enable_rerank=payload.enable_rerank,
     )
+
+
+def _documents_of(item: QueryHistory) -> set[UUID]:
+    return {UUID(str(d)) for d in [*(item.document_ids or []), item.document_id] if d}
+
+
+async def _visible_history(db: AsyncSession, user_id: UUID, items) -> list[QueryHistoryItem]:
+    mentioned = set().union(*(_documents_of(item) for item in items))
+    allowed = set(await db.scalars(
+        select(Document.id).where(Document.id.in_(mentioned), Document.id.in_(accessible_document_ids(user_id, "query")))
+    )) if mentioned else set()
+    # An answer that no longer names any document cannot be checked, so private mode hides it.
+    private = get_settings().is_private
+    return [
+        entry if (documents := _documents_of(item)) <= allowed and (documents or not private)
+        else entry.model_copy(update={"answer": "", "sources": [], "access_revoked": True})
+        for item in items for entry in [QueryHistoryItem.model_validate(item)]
+    ]
 
 
 @router.get("/history", response_model=PaginatedResponse)
@@ -224,7 +259,11 @@ async def get_query_history(
     current_user: dict = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Get the user's Q&A history, optionally filtered by document."""
+    """Get the user's Q&A history, optionally filtered by document.
+
+    The answer and its sources quote the documents, so they are returned only while the user may
+    still question every one of them. The user's own question always stays.
+    """
     from uuid import UUID as UUIDType
 
     from sqlalchemy import func
@@ -249,7 +288,7 @@ async def get_query_history(
     items = items_result.scalars().all()
 
     return PaginatedResponse(
-        items=[QueryHistoryItem.model_validate(q) for q in items],
+        items=await _visible_history(db, user_id, items),
         total=total,
         page=page,
         page_size=page_size,

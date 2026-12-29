@@ -8,10 +8,11 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import defer
 
 from app.core.logging import get_logger
 from app.core.security import get_current_admin, get_current_user
-from app.db.database import get_db
+from app.db.database import get_db, get_system_db
 from app.models.models import Document, QueryHistory, User
 from app.schemas.schemas import AdminStats, BenchmarkSummary, UserStats
 from app.services.cache_service import get_cache_stats
@@ -65,7 +66,7 @@ async def get_my_stats(
     from uuid import UUID
     user_id = UUID(current_user["sub"])
 
-    user_result = await db.execute(select(User).where(User.id == user_id))
+    user_result = await db.execute(select(User).options(defer(User.hashed_password)).where(User.id == user_id))
     user = user_result.scalar_one_or_none()
 
     # Compute average query latency
@@ -97,9 +98,9 @@ async def get_my_stats(
 @router.get("/admin", response_model=AdminStats)
 async def get_admin_stats(
     current_user: dict = Depends(get_current_admin),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_system_db),
 ):
-    """System-wide analytics. Admin only."""
+    """System-wide analytics. Admin only. Counts across all users, never document content."""
     today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
 
     total_users = (await db.execute(select(func.count(User.id)))).scalar()

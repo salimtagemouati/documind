@@ -2,16 +2,19 @@
 Documents API Routes
 
 POST /api/v1/documents/upload     — upload + trigger async processing
-GET  /api/v1/documents/           — list user's documents
+GET  /api/v1/documents/           — list the documents the user can read
 GET  /api/v1/documents/{id}       — get document metadata
+GET  /api/v1/documents/{id}/file  — download the original
 GET  /api/v1/documents/{id}/analysis — get full AI analysis
 DELETE /api/v1/documents/{id}     — delete document + cleanup
 """
 import asyncio
 import os
 import uuid
+from contextlib import nullcontext
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 from uuid import UUID
 
 import litellm
@@ -20,12 +23,14 @@ from fastapi import (
     BackgroundTasks,
     Depends,
     File,
+    Form,
     HTTPException,
     Query,
+    Response,
     UploadFile,
     status,
 )
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import String, cast, delete, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
@@ -33,7 +38,16 @@ from app.core.logging import get_logger
 from app.core.security import get_current_user
 from app.db import database
 from app.db.database import get_db
-from app.models.models import Document, DocumentStatus, IngestionJob, QueryHistory, User
+from app.models.models import (
+    Document,
+    DocumentChunk,
+    DocumentPermission,
+    DocumentStatus,
+    IngestionJob,
+    OrganizationMembership,
+    QueryHistory,
+    User,
+)
 from app.schemas.schemas import (
     DocumentAnalysis,
     DocumentMeta,
@@ -43,7 +57,7 @@ from app.schemas.schemas import (
     PaginatedResponse,
     SentimentResult,
 )
-from app.services import ingestion
+from app.services import audit, ingestion
 from app.services.ai_service import (
     analyze_document,
     analyze_sentiment,
@@ -51,12 +65,15 @@ from app.services.ai_service import (
     extract_keywords,
     summarize_document,
 )
+from app.services.authorization import accessible_document_ids, permissions_on, require_document
 from app.services.cache_service import (
     invalidate_document_cache,
 )
 from app.services.document_processor import chunk_text, extract_text, validate_file
+from app.services.embeddings import EmbeddingError
 from app.services.local_excerpts import analyze_locally
 from app.services.progress_service import publish_progress
+from app.services.providers import ProviderError
 from app.services.quota_service import check_document_limit
 from app.services.rag_service import delete_document_index, prepare_index, replace_index
 
@@ -96,7 +113,7 @@ async def recovery_loop():
     while True:
         try:
             if database.is_database_available():
-                await recover_jobs(database.AsyncSessionLocal)
+                await recover_jobs(database.system_session)
         except Exception as exc:
             logger.warning("ingestion_recovery_failed", error_type=type(exc).__name__)
         await asyncio.sleep(10)
@@ -217,7 +234,9 @@ async def process_document_pipeline(document_id: UUID, file_bytes: bytes | None,
             if doc is None or doc.status != DocumentStatus.processing:
                 return
             doc.status = DocumentStatus.failed
-            if isinstance(e, litellm.RateLimitError):
+            if isinstance(e, (EmbeddingError, ProviderError)):
+                doc.error_message = str(e)  # Written for users, without document text or addresses.
+            elif isinstance(e, litellm.RateLimitError):
                 doc.error_message = "AI provider request quota reached. Retry processing after your provider allowance resets."
             elif isinstance(e, (TimeoutError, litellm.Timeout)):
                 doc.error_message = "Document processing timed out. Please retry later or upload a smaller file."
@@ -244,6 +263,7 @@ async def process_document_pipeline(document_id: UUID, file_bytes: bytes | None,
 async def upload_document(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
+    organization_id: UUID | None = Form(None),
     current_user: dict = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
@@ -258,6 +278,10 @@ async def upload_document(
             detail="Demo accounts are read-only. Create a free account to upload your own documents.",
         )
 
+    user_id = UUID(current_user["sub"])
+    if organization_id is not None:
+        await _require_uploader(db, user_id, organization_id)
+
     file_bytes = await file.read(settings.MAX_FILE_SIZE_MB * 1024 * 1024 + 1)
     filename = Path((file.filename or "").replace("\\", "/")).name
     file_type = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
@@ -267,9 +291,6 @@ async def upload_document(
         validate_file(filename, len(file_bytes), file_type)
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
-
-    from uuid import UUID as UUIDType
-    user_id = UUIDType(current_user["sub"])
 
     # ── Account limit ─────────────────────────────────────────────────
     try:
@@ -298,6 +319,7 @@ async def upload_document(
     # Create DB record
     doc = Document(
         user_id=user_id,
+        organization_id=organization_id,
         filename=storage_path.rsplit("/", 1)[-1],
         original_filename=filename,
         file_type=file_type,
@@ -305,18 +327,26 @@ async def upload_document(
         storage_path=storage_path,
         status=DocumentStatus.pending,
     )
-    db.add(doc)
-    await db.flush()
+    try:
+        db.add(doc)
+        await db.flush()
 
-    db.add(IngestionJob(document_id=doc.id))
-    # Background tasks use a separate session; make the record visible first.
-    await db.commit()
+        db.add(IngestionJob(document_id=doc.id))
+        await audit.record(
+            db, "document.upload", actor=user_id, organization_id=organization_id, resource_type="document",
+            resource_id=doc.id, file_type=file_type, file_size_bytes=len(file_bytes),
+        )
+        # Background tasks use a separate session; make the record visible first.
+        await db.commit()
+    except Exception:
+        # Without a row nobody could find or delete the stored original.
+        await _delete_original(storage_path)
+        raise
 
     # Queue background processing (non-blocking)
-    from app.db.database import AsyncSessionLocal
-    background_tasks.add_task(process_document_pipeline, doc.id, file_bytes, AsyncSessionLocal)
+    background_tasks.add_task(process_document_pipeline, doc.id, file_bytes, database.system_session)
 
-    logger.info("document_uploaded", document_id=str(doc.id), filename=file.filename)
+    logger.info("document_uploaded", document_id=str(doc.id))
     return DocumentUploadResponse(
         id=doc.id,
         filename=doc.original_filename,
@@ -337,10 +367,11 @@ async def retry_document(
     """Reprocess a failed original without creating another document or upload."""
     if current_user.get("is_demo"):
         raise HTTPException(status_code=403, detail="Demo accounts are read-only.")
-    result = await db.execute(select(Document).where(
-        Document.id == document_id, Document.user_id == UUID(current_user["sub"])
-    ).with_for_update())
-    doc = result.scalar_one_or_none()
+    user_id = UUID(current_user["sub"])
+    await require_document(db, user_id, document_id, "manage")
+    doc = await db.scalar(
+        select(Document).where(Document.id == document_id).with_for_update().execution_options(populate_existing=True)
+    )
     if not doc:
         raise HTTPException(status_code=404, detail="Document not found")
     if doc.status != DocumentStatus.failed:
@@ -353,10 +384,11 @@ async def retry_document(
     doc.status = DocumentStatus.pending
     doc.error_message = None
     db.add(IngestionJob(document_id=doc.id))
+    await audit.record(db, "index.rebuild", actor=user_id, organization_id=doc.organization_id,
+                       resource_type="document", resource_id=doc.id)
     await db.commit()
-    from app.db.database import AsyncSessionLocal
-    background_tasks.add_task(process_document_pipeline, doc.id, file_bytes, AsyncSessionLocal)
-    return DocumentMeta.model_validate(doc)
+    background_tasks.add_task(process_document_pipeline, doc.id, file_bytes, database.system_session)
+    return (await _describe(db, user_id, [doc]))[0]
 
 
 @router.get("/", response_model=PaginatedResponse)
@@ -366,20 +398,20 @@ async def list_documents(
     current_user: dict = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """List the authenticated user's documents with pagination."""
-    from uuid import UUID as UUIDType
-    user_id = UUIDType(current_user["sub"])
+    """List the documents the authenticated user can read, with pagination."""
+    user_id = UUID(current_user["sub"])
+    readable = Document.id.in_(accessible_document_ids(user_id, "read"))
     await _recover_stalled_documents(db, user_id)
     offset = (page - 1) * page_size
 
     total_result = await db.execute(
-        select(func.count(Document.id)).where(Document.user_id == user_id)
+        select(func.count(Document.id)).where(readable)
     )
     total = total_result.scalar()
 
     docs_result = await db.execute(
         select(Document)
-        .where(Document.user_id == user_id)
+        .where(readable)
         .order_by(Document.created_at.desc(), Document.id.desc())
         .offset(offset)
         .limit(page_size)
@@ -387,7 +419,7 @@ async def list_documents(
     docs = docs_result.scalars().all()
 
     return PaginatedResponse(
-        items=[DocumentMeta.model_validate(d) for d in docs],
+        items=await _describe(db, user_id, docs),
         total=total,
         page=page,
         page_size=page_size,
@@ -402,9 +434,41 @@ async def get_document(
     db: AsyncSession = Depends(get_db),
 ):
     """Get document metadata and processing status."""
-    from uuid import UUID as UUIDType
-    doc = await _get_user_document(document_id, UUIDType(current_user["sub"]), db)
-    return DocumentMeta.model_validate(doc)
+    user_id = UUID(current_user["sub"])
+    doc = await _get_document(document_id, user_id, db)
+    return (await _describe(db, user_id, [doc]))[0]
+
+
+_MEDIA_TYPES = {
+    "pdf": "application/pdf",
+    "txt": "text/plain; charset=utf-8",
+    "md": "text/plain; charset=utf-8",
+    "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+}
+
+
+@router.get("/{document_id}/file")
+async def download_original(
+    document_id: UUID,
+    current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Return the original upload as a download that a browser must not render or sniff."""
+    user_id = UUID(current_user["sub"])
+    doc = await require_document(db, user_id, document_id, "read")
+    try:
+        content = await _read_original(doc)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="The stored original is missing") from None
+    except Exception as exc:
+        logger.warning("original_unavailable", error_type=type(exc).__name__)
+        raise HTTPException(status_code=503, detail="Could not read the stored original. Please retry later.") from None
+    await _record_open(db, user_id, doc, "file")
+    return Response(content, media_type=_MEDIA_TYPES.get(doc.file_type, "application/octet-stream"), headers={
+        "Content-Disposition": _attachment(doc.original_filename),
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "private, no-store",
+    })
 
 
 @router.get("/{document_id}/analysis", response_model=DocumentAnalysis)
@@ -414,8 +478,8 @@ async def get_document_analysis(
     db: AsyncSession = Depends(get_db),
 ):
     """Get full AI analysis for a processed document."""
-    from uuid import UUID as UUIDType
-    doc = await _get_user_document(document_id, UUIDType(current_user["sub"]), db)
+    user_id = UUID(current_user["sub"])
+    doc = await _get_document(document_id, user_id, db)
 
     if doc.status != DocumentStatus.ready:
         raise HTTPException(
@@ -425,6 +489,7 @@ async def get_document_analysis(
 
     entities = EntityExtractionResult(**doc.entities) if doc.entities else None
     sentiment = SentimentResult(**doc.sentiment) if doc.sentiment else None
+    await _record_open(db, user_id, doc, "analysis")
 
     return DocumentAnalysis(
         id=doc.id,
@@ -455,55 +520,83 @@ async def delete_document(
             detail="Demo accounts are read-only. Cannot delete sample documents.",
         )
 
-    from uuid import UUID as UUIDType
-    doc = await _get_user_document(document_id, UUIDType(current_user["sub"]), db)
+    user_id = UUID(current_user["sub"])
+    doc = await require_document(db, user_id, document_id, "delete")
 
-    # Delete from Supabase Storage
-    try:
-        if _uses_local_storage():
-            await asyncio.to_thread(_local_storage_path(doc.storage_path).unlink, missing_ok=True)
-        else:
-            await asyncio.to_thread(
-                database.get_supabase_admin().storage.from_(settings.SUPABASE_BUCKET).remove,
-                [doc.storage_path],
-            )
-    except Exception as e:
-        logger.warning("storage_delete_failed", error_type=type(e).__name__)
-        raise HTTPException(status_code=503, detail="Could not delete the stored original. Please retry.") from None
+    # Other people's saved answers quote this document too, and row-level security hides those rows
+    # from this user, so in private mode the system role deletes them after checking the rule again.
+    async with database.system_session() if settings.is_private else nullcontext(db) as writer:
+        if writer is not db:
+            doc = await require_document(writer, user_id, document_id, "delete")
+        await writer.execute(delete(QueryHistory).where(or_(
+            QueryHistory.document_id == document_id,
+            cast(QueryHistory.document_ids, String).contains(str(document_id)),
+        )))
+        # Explicit, because SQLite does not enforce the cascades.
+        for table in (IngestionJob, DocumentPermission, DocumentChunk):
+            await writer.execute(delete(table).where(table.document_id == document_id))
+        await writer.execute(delete(Document).where(Document.id == document_id))
+        await audit.record(writer, "document.delete", actor=user_id, organization_id=doc.organization_id,
+                           resource_type="document", resource_id=document_id)
+        try:
+            await _delete_original(doc.storage_path)
+        except Exception as e:
+            await writer.rollback()
+            logger.warning("storage_delete_failed", error_type=type(e).__name__)
+            raise HTTPException(status_code=503, detail="Could not delete the stored original. Please retry.") from None
+        await writer.commit()
 
-    # pgvector chunks are removed by the database cascade.
     delete_document_index(document_id)
-
-    # Invalidate cache
     await invalidate_document_cache(str(document_id))
-
-    # Remove saved excerpts, including cross-document answers, with the source.
-    histories = (await db.execute(select(QueryHistory).where(QueryHistory.user_id == doc.user_id))).scalars().all()
-    for history in histories:
-        if history.document_id == document_id or str(document_id) in (history.document_ids or []):
-            await db.delete(history)
-    await db.flush()
-
-    # Delete DB record and cascaded chunks
-    await db.execute(delete(IngestionJob).where(IngestionJob.document_id == document_id))
-    await db.delete(doc)
-    await db.commit()
 
     logger.info("document_deleted", document_id=str(document_id))
     return MessageResponse(message="Document deleted successfully")
 
 
 # ─── Helpers ──────────────────────────────────────────────────────────────────
-async def _get_user_document(document_id: UUID, user_id: UUID, db: AsyncSession) -> Document:
-    """Fetch a document and verify ownership. Raises 404 if not found/owned."""
+async def _get_document(document_id: UUID, user_id: UUID, db: AsyncSession) -> Document:
+    """Fetch a readable document after exposing interrupted processing. Raises 404 otherwise."""
     await _recover_stalled_documents(db, user_id)
-    result = await db.execute(
-        select(Document).where(Document.id == document_id, Document.user_id == user_id)
-    )
-    doc = result.scalar_one_or_none()
-    if not doc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found")
-    return doc
+    return await require_document(db, user_id, document_id, "read")
+
+
+async def _describe(db: AsyncSession, user_id: UUID, docs) -> list[DocumentMeta]:
+    held = await permissions_on(db, user_id, [doc.id for doc in docs]) if docs else {}
+    return [
+        DocumentMeta.model_validate(doc).model_copy(update={"permissions": held.get(doc.id, [])}) for doc in docs
+    ]
+
+
+async def _require_uploader(db: AsyncSession, user_id: UUID, organization_id: UUID) -> None:
+    role = await db.scalar(select(OrganizationMembership.role).where(
+        OrganizationMembership.organization_id == organization_id, OrganizationMembership.user_id == user_id,
+    ))
+    if role is None:
+        raise HTTPException(status_code=404, detail="Organization not found")
+    if role not in ("owner", "admin", "member"):
+        raise HTTPException(status_code=403, detail="Your role in this organization cannot upload documents")
+
+
+async def _record_open(db: AsyncSession, user_id: UUID, doc: Document, view: str) -> None:
+    """Commit the event before the content leaves the server."""
+    await audit.record(db, "document.open", actor=user_id, organization_id=doc.organization_id,
+                       resource_type="document", resource_id=doc.id, view=view)
+    await db.commit()
+
+
+def _attachment(filename: str) -> str:
+    """Content-Disposition for an untrusted name: a plain ASCII fallback and the RFC 5987 form."""
+    plain = "".join(c if c.isascii() and (c.isalnum() or c in "._- ") else "_" for c in filename)
+    return f"attachment; filename=\"{plain}\"; filename*=UTF-8''{quote(filename, safe='')}"
+
+
+async def _delete_original(storage_path: str) -> None:
+    if _uses_local_storage():
+        await asyncio.to_thread(_local_storage_path(storage_path).unlink, missing_ok=True)
+    else:
+        await asyncio.to_thread(
+            database.get_supabase_admin().storage.from_(settings.SUPABASE_BUCKET).remove, [storage_path],
+        )
 
 
 def _local_storage_path(storage_path: str) -> Path:
@@ -524,12 +617,12 @@ def _uses_local_storage() -> bool:
 async def _recover_stalled_documents(db: AsyncSession, user_id: UUID) -> None:
     """Expose interrupted jobs as retryable failures after the processing deadline.
 
-    The grace interval avoids racing a worker finalizing its timeout. Ownership
-    filters prevent a workspace read from changing another tenant's job state.
+    The grace interval avoids racing a worker finalizing its timeout. The permission
+    filter prevents a workspace read from changing another tenant's job state.
     """
     cutoff = datetime.now(timezone.utc) - timedelta(seconds=settings.DOCUMENT_PROCESSING_TIMEOUT_SECONDS + 30)
     await db.execute(update(Document).where(
-        Document.user_id == user_id,
+        Document.id.in_(accessible_document_ids(user_id, "manage")),
         Document.status.in_([DocumentStatus.pending, DocumentStatus.processing]),
         Document.updated_at < cutoff,
         ~select(IngestionJob).where(IngestionJob.document_id == Document.id).exists(),

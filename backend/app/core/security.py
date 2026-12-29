@@ -14,6 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
+from app.db import database
 from app.db.database import get_db
 from app.models.models import User
 
@@ -95,6 +96,13 @@ def decode_token(token: str) -> dict:
         )
 
 
+async def load_identity(db: AsyncSession, user_id: UUID):
+    """The columns needed to authorize a request; the request role cannot read password hashes."""
+    return (await db.execute(
+        select(User.id, User.email, User.role, User.is_active).where(User.id == user_id)
+    )).one_or_none()
+
+
 # ─── FastAPI dependency — inject current user ────────────────────────────────
 async def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
@@ -110,8 +118,10 @@ async def get_current_user(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Expected access token",
         )
-    user = (await db.execute(select(User).where(User.id == UUID(payload["sub"])))).scalar_one_or_none()
-    if user is None and payload.get("is_demo"):
+    user_id = UUID(payload["sub"])
+    await database.bind_user(db, user_id)
+    user = await load_identity(db, user_id)
+    if user is None and payload.get("is_demo") and not settings.is_private:
         from app.services.demo_service import DEMO_USER_ID, ensure_demo_user
 
         if UUID(payload["sub"]) == DEMO_USER_ID:

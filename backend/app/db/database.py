@@ -1,13 +1,15 @@
 """Async database lifecycle, availability state, and Supabase clients."""
 import asyncio
 from collections.abc import AsyncGenerator, Generator
-from contextlib import suppress
+from contextlib import asynccontextmanager, suppress
+from uuid import UUID
 
-from fastapi import HTTPException, status
-from sqlalchemy import select, text
+from fastapi import Depends, HTTPException, status
+from sqlalchemy import event, inspect, select, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.orm import Session
 from supabase import Client, create_client
 
 from app.core.config import get_settings
@@ -58,12 +60,56 @@ engine = create_async_engine(
     **_engine_kwargs(settings.DATABASE_URL),
 )
 
+
+class RequestSession(Session):
+    """Session that repeats its user's identity at the start of every transaction."""
+
+
+_SET_USER = text("SELECT set_config('app.user_id', :user_id, true)")
+
+
+@event.listens_for(RequestSession, "after_begin")
+def _apply_identity(session, _transaction, connection):
+    # The setting is transaction-local: it disappears at commit or rollback, so a pooled
+    # connection cannot carry it further, and each new transaction has to set it again.
+    user_id = session.info.get("user_id")
+    if user_id is not None:
+        connection.execute(_SET_USER, {"user_id": user_id})
+
+
+async def bind_user(db: AsyncSession, user_id: UUID) -> None:
+    """In private mode, make PostgreSQL row-level security evaluate this session as the user."""
+    if not settings.is_private:
+        return
+    if db.info.setdefault("user_id", str(user_id)) != str(user_id):
+        raise RuntimeError("A request session cannot change user")
+    if db.in_transaction():
+        await db.execute(_SET_USER, {"user_id": str(user_id)})
+
+
 AsyncSessionLocal = async_sessionmaker(
     bind=engine,
     class_=AsyncSession,
+    sync_session_class=RequestSession,
     expire_on_commit=False,      # Keep objects usable after commit
     autoflush=False,
 )
+
+# Sign-in, ingestion, reindexing and cross-user cleanup have no user to act as.
+system_engine = create_async_engine(
+    settings.SYSTEM_DATABASE_URL, **_engine_kwargs(settings.SYSTEM_DATABASE_URL),
+) if settings.is_private else None
+_system_sessions = async_sessionmaker(system_engine, expire_on_commit=False, autoflush=False)
+
+
+@asynccontextmanager
+async def system_session() -> AsyncGenerator[AsyncSession, None]:
+    """Session that bypasses row-level security in private mode; the normal session otherwise.
+
+    The caller commits, and must check permissions itself when acting for a user.
+    """
+    async with (_system_sessions if settings.is_private else AsyncSessionLocal)() as session:
+        yield session
 
 
 _database_available = False
@@ -87,6 +133,34 @@ def database_retry_delays() -> Generator[int, None, None]:
         yield 30
 
 
+@asynccontextmanager
+async def _request_scope(session: AsyncSession) -> AsyncGenerator[AsyncSession, None]:
+    """Commit on success, roll back on failure, and map database errors to responses."""
+    try:
+        yield session
+        await session.commit()
+    except HTTPException:
+        await session.rollback()
+        raise
+    except IntegrityError:
+        # A constraint conflict (for example two requests creating the same row) says
+        # nothing about connectivity, so it must not mark the database unavailable.
+        await session.rollback()
+        logger.warning("database_integrity_conflict")
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="The request conflicted with a concurrent change. Please retry.",
+        ) from None
+    except (SQLAlchemyError, OSError) as exc:
+        await session.rollback()
+        set_database_status(False, error_type=type(exc).__name__)
+        logger.warning("database_request_failed", error_type=type(exc).__name__)
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Database temporarily unavailable. Please retry shortly.",
+        ) from None
+
+
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
     """FastAPI dependency — yields an async DB session and ensures cleanup."""
     if not is_database_available():
@@ -94,33 +168,17 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Database temporarily unavailable. Please retry shortly.",
         )
+    async with AsyncSessionLocal() as session, _request_scope(session):
+        yield session
 
-    async with AsyncSessionLocal() as session:
-        try:
-            yield session
-            await session.commit()
-        except HTTPException:
-            await session.rollback()
-            raise
-        except IntegrityError:
-            # A constraint conflict (for example two requests creating the same row) says
-            # nothing about connectivity, so it must not mark the database unavailable.
-            await session.rollback()
-            logger.warning("database_integrity_conflict")
-            raise HTTPException(
-                status_code=status.HTTP_409_CONFLICT,
-                detail="The request conflicted with a concurrent change. Please retry.",
-            ) from None
-        except (SQLAlchemyError, OSError) as exc:
-            await session.rollback()
-            set_database_status(False, error_type=type(exc).__name__)
-            logger.warning("database_request_failed", error_type=type(exc).__name__)
-            raise HTTPException(
-                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="Database temporarily unavailable. Please retry shortly.",
-            ) from None
-        finally:
-            await session.close()
+
+async def get_system_db(db: AsyncSession = Depends(get_db)) -> AsyncGenerator[AsyncSession, None]:
+    """Session for sign-in and system-wide counts. The request session itself outside private mode."""
+    if not settings.is_private:
+        yield db
+        return
+    async with system_session() as session, _request_scope(session):
+        yield session
 
 
 # ─── Supabase client ─────────────────────────────────────────────────────────
@@ -129,8 +187,14 @@ _supabase_client: Client | None = None
 _supabase_admin: Client | None = None
 
 
+def _refuse_supabase_in_private_mode() -> None:
+    if settings.is_private:
+        raise RuntimeError("Supabase is not available in private mode")
+
+
 def get_supabase() -> Client:
     global _supabase_client
+    _refuse_supabase_in_private_mode()
     if _supabase_client is None:
         _supabase_client = create_client(
             settings.SUPABASE_URL,
@@ -142,6 +206,7 @@ def get_supabase() -> Client:
 def get_supabase_admin() -> Client:
     """Service role client — bypasses RLS. Use only in trusted server code."""
     global _supabase_admin
+    _refuse_supabase_in_private_mode()
     if _supabase_admin is None:
         _supabase_admin = create_client(
             settings.SUPABASE_URL,
@@ -151,6 +216,23 @@ def get_supabase_admin() -> Client:
 
 
 # ─── Startup/shutdown hooks ──────────────────────────────────────────────────
+def _create_sqlite_schema(connection) -> None:
+    from app.models.models import Base
+
+    Base.metadata.create_all(connection)
+    # create_all never alters a table, so a database file from before organizations needs this.
+    if "organization_id" not in {column["name"] for column in inspect(connection).get_columns("documents")}:
+        connection.execute(text(
+            "ALTER TABLE documents ADD COLUMN organization_id VARCHAR(36) REFERENCES organizations(id)"
+        ))
+
+
+async def _probe_system_engine() -> None:
+    if system_engine is not None:
+        async with system_engine.connect() as connection:
+            await connection.execute(text("SELECT 1"))
+
+
 async def init_db(*, db_engine=None, database_url: str | None = None) -> bool:
     """Initialize SQLite tables or verify the configured PostgreSQL connection."""
     active_engine = db_engine or engine
@@ -159,13 +241,12 @@ async def init_db(*, db_engine=None, database_url: str | None = None) -> bool:
         validate_database_url(active_url)
         parsed = make_url(active_url)
         if parsed.drivername.startswith("sqlite"):
-            from app.models.models import Base
-
             async with active_engine.begin() as connection:
-                await connection.run_sync(Base.metadata.create_all)
+                await connection.run_sync(_create_sqlite_schema)
 
         async with active_engine.connect() as connection:
             await connection.execute(text("SELECT 1"))
+        await _probe_system_engine()
 
         set_database_status(True)
         logger.info(
@@ -189,6 +270,7 @@ async def check_database_health() -> bool:
         validate_database_url(settings.DATABASE_URL)
         async with engine.connect() as connection:
             await connection.execute(text("SELECT 1"))
+        await _probe_system_engine()
         set_database_status(True)
         return True
     except Exception as exc:
@@ -215,6 +297,8 @@ async def retry_database_connection(stop_event: asyncio.Event | None = None) -> 
 async def close_db() -> None:
     """Called at app shutdown — disposes the connection pool cleanly."""
     await engine.dispose()
+    if system_engine is not None:
+        await system_engine.dispose()
     logger.info("database_pool_closed")
 
 
@@ -222,7 +306,8 @@ async def check_schema_health() -> bool:
     """Check the columns used by the API without reading user rows."""
     from app.models.models import Document, DocumentChunk, IngestionJob, QueryHistory, RefreshSession, User
     try:
-        async with engine.connect() as connection:
+        # The request role cannot read every column, such as password hashes.
+        async with (system_engine or engine).connect() as connection:
             for model in (User, Document, DocumentChunk, IngestionJob, QueryHistory, RefreshSession):
                 await connection.execute(select(model).limit(0))
         return True

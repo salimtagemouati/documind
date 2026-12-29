@@ -26,17 +26,27 @@ import asyncio
 import json
 from uuid import UUID
 
-from fastapi import APIRouter, Query, WebSocket, WebSocketDisconnect
-from sqlalchemy import select
+from fastapi import APIRouter, HTTPException, Query, WebSocket, WebSocketDisconnect
 
 from app.core.logging import get_logger
-from app.core.security import decode_token
-from app.db.database import AsyncSessionLocal
-from app.models.models import Document, DocumentStatus, User
+from app.core.security import decode_token, load_identity
+from app.db import database
+from app.models.models import Document, DocumentStatus
+from app.services.authorization import require_document
 from app.services.progress_service import subscribe_progress
 
 router = APIRouter(prefix="/ws", tags=["WebSocket"])
 logger = get_logger(__name__)
+
+
+async def _readable_document(document_id: UUID, user_id: UUID) -> Document | None:
+    """The document in a new transaction, or None when it is missing or not readable by this user."""
+    async with database.AsyncSessionLocal() as db:
+        await database.bind_user(db, user_id)
+        try:
+            return await require_document(db, user_id, document_id, "read")
+        except HTTPException:
+            return None
 
 
 @router.websocket("/documents/{document_id}")
@@ -77,60 +87,50 @@ async def document_progress_ws(
     try:
         # ─── Check current document status ────────────────────────────────
         # If the document is already ready or failed, send that immediately
-        async with AsyncSessionLocal() as db:
-            user = await db.get(User, UUID(user_id))
-            if not user or not user.is_active:
-                await websocket.close(code=4001, reason="Account unavailable")
-                return
-            result = await db.execute(
-                select(Document).where(
-                    Document.id == UUID(document_id),
-                )
-            )
-            doc = result.scalar_one_or_none()
+        async with database.AsyncSessionLocal() as db:
+            await database.bind_user(db, UUID(user_id))
+            user = await load_identity(db, UUID(user_id))
+        if not user or not user.is_active:
+            await websocket.close(code=4001, reason="Account unavailable")
+            return
 
-            if not doc:
-                await websocket.send_json({
-                    "stage": "error",
-                    "progress": 0,
-                    "message": "Document not found",
-                })
-                await websocket.close()
-                return
+        # The same answer whether the document is missing or belongs to somebody else.
+        doc = await _readable_document(UUID(document_id), UUID(user_id))
+        if not doc:
+            await websocket.send_json({
+                "stage": "error",
+                "progress": 0,
+                "message": "Document not found",
+            })
+            await websocket.close()
+            return
 
-            # Verify ownership
-            if str(doc.user_id) != user_id:
-                await websocket.send_json({
-                    "stage": "error",
-                    "progress": 0,
-                    "message": "Unauthorized",
-                })
-                await websocket.close()
-                return
+        if doc.status == DocumentStatus.ready:
+            await websocket.send_json({
+                "stage": "complete",
+                "progress": 100,
+                "message": "Ready!",
+            })
+            await websocket.close()
+            return
 
-            if doc.status == DocumentStatus.ready:
-                await websocket.send_json({
-                    "stage": "complete",
-                    "progress": 100,
-                    "message": "Ready!",
-                })
-                await websocket.close()
-                return
-
-            if doc.status == DocumentStatus.failed:
-                await websocket.send_json({
-                    "stage": "error",
-                    "progress": 0,
-                    "message": f"Failed: {doc.error_message or 'Unknown error'}",
-                })
-                await websocket.close()
-                return
+        if doc.status == DocumentStatus.failed:
+            await websocket.send_json({
+                "stage": "error",
+                "progress": 0,
+                "message": f"Failed: {doc.error_message or 'Unknown error'}",
+            })
+            await websocket.close()
+            return
 
         # ─── Subscribe to progress events ─────────────────────────────────
         # Run subscription in a separate task so we can also listen for
         # client disconnect (which raises WebSocketDisconnect)
         async def forward_events():
             async for event_json in subscribe_progress(document_id):
+                # Access can be revoked while the document is being processed.
+                if await _readable_document(UUID(document_id), UUID(user_id)) is None:
+                    break
                 try:
                     await websocket.send_text(event_json)
                     data = json.loads(event_json)

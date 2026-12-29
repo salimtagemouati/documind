@@ -35,6 +35,8 @@ async def check(port, password):
         await raw.driver_connection.execute((ROOT / "backend/migrations/004_refresh_sessions.sql").read_text())
         await raw.driver_connection.execute((ROOT / "backend/migrations/005_ingestion_jobs.sql").read_text())
         await raw.driver_connection.execute((ROOT / "backend/migrations/006_remove_billing.sql").read_text())
+        await raw.driver_connection.execute((ROOT / "backend/migrations/007_access_control.sql").read_text())
+        await raw.driver_connection.execute((ROOT / "backend/migrations/008_embedding_indexes.sql").read_text())
         for role in ["anon", "authenticated"]:
             allowed = await conn.scalar(text("SELECT has_table_privilege(:role, 'users', 'SELECT')"), {"role": role})
             assert allowed is False, "Browser role must not read application credentials"
