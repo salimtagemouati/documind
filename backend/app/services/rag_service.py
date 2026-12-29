@@ -260,7 +260,7 @@ async def _retrieve_private_chunks(
     ) for chunk_id in {*vector_ranks, *text_ranks}}
     columns = [DocumentChunk, Document.original_filename, Document.filename]
     statement = select(*columns).join(Document, DocumentChunk.document_id == Document.id)
-    if vector_ranks:
+    if similarity is not None and vector_ranks:
         statement = statement.add_columns(similarity.label("similarity")).outerjoin(
             ChunkEmbedding, (ChunkEmbedding.chunk_id == DocumentChunk.id) & (ChunkEmbedding.index_id == index.id))
     rows = (await db.execute(statement.where(DocumentChunk.id.in_(scores), *permitted))).all() if scores else []
