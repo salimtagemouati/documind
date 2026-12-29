@@ -39,7 +39,7 @@ make private-up    # builds, migrates and starts; prints the address
 
 ## Choosing models
 
-Set identifiers in `deploy/private.env`, using the names the runtime reports (`curl http://localhost:1234/v1/models`), then run `make private-up` again. An empty name selects the only installed model of that type. With several, DocuMind says so instead of guessing. Every LM Studio installation includes a Nomic embedding model, so set `PRIVATE_EMBEDDING_MODEL` once you add another.
+Set identifiers in `deploy/private.env`, using the names the runtime reports (`curl http://localhost:1234/v1/models`), then run `make private-up` again. An empty name selects the only installed model of that type. With several, DocuMind says so instead of guessing. Every LM Studio installation includes a Nomic embedding model, so set `PRIVATE_EMBEDDING_MODEL` once you add another. **Set `PRIVATE_LLM_MODEL` before installing a second chat model**; otherwise answers stop until you name one.
 
 Use Ollama instead by setting both providers to `ollama` and `INFERENCE_UPSTREAM=host.docker.internal:11434`. On Linux without a native runtime, use `INFERENCE_UPSTREAM=ollama:11434` and add `--profile ollama` to the compose command. Plan for a GPU, or expect slow answers.
 
