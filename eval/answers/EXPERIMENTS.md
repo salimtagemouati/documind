@@ -56,3 +56,18 @@ Frozen configuration above, 30 cases. Results: [results/v1/heldout](results/v1/h
 | Latency p50 / p95 | 4.3 s / 6.7 s |
 
 The miss is `heldout-conflict-01`. The validator rejected both replies with `unsupported_figure`, and the extractive fallback quoted only one of the two versions. The rejected text is not stored, so whether the model or the validator was wrong is unknown. Nothing was changed in response, and this split must not be used for tuning. Conflicting documents are the weakest area measured: 2 of 2 on dev only after a rule change, 0 of 1 here.
+
+## 4. Qwen 3.5 4B against 9B, 2026-12-29
+
+### Freeze record, written before either model answered these questions
+
+Version 1 cannot compare models fairly: its development questions shaped the rules while 9B was running, and its held-out questions are spent. `documind-answers-v2` was built for this comparison from the questions of `documind-retrieval-v3`. SHA-256 `7900d7b847707248653e227be23b0ba9f174db89d4a138d4fc2c1b7829ed5530`, labels unreviewed.
+
+- 144 cases, 110 of them with an expected answer (8 conflicts) and 34 where declining is right. Of those 34, 24 are **withheld** cases: a real question, without its page, with the most similar wrong pages instead.
+- Each case supplies six pages, taken from the recorded search run of the application.
+- Same machine, same runtime, both models MLX 4-bit, 8,192 context, temperature 0, thinking off, 512 output tokens. One model is loaded at a time; the embedding model and the private stack stay running for both.
+- `backend/app/services/grounded.py` and `grade.py` are unchanged since the freeze in section 2. `run.py` changed: the key setting that private mode now needs, the supplied pages, and memory sampling.
+
+Rule fixed in advance: **9B stays the default** unless 4B is at least level on expected facts, on declining, and on conflicts. If 4B is slightly worse but much faster, it is described as an option for machines with less memory, not as the default. The two-sided sign test is over cases that one model gets right and the other wrong.
+
+This set is spent for prompt or rule tuning once its misses have been read.

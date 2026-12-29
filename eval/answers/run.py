@@ -16,13 +16,13 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DATASET = HERE / "datasets" / "v1" / "dataset.json"
 RESULTS = HERE / "results"
 sys.path[:0] = [str(HERE), str(ROOT / "backend")]
 from app.core.signing_key import generate_private_key  # noqa: E402
@@ -61,13 +61,46 @@ def free_memory_percent() -> int | None:
     return int(match[1]) if match else None
 
 
+def swap_used_mb() -> float | None:
+    match = re.search(r"used = ([\d.]+)M", command("sysctl", "-n", "vm.swapusage") or "")
+    return float(match[1]) if match else None
+
+
+class MemoryWatch:
+    """Sample the whole machine's free memory and swap every five seconds while a model answers."""
+
+    def __enter__(self):
+        self.free, self.swap, self.stop = [], [], threading.Event()
+        self.thread = threading.Thread(target=self.sample, daemon=True)
+        self.thread.start()
+        return self
+
+    def sample(self):
+        while True:
+            self.free.append(free_memory_percent())
+            self.swap.append(swap_used_mb())
+            if self.stop.wait(5):
+                return
+
+    def __exit__(self, *error):
+        self.stop.set()
+        self.thread.join()
+
+    def report(self) -> dict:
+        free, swap = [v for v in self.free if v is not None], [v for v in self.swap if v is not None]
+        return {"samples": len(free), "free_percent_median": sorted(free)[len(free) // 2] if free else None,
+                "free_percent_lowest": min(free, default=None), "swap_used_mb_first": swap[0] if swap else None,
+                "swap_used_mb_highest": max(swap, default=None)}
+
+
 def runtime_version(provider: str) -> str | None:
     if provider == "lmstudio":
         return command("defaults", "read", "/Applications/LM Studio.app/Contents/Info", "CFBundleShortVersionString")
     return command("ollama", "--version")
 
 
-async def run_model(model: str | None, cases: list[dict], pages: dict, titles: dict, raw: bytes, split: str) -> dict:
+async def run_model(model: str | None, cases: list[dict], pages: dict, titles: dict, raw: bytes, split: str,
+                    version: str) -> dict:
     from app.core.config import get_settings
     from app.services import grounded
     from app.services.providers import get_provider, reset_providers
@@ -87,8 +120,10 @@ async def run_model(model: str | None, cases: list[dict], pages: dict, titles: d
     rows, responses = [], []
     for number, case in enumerate(cases, 1):
         readable = [d for d in case["documents"] if d not in case["denied_documents"]]
+        supplied = {tuple(key) for key in case["supplied"]} if "supplied" in case else None
         evidence = [{"content": text, "page_number": page, "document_name": titles[document], "document": document}
-                    for (document, page), text in pages.items() if document in readable]
+                    for (document, page), text in pages.items() if document in readable
+                    and (supplied is None or (document, page) in supplied)]
         started = time.monotonic()
         try:
             result = await grounded.answer_from_evidence(provider, case["question"], evidence)
@@ -108,9 +143,10 @@ async def run_model(model: str | None, cases: list[dict], pages: dict, titles: d
         print(f"{number:>3}/{len(cases)} {'ok  ' if verdict else 'MISS'} {case['id']:<26} "
               f"{response['status']} {response['latency_ms']} ms", flush=True)
     return {
-        "dataset": {"name": "documind-answers", "version": "1", "split": split, "cases": len(cases),
+        "dataset": {"name": "documind-answers", "version": version, "split": split, "cases": len(cases),
                     "sha256": hashlib.sha256(raw).hexdigest(), "label_status": "unreviewed"},
-        "scope": "generation only: all readable pages of the selected documents are supplied as evidence",
+        "scope": "generation only: " + ("at most six recorded search results are supplied as evidence" if "supplied" in cases[0]
+                                       else "all readable pages of the selected documents are supplied as evidence"),
         "model": {"identifier": info.identifier, "digest": info.digest, "quantization": info.quantization,
                   "context_tokens": info.context_tokens, "max_context_tokens": info.max_context_tokens},
         "runtime": {"name": provider.label, "version": runtime_version(provider.name)},
@@ -160,6 +196,10 @@ def markdown(reports: list[dict]) -> str:
         ("Repaired replies", lambda r: r["repaired"]), ("Extractive fallbacks", lambda r: r["extractive_fallbacks"]),
         ("Errors", lambda r: r["summary"]["errors"]),
         ("Latency p50 / p95", lambda r: "{p50} / {p95} ms".format(**r["summary"]["latency_ms"])),
+        ("Free memory, median / lowest", lambda r: "{free_percent_median} / {free_percent_lowest} %".format(
+            **r["performance"]["memory"]) if "memory" in r["performance"] else "n/a"),
+        ("Swap used, first / highest", lambda r: "{swap_used_mb_first:.0f} / {swap_used_mb_highest:.0f} MB".format(
+            **r["performance"]["memory"]) if "memory" in r["performance"] else "n/a"),
         ("Quantization", lambda r: r["model"]["quantization"]),
         ("Runtime", lambda r: f"{r['runtime']['name']} {r['runtime']['version'] or ''}".strip())):
         lines.append(f"| {label} | " + " | ".join(str(get(r)) for r in reports) + " |")
@@ -177,6 +217,7 @@ def markdown(reports: list[dict]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--dataset", choices=("1", "2"), default="1", help="2 compares models and has one split")
     parser.add_argument("--split", choices=("dev", "heldout"), default="dev")
     parser.add_argument("--allow-heldout", action="store_true", help="score the held-out split, once, after a freeze")
     parser.add_argument("--provider", choices=("lmstudio", "ollama"), default="lmstudio")
@@ -186,8 +227,10 @@ def main() -> int:
     options = parser.parse_args()
     if options.split == "heldout" and not options.allow_heldout:
         parser.error("the held-out split needs --allow-heldout; see README.md")
+    if options.dataset == "2":
+        options.split = "comparison"
     configure(options.provider)
-    raw = DATASET.read_bytes()
+    raw = (HERE / "datasets" / f"v{options.dataset}" / "dataset.json").read_bytes()
     data = json.loads(raw)
     pages = {(d["id"], p["page"]): p["text"] for d in data["documents"] for p in d["pages"]}
     titles = {d["id"]: d["title"] for d in data["documents"]}
@@ -201,7 +244,9 @@ def main() -> int:
             subprocess.run([lms, "load", model, "--identifier", model, "--context-length", "8192", "-y"],
                            check=True, capture_output=True)
         try:
-            report = asyncio.run(run_model(model, cases, pages, titles, raw, options.split))
+            with MemoryWatch() as memory:
+                report = asyncio.run(run_model(model, cases, pages, titles, raw, options.split, options.dataset))
+            report["performance"]["memory"] = memory.report()
         finally:
             if manage:
                 subprocess.run([lms, "unload", model], check=False, capture_output=True)
@@ -209,14 +254,17 @@ def main() -> int:
         if options.only:
             print(json.dumps(report["responses"], ensure_ascii=False, indent=1))
             continue
-        folder = RESULTS / "v1" / options.split
+        folder = RESULTS / f"v{options.dataset}" / options.split
         folder.mkdir(parents=True, exist_ok=True)
         name = re.sub(r"[^a-z0-9.-]+", "-", report["model"]["identifier"].lower())
         (folder / f"{name}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
     if not options.only:
         text = markdown(reports)
         name = "comparison" if len(reports) > 1 else re.sub(r"[^a-z0-9.-]+", "-", reports[0]["model"]["identifier"].lower())
-        (RESULTS / "v1" / options.split / f"{name}.md").write_text(text)
+        (RESULTS / f"v{options.dataset}" / options.split / f"{name}.md").write_text(text)
+        if options.dataset != "1":  # The evaluation page shows version 1.
+            print("\n" + text)
+            return 0
         keep = ("dataset", "scope", "model", "runtime", "machine", "generation", "measured_at", "performance",
                 "repaired", "extractive_fallbacks", "summary")
         shown = {key: reports[0][key] for key in keep}
