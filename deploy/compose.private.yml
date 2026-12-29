@@ -1,0 +1,174 @@
+# DocuMind private stack. Start it with `make private-up`, which writes deploy/private.env first.
+#
+# Networks: `internal` has no route out. The AI service, business API and database join only
+# that network, so a bug or a misconfiguration there cannot reach the internet. `relay` is the
+# one container joined to both, and it forwards a single port to the configured model server.
+name: documind-private
+
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      POSTGRES_USER: documind_owner
+      POSTGRES_PASSWORD: ${POSTGRES_OWNER_PASSWORD:?run make private-env}
+      POSTGRES_DB: documind
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    networks: [internal]
+    healthcheck:
+      # TCP, because the init phase of the image accepts socket connections before it restarts.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "documind_owner", "-d", "documind"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  migrate:
+    image: documind-ai-service:local
+    build: &ai-build
+      context: ../backend
+    command: ["python", "-m", "app.db.migrate"]
+    restart: "no"
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    environment:
+      MIGRATION_DATABASE_URL: postgresql://documind_owner:${POSTGRES_OWNER_PASSWORD}@postgres:5432/documind
+      MIGRATIONS_DIR: /migrations:/schema
+    volumes:
+      - ../backend/migrations:/migrations:ro
+      - ../scripts/001_init_schema.sql:/schema/001_init_schema.sql:ro
+    networks: [internal]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  # Passwords live in the environment file only, never in a migration.
+  roles:
+    image: pgvector/pgvector:pg16@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a
+    restart: "no"
+    security_opt: ["no-new-privileges:true"]
+    entrypoint: ["sh", "/deploy/set-role-passwords.sh"]
+    environment:
+      PGHOST: postgres
+      PGUSER: documind_owner
+      PGDATABASE: documind
+      PGPASSWORD: ${POSTGRES_OWNER_PASSWORD}
+      AI_PASSWORD: ${POSTGRES_AI_PASSWORD:?run make private-env}
+      SYSTEM_PASSWORD: ${POSTGRES_SYSTEM_PASSWORD:?run make private-env}
+      API_PASSWORD: ${POSTGRES_API_PASSWORD:?run make private-env}
+    volumes: ["./db/set-role-passwords.sh:/deploy/set-role-passwords.sh:ro"]
+    networks: [internal]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  relay:
+    <<: *hardening
+    image: nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+    environment:
+      INFERENCE_UPSTREAM: ${INFERENCE_UPSTREAM:-host.docker.internal:1234}
+      NGINX_ENVSUBST_OUTPUT_DIR: /tmp
+    volumes: ["./relay/relay.conf.template:/etc/nginx/templates/relay.conf.template:ro"]
+    command: ["nginx", "-c", "/tmp/relay.conf", "-g", "daemon off;"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    networks:
+      internal: {aliases: [inference]}
+      outbound: {}
+
+  ai-service:
+    <<: *hardening
+    image: documind-ai-service:local
+    build: *ai-build
+    environment:
+      DOCUMIND_MODE: private
+      ENVIRONMENT: production
+      SECRET_KEY: ${SECRET_KEY:?run make private-env}
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:?run make private-env}
+      DATABASE_URL: postgresql+asyncpg://documind_ai:${POSTGRES_AI_PASSWORD}@postgres:5432/documind
+      SYSTEM_DATABASE_URL: postgresql+asyncpg://documind_system:${POSTGRES_SYSTEM_PASSWORD}@postgres:5432/documind
+      STORAGE_BACKEND: local
+      LOCAL_UPLOAD_DIR: /app/data/uploads
+      REDIS_URL: ""
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      PRIVATE_LLM_PROVIDER: ${PRIVATE_LLM_PROVIDER:-lmstudio}
+      PRIVATE_LLM_MODEL: ${PRIVATE_LLM_MODEL:-}
+      PRIVATE_EMBEDDING_PROVIDER: ${PRIVATE_EMBEDDING_PROVIDER:-lmstudio}
+      PRIVATE_EMBEDDING_MODEL: ${PRIVATE_EMBEDDING_MODEL:-}
+      LMSTUDIO_API_BASE: http://inference:11000/v1
+      OLLAMA_API_BASE: http://inference:11000
+      PRIVATE_ALLOWED_INFERENCE_HOSTS: '["inference"]'
+      MAX_DOCUMENTS_PER_USER: ${MAX_DOCUMENTS_PER_USER:-0}
+      MAX_QUERIES_PER_DAY: ${MAX_QUERIES_PER_DAY:-0}
+      TRUSTED_CLIENT_IP_HEADER: x-real-ip
+      # Analysis may need two local generations before a document is ready.
+      DOCUMENT_PROCESSING_TIMEOUT_SECONDS: "600"
+      PORT: "8080"
+    volumes:
+      - uploads:/app/data/uploads
+      - ../eval/results/v2/dev/summary.json:/app/eval/results/v2/dev/summary.json:ro
+      - ../eval/answers/results:/app/eval/answers/results:ro
+    networks: [internal]
+    depends_on:
+      roles: {condition: service_completed_successfully}
+      relay: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  business-api:
+    <<: *hardening
+    image: documind-business-api:local
+    build:
+      context: ../business-api
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY}
+      BUSINESS_DATABASE_URL: Host=postgres;Port=5432;Database=documind;Username=documind_api;Password=${POSTGRES_API_PASSWORD}
+      AI_SERVICE_URL: http://ai-service:8080
+      TRUSTED_CLIENT_IP_HEADER: X-Real-IP
+      ALLOWED_ORIGINS: http://127.0.0.1:${DOCUMIND_PORT:-8088},http://localhost:${DOCUMIND_PORT:-8088}
+    networks: [internal]
+    depends_on:
+      ai-service: {condition: service_healthy}
+
+  web:
+    <<: *hardening
+    image: documind-web:local
+    build:
+      context: ../frontend
+      dockerfile: ../deploy/web/Dockerfile
+      additional_contexts: {deploy: ./web}
+    ports: ["127.0.0.1:${DOCUMIND_PORT:-8088}:8080"]
+    networks: [internal, edge]
+    depends_on:
+      business-api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Linux servers without a native runtime: `--profile ollama` with INFERENCE_UPSTREAM=ollama:11434
+  # and PRIVATE_LLM_PROVIDER=ollama. On a Mac use the native app, since containers get no GPU there.
+  ollama:
+    profiles: [ollama]
+    image: ollama/ollama:${OLLAMA_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    volumes: ["ollama_models:/root/.ollama"]
+    networks: [outbound]
+
+networks:
+  internal: {internal: true}
+  outbound: {}
+  edge: {}
+
+volumes:
+  postgres_data:
+  uploads:
+  ollama_models:
