@@ -1,0 +1,3139 @@
+{
+ "dataset_sha256": "a38bf8ae9fa2fe4df225258305f27cb3ed61f442996e825f8073114a5b005de5",
+ "split": "heldout",
+ "scope": "corpus",
+ "run_metadata": {
+  "name": "dense-nomic",
+  "retriever": "eval/retrievers/dense.py",
+  "unit": "page",
+  "top": 10,
+  "model": "text-embedding-nomic-embed-text-v1.5",
+  "dimensions": 768,
+  "options": {
+   "query_instruction": "",
+   "similarity": "cosine"
+  }
+ },
+ "rankings": {
+  "h01-similar-contracts": [
+   {
+    "document_id": "heron",
+    "page": 6,
+    "score": 0.751099
+   },
+   {
+    "document_id": "heron",
+    "page": 2,
+    "score": 0.706969
+   },
+   {
+    "document_id": "heron",
+    "page": 1,
+    "score": 0.686722
+   },
+   {
+    "document_id": "heron",
+    "page": 13,
+    "score": 0.67907
+   },
+   {
+    "document_id": "heron",
+    "page": 20,
+    "score": 0.673284
+   },
+   {
+    "document_id": "heron",
+    "page": 8,
+    "score": 0.669737
+   },
+   {
+    "document_id": "heron",
+    "page": 3,
+    "score": 0.665029
+   },
+   {
+    "document_id": "heron",
+    "page": 24,
+    "score": 0.663817
+   },
+   {
+    "document_id": "heron",
+    "page": 5,
+    "score": 0.663179
+   },
+   {
+    "document_id": "heron",
+    "page": 31,
+    "score": 0.661148
+   }
+  ],
+  "h02-similar-contracts": [
+   {
+    "document_id": "osprey",
+    "page": 25,
+    "score": 0.789689
+   },
+   {
+    "document_id": "osprey",
+    "page": 19,
+    "score": 0.728805
+   },
+   {
+    "document_id": "osprey",
+    "page": 31,
+    "score": 0.718481
+   },
+   {
+    "document_id": "osprey",
+    "page": 28,
+    "score": 0.717378
+   },
+   {
+    "document_id": "osprey",
+    "page": 1,
+    "score": 0.714501
+   },
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.712517
+   },
+   {
+    "document_id": "osprey",
+    "page": 22,
+    "score": 0.707787
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.705721
+   },
+   {
+    "document_id": "osprey",
+    "page": 29,
+    "score": 0.705467
+   },
+   {
+    "document_id": "osprey",
+    "page": 2,
+    "score": 0.704051
+   }
+  ],
+  "h03-similar-contracts": [
+   {
+    "document_id": "heron",
+    "page": 27,
+    "score": 0.65348
+   },
+   {
+    "document_id": "heron",
+    "page": 31,
+    "score": 0.60505
+   },
+   {
+    "document_id": "osprey",
+    "page": 27,
+    "score": 0.600811
+   },
+   {
+    "document_id": "heron",
+    "page": 1,
+    "score": 0.594601
+   },
+   {
+    "document_id": "heron",
+    "page": 14,
+    "score": 0.581016
+   },
+   {
+    "document_id": "heron",
+    "page": 8,
+    "score": 0.580594
+   },
+   {
+    "document_id": "heron",
+    "page": 12,
+    "score": 0.580576
+   },
+   {
+    "document_id": "heron",
+    "page": 30,
+    "score": 0.579948
+   },
+   {
+    "document_id": "heron",
+    "page": 24,
+    "score": 0.578733
+   },
+   {
+    "document_id": "heron",
+    "page": 11,
+    "score": 0.574783
+   }
+  ],
+  "h04-similar-contracts": [
+   {
+    "document_id": "letter",
+    "page": 10,
+    "score": 0.70363
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.692581
+   },
+   {
+    "document_id": "osprey",
+    "page": 13,
+    "score": 0.681807
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.678132
+   },
+   {
+    "document_id": "letter",
+    "page": 2,
+    "score": 0.664183
+   },
+   {
+    "document_id": "osprey",
+    "page": 17,
+    "score": 0.660972
+   },
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.659113
+   },
+   {
+    "document_id": "osprey",
+    "page": 25,
+    "score": 0.655728
+   },
+   {
+    "document_id": "letter",
+    "page": 11,
+    "score": 0.65474
+   },
+   {
+    "document_id": "osprey",
+    "page": 31,
+    "score": 0.654399
+   }
+  ],
+  "h05-similar-contracts": [
+   {
+    "document_id": "heron",
+    "page": 14,
+    "score": 0.71547
+   },
+   {
+    "document_id": "heron",
+    "page": 13,
+    "score": 0.672953
+   },
+   {
+    "document_id": "osprey",
+    "page": 14,
+    "score": 0.670205
+   },
+   {
+    "document_id": "heron",
+    "page": 6,
+    "score": 0.644454
+   },
+   {
+    "document_id": "heron",
+    "page": 5,
+    "score": 0.643409
+   },
+   {
+    "document_id": "heron",
+    "page": 30,
+    "score": 0.643311
+   },
+   {
+    "document_id": "heron",
+    "page": 12,
+    "score": 0.641818
+   },
+   {
+    "document_id": "heron",
+    "page": 22,
+    "score": 0.640568
+   },
+   {
+    "document_id": "heron",
+    "page": 4,
+    "score": 0.640345
+   },
+   {
+    "document_id": "heron",
+    "page": 18,
+    "score": 0.637248
+   }
+  ],
+  "h06-similar-contracts": [
+   {
+    "document_id": "osprey",
+    "page": 30,
+    "score": 0.783925
+   },
+   {
+    "document_id": "osprey",
+    "page": 5,
+    "score": 0.717744
+   },
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.714941
+   },
+   {
+    "document_id": "osprey",
+    "page": 2,
+    "score": 0.708882
+   },
+   {
+    "document_id": "osprey",
+    "page": 1,
+    "score": 0.708063
+   },
+   {
+    "document_id": "osprey",
+    "page": 6,
+    "score": 0.703355
+   },
+   {
+    "document_id": "osprey",
+    "page": 12,
+    "score": 0.703294
+   },
+   {
+    "document_id": "osprey",
+    "page": 11,
+    "score": 0.702776
+   },
+   {
+    "document_id": "osprey",
+    "page": 31,
+    "score": 0.70175
+   },
+   {
+    "document_id": "osprey",
+    "page": 22,
+    "score": 0.701406
+   }
+  ],
+  "h07-similar-contracts": [
+   {
+    "document_id": "heron",
+    "page": 10,
+    "score": 0.72504
+   },
+   {
+    "document_id": "heron",
+    "page": 31,
+    "score": 0.688159
+   },
+   {
+    "document_id": "heron",
+    "page": 1,
+    "score": 0.686814
+   },
+   {
+    "document_id": "heron",
+    "page": 12,
+    "score": 0.679276
+   },
+   {
+    "document_id": "heron",
+    "page": 25,
+    "score": 0.67406
+   },
+   {
+    "document_id": "heron",
+    "page": 18,
+    "score": 0.673988
+   },
+   {
+    "document_id": "heron",
+    "page": 6,
+    "score": 0.673337
+   },
+   {
+    "document_id": "heron",
+    "page": 8,
+    "score": 0.672948
+   },
+   {
+    "document_id": "heron",
+    "page": 13,
+    "score": 0.668952
+   },
+   {
+    "document_id": "heron",
+    "page": 20,
+    "score": 0.667933
+   }
+  ],
+  "h08-similar-contracts": [
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.662916
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.64766
+   },
+   {
+    "document_id": "letter",
+    "page": 4,
+    "score": 0.637274
+   },
+   {
+    "document_id": "ormes",
+    "page": 21,
+    "score": 0.63645
+   },
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.631377
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.625312
+   },
+   {
+    "document_id": "ormes",
+    "page": 8,
+    "score": 0.624585
+   },
+   {
+    "document_id": "osprey",
+    "page": 21,
+    "score": 0.623624
+   },
+   {
+    "document_id": "valbrune",
+    "page": 28,
+    "score": 0.620876
+   },
+   {
+    "document_id": "osprey",
+    "page": 17,
+    "score": 0.619696
+   }
+  ],
+  "h09-paraphrase": [
+   {
+    "document_id": "heron",
+    "page": 12,
+    "score": 0.646107
+   },
+   {
+    "document_id": "heron",
+    "page": 6,
+    "score": 0.626293
+   },
+   {
+    "document_id": "heron",
+    "page": 24,
+    "score": 0.625326
+   },
+   {
+    "document_id": "heron",
+    "page": 29,
+    "score": 0.623347
+   },
+   {
+    "document_id": "heron",
+    "page": 28,
+    "score": 0.619014
+   },
+   {
+    "document_id": "heron",
+    "page": 27,
+    "score": 0.618739
+   },
+   {
+    "document_id": "heron",
+    "page": 31,
+    "score": 0.618073
+   },
+   {
+    "document_id": "heron",
+    "page": 30,
+    "score": 0.615888
+   },
+   {
+    "document_id": "heron",
+    "page": 4,
+    "score": 0.612964
+   },
+   {
+    "document_id": "heron",
+    "page": 1,
+    "score": 0.612327
+   }
+  ],
+  "h10-paraphrase": [
+   {
+    "document_id": "osprey",
+    "page": 1,
+    "score": 0.736857
+   },
+   {
+    "document_id": "osprey",
+    "page": 31,
+    "score": 0.730366
+   },
+   {
+    "document_id": "osprey",
+    "page": 25,
+    "score": 0.723875
+   },
+   {
+    "document_id": "osprey",
+    "page": 14,
+    "score": 0.723697
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.72049
+   },
+   {
+    "document_id": "osprey",
+    "page": 12,
+    "score": 0.715369
+   },
+   {
+    "document_id": "osprey",
+    "page": 28,
+    "score": 0.714315
+   },
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.711106
+   },
+   {
+    "document_id": "osprey",
+    "page": 2,
+    "score": 0.710569
+   },
+   {
+    "document_id": "osprey",
+    "page": 5,
+    "score": 0.709167
+   }
+  ],
+  "h11-paraphrase": [
+   {
+    "document_id": "heron",
+    "page": 28,
+    "score": 0.693136
+   },
+   {
+    "document_id": "heron",
+    "page": 1,
+    "score": 0.683317
+   },
+   {
+    "document_id": "heron",
+    "page": 2,
+    "score": 0.670803
+   },
+   {
+    "document_id": "heron",
+    "page": 12,
+    "score": 0.666706
+   },
+   {
+    "document_id": "heron",
+    "page": 8,
+    "score": 0.660306
+   },
+   {
+    "document_id": "heron",
+    "page": 20,
+    "score": 0.65669
+   },
+   {
+    "document_id": "heron",
+    "page": 24,
+    "score": 0.65667
+   },
+   {
+    "document_id": "heron",
+    "page": 13,
+    "score": 0.652066
+   },
+   {
+    "document_id": "heron",
+    "page": 9,
+    "score": 0.650083
+   },
+   {
+    "document_id": "heron",
+    "page": 19,
+    "score": 0.642585
+   }
+  ],
+  "h12-paraphrase": [
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.739617
+   },
+   {
+    "document_id": "osprey",
+    "page": 14,
+    "score": 0.721663
+   },
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.721441
+   },
+   {
+    "document_id": "osprey",
+    "page": 23,
+    "score": 0.715953
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.713797
+   },
+   {
+    "document_id": "osprey",
+    "page": 30,
+    "score": 0.713505
+   },
+   {
+    "document_id": "osprey",
+    "page": 16,
+    "score": 0.712994
+   },
+   {
+    "document_id": "osprey",
+    "page": 31,
+    "score": 0.712875
+   },
+   {
+    "document_id": "letter",
+    "page": 10,
+    "score": 0.712061
+   },
+   {
+    "document_id": "osprey",
+    "page": 5,
+    "score": 0.711903
+   }
+  ],
+  "h13-paraphrase": [
+   {
+    "document_id": "heron",
+    "page": 31,
+    "score": 0.675434
+   },
+   {
+    "document_id": "heron",
+    "page": 13,
+    "score": 0.669157
+   },
+   {
+    "document_id": "heron",
+    "page": 25,
+    "score": 0.666148
+   },
+   {
+    "document_id": "heron",
+    "page": 27,
+    "score": 0.664957
+   },
+   {
+    "document_id": "heron",
+    "page": 22,
+    "score": 0.662537
+   },
+   {
+    "document_id": "heron",
+    "page": 24,
+    "score": 0.66235
+   },
+   {
+    "document_id": "heron",
+    "page": 8,
+    "score": 0.658975
+   },
+   {
+    "document_id": "heron",
+    "page": 10,
+    "score": 0.65827
+   },
+   {
+    "document_id": "heron",
+    "page": 6,
+    "score": 0.656585
+   },
+   {
+    "document_id": "heron",
+    "page": 20,
+    "score": 0.655671
+   }
+  ],
+  "h14-paraphrase": [
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.628782
+   },
+   {
+    "document_id": "letter",
+    "page": 7,
+    "score": 0.62261
+   },
+   {
+    "document_id": "osprey",
+    "page": 14,
+    "score": 0.622388
+   },
+   {
+    "document_id": "depot",
+    "page": 10,
+    "score": 0.619235
+   },
+   {
+    "document_id": "osprey",
+    "page": 25,
+    "score": 0.617582
+   },
+   {
+    "document_id": "osprey",
+    "page": 23,
+    "score": 0.615609
+   },
+   {
+    "document_id": "depot",
+    "page": 9,
+    "score": 0.614149
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.612099
+   },
+   {
+    "document_id": "osprey",
+    "page": 20,
+    "score": 0.610174
+   },
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.605123
+   }
+  ],
+  "h15-paraphrase": [
+   {
+    "document_id": "valbrune",
+    "page": 29,
+    "score": 0.680423
+   },
+   {
+    "document_id": "valbrune",
+    "page": 31,
+    "score": 0.666777
+   },
+   {
+    "document_id": "valbrune",
+    "page": 19,
+    "score": 0.664042
+   },
+   {
+    "document_id": "valbrune",
+    "page": 22,
+    "score": 0.663184
+   },
+   {
+    "document_id": "valbrune",
+    "page": 1,
+    "score": 0.662396
+   },
+   {
+    "document_id": "valbrune",
+    "page": 11,
+    "score": 0.655151
+   },
+   {
+    "document_id": "valbrune",
+    "page": 6,
+    "score": 0.655109
+   },
+   {
+    "document_id": "valbrune",
+    "page": 23,
+    "score": 0.654324
+   },
+   {
+    "document_id": "valbrune",
+    "page": 20,
+    "score": 0.653548
+   },
+   {
+    "document_id": "valbrune",
+    "page": 7,
+    "score": 0.648604
+   }
+  ],
+  "h16-paraphrase": [
+   {
+    "document_id": "valbrune",
+    "page": 29,
+    "score": 0.625243
+   },
+   {
+    "document_id": "valbrune",
+    "page": 20,
+    "score": 0.619597
+   },
+   {
+    "document_id": "valbrune",
+    "page": 1,
+    "score": 0.614933
+   },
+   {
+    "document_id": "valbrune",
+    "page": 23,
+    "score": 0.612754
+   },
+   {
+    "document_id": "valbrune",
+    "page": 31,
+    "score": 0.606295
+   },
+   {
+    "document_id": "valbrune",
+    "page": 15,
+    "score": 0.603403
+   },
+   {
+    "document_id": "valbrune",
+    "page": 6,
+    "score": 0.599477
+   },
+   {
+    "document_id": "valbrune",
+    "page": 16,
+    "score": 0.599185
+   },
+   {
+    "document_id": "valbrune",
+    "page": 19,
+    "score": 0.599074
+   },
+   {
+    "document_id": "valbrune",
+    "page": 8,
+    "score": 0.593235
+   }
+  ],
+  "h17-paraphrase": [
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.671061
+   },
+   {
+    "document_id": "ormes",
+    "page": 1,
+    "score": 0.666634
+   },
+   {
+    "document_id": "ormes",
+    "page": 5,
+    "score": 0.640077
+   },
+   {
+    "document_id": "ormes",
+    "page": 19,
+    "score": 0.635206
+   },
+   {
+    "document_id": "ormes",
+    "page": 4,
+    "score": 0.623422
+   },
+   {
+    "document_id": "ormes",
+    "page": 20,
+    "score": 0.62327
+   },
+   {
+    "document_id": "ormes",
+    "page": 6,
+    "score": 0.621816
+   },
+   {
+    "document_id": "ormes",
+    "page": 21,
+    "score": 0.620392
+   },
+   {
+    "document_id": "ormes",
+    "page": 8,
+    "score": 0.61295
+   },
+   {
+    "document_id": "ormes",
+    "page": 14,
+    "score": 0.609203
+   }
+  ],
+  "h18-paraphrase": [
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.687718
+   },
+   {
+    "document_id": "ormes",
+    "page": 8,
+    "score": 0.646726
+   },
+   {
+    "document_id": "ormes",
+    "page": 1,
+    "score": 0.63853
+   },
+   {
+    "document_id": "ormes",
+    "page": 21,
+    "score": 0.636289
+   },
+   {
+    "document_id": "ormes",
+    "page": 6,
+    "score": 0.633041
+   },
+   {
+    "document_id": "ormes",
+    "page": 19,
+    "score": 0.629067
+   },
+   {
+    "document_id": "ormes",
+    "page": 7,
+    "score": 0.627384
+   },
+   {
+    "document_id": "ormes",
+    "page": 11,
+    "score": 0.624475
+   },
+   {
+    "document_id": "ormes",
+    "page": 4,
+    "score": 0.62046
+   },
+   {
+    "document_id": "valbrune",
+    "page": 28,
+    "score": 0.618548
+   }
+  ],
+  "h19-paraphrase": [
+   {
+    "document_id": "depot",
+    "page": 62,
+    "score": 0.689294
+   },
+   {
+    "document_id": "depot",
+    "page": 70,
+    "score": 0.688708
+   },
+   {
+    "document_id": "depot",
+    "page": 22,
+    "score": 0.681496
+   },
+   {
+    "document_id": "depot",
+    "page": 34,
+    "score": 0.675032
+   },
+   {
+    "document_id": "depot",
+    "page": 10,
+    "score": 0.667804
+   },
+   {
+    "document_id": "depot",
+    "page": 6,
+    "score": 0.663001
+   },
+   {
+    "document_id": "depot",
+    "page": 50,
+    "score": 0.658438
+   },
+   {
+    "document_id": "depot",
+    "page": 30,
+    "score": 0.654836
+   },
+   {
+    "document_id": "depot",
+    "page": 32,
+    "score": 0.651693
+   },
+   {
+    "document_id": "depot",
+    "page": 60,
+    "score": 0.651395
+   }
+  ],
+  "h20-paraphrase": [
+   {
+    "document_id": "depot",
+    "page": 33,
+    "score": 0.627978
+   },
+   {
+    "document_id": "depot",
+    "page": 25,
+    "score": 0.625588
+   },
+   {
+    "document_id": "depot",
+    "page": 69,
+    "score": 0.624267
+   },
+   {
+    "document_id": "depot",
+    "page": 53,
+    "score": 0.616211
+   },
+   {
+    "document_id": "depot",
+    "page": 21,
+    "score": 0.60934
+   },
+   {
+    "document_id": "depot",
+    "page": 49,
+    "score": 0.606555
+   },
+   {
+    "document_id": "depot",
+    "page": 13,
+    "score": 0.599927
+   },
+   {
+    "document_id": "depot",
+    "page": 29,
+    "score": 0.59765
+   },
+   {
+    "document_id": "depot",
+    "page": 61,
+    "score": 0.597308
+   },
+   {
+    "document_id": "depot",
+    "page": 17,
+    "score": 0.595007
+   }
+  ],
+  "h21-amended": [
+   {
+    "document_id": "osprey",
+    "page": 5,
+    "score": 0.720711
+   },
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.713713
+   },
+   {
+    "document_id": "osprey",
+    "page": 2,
+    "score": 0.693125
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.689143
+   },
+   {
+    "document_id": "letter",
+    "page": 10,
+    "score": 0.674757
+   },
+   {
+    "document_id": "heron",
+    "page": 5,
+    "score": 0.671111
+   },
+   {
+    "document_id": "osprey",
+    "page": 30,
+    "score": 0.670748
+   },
+   {
+    "document_id": "osprey",
+    "page": 31,
+    "score": 0.668052
+   },
+   {
+    "document_id": "osprey",
+    "page": 12,
+    "score": 0.666871
+   },
+   {
+    "document_id": "letter",
+    "page": 2,
+    "score": 0.666406
+   }
+  ],
+  "h22-amended": [
+   {
+    "document_id": "letter",
+    "page": 4,
+    "score": 0.753834
+   },
+   {
+    "document_id": "osprey",
+    "page": 11,
+    "score": 0.69051
+   },
+   {
+    "document_id": "letter",
+    "page": 2,
+    "score": 0.665229
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.651167
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.622501
+   },
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.612836
+   },
+   {
+    "document_id": "osprey",
+    "page": 19,
+    "score": 0.61052
+   },
+   {
+    "document_id": "osprey",
+    "page": 31,
+    "score": 0.609762
+   },
+   {
+    "document_id": "letter",
+    "page": 8,
+    "score": 0.609128
+   },
+   {
+    "document_id": "letter",
+    "page": 6,
+    "score": 0.608396
+   }
+  ],
+  "h23-amended": [
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.691094
+   },
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.668754
+   },
+   {
+    "document_id": "osprey",
+    "page": 14,
+    "score": 0.663632
+   },
+   {
+    "document_id": "osprey",
+    "page": 2,
+    "score": 0.658996
+   },
+   {
+    "document_id": "osprey",
+    "page": 5,
+    "score": 0.657694
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.656236
+   },
+   {
+    "document_id": "osprey",
+    "page": 22,
+    "score": 0.654022
+   },
+   {
+    "document_id": "osprey",
+    "page": 28,
+    "score": 0.650728
+   },
+   {
+    "document_id": "osprey",
+    "page": 30,
+    "score": 0.646404
+   },
+   {
+    "document_id": "letter",
+    "page": 2,
+    "score": 0.64498
+   }
+  ],
+  "h24-amended": [
+   {
+    "document_id": "osprey",
+    "page": 29,
+    "score": 0.718626
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.689733
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.673922
+   },
+   {
+    "document_id": "osprey",
+    "page": 22,
+    "score": 0.665751
+   },
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.657446
+   },
+   {
+    "document_id": "osprey",
+    "page": 16,
+    "score": 0.65712
+   },
+   {
+    "document_id": "osprey",
+    "page": 25,
+    "score": 0.651976
+   },
+   {
+    "document_id": "letter",
+    "page": 6,
+    "score": 0.650239
+   },
+   {
+    "document_id": "osprey",
+    "page": 19,
+    "score": 0.649595
+   },
+   {
+    "document_id": "letter",
+    "page": 10,
+    "score": 0.647762
+   }
+  ],
+  "h25-conflicting": [
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.668889
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.654181
+   },
+   {
+    "document_id": "osprey",
+    "page": 5,
+    "score": 0.650665
+   },
+   {
+    "document_id": "osprey",
+    "page": 1,
+    "score": 0.649764
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.638576
+   },
+   {
+    "document_id": "osprey",
+    "page": 2,
+    "score": 0.636536
+   },
+   {
+    "document_id": "osprey",
+    "page": 31,
+    "score": 0.632912
+   },
+   {
+    "document_id": "osprey",
+    "page": 25,
+    "score": 0.631799
+   },
+   {
+    "document_id": "osprey",
+    "page": 22,
+    "score": 0.626968
+   },
+   {
+    "document_id": "osprey",
+    "page": 28,
+    "score": 0.626442
+   }
+  ],
+  "h26-conflicting": [
+   {
+    "document_id": "osprey",
+    "page": 8,
+    "score": 0.696856
+   },
+   {
+    "document_id": "osprey",
+    "page": 14,
+    "score": 0.668769
+   },
+   {
+    "document_id": "osprey",
+    "page": 30,
+    "score": 0.664217
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.65112
+   },
+   {
+    "document_id": "osprey",
+    "page": 1,
+    "score": 0.648422
+   },
+   {
+    "document_id": "osprey",
+    "page": 28,
+    "score": 0.639204
+   },
+   {
+    "document_id": "osprey",
+    "page": 11,
+    "score": 0.636874
+   },
+   {
+    "document_id": "osprey",
+    "page": 27,
+    "score": 0.635918
+   },
+   {
+    "document_id": "osprey",
+    "page": 19,
+    "score": 0.635758
+   },
+   {
+    "document_id": "osprey",
+    "page": 2,
+    "score": 0.634731
+   }
+  ],
+  "h27-conflicting": [
+   {
+    "document_id": "osprey",
+    "page": 21,
+    "score": 0.710301
+   },
+   {
+    "document_id": "letter",
+    "page": 10,
+    "score": 0.701327
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.690834
+   },
+   {
+    "document_id": "osprey",
+    "page": 17,
+    "score": 0.687361
+   },
+   {
+    "document_id": "osprey",
+    "page": 13,
+    "score": 0.675564
+   },
+   {
+    "document_id": "letter",
+    "page": 2,
+    "score": 0.675075
+   },
+   {
+    "document_id": "osprey",
+    "page": 2,
+    "score": 0.674424
+   },
+   {
+    "document_id": "osprey",
+    "page": 25,
+    "score": 0.667309
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.665589
+   },
+   {
+    "document_id": "osprey",
+    "page": 14,
+    "score": 0.665489
+   }
+  ],
+  "h28-conflicting": [
+   {
+    "document_id": "letter",
+    "page": 10,
+    "score": 0.678493
+   },
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.661526
+   },
+   {
+    "document_id": "letter",
+    "page": 2,
+    "score": 0.659844
+   },
+   {
+    "document_id": "ormes",
+    "page": 18,
+    "score": 0.658822
+   },
+   {
+    "document_id": "osprey",
+    "page": 19,
+    "score": 0.657045
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.655559
+   },
+   {
+    "document_id": "ormes",
+    "page": 11,
+    "score": 0.651583
+   },
+   {
+    "document_id": "osprey",
+    "page": 21,
+    "score": 0.650726
+   },
+   {
+    "document_id": "osprey",
+    "page": 17,
+    "score": 0.650585
+   },
+   {
+    "document_id": "ormes",
+    "page": 21,
+    "score": 0.650165
+   }
+  ],
+  "h29-multi-page": [
+   {
+    "document_id": "heron",
+    "page": 14,
+    "score": 0.683892
+   },
+   {
+    "document_id": "heron",
+    "page": 5,
+    "score": 0.67006
+   },
+   {
+    "document_id": "heron",
+    "page": 15,
+    "score": 0.659454
+   },
+   {
+    "document_id": "heron",
+    "page": 28,
+    "score": 0.653986
+   },
+   {
+    "document_id": "heron",
+    "page": 21,
+    "score": 0.651606
+   },
+   {
+    "document_id": "heron",
+    "page": 24,
+    "score": 0.651203
+   },
+   {
+    "document_id": "heron",
+    "page": 13,
+    "score": 0.649575
+   },
+   {
+    "document_id": "heron",
+    "page": 17,
+    "score": 0.649442
+   },
+   {
+    "document_id": "heron",
+    "page": 2,
+    "score": 0.645423
+   },
+   {
+    "document_id": "heron",
+    "page": 8,
+    "score": 0.643536
+   }
+  ],
+  "h30-multi-page": [
+   {
+    "document_id": "letter",
+    "page": 2,
+    "score": 0.662609
+   },
+   {
+    "document_id": "letter",
+    "page": 4,
+    "score": 0.65646
+   },
+   {
+    "document_id": "osprey",
+    "page": 12,
+    "score": 0.626475
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.625121
+   },
+   {
+    "document_id": "letter",
+    "page": 3,
+    "score": 0.621803
+   },
+   {
+    "document_id": "osprey",
+    "page": 30,
+    "score": 0.620322
+   },
+   {
+    "document_id": "osprey",
+    "page": 28,
+    "score": 0.615883
+   },
+   {
+    "document_id": "osprey",
+    "page": 11,
+    "score": 0.614329
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.610828
+   },
+   {
+    "document_id": "osprey",
+    "page": 4,
+    "score": 0.60612
+   }
+  ],
+  "h31-multi-page": [
+   {
+    "document_id": "heron",
+    "page": 4,
+    "score": 0.722307
+   },
+   {
+    "document_id": "heron",
+    "page": 3,
+    "score": 0.718487
+   },
+   {
+    "document_id": "heron",
+    "page": 5,
+    "score": 0.69509
+   },
+   {
+    "document_id": "heron",
+    "page": 2,
+    "score": 0.695066
+   },
+   {
+    "document_id": "heron",
+    "page": 1,
+    "score": 0.67919
+   },
+   {
+    "document_id": "heron",
+    "page": 7,
+    "score": 0.6662
+   },
+   {
+    "document_id": "heron",
+    "page": 30,
+    "score": 0.66574
+   },
+   {
+    "document_id": "heron",
+    "page": 6,
+    "score": 0.663994
+   },
+   {
+    "document_id": "heron",
+    "page": 31,
+    "score": 0.662208
+   },
+   {
+    "document_id": "heron",
+    "page": 20,
+    "score": 0.654573
+   }
+  ],
+  "h32-multi-page": [
+   {
+    "document_id": "osprey",
+    "page": 9,
+    "score": 0.665884
+   },
+   {
+    "document_id": "heron",
+    "page": 28,
+    "score": 0.664143
+   },
+   {
+    "document_id": "heron",
+    "page": 9,
+    "score": 0.660968
+   },
+   {
+    "document_id": "heron",
+    "page": 20,
+    "score": 0.659805
+   },
+   {
+    "document_id": "osprey",
+    "page": 28,
+    "score": 0.65341
+   },
+   {
+    "document_id": "letter",
+    "page": 4,
+    "score": 0.647605
+   },
+   {
+    "document_id": "heron",
+    "page": 1,
+    "score": 0.645799
+   },
+   {
+    "document_id": "heron",
+    "page": 11,
+    "score": 0.644803
+   },
+   {
+    "document_id": "heron",
+    "page": 31,
+    "score": 0.639958
+   },
+   {
+    "document_id": "heron",
+    "page": 24,
+    "score": 0.638368
+   }
+  ],
+  "h33-multi-page": [
+   {
+    "document_id": "ormes",
+    "page": 1,
+    "score": 0.761975
+   },
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.757027
+   },
+   {
+    "document_id": "ormes",
+    "page": 21,
+    "score": 0.738569
+   },
+   {
+    "document_id": "ormes",
+    "page": 6,
+    "score": 0.711801
+   },
+   {
+    "document_id": "ormes",
+    "page": 4,
+    "score": 0.699666
+   },
+   {
+    "document_id": "ormes",
+    "page": 19,
+    "score": 0.698797
+   },
+   {
+    "document_id": "ormes",
+    "page": 11,
+    "score": 0.697657
+   },
+   {
+    "document_id": "ormes",
+    "page": 5,
+    "score": 0.694495
+   },
+   {
+    "document_id": "ormes",
+    "page": 20,
+    "score": 0.692341
+   },
+   {
+    "document_id": "ormes",
+    "page": 18,
+    "score": 0.68589
+   }
+  ],
+  "h34-multi-page": [
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.691304
+   },
+   {
+    "document_id": "ormes",
+    "page": 7,
+    "score": 0.635341
+   },
+   {
+    "document_id": "ormes",
+    "page": 8,
+    "score": 0.62298
+   },
+   {
+    "document_id": "ormes",
+    "page": 1,
+    "score": 0.595574
+   },
+   {
+    "document_id": "valbrune",
+    "page": 31,
+    "score": 0.576263
+   },
+   {
+    "document_id": "valbrune",
+    "page": 1,
+    "score": 0.574922
+   },
+   {
+    "document_id": "valbrune",
+    "page": 29,
+    "score": 0.572379
+   },
+   {
+    "document_id": "ormes",
+    "page": 21,
+    "score": 0.571918
+   },
+   {
+    "document_id": "ormes",
+    "page": 19,
+    "score": 0.57122
+   },
+   {
+    "document_id": "ormes",
+    "page": 6,
+    "score": 0.570303
+   }
+  ],
+  "h35-multi-page": [
+   {
+    "document_id": "valbrune",
+    "page": 29,
+    "score": 0.67864
+   },
+   {
+    "document_id": "valbrune",
+    "page": 1,
+    "score": 0.676027
+   },
+   {
+    "document_id": "valbrune",
+    "page": 7,
+    "score": 0.66949
+   },
+   {
+    "document_id": "valbrune",
+    "page": 2,
+    "score": 0.669147
+   },
+   {
+    "document_id": "valbrune",
+    "page": 9,
+    "score": 0.668859
+   },
+   {
+    "document_id": "valbrune",
+    "page": 6,
+    "score": 0.666174
+   },
+   {
+    "document_id": "valbrune",
+    "page": 10,
+    "score": 0.663924
+   },
+   {
+    "document_id": "valbrune",
+    "page": 15,
+    "score": 0.661468
+   },
+   {
+    "document_id": "valbrune",
+    "page": 31,
+    "score": 0.659907
+   },
+   {
+    "document_id": "valbrune",
+    "page": 30,
+    "score": 0.65918
+   }
+  ],
+  "h36-multi-page": [
+   {
+    "document_id": "depot",
+    "page": 8,
+    "score": 0.681672
+   },
+   {
+    "document_id": "depot",
+    "page": 10,
+    "score": 0.672756
+   },
+   {
+    "document_id": "depot",
+    "page": 32,
+    "score": 0.661422
+   },
+   {
+    "document_id": "depot",
+    "page": 9,
+    "score": 0.636679
+   },
+   {
+    "document_id": "depot",
+    "page": 33,
+    "score": 0.633234
+   },
+   {
+    "document_id": "depot",
+    "page": 35,
+    "score": 0.632826
+   },
+   {
+    "document_id": "depot",
+    "page": 72,
+    "score": 0.628879
+   },
+   {
+    "document_id": "depot",
+    "page": 34,
+    "score": 0.628417
+   },
+   {
+    "document_id": "depot",
+    "page": 11,
+    "score": 0.616664
+   },
+   {
+    "document_id": "depot",
+    "page": 48,
+    "score": 0.615194
+   }
+  ],
+  "h37-near-duplicate-pages": [
+   {
+    "document_id": "depot",
+    "page": 6,
+    "score": 0.705256
+   },
+   {
+    "document_id": "depot",
+    "page": 7,
+    "score": 0.650045
+   },
+   {
+    "document_id": "depot",
+    "page": 5,
+    "score": 0.64959
+   },
+   {
+    "document_id": "depot",
+    "page": 70,
+    "score": 0.640367
+   },
+   {
+    "document_id": "depot",
+    "page": 22,
+    "score": 0.638345
+   },
+   {
+    "document_id": "depot",
+    "page": 10,
+    "score": 0.623119
+   },
+   {
+    "document_id": "depot",
+    "page": 42,
+    "score": 0.622192
+   },
+   {
+    "document_id": "depot",
+    "page": 50,
+    "score": 0.612297
+   },
+   {
+    "document_id": "depot",
+    "page": 14,
+    "score": 0.609667
+   },
+   {
+    "document_id": "depot",
+    "page": 58,
+    "score": 0.609151
+   }
+  ],
+  "h38-near-duplicate-pages": [
+   {
+    "document_id": "depot",
+    "page": 36,
+    "score": 0.660835
+   },
+   {
+    "document_id": "depot",
+    "page": 44,
+    "score": 0.630786
+   },
+   {
+    "document_id": "depot",
+    "page": 46,
+    "score": 0.600442
+   },
+   {
+    "document_id": "depot",
+    "page": 39,
+    "score": 0.593187
+   },
+   {
+    "document_id": "depot",
+    "page": 72,
+    "score": 0.588949
+   },
+   {
+    "document_id": "depot",
+    "page": 38,
+    "score": 0.584177
+   },
+   {
+    "document_id": "depot",
+    "page": 24,
+    "score": 0.574446
+   },
+   {
+    "document_id": "depot",
+    "page": 32,
+    "score": 0.567235
+   },
+   {
+    "document_id": "depot",
+    "page": 52,
+    "score": 0.565116
+   },
+   {
+    "document_id": "depot",
+    "page": 12,
+    "score": 0.564759
+   }
+  ],
+  "h39-near-duplicate-pages": [
+   {
+    "document_id": "depot",
+    "page": 23,
+    "score": 0.724663
+   },
+   {
+    "document_id": "depot",
+    "page": 20,
+    "score": 0.693767
+   },
+   {
+    "document_id": "depot",
+    "page": 22,
+    "score": 0.666984
+   },
+   {
+    "document_id": "depot",
+    "page": 83,
+    "score": 0.664611
+   },
+   {
+    "document_id": "depot",
+    "page": 7,
+    "score": 0.653028
+   },
+   {
+    "document_id": "depot",
+    "page": 21,
+    "score": 0.652582
+   },
+   {
+    "document_id": "depot",
+    "page": 35,
+    "score": 0.651125
+   },
+   {
+    "document_id": "depot",
+    "page": 71,
+    "score": 0.651098
+   },
+   {
+    "document_id": "depot",
+    "page": 79,
+    "score": 0.636109
+   },
+   {
+    "document_id": "depot",
+    "page": 63,
+    "score": 0.628561
+   }
+  ],
+  "h40-near-duplicate-pages": [
+   {
+    "document_id": "depot",
+    "page": 57,
+    "score": 0.667106
+   },
+   {
+    "document_id": "depot",
+    "page": 53,
+    "score": 0.622869
+   },
+   {
+    "document_id": "depot",
+    "page": 49,
+    "score": 0.622417
+   },
+   {
+    "document_id": "depot",
+    "page": 9,
+    "score": 0.619745
+   },
+   {
+    "document_id": "depot",
+    "page": 58,
+    "score": 0.618932
+   },
+   {
+    "document_id": "depot",
+    "page": 21,
+    "score": 0.614419
+   },
+   {
+    "document_id": "depot",
+    "page": 25,
+    "score": 0.613336
+   },
+   {
+    "document_id": "depot",
+    "page": 33,
+    "score": 0.612907
+   },
+   {
+    "document_id": "depot",
+    "page": 59,
+    "score": 0.610241
+   },
+   {
+    "document_id": "depot",
+    "page": 41,
+    "score": 0.599304
+   }
+  ],
+  "h41-near-duplicate-pages": [
+   {
+    "document_id": "depot",
+    "page": 6,
+    "score": 0.663644
+   },
+   {
+    "document_id": "depot",
+    "page": 22,
+    "score": 0.660974
+   },
+   {
+    "document_id": "depot",
+    "page": 70,
+    "score": 0.656559
+   },
+   {
+    "document_id": "depot",
+    "page": 78,
+    "score": 0.645411
+   },
+   {
+    "document_id": "depot",
+    "page": 18,
+    "score": 0.64178
+   },
+   {
+    "document_id": "depot",
+    "page": 50,
+    "score": 0.638384
+   },
+   {
+    "document_id": "depot",
+    "page": 54,
+    "score": 0.621425
+   },
+   {
+    "document_id": "depot",
+    "page": 82,
+    "score": 0.620164
+   },
+   {
+    "document_id": "depot",
+    "page": 42,
+    "score": 0.608637
+   },
+   {
+    "document_id": "depot",
+    "page": 14,
+    "score": 0.606746
+   }
+  ],
+  "h42-near-duplicate-pages": [
+   {
+    "document_id": "depot",
+    "page": 28,
+    "score": 0.681369
+   },
+   {
+    "document_id": "depot",
+    "page": 31,
+    "score": 0.648378
+   },
+   {
+    "document_id": "depot",
+    "page": 30,
+    "score": 0.645304
+   },
+   {
+    "document_id": "depot",
+    "page": 29,
+    "score": 0.617677
+   },
+   {
+    "document_id": "depot",
+    "page": 44,
+    "score": 0.609916
+   },
+   {
+    "document_id": "depot",
+    "page": 32,
+    "score": 0.590935
+   },
+   {
+    "document_id": "depot",
+    "page": 36,
+    "score": 0.579575
+   },
+   {
+    "document_id": "depot",
+    "page": 2,
+    "score": 0.578044
+   },
+   {
+    "document_id": "depot",
+    "page": 56,
+    "score": 0.57773
+   },
+   {
+    "document_id": "depot",
+    "page": 8,
+    "score": 0.576657
+   }
+  ],
+  "h43-near-duplicate-pages": [
+   {
+    "document_id": "depot",
+    "page": 83,
+    "score": 0.766037
+   },
+   {
+    "document_id": "depot",
+    "page": 23,
+    "score": 0.69415
+   },
+   {
+    "document_id": "depot",
+    "page": 81,
+    "score": 0.671095
+   },
+   {
+    "document_id": "depot",
+    "page": 82,
+    "score": 0.666745
+   },
+   {
+    "document_id": "depot",
+    "page": 80,
+    "score": 0.636259
+   },
+   {
+    "document_id": "depot",
+    "page": 35,
+    "score": 0.630841
+   },
+   {
+    "document_id": "depot",
+    "page": 7,
+    "score": 0.629767
+   },
+   {
+    "document_id": "depot",
+    "page": 15,
+    "score": 0.62458
+   },
+   {
+    "document_id": "depot",
+    "page": 51,
+    "score": 0.622066
+   },
+   {
+    "document_id": "depot",
+    "page": 75,
+    "score": 0.621264
+   }
+  ],
+  "h44-near-duplicate-pages": [
+   {
+    "document_id": "depot",
+    "page": 49,
+    "score": 0.73215
+   },
+   {
+    "document_id": "depot",
+    "page": 48,
+    "score": 0.687525
+   },
+   {
+    "document_id": "depot",
+    "page": 69,
+    "score": 0.677106
+   },
+   {
+    "document_id": "depot",
+    "page": 21,
+    "score": 0.675342
+   },
+   {
+    "document_id": "depot",
+    "page": 81,
+    "score": 0.664469
+   },
+   {
+    "document_id": "depot",
+    "page": 53,
+    "score": 0.662764
+   },
+   {
+    "document_id": "depot",
+    "page": 13,
+    "score": 0.655519
+   },
+   {
+    "document_id": "depot",
+    "page": 33,
+    "score": 0.655474
+   },
+   {
+    "document_id": "depot",
+    "page": 57,
+    "score": 0.655466
+   },
+   {
+    "document_id": "depot",
+    "page": 9,
+    "score": 0.655428
+   }
+  ],
+  "h45-same-language-fr": [
+   {
+    "document_id": "valbrune",
+    "page": 31,
+    "score": 0.724212
+   },
+   {
+    "document_id": "valbrune",
+    "page": 22,
+    "score": 0.714205
+   },
+   {
+    "document_id": "valbrune",
+    "page": 29,
+    "score": 0.713185
+   },
+   {
+    "document_id": "valbrune",
+    "page": 1,
+    "score": 0.692416
+   },
+   {
+    "document_id": "valbrune",
+    "page": 6,
+    "score": 0.69099
+   },
+   {
+    "document_id": "valbrune",
+    "page": 21,
+    "score": 0.689132
+   },
+   {
+    "document_id": "valbrune",
+    "page": 23,
+    "score": 0.687684
+   },
+   {
+    "document_id": "valbrune",
+    "page": 13,
+    "score": 0.686841
+   },
+   {
+    "document_id": "valbrune",
+    "page": 20,
+    "score": 0.686469
+   },
+   {
+    "document_id": "valbrune",
+    "page": 30,
+    "score": 0.686317
+   }
+  ],
+  "h46-same-language-fr": [
+   {
+    "document_id": "ormes",
+    "page": 15,
+    "score": 0.717369
+   },
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.70212
+   },
+   {
+    "document_id": "ormes",
+    "page": 8,
+    "score": 0.669608
+   },
+   {
+    "document_id": "ormes",
+    "page": 1,
+    "score": 0.662764
+   },
+   {
+    "document_id": "valbrune",
+    "page": 8,
+    "score": 0.639192
+   },
+   {
+    "document_id": "ormes",
+    "page": 6,
+    "score": 0.635161
+   },
+   {
+    "document_id": "valbrune",
+    "page": 29,
+    "score": 0.63428
+   },
+   {
+    "document_id": "ormes",
+    "page": 21,
+    "score": 0.633169
+   },
+   {
+    "document_id": "ormes",
+    "page": 19,
+    "score": 0.63293
+   },
+   {
+    "document_id": "ormes",
+    "page": 9,
+    "score": 0.632774
+   }
+  ],
+  "h47-same-language-fr": [
+   {
+    "document_id": "valbrune",
+    "page": 29,
+    "score": 0.636306
+   },
+   {
+    "document_id": "valbrune",
+    "page": 31,
+    "score": 0.63045
+   },
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.617617
+   },
+   {
+    "document_id": "valbrune",
+    "page": 19,
+    "score": 0.613796
+   },
+   {
+    "document_id": "valbrune",
+    "page": 15,
+    "score": 0.608441
+   },
+   {
+    "document_id": "valbrune",
+    "page": 2,
+    "score": 0.606618
+   },
+   {
+    "document_id": "valbrune",
+    "page": 20,
+    "score": 0.604881
+   },
+   {
+    "document_id": "valbrune",
+    "page": 22,
+    "score": 0.604653
+   },
+   {
+    "document_id": "valbrune",
+    "page": 7,
+    "score": 0.604367
+   },
+   {
+    "document_id": "valbrune",
+    "page": 1,
+    "score": 0.601903
+   }
+  ],
+  "h48-same-language-fr": [
+   {
+    "document_id": "ormes",
+    "page": 1,
+    "score": 0.71946
+   },
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.705256
+   },
+   {
+    "document_id": "ormes",
+    "page": 6,
+    "score": 0.664543
+   },
+   {
+    "document_id": "ormes",
+    "page": 21,
+    "score": 0.66323
+   },
+   {
+    "document_id": "ormes",
+    "page": 5,
+    "score": 0.651024
+   },
+   {
+    "document_id": "ormes",
+    "page": 20,
+    "score": 0.647298
+   },
+   {
+    "document_id": "ormes",
+    "page": 4,
+    "score": 0.643609
+   },
+   {
+    "document_id": "ormes",
+    "page": 19,
+    "score": 0.641267
+   },
+   {
+    "document_id": "ormes",
+    "page": 3,
+    "score": 0.639593
+   },
+   {
+    "document_id": "ormes",
+    "page": 18,
+    "score": 0.639488
+   }
+  ],
+  "h49-cross-lingual": [
+   {
+    "document_id": "heron",
+    "page": 29,
+    "score": 0.58043
+   },
+   {
+    "document_id": "osprey",
+    "page": 29,
+    "score": 0.560364
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.530936
+   },
+   {
+    "document_id": "letter",
+    "page": 4,
+    "score": 0.524786
+   },
+   {
+    "document_id": "letter",
+    "page": 10,
+    "score": 0.524501
+   },
+   {
+    "document_id": "depot",
+    "page": 76,
+    "score": 0.524484
+   },
+   {
+    "document_id": "letter",
+    "page": 6,
+    "score": 0.5184
+   },
+   {
+    "document_id": "osprey",
+    "page": 16,
+    "score": 0.516866
+   },
+   {
+    "document_id": "letter",
+    "page": 11,
+    "score": 0.515705
+   },
+   {
+    "document_id": "osprey",
+    "page": 9,
+    "score": 0.515276
+   }
+  ],
+  "h50-cross-lingual": [
+   {
+    "document_id": "heron",
+    "page": 29,
+    "score": 0.578529
+   },
+   {
+    "document_id": "heron",
+    "page": 28,
+    "score": 0.571242
+   },
+   {
+    "document_id": "heron",
+    "page": 24,
+    "score": 0.568497
+   },
+   {
+    "document_id": "depot",
+    "page": 68,
+    "score": 0.56651
+   },
+   {
+    "document_id": "depot",
+    "page": 12,
+    "score": 0.565366
+   },
+   {
+    "document_id": "osprey",
+    "page": 28,
+    "score": 0.560234
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.554743
+   },
+   {
+    "document_id": "depot",
+    "page": 44,
+    "score": 0.553039
+   },
+   {
+    "document_id": "depot",
+    "page": 65,
+    "score": 0.552156
+   },
+   {
+    "document_id": "letter",
+    "page": 11,
+    "score": 0.551666
+   }
+  ],
+  "h51-cross-lingual": [
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.604306
+   },
+   {
+    "document_id": "depot",
+    "page": 82,
+    "score": 0.58168
+   },
+   {
+    "document_id": "depot",
+    "page": 78,
+    "score": 0.570819
+   },
+   {
+    "document_id": "depot",
+    "page": 80,
+    "score": 0.569915
+   },
+   {
+    "document_id": "depot",
+    "page": 81,
+    "score": 0.566299
+   },
+   {
+    "document_id": "depot",
+    "page": 12,
+    "score": 0.565987
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.563152
+   },
+   {
+    "document_id": "depot",
+    "page": 14,
+    "score": 0.563118
+   },
+   {
+    "document_id": "depot",
+    "page": 54,
+    "score": 0.561359
+   },
+   {
+    "document_id": "osprey",
+    "page": 25,
+    "score": 0.560963
+   }
+  ],
+  "h52-cross-lingual": [
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.635988
+   },
+   {
+    "document_id": "osprey",
+    "page": 31,
+    "score": 0.623309
+   },
+   {
+    "document_id": "letter",
+    "page": 11,
+    "score": 0.616466
+   },
+   {
+    "document_id": "osprey",
+    "page": 14,
+    "score": 0.614262
+   },
+   {
+    "document_id": "osprey",
+    "page": 23,
+    "score": 0.612832
+   },
+   {
+    "document_id": "depot",
+    "page": 12,
+    "score": 0.607081
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.605671
+   },
+   {
+    "document_id": "depot",
+    "page": 68,
+    "score": 0.604398
+   },
+   {
+    "document_id": "osprey",
+    "page": 30,
+    "score": 0.602756
+   },
+   {
+    "document_id": "depot",
+    "page": 70,
+    "score": 0.601959
+   }
+  ],
+  "h53-cross-lingual": [
+   {
+    "document_id": "osprey",
+    "page": 9,
+    "score": 0.459274
+   },
+   {
+    "document_id": "heron",
+    "page": 24,
+    "score": 0.452281
+   },
+   {
+    "document_id": "depot",
+    "page": 44,
+    "score": 0.451014
+   },
+   {
+    "document_id": "letter",
+    "page": 10,
+    "score": 0.448413
+   },
+   {
+    "document_id": "depot",
+    "page": 12,
+    "score": 0.447389
+   },
+   {
+    "document_id": "letter",
+    "page": 7,
+    "score": 0.441924
+   },
+   {
+    "document_id": "heron",
+    "page": 14,
+    "score": 0.439919
+   },
+   {
+    "document_id": "depot",
+    "page": 47,
+    "score": 0.438748
+   },
+   {
+    "document_id": "osprey",
+    "page": 21,
+    "score": 0.437893
+   },
+   {
+    "document_id": "depot",
+    "page": 15,
+    "score": 0.436706
+   }
+  ],
+  "h54-cross-lingual": [
+   {
+    "document_id": "depot",
+    "page": 79,
+    "score": 0.598688
+   },
+   {
+    "document_id": "depot",
+    "page": 77,
+    "score": 0.574444
+   },
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.574354
+   },
+   {
+    "document_id": "depot",
+    "page": 76,
+    "score": 0.56096
+   },
+   {
+    "document_id": "depot",
+    "page": 78,
+    "score": 0.550394
+   },
+   {
+    "document_id": "ormes",
+    "page": 8,
+    "score": 0.536422
+   },
+   {
+    "document_id": "ormes",
+    "page": 18,
+    "score": 0.535675
+   },
+   {
+    "document_id": "depot",
+    "page": 75,
+    "score": 0.532138
+   },
+   {
+    "document_id": "valbrune",
+    "page": 29,
+    "score": 0.525817
+   },
+   {
+    "document_id": "ormes",
+    "page": 6,
+    "score": 0.521784
+   }
+  ],
+  "h55-cross-lingual": [
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.633587
+   },
+   {
+    "document_id": "depot",
+    "page": 69,
+    "score": 0.629208
+   },
+   {
+    "document_id": "depot",
+    "page": 49,
+    "score": 0.608818
+   },
+   {
+    "document_id": "ormes",
+    "page": 19,
+    "score": 0.592173
+   },
+   {
+    "document_id": "depot",
+    "page": 33,
+    "score": 0.592171
+   },
+   {
+    "document_id": "valbrune",
+    "page": 28,
+    "score": 0.591704
+   },
+   {
+    "document_id": "depot",
+    "page": 77,
+    "score": 0.591019
+   },
+   {
+    "document_id": "valbrune",
+    "page": 29,
+    "score": 0.589031
+   },
+   {
+    "document_id": "depot",
+    "page": 9,
+    "score": 0.584822
+   },
+   {
+    "document_id": "ormes",
+    "page": 8,
+    "score": 0.584735
+   }
+  ],
+  "h56-unanswerable": [
+   {
+    "document_id": "heron",
+    "page": 5,
+    "score": 0.656853
+   },
+   {
+    "document_id": "heron",
+    "page": 24,
+    "score": 0.654009
+   },
+   {
+    "document_id": "heron",
+    "page": 2,
+    "score": 0.65309
+   },
+   {
+    "document_id": "heron",
+    "page": 1,
+    "score": 0.652072
+   },
+   {
+    "document_id": "heron",
+    "page": 31,
+    "score": 0.647152
+   },
+   {
+    "document_id": "heron",
+    "page": 8,
+    "score": 0.64311
+   },
+   {
+    "document_id": "heron",
+    "page": 3,
+    "score": 0.642913
+   },
+   {
+    "document_id": "heron",
+    "page": 13,
+    "score": 0.639159
+   },
+   {
+    "document_id": "heron",
+    "page": 30,
+    "score": 0.636733
+   },
+   {
+    "document_id": "heron",
+    "page": 20,
+    "score": 0.636673
+   }
+  ],
+  "h57-unanswerable": [
+   {
+    "document_id": "depot",
+    "page": 7,
+    "score": 0.631152
+   },
+   {
+    "document_id": "depot",
+    "page": 6,
+    "score": 0.625442
+   },
+   {
+    "document_id": "depot",
+    "page": 5,
+    "score": 0.621702
+   },
+   {
+    "document_id": "depot",
+    "page": 4,
+    "score": 0.595276
+   },
+   {
+    "document_id": "depot",
+    "page": 42,
+    "score": 0.557175
+   },
+   {
+    "document_id": "depot",
+    "page": 2,
+    "score": 0.549814
+   },
+   {
+    "document_id": "depot",
+    "page": 43,
+    "score": 0.548873
+   },
+   {
+    "document_id": "depot",
+    "page": 10,
+    "score": 0.54572
+   },
+   {
+    "document_id": "depot",
+    "page": 22,
+    "score": 0.54467
+   },
+   {
+    "document_id": "depot",
+    "page": 70,
+    "score": 0.540005
+   }
+  ],
+  "h58-unanswerable": [
+   {
+    "document_id": "valbrune",
+    "page": 19,
+    "score": 0.636497
+   },
+   {
+    "document_id": "valbrune",
+    "page": 22,
+    "score": 0.632442
+   },
+   {
+    "document_id": "valbrune",
+    "page": 31,
+    "score": 0.627435
+   },
+   {
+    "document_id": "valbrune",
+    "page": 21,
+    "score": 0.624728
+   },
+   {
+    "document_id": "valbrune",
+    "page": 29,
+    "score": 0.623565
+   },
+   {
+    "document_id": "valbrune",
+    "page": 20,
+    "score": 0.621423
+   },
+   {
+    "document_id": "valbrune",
+    "page": 11,
+    "score": 0.620271
+   },
+   {
+    "document_id": "valbrune",
+    "page": 6,
+    "score": 0.617003
+   },
+   {
+    "document_id": "valbrune",
+    "page": 2,
+    "score": 0.615443
+   },
+   {
+    "document_id": "valbrune",
+    "page": 13,
+    "score": 0.615234
+   }
+  ],
+  "h59-unanswerable": [
+   {
+    "document_id": "ormes",
+    "page": 2,
+    "score": 0.665671
+   },
+   {
+    "document_id": "ormes",
+    "page": 1,
+    "score": 0.636276
+   },
+   {
+    "document_id": "ormes",
+    "page": 8,
+    "score": 0.632097
+   },
+   {
+    "document_id": "ormes",
+    "page": 6,
+    "score": 0.616381
+   },
+   {
+    "document_id": "ormes",
+    "page": 21,
+    "score": 0.611732
+   },
+   {
+    "document_id": "ormes",
+    "page": 19,
+    "score": 0.604563
+   },
+   {
+    "document_id": "valbrune",
+    "page": 31,
+    "score": 0.59094
+   },
+   {
+    "document_id": "ormes",
+    "page": 16,
+    "score": 0.586614
+   },
+   {
+    "document_id": "ormes",
+    "page": 5,
+    "score": 0.582461
+   },
+   {
+    "document_id": "ormes",
+    "page": 20,
+    "score": 0.581556
+   }
+  ],
+  "h60-unanswerable": [
+   {
+    "document_id": "letter",
+    "page": 2,
+    "score": 0.68865
+   },
+   {
+    "document_id": "letter",
+    "page": 5,
+    "score": 0.669392
+   },
+   {
+    "document_id": "letter",
+    "page": 1,
+    "score": 0.667441
+   },
+   {
+    "document_id": "osprey",
+    "page": 2,
+    "score": 0.661895
+   },
+   {
+    "document_id": "letter",
+    "page": 11,
+    "score": 0.655636
+   },
+   {
+    "document_id": "osprey",
+    "page": 1,
+    "score": 0.6555
+   },
+   {
+    "document_id": "osprey",
+    "page": 3,
+    "score": 0.653988
+   },
+   {
+    "document_id": "osprey",
+    "page": 22,
+    "score": 0.649656
+   },
+   {
+    "document_id": "osprey",
+    "page": 31,
+    "score": 0.649285
+   },
+   {
+    "document_id": "osprey",
+    "page": 8,
+    "score": 0.645131
+   }
+  ]
+ }
+}

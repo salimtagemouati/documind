@@ -179,3 +179,40 @@ Expected, and what would contradict it:
 3. "Embeddings x2" beats plain RRF for both models.
 
 Decision fixed in advance: **the application's ranking does not change in this pull request, whatever the result.** Expectation 3 is known to fail on short documents, so a weight would need a rule for document length, and that needs its own development data. Prefixes for Nomic are not added either, because the owner chose Qwen. The held-out split is spent for these configurations after this run.
+
+### 4c. Held-out split (60 questions, 55 with evidence), scored once, 2026-12-29
+
+Commit `8cb4a28` holds the freeze. Selected scope, K=3. Full table: [results/v3/heldout/comparison.md](results/v3/heldout/comparison.md).
+
+| Configuration | nDCG@3, dev | Recall@3, held-out | nDCG@3, held-out | Better / worse, p (held-out) |
+| --- | ---: | ---: | ---: | --- |
+| SQLite demo | 0.4495 | 0.5182 | 0.4562 | 5 / 13, 0.10 |
+| Private application, keywords only | 0.5534 | 0.6182 | 0.5565 | reference |
+| BM25 (reference) | 0.5906 | 0.5727 | 0.5424 | 9 / 6, 0.61 |
+| Character TF-IDF (reference) | 0.6198 | 0.6545 | 0.6330 | 11 / 5, 0.21 |
+| Nomic alone, no prefixes | 0.7091 | 0.5909 | 0.5772 | 16 / 15, 1.00 |
+| Nomic alone, documented prefixes | 0.7534 | 0.7091 | 0.6787 | 22 / 12, 0.12 |
+| Qwen alone | 0.7860 | 0.7545 | 0.7028 | 20 / 13, 0.30 |
+| BM25 + Nomic with prefixes | 0.7162 | 0.7091 | 0.6712 | 19 / 8, 0.05 |
+| BM25 + Qwen | 0.7121 | 0.7273 | 0.6494 | 19 / 7, 0.03 |
+| Private application, keywords + Nomic | 0.6410 | 0.6455 | 0.5788 | 11 / 8, 0.65 |
+| **Private application, keywords + Qwen (the default)** | 0.6627 | 0.6909 | **0.6233** | 10 / 2, 0.04 |
+
+The p-values are not corrected for ten comparisons. After such a correction none of them would be significant, so read them as direction and size, not as proof.
+
+Against the expectations:
+
+1. **Held.** Qwen embeddings improve the application's search: 10 questions better, 2 worse.
+2. **Held, weakly.** On questions in the other language Qwen scores 0.66 and prefixed Nomic 0.47, on seven questions.
+3. **Failed for Nomic.** "Embeddings x2" gave Qwen 8 better and 3 worse (0.6715 against 0.6468), but Nomic 4 better and 7 worse (0.6555 against 0.6688). On development it was better for both. It would have been a mistake to adopt it.
+
+Regressions and weak points:
+
+- Almost every configuration with embeddings lost 0.03 to 0.13 from development to held-out. The keyword searches moved less.
+- The application with Qwen finds the page in the first three for about 7 in 10 questions. **Paraphrases are still its weakest case: 0.17**, against 0.42 for Qwen alone. Fusion with keywords is what loses them.
+- With Qwen, amended clauses fell from 0.83 to 0.73 (four questions).
+- Character TF-IDF beat BM25 on both splits. It needs no model.
+
+Ties to embeddings instead of keywords: 3 better, 2 worse with Qwen. Tie-breaking is not what limits long documents.
+
+This split is spent for these configurations. Changing the fusion for long documents needs new development data and a new held-out set.
