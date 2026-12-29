@@ -3,6 +3,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import Answer from '../../evidence/Answer'
 import { getApiErrorMessage, queryApi } from '../../services/api'
 import type { DocumentItem, MultiQueryAnswer } from '../../types'
+import { may } from '../../services/access'
+import RuntimeNotice from '../RuntimeNotice'
 import AskForm from './AskForm'
 
 interface Props {
@@ -25,10 +27,11 @@ export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll
   const [error, setError] = useState('')
   const client = useQueryClient()
   const ready = selectedDocs.every(doc => doc.status === 'ready')
+  const closed = selectedDocs.filter(doc => !may(doc, 'query'))
 
   const ask = async (prompt = question) => {
     const q = prompt.trim()
-    if (q.length < 5 || asking || !ready) return
+    if (q.length < 5 || asking || !ready || closed.length) return
     setAsking(true)
     setError('')
     setQuestion(q)
@@ -57,10 +60,12 @@ export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll
       </ul>
     </header>
 
-    <AskForm label="Comparative question" placeholder="Ask across these files" value={question} onChange={setQuestion} onAsk={() => void ask()} busy={asking} disabled={!ready} maxLength={2000} />
+    {!isDemo && <RuntimeNotice />}
+    <AskForm label="Comparative question" placeholder="Ask across these files" value={question} onChange={setQuestion} onAsk={() => void ask()} busy={asking} disabled={!ready || closed.length > 0} maxLength={2000} />
     {!ready && <p className="files-note" role="status">Wait until every file is ready, or remove the ones that aren’t.</p>}
+    {closed.length > 0 && <p className="files-note" role="status">You can read but not ask about {closed.map(doc => doc.original_filename || doc.filename).join(', ')}. Remove {closed.length === 1 ? 'it' : 'them'} to ask the others.</p>}
     {error && <p className="notice is-bad" role="alert">{error}</p>}
-    {!answers.length && ready && <div className="starters">
+    {!answers.length && ready && !closed.length && <div className="starters">
       <p>Or start with one of these</p>
       {suggestions.map(prompt => <button key={prompt} type="button" disabled={asking} onClick={() => void ask(prompt)}>{prompt}</button>)}
     </div>}

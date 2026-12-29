@@ -3,13 +3,13 @@ import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-li
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, expect, it, vi } from 'vitest'
 import { useMultiDocumentProgress } from '../hooks/useDocumentProgress'
-import { documentsApi, queryApi } from '../services/api'
+import { analyticsApi, documentsApi, queryApi } from '../services/api'
 import Dashboard from './Dashboard'
 
 vi.mock('../services/api', () => ({
   queryApi: { askMulti: vi.fn() },
   documentsApi: { list: vi.fn(), delete: vi.fn() },
-  analyticsApi: { myStats: async () => ({ data: null }) },
+  analyticsApi: { myStats: vi.fn(async () => ({ data: null })) },
 }))
 vi.mock('../store/authStore', () => ({ useAuthStore: () => ({ user: { is_demo: false } }) }))
 vi.mock('../components/dashboard/DocumentViewer', () => ({ default: () => <div>Single view</div> }))
@@ -50,6 +50,20 @@ it('loads older files, keeps the selection and asks before deleting', async () =
   confirm.mockReturnValue(true)
   fireEvent.click(screen.getByLabelText('Delete old.txt'))
   await waitFor(() => expect(documentsApi.delete).toHaveBeenCalledWith('old'))
+})
+
+it.each([
+  [3, 20, '1 of 3 files stored', '2 of 20 questions asked today'],
+  [0, 0, '1 file stored', '2 questions asked today'],
+])('shows usage against limits of %i and %i', async (documents, queries, stored, asked) => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  vi.mocked(documentsApi.list).mockResolvedValue({ data: { page: 1, pages: 1, total: 0, items: [] } } as never)
+  vi.mocked(analyticsApi.myStats).mockResolvedValueOnce({ data: {
+    documents_stored: 1, document_limit: documents, queries_today: 2, daily_query_limit: queries,
+  } } as never)
+  render(<MemoryRouter><QueryClientProvider client={client}><Dashboard /></QueryClientProvider></MemoryRouter>)
+  const line = await screen.findByText(new RegExp(stored))
+  expect(line).toHaveTextContent(asked)
 })
 
 it('keeps a socket through updates and reconnects on a retry of the same file', () => {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { locateAll } from './cite'
+import { originalBytes } from './originals'
 
 interface Props {
   url: string
@@ -33,8 +34,9 @@ export default function PdfPage({ url, page, quotes, onFail }: Props) {
     async function draw() {
       const pdf = await import('pdfjs-dist')
       pdf.GlobalWorkerOptions.workerSrc = (await import('pdfjs-dist/build/pdf.worker.min.mjs?url')).default
+      const data = await originalBytes(url)
       if (!active) return
-      const task = pdf.getDocument({ url, isEvalSupported: false })
+      const task = pdf.getDocument({ ...(data ? { data } : { url }), isEvalSupported: false })
       close = () => void task.destroy()
       const sheet = await (await task.promise).getPage(page)
       const target = canvas.current

@@ -4,17 +4,26 @@ import Answer from '../../evidence/Answer'
 import { documentsApi, queryApi } from '../../services/api'
 import { showApiError } from '../../services/toasts'
 import type { DocumentAnalysis, DocumentItem, QueryAnswer, QueryHistoryItem } from '../../types'
+import { may } from '../../services/access'
+import { openOriginal } from '../../evidence/originals'
+import type { ProgressEvent } from '../../hooks/useDocumentProgress'
+import RuntimeNotice from '../RuntimeNotice'
+import ShareDialog from '../ShareDialog'
 import AskForm from './AskForm'
+import IndexingSteps from './IndexingSteps'
 
 interface Props {
   doc: DocumentItem
   readOnly?: boolean
+  progress?: ProgressEvent
+  /** Private mode: who can see the file. Its presence turns on sharing and the stored original. */
+  audience?: string
 }
 
 const tabs = { questions: 'Questions', overview: 'Overview', history: 'History' }
 type Tab = keyof typeof tabs
 
-export default function DocumentViewer({ doc, readOnly = false }: Props) {
+export default function DocumentViewer({ doc, readOnly = false, progress, audience }: Props) {
   const [tab, setTab] = useState<Tab>('questions')
   const [question, setQuestion] = useState('')
   const [answers, setAnswers] = useState<QueryAnswer[]>([])
@@ -22,6 +31,12 @@ export default function DocumentViewer({ doc, readOnly = false }: Props) {
   const queryClient = useQueryClient()
   const name = doc.original_filename || doc.filename
   const isReady = doc.status === 'ready'
+  const canAsk = may(doc, 'query')
+  const [sharing, setSharing] = useState(false)
+  const original = useMutation({
+    mutationFn: () => openOriginal(doc.id, name),
+    onError: (error: unknown) => showApiError(error, 'The original couldn’t be opened', `document-file-${doc.id}`),
+  })
 
   const retry = useMutation({
     mutationFn: () => documentsApi.retry(doc.id),
@@ -63,17 +78,26 @@ export default function DocumentViewer({ doc, readOnly = false }: Props) {
     <header className="viewer-head">
       <h1>{name.replace(/_/g, ' ')}</h1>
       {isReady && facts && <p>{facts}</p>}
+      {audience && <div className="viewer-access">
+        <p>{audience}</p>
+        {doc.organization_id && may(doc, 'share') && <button type="button" className="link" onClick={() => setSharing(true)}>Share</button>}
+        <button type="button" className="link" disabled={original.isPending} onClick={() => original.mutate()}>{original.isPending ? 'Opening…' : 'Open the original'}</button>
+      </div>}
     </header>
+    {sharing && doc.organization_id && <ShareDialog doc={{ ...doc, organization_id: doc.organization_id }} onClose={() => setSharing(false)} />}
 
     {(doc.status === 'pending' || doc.status === 'processing') && <div className="notice" role="status">
       <strong>Reading the file</strong>
       <p>DocuMind is extracting the text and indexing each page. You can ask questions as soon as it’s done.</p>
+      <IndexingSteps progress={progress} />
     </div>}
 
     {doc.status === 'failed' && <div className="notice is-bad" role="alert">
       <strong>This file couldn’t be read</strong>
       <p>{doc.error_message}</p>
-      <button type="button" className="button" onClick={() => retry.mutate()} disabled={retry.isPending}>{retry.isPending ? 'Trying again…' : 'Retry processing'}</button>
+      {may(doc, 'manage')
+        ? <button type="button" className="button" onClick={() => retry.mutate()} disabled={retry.isPending}>{retry.isPending ? 'Trying again…' : 'Retry processing'}</button>
+        : <p>Its owner can try again.</p>}
     </div>}
 
     {isReady && <>
@@ -82,7 +106,12 @@ export default function DocumentViewer({ doc, readOnly = false }: Props) {
           <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)}>{tabs[t]}</button>)}
       </div>
 
-      {tab === 'questions' && <>
+      {tab === 'questions' && !canAsk && <div className="notice">
+        <strong>You can read this file, but not ask about it</strong>
+        <p>Its owner can let you ask questions.</p>
+      </div>}
+      {tab === 'questions' && canAsk && <>
+        {audience && <RuntimeNotice />}
         <AskForm label="Question about this document" placeholder="Ask about this file" value={question} onChange={setQuestion} onAsk={() => void ask()} busy={asking} />
         {!answers.length && !!analysis?.keywords?.length && <div className="starters">
           <p>Or start from a word it uses often</p>
@@ -129,6 +158,8 @@ function History({ docId }: { docId: string }) {
   const items: QueryHistoryItem[] = data?.items || []
   if (!items.length) return <p className="files-note">Questions you ask about this file will be kept here.</p>
   return <ul className="history">
-    {items.map(item => <li key={item.id}><strong>{item.question}</strong><p>{item.answer}</p></li>)}
+    {items.map(item => <li key={item.id}><strong>{item.question}</strong>{item.access_revoked
+      ? <p className="revoked">Answer hidden. You no longer have access to every file it quoted. It comes back if your access does.</p>
+      : <p>{item.answer}</p>}</li>)}
   </ul>
 }

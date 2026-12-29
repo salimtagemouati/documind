@@ -2,6 +2,9 @@
 .answer-body { min-width: 0; }
 .answer h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 .answer-kind { margin-top: 4px; color: var(--muted); font-size: .875rem; }
+.answer-kind.is-notable { color: var(--ink); font-weight: 600; }
+.answer-cites { margin-top: 12px; }
+.answer-cites .cite { margin: 0 8px 0 0; }
 .answer-text { margin-top: 18px; font-size: 1.375rem; line-height: 1.45; letter-spacing: -.012em; text-wrap: pretty; overflow-wrap: anywhere; white-space: pre-line; }
 .answer-text + .answer-text { margin-top: 12px; }
 .answer-hint { margin-top: 12px; color: var(--muted); max-width: 46ch; }

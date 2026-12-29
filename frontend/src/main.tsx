@@ -1,5 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
+import '@fontsource-variable/schibsted-grotesk/wght.css'
+import '@fontsource-variable/source-serif-4/opsz.css'
 import App from './App'
 import './index.css'
 

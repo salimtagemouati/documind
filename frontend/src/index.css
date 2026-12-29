@@ -11,8 +11,8 @@
   --bad: #a8231a;
   --good: #1c6b43;
   --lift: 0 1px 2px rgb(20 24 27 / .1), 0 12px 32px -12px rgb(20 24 27 / .22);
-  --sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
   /* "only" opts out of browsers that darken pages automatically, which would erase the highlighter. */
   color-scheme: only light;
 }
@@ -23,7 +23,7 @@ html, body, #root { height: 100%; }
 body { background: var(--desk); color: var(--ink); font: 400 1rem/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { text-wrap: balance; }
 ul, ol { list-style: none; }
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 ::selection { background: var(--ink); color: #fff; }

@@ -26,8 +26,31 @@ export function quotesFor(answer: string, source: number): string[] {
   return parseAnswer(answer).flat().filter(part => part.sources.includes(source)).map(part => part.text.trim())
 }
 
-/** Find a quote verbatim, allowing only whitespace (such as PDF line breaks) to differ. */
+/** Compatibility-normalized text (ligatures, full-width forms) with each character's place in the original. */
+function normalize(content: string) {
+  let text = ''
+  const from: number[] = []
+  const to: number[] = []
+  let at = 0
+  for (const character of content) {
+    const folded = character.normalize('NFKC')
+    for (let i = 0; i < folded.length; i++) { from.push(at); to.push(at + character.length) }
+    text += folded
+    at += character.length
+  }
+  return { text, from, to }
+}
+
+/** Find a quote as the server matches it: whitespace, such as PDF line breaks, and Unicode forms may differ. */
 export function locate(quote: string, content: string): [number, number] | null {
+  const exact = search(quote, content)
+  if (exact) return exact
+  const { text, from, to } = normalize(content)
+  const match = search(quote.normalize('NFKC'), text)
+  return match && [from[match[0]], to[match[1] - 1]]
+}
+
+function search(quote: string, content: string): [number, number] | null {
   const words = quote.trim().split(/\s+/).filter(Boolean)
   if (!words.length) return null
   const pattern = words.map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+')

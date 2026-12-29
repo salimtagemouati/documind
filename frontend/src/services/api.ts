@@ -4,6 +4,9 @@
  * Axios instance with auto-injected auth token + refresh logic.
  */
 import axios, { AxiosInstance, InternalAxiosRequestConfig, AxiosResponse } from 'axios'
+import type {
+  AuditFilters, AuditPage, DocumentAccess, DocumentPermission, Group, GroupMember, Member, Organization, Role, SystemStatus,
+} from '../types'
 
 const BASE_URL = import.meta.env.VITE_API_URL || '/api/v1'
 const HEALTH_URL = (() => {
@@ -169,9 +172,11 @@ export const authApi = {
 
 // ─── Documents ────────────────────────────────────────────────────────────────
 export const documentsApi = {
-  upload: (file: File, onProgress?: (pct: number) => void) => {
+  /** Without an organization the document is personal. */
+  upload: (file: File, organizationId?: string, onProgress?: (pct: number) => void) => {
     const fd = new FormData()
     fd.append('file', file)
+    if (organizationId) fd.append('organization_id', organizationId)
     return api.post('/documents/upload', fd, {
       headers: { 'Content-Type': 'multipart/form-data' },
       onUploadProgress: (e) => {
@@ -189,7 +194,17 @@ export const documentsApi = {
 
   getAnalysis: (id: string) => api.get(`/documents/${id}/analysis`),
 
+  /** The original bytes. Fetched with the bearer header, so no token ends up in a URL. */
+  file: (id: string) => api.get<Blob>(`/documents/${id}/file`, { responseType: 'blob', timeout: 120000 }),
+
   delete: (id: string) => api.delete(`/documents/${id}`),
+
+  access: (id: string) => api.get<DocumentAccess>(`/documents/${id}/permissions`),
+
+  grant: (id: string, granteeType: 'user' | 'group', granteeId: string, permissions: DocumentPermission[]) =>
+    api.post(`/documents/${id}/permissions`, { grantee_type: granteeType, grantee_id: granteeId, permissions }),
+
+  revoke: (id: string, grantId: string) => api.delete(`/documents/${id}/permissions/${grantId}`),
 }
 
 // ─── Query / RAG ──────────────────────────────────────────────────────────────
@@ -208,6 +223,41 @@ export const queryApi = {
 export const analyticsApi = {
   myStats: () => api.get('/analytics/me'),
   adminStats: () => api.get('/analytics/admin'),
+}
+
+// ─── System ───────────────────────────────────────────────────────────────────
+export const systemApi = {
+  status: () => api.get<SystemStatus>('/system/status'),
+}
+
+// ─── Organizations (private mode) ─────────────────────────────────────────────
+export const organizationsApi = {
+  list: () => api.get<Organization[]>('/organizations'),
+  create: (name: string) => api.post<Organization>('/organizations', { name }),
+
+  members: (org: string) => api.get<Member[]>(`/organizations/${org}/members`),
+  addMember: (org: string, email: string, role: Role) => api.post(`/organizations/${org}/members`, { email, role }),
+  setRole: (org: string, user: string, role: Role) => api.patch(`/organizations/${org}/members/${user}`, { role }),
+  removeMember: (org: string, user: string) => api.delete(`/organizations/${org}/members/${user}`),
+
+  groups: (org: string) => api.get<Group[]>(`/organizations/${org}/groups`),
+  createGroup: (org: string, name: string) => api.post<Group>(`/organizations/${org}/groups`, { name }),
+  deleteGroup: (org: string, group: string) => api.delete(`/organizations/${org}/groups/${group}`),
+  groupMembers: (org: string, group: string) => api.get<GroupMember[]>(`/organizations/${org}/groups/${group}/members`),
+  addGroupMember: (org: string, group: string, user: string) =>
+    api.post(`/organizations/${org}/groups/${group}/members`, { user_id: user }),
+  removeGroupMember: (org: string, group: string, user: string) =>
+    api.delete(`/organizations/${org}/groups/${group}/members/${user}`),
+
+  audit: (org: string, filters: AuditFilters, cursor?: string, limit = 50) =>
+    api.get<AuditPage>(`/organizations/${org}/audit-events`, { params: { ...filters, cursor, limit } }),
+  auditCsv: (org: string, filters: AuditFilters) =>
+    api.get<Blob>(`/organizations/${org}/audit-events.csv`, { params: filters, responseType: 'blob', timeout: 120000 }),
+}
+
+// ─── Evaluation (private mode) ────────────────────────────────────────────────
+export const evaluationApi = {
+  latest: () => api.get<unknown>('/evaluations/latest'),
 }
 
 export default api

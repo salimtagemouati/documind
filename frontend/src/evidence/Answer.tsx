@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 import type { MultiQueryAnswer, QueryAnswer, SourceChunk } from '../types'
 import { locateAll, parseAnswer, quotesFor } from './cite'
-import { originalUrl } from './originals'
+import { useOriginal } from './originals'
 import PdfPage from './PdfPage'
 import './evidence.css'
 
@@ -27,10 +27,14 @@ function Marked({ text, quotes }: { text: string; quotes: string[] }) {
 }
 
 export default function Answer({ result, file, isDemo = false, startClosed = false }: Props) {
-  const cited = [...new Set(parseAnswer(result.answer).flat().flatMap(part => part.sources))]
-    .filter(n => n >= 1 && n <= result.sources.length)
+  const exists = (n: number) => n >= 1 && n <= result.sources.length
+  const inline = [...new Set(parseAnswer(result.answer).flat().flatMap(part => part.sources))].filter(exists)
+  // Quotes the server checked, for sources the text doesn't already point at.
+  const unplaced = [...new Set(result.citations?.map(item => item.source))].filter(n => exists(n) && !inline.includes(n))
+  const cited = [...inline, ...unplaced]
+  const abstained = result.status === 'insufficient_evidence'
   const [active, setActive] = useState(cited[0] ?? 1)
-  const [open, setOpen] = useState(!startClosed)
+  const [open, setOpen] = useState(!startClosed && !abstained)
   const [asText, setAsText] = useState(false)
   const [failed, setFailed] = useState<string[]>([])
   const proof = useRef<HTMLElement>(null)
@@ -39,37 +43,48 @@ export default function Answer({ result, file, isDemo = false, startClosed = fal
   const idOf = (source: SourceChunk) => 'document_id' in source ? String(source.document_id) : file.id
   const several = 'documents_queried' in result || new Set(result.sources.map(nameOf)).size > 1
   const quotedAnswer = result.model_used === 'local/excerpts'
+  const fellBack = result.status === 'extractive_fallback' && !isDemo
 
   const source = result.sources[active - 1]
-  const original = source && originalUrl(idOf(source), nameOf(source), isDemo)
-  const url = original && !failed.includes(original) ? original : undefined
+  const original = useOriginal(source && idOf(source), source ? nameOf(source) : '', isDemo, open)
+  const url = original.url && !failed.includes(original.url) ? original.url : undefined
   const page = source?.page_number ?? 1
-  const quotes = source ? quotesFor(result.answer, active) : []
+  const checked = result.citations?.filter(item => item.source === active).map(item => item.quote) ?? []
+  const quotes = checked.length ? checked : source ? quotesFor(result.answer, active) : []
   const onFail = useCallback(() => { if (url) setFailed(list => [...list, url]) }, [url])
 
   function show(n: number) {
     setActive(n)
     setOpen(true)
     // On a narrow screen the page sits below the answer.
-    window.requestAnimationFrame(() => proof.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }))
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    window.requestAnimationFrame(() => proof.current?.scrollIntoView?.({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }))
   }
+
+  const cite = (n: number) => result.sources[n - 1] &&
+    <button key={n} type="button" className="cite" aria-pressed={open && active === n} onClick={() => show(n)}
+      aria-label={`Show source ${n}, ${label(nameOf(result.sources[n - 1]))}${result.sources[n - 1].page_number ? `, page ${result.sources[n - 1].page_number}` : ''}`}>
+      {result.sources[n - 1].page_number ? `p. ${result.sources[n - 1].page_number}` : `source ${n}`}
+    </button>
 
   return <article className={`answer ${open && source ? 'has-proof' : ''}`}>
     <div className="answer-body">
       <h3>{result.question}</h3>
-      <p className="answer-kind">{!source ? 'No matching evidence' : quotedAnswer ? 'Quoted from the source' : 'Answer'}</p>
+      <p className={`answer-kind ${abstained || fellBack ? 'is-notable' : ''}`}>
+        {!source ? 'No matching evidence' : abstained ? 'Not enough evidence' : fellBack ? 'Quoted sentences, not a written answer'
+          : quotedAnswer ? 'Quoted from the source' : 'Answer'}
+      </p>
       {parseAnswer(result.answer).map((parts, i) => <p className="answer-text" key={i}>
-        {parts.map((part, j) => <span key={j}>{part.text}{part.sources.map(n => result.sources[n - 1] &&
-          <button key={n} type="button" className="cite" aria-pressed={open && active === n} onClick={() => show(n)}
-            aria-label={`Show source ${n}, ${label(nameOf(result.sources[n - 1]))}${result.sources[n - 1].page_number ? `, page ${result.sources[n - 1].page_number}` : ''}`}>
-            {result.sources[n - 1].page_number ? `p. ${result.sources[n - 1].page_number}` : `source ${n}`}
-          </button>)}</span>)}
+        {parts.map((part, j) => <span key={j}>{part.text}{part.sources.map(cite)}</span>)}
       </p>)}
+      {unplaced.length > 0 && <p className="answer-cites">{unplaced.map(cite)}</p>}
       {!source && <p className="answer-hint">DocuMind only answers from a passage it can show. Try words that appear in the {several ? 'files' : 'file'}.</p>}
+      {source && abstained && <p className="answer-hint">The closest passages don’t settle this question, so DocuMind left it open. You can read them and judge for yourself.</p>}
+      {source && fellBack && <p className="answer-hint">The model didn’t give an answer that could be checked against the {several ? 'files' : 'file'}. These are the best matching sentences instead.</p>}
       <p className="answer-meta">
         <span>{source ? 'Found' : 'Searched'} in {result.latency_ms} ms{result.from_cache && ', from cache'}
         {!quotedAnswer && result.tokens_used ? `, about ${result.tokens_used.toLocaleString()} tokens` : ''}</span>
-        {source && !open && <button type="button" className="link" onClick={() => show(active)}>Show the evidence</button>}
+        {source && !open && <button type="button" className="link" onClick={() => show(active)}>{abstained ? 'Show the closest passages' : 'Show the evidence'}</button>}
       </p>
     </div>
 
@@ -82,6 +97,8 @@ export default function Answer({ result, file, isDemo = false, startClosed = fal
       </div>}
       {url && !asText
         ? <PdfPage key={active} url={url} page={page} quotes={quotes} onFail={onFail} />
+        : original.loading && !asText
+        ? <div className="sheet sheet-pdf" aria-busy="true"><p className="sheet-wait" role="status">Opening page {page}…</p></div>
         : <div className="sheet sheet-text"><Marked text={source.content} quotes={quotes} /></div>}
       <footer>
         <span>{label(nameOf(source))}{source.page_number ? `, page ${source.page_number}` : ''}</span>
