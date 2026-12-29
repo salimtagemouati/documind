@@ -1,9 +1,13 @@
 """Internal tokens, audit writer, migrations and other private-mode boundaries, without PostgreSQL."""
+import base64
+import hmac
+import json
 import time
 from uuid import uuid4
 
 import jwt
 import pytest
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 from fastapi import FastAPI, WebSocket
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select, text
@@ -11,15 +15,18 @@ from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.asyncio import create_async_engine
 from starlette.websockets import WebSocketDisconnect
 
-from app.core import internal_auth
+from app.core import internal_auth, tokens
 from app.core.internal_auth import InternalAuthMiddleware, correlation_id
-from app.core.security import create_access_token
+from app.core.limiter import exempt_non_demo_request
+from app.core.security import create_access_token, create_refresh_token
+from app.core.signing_key import generate_private_key, load_private_key, public_key_text
 from app.db import database, migrate
 from app.main import app as application
 from app.models.models import AuditEvent
 from app.services import audit
 
 settings = internal_auth.settings
+SIGNING_KEY = generate_private_key()
 KEY = "internal-key-for-tests-only-" + "x" * 16
 USER = str(uuid4())
 
@@ -28,6 +35,7 @@ USER = str(uuid4())
 def private(monkeypatch):
     monkeypatch.setattr(settings, "DOCUMIND_MODE", "private")
     monkeypatch.setattr(settings, "INTERNAL_SERVICE_KEY", KEY)
+    monkeypatch.setattr(settings, "JWT_PRIVATE_KEY", SIGNING_KEY)
 
 
 def internal(subject=USER, key=KEY, age=0, drop=(), **claims):
@@ -89,8 +97,8 @@ def test_invalid_tokens_are_refused(private, gateway, token):
 
 
 def test_the_user_token_decides_who_the_internal_token_must_name(private, gateway):
-    refresh = jwt.encode({"sub": USER, "type": "refresh", "exp": time.time() + 60}, settings.SECRET_KEY)
-    expired = jwt.encode({"sub": USER, "type": "access", "exp": time.time() - 60}, settings.SECRET_KEY)
+    refresh = create_refresh_token(USER)
+    expired = tokens.encode({"sub": USER, "type": "access", "exp": time.time() - 60})
     for token in (refresh, expired, "nonsense"):
         assert get(gateway, internal(), user=None, Authorization=f"Bearer {token}").status_code == 401
     assert get(gateway, internal(), user=None).status_code == 401
@@ -98,6 +106,53 @@ def test_the_user_token_decides_who_the_internal_token_must_name(private, gatewa
     assert get(gateway, internal("anonymous"), user=None).status_code == 200
     login = {"X-Internal-Token": internal("anonymous"), "Authorization": f"Bearer {create_access_token(USER)}"}
     assert gateway.post("/api/v1/auth/login", headers=login).status_code == 200
+
+
+def user_claims(**changes):
+    claims = {"sub": USER, "type": "access", "iat": int(time.time()), "exp": int(time.time()) + 600,
+              "iss": tokens.ISSUER, "aud": tokens.AUDIENCE, **changes}
+    return {name: value for name, value in claims.items() if value is not None}
+
+
+def hs256(claims, key: bytes):
+    """Signed by hand, because PyJWT refuses to use a public key as an HMAC secret."""
+    def part(value):
+        return base64.urlsafe_b64encode(value).rstrip(b"=")
+
+    head = part(json.dumps({"alg": "HS256", "typ": "JWT"}).encode()) + b"." + part(json.dumps(claims).encode())
+    return (head + b"." + part(hmac.new(key, head, "sha256").digest())).decode()
+
+
+def test_private_user_tokens_need_the_private_key(private, gateway):
+    public = load_private_key(SIGNING_KEY).public_key()
+    pem = public.public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)
+    der = public.public_bytes(Encoding.DER, PublicFormat.SubjectPublicKeyInfo)
+    signed = {name: jwt.encode(user_claims(**changes), load_private_key(key), algorithm="ES256") for name, changes, key in (
+        ("valid", {}, SIGNING_KEY), ("another key", {}, generate_private_key()),
+        ("no issuer", {"iss": None}, SIGNING_KEY), ("no audience", {"aud": None}, SIGNING_KEY),
+        ("internal audience", {"aud": internal_auth.AUDIENCE}, SIGNING_KEY), ("no expiry", {"exp": None}, SIGNING_KEY))}
+    assert get(gateway, internal(), user=None, Authorization=f"Bearer {signed.pop('valid')}").status_code == 200
+    forged = {**signed, "public key text": hs256(user_claims(), public_key_text(SIGNING_KEY).encode()),
+              "public key PEM": hs256(user_claims(), pem), "public key DER": hs256(user_claims(), der),
+              "gateway key": hs256(user_claims(), KEY.encode()),
+              "demo and cloud key": hs256(user_claims(), settings.SECRET_KEY.encode()),
+              "unsigned": jwt.encode(user_claims(), None, algorithm="none")}
+    for name, token in forged.items():
+        with pytest.raises(jwt.InvalidTokenError):
+            tokens.decode(token)
+        assert get(gateway, internal(), user=None, Authorization=f"Bearer {token}").status_code == 401, name
+
+
+def test_other_modes_keep_their_tokens(monkeypatch):
+    token = create_access_token(USER, extra={"is_demo": True})
+    assert jwt.get_unverified_header(token)["alg"] == "HS256"
+    claims = jwt.decode(token, settings.SECRET_KEY, algorithms=["HS256"])
+    assert {"iss", "aud"}.isdisjoint(claims) and tokens.decode(token) == claims
+    request = type("Request", (), {"headers": {"authorization": f"Bearer {token}"}})
+    assert exempt_non_demo_request(request) is False
+    monkeypatch.setattr(settings, "DOCUMIND_MODE", "private")
+    monkeypatch.setattr(settings, "JWT_PRIVATE_KEY", SIGNING_KEY)
+    assert exempt_non_demo_request(request) is True
 
 
 def test_repeated_headers_are_refused(private, gateway):

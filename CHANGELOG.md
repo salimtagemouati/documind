@@ -7,6 +7,7 @@
 - Run DocuMind on one machine with a local model: `make private-up` starts the interface, an ASP.NET Core gateway, FastAPI, PostgreSQL and a relay to LM Studio or Ollama. The services have no route to the internet. See `docs/PRIVATE_DEPLOYMENT.md`.
 - Private mode refuses to start with cloud keys, cloud model names or hosts outside its list, and never falls back to a cloud provider.
 - Accept a local model's answer only if its quotes occur in the source and its figures occur in a quote. Otherwise try once more, then show the original passage.
+- Sign user tokens with a key that only FastAPI holds. The gateway checks them with the public key. Demo and cloud mode are unchanged. See `docs/private-platform/TOKEN_SIGNING.md`.
 - Share files inside an organization with people or groups. Removing access hides earlier answers. Administrators and auditors have no implicit access to files.
 - Add an audit log with CSV export, and pages for people, groups and evaluation results.
 - Search with bilingual keywords and versioned embedding indexes. `make reindex` changes the model without mixing vectors, and can roll back.

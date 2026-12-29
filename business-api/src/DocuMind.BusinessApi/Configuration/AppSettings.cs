@@ -1,4 +1,6 @@
+using System.Security.Cryptography;
 using System.Text.Json;
+using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 
 namespace DocuMind.BusinessApi.Configuration;
@@ -7,7 +9,7 @@ public sealed record RateLimits(int PerUser, int AuthPerAddress, int QueryPerAdd
 
 /// <summary>Validated once at startup. A problem names the variable and never prints its value.</summary>
 public sealed record AppSettings(
-    string SecretKey,
+    ECDsaSecurityKey UserTokenKey,
     string InternalServiceKey,
     string DatabaseConnectionString,
     Uri AiServiceUrl,
@@ -22,14 +24,9 @@ public sealed record AppSettings(
     {
         var errors = new List<string>();
 
-        var secretKey = Key("SECRET_KEY");
-        var internalKey = Key("INTERNAL_SERVICE_KEY");
-        if (secretKey.Length > 0 && secretKey == internalKey)
-            errors.Add("INTERNAL_SERVICE_KEY must differ from SECRET_KEY");
-
         var settings = new AppSettings(
-            secretKey,
-            internalKey,
+            PublicKey("JWT_PUBLIC_KEY"),
+            Key("INTERNAL_SERVICE_KEY"),
             Database(),
             Url("AI_SERVICE_URL", required: true) ?? new Uri("http://invalid"),
             Origins(),
@@ -43,6 +40,25 @@ public sealed record AppSettings(
         return errors.Count == 0
             ? settings
             : throw new InvalidOperationException("Invalid configuration: " + string.Join("; ", errors));
+
+        // Only the public half is accepted, so a private key pasted here by mistake stops the service.
+        ECDsaSecurityKey PublicKey(string name)
+        {
+            var key = ECDsa.Create();
+            try
+            {
+                var bytes = Convert.FromBase64String(configuration[name] ?? "");
+                key.ImportSubjectPublicKeyInfo(bytes, out var read);
+                if (read == bytes.Length && key.ExportParameters(false).Curve.Oid.Value == ECCurve.NamedCurves.nistP256.Oid.Value)
+                    return new ECDsaSecurityKey(key);
+            }
+            catch (Exception error) when (error is FormatException or CryptographicException)
+            {
+                // Reported below, without the value.
+            }
+            errors.Add($"{name} must be a P-256 public key in base64");
+            return new ECDsaSecurityKey(key);
+        }
 
         string Key(string name)
         {

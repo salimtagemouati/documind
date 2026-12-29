@@ -66,10 +66,12 @@ while [ "$(docker inspect -f '{{.State.Running}}' "$run-api")" = true ]; do
     sleep 0.5
 done
 [ "$(docker inspect -f '{{.State.ExitCode}}' "$run-api")" = 1 ] || { echo "Unexpected exit code" >&2; exit 1; }
-docker logs "$run-api" 2>&1 | grep -q "SECRET_KEY must have" || { echo "Unexpected startup error" >&2; exit 1; }
+docker logs "$run-api" 2>&1 | grep -q "JWT_PUBLIC_KEY must be" || { echo "Unexpected startup error" >&2; exit 1; }
 docker rm "$run-api" >/dev/null
+public_key=$(openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -pkeyopt ec_param_enc:named_curve |
+    openssl pkey -pubout | grep -v -- ----- | tr -d '\n')
 docker run -d --name "$run-api" --network "$run" --read-only --cap-drop ALL --security-opt no-new-privileges:true \
-    -e SECRET_KEY="$(key)" -e INTERNAL_SERVICE_KEY="$(key)" -e AI_SERVICE_URL=http://127.0.0.1:8080 \
+    -e JWT_PUBLIC_KEY="$public_key" -e INTERNAL_SERVICE_KEY="$(key)" -e AI_SERVICE_URL=http://127.0.0.1:8080 \
     -e BUSINESS_DATABASE_URL="$connection;Username=documind_api;Password=$api_password" "$run" >/dev/null
 tries=0
 until [ "$(docker inspect -f '{{.State.Health.Status}}' "$run-api")" = healthy ]; do

@@ -14,6 +14,7 @@ from starlette.datastructures import Headers, MutableHeaders
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from app.core import tokens
 from app.core.config import get_settings
 from app.core.logging import get_logger
 
@@ -62,7 +63,7 @@ def _single(headers: Headers, name: str) -> str:
 def _bearer_subject(token: str) -> str:
     """Subject of a valid user access token. Anything else is anonymous and the route will refuse it."""
     try:
-        claims = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])
+        claims = tokens.decode(token)
     except jwt.InvalidTokenError:
         return ANONYMOUS
     subject = claims.get("sub")

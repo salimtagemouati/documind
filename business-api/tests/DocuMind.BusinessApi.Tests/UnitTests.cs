@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Text;
 using DocuMind.BusinessApi.Configuration;
 using DocuMind.BusinessApi.Endpoints;
@@ -13,11 +14,17 @@ public sealed class UnitTests
 {
     private static readonly Dictionary<string, string?> Valid = new()
     {
-        ["SECRET_KEY"] = new string('a', 32),
+        ["JWT_PUBLIC_KEY"] = PublicKey(ECCurve.NamedCurves.nistP256),
         ["INTERNAL_SERVICE_KEY"] = new string('b', 32),
         ["BUSINESS_DATABASE_URL"] = "Host=db;Username=documind_api;Password=hidden-password",
         ["AI_SERVICE_URL"] = "http://ai-service:8080",
     };
+
+    private static string PublicKey(ECCurve curve)
+    {
+        using var key = ECDsa.Create(curve);
+        return Convert.ToBase64String(key.ExportSubjectPublicKeyInfo());
+    }
 
     private static AppSettings Load(params (string Name, string? Value)[] changes)
     {
@@ -38,12 +45,12 @@ public sealed class UnitTests
     }
 
     [Theory]
-    [InlineData("SECRET_KEY", null)]
-    [InlineData("SECRET_KEY", "short-value")]
-    [InlineData("SECRET_KEY", "                                                ")]
+    [InlineData("JWT_PUBLIC_KEY", null)]
+    [InlineData("JWT_PUBLIC_KEY", "short-value")]
+    [InlineData("JWT_PUBLIC_KEY", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")]
     [InlineData("INTERNAL_SERVICE_KEY", null)]
     [InlineData("INTERNAL_SERVICE_KEY", "short-value")]
-    [InlineData("INTERNAL_SERVICE_KEY", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")] // identical to the other key
+    [InlineData("INTERNAL_SERVICE_KEY", "                                                ")]
     [InlineData("BUSINESS_DATABASE_URL", null)]
     [InlineData("BUSINESS_DATABASE_URL", "postgresql://user:hidden-password@db/documind")]
     [InlineData("AI_SERVICE_URL", null)]
@@ -65,6 +72,18 @@ public sealed class UnitTests
     }
 
     [Fact]
+    public void Only_a_p256_public_key_is_accepted()
+    {
+        using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        foreach (var value in new[] { Convert.ToBase64String(key.ExportPkcs8PrivateKey()), PublicKey(ECCurve.NamedCurves.nistP384) })
+        {
+            var error = Assert.Throws<InvalidOperationException>(() => Load(("JWT_PUBLIC_KEY", value)));
+            Assert.Contains("JWT_PUBLIC_KEY", error.Message);
+            Assert.DoesNotContain(value, error.Message);
+        }
+    }
+
+    [Fact]
     public async Task Internal_token_has_exactly_the_contract_claims()
     {
         var settings = Load();
@@ -81,7 +100,7 @@ public sealed class UnitTests
         Assert.Equal("anonymous", new JsonWebToken(tokens.Create(null, "abcdefgh-1234")).Subject);
 
         Assert.True((await Validate(settings.InternalServiceKey)).IsValid);
-        Assert.False((await Validate(settings.SecretKey)).IsValid);
+        Assert.False((await Validate(new string('c', 32))).IsValid);
 
         Task<TokenValidationResult> Validate(string key) => new JsonWebTokenHandler().ValidateTokenAsync(token.EncodedToken,
             new TokenValidationParameters

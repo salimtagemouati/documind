@@ -1,5 +1,7 @@
 using System.Net;
 using System.Net.Http.Headers;
+using System.Security.Cryptography;
+using System.Text;
 using Microsoft.IdentityModel.Tokens;
 
 namespace DocuMind.BusinessApi.Tests;
@@ -44,9 +46,15 @@ public sealed class TokenTests(ApiFixture fixture)
         {
             ["missing"] = null,
             ["garbage"] = "not-a-token",
-            ["wrong key"] = ApiFixture.Token(user, key: ApiFixture.InternalKey),
+            ["wrong key"] = ApiFixture.Token(user, credentials: new(new ECDsaSecurityKey(ECDsa.Create(ECCurve.NamedCurves.nistP256)), SecurityAlgorithms.EcdsaSha256)),
             ["alg none"] = none,
-            ["other algorithm"] = ApiFixture.Token(user, algorithm: SecurityAlgorithms.HmacSha512),
+            ["public key text as HMAC secret"] = Hmac(Encoding.UTF8.GetBytes(ApiFixture.PublicKey)),
+            ["public key bytes as HMAC secret"] = Hmac(Convert.FromBase64String(ApiFixture.PublicKey)),
+            ["internal key as HMAC secret"] = Hmac(Encoding.UTF8.GetBytes(ApiFixture.InternalKey)),
+            ["no issuer"] = ApiFixture.Token(user, new() { ["iss"] = null }),
+            ["other issuer"] = ApiFixture.Token(user, new() { ["iss"] = "documind-business-api" }),
+            ["no audience"] = ApiFixture.Token(user, new() { ["aud"] = null }),
+            ["other audience"] = ApiFixture.Token(user, new() { ["aud"] = "documind-ai-service" }),
             ["changed payload"] = parts[0] + "." + Base64UrlEncoder.Encode($$"""{"sub":"{{Guid.NewGuid()}}","type":"access","exp":9999999999}""") + "." + parts[2],
             ["refresh token"] = ApiFixture.Token(user, new() { ["type"] = "refresh" }),
             ["no type"] = ApiFixture.Token(user, new() { ["type"] = null }),
@@ -62,6 +70,8 @@ public sealed class TokenTests(ApiFixture fixture)
         };
         foreach (var (name, token) in cases)
             Assert.True(await StatusFor(token) == HttpStatusCode.Unauthorized, name);
+
+        string Hmac(byte[] key) => ApiFixture.Token(user, credentials: new(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256));
     }
 
     [Fact]

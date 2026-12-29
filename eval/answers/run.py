@@ -25,13 +25,14 @@ ROOT = HERE.parents[1]
 DATASET = HERE / "datasets" / "v1" / "dataset.json"
 RESULTS = HERE / "results"
 sys.path[:0] = [str(HERE), str(ROOT / "backend")]
+from app.core.signing_key import generate_private_key  # noqa: E402
 from grade import grade, summarize  # noqa: E402
 
 
 def configure(provider: str) -> None:
     """Private-mode settings for this process only. The database settings are never used."""
     os.environ.update({
-        "DOCUMIND_MODE": "private", "PRIVATE_LLM_PROVIDER": provider, "SECRET_KEY": "e" * 32,
+        "DOCUMIND_MODE": "private", "PRIVATE_LLM_PROVIDER": provider, "JWT_PRIVATE_KEY": generate_private_key(),
         "INTERNAL_SERVICE_KEY": "i" * 32, "STORAGE_BACKEND": "local", "REDIS_URL": "",
         "DATABASE_URL": "postgresql+asyncpg://unused:unused@localhost/unused",
         "SYSTEM_DATABASE_URL": "postgresql+asyncpg://unused:unused@localhost/unused",

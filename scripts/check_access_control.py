@@ -74,6 +74,7 @@ async def check_application(owner_url: str, passwords: dict) -> None:
     from app.core.config import get_settings
     from app.core.limiter import limiter
     from app.core.security import create_access_token
+    from app.core.signing_key import public_key_text
     from app.db import database
     from app.main import app
     from app.models.models import DOCUMENT_PERMISSIONS, Document, DocumentChunk, User
@@ -199,7 +200,7 @@ async def check_application(owner_url: str, passwords: dict) -> None:
     bad = {
         "missing": None,
         "forged": internal(anna, key="k" * 40),
-        "signed with the user key": internal(anna, key=settings.SECRET_KEY),
+        "signed with the user key": internal(anna, key=public_key_text(settings.JWT_PRIVATE_KEY)),
         "expired": internal(anna, age=120),
         "long-lived": internal(anna, exp=int(time.time()) + 3600),
         "for another user": internal(boris),
@@ -581,10 +582,12 @@ async def main(owner_url: str, tmp: str) -> None:
         await owner.execute(f"ALTER ROLE {role} PASSWORD '{password}'")
     await owner.close()
 
+    from app.core.signing_key import generate_private_key
+
     base = owner_url.replace("postgresql://", "postgresql+asyncpg://")
     os.environ.update({
         "DOCUMIND_MODE": "private",
-        "SECRET_KEY": secrets.token_hex(32),
+        "JWT_PRIVATE_KEY": generate_private_key(),
         "INTERNAL_SERVICE_KEY": secrets.token_hex(32),
         "DATABASE_URL": re.sub(r"//.*?@", f"//documind_ai:{passwords['documind_ai']}@", base),
         "SYSTEM_DATABASE_URL": re.sub(r"//.*?@", f"//documind_system:{passwords['documind_system']}@", base),

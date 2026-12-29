@@ -3,7 +3,7 @@
 | # | Decision | Why | Cost |
 | --- | --- | --- | --- |
 | 1 | `DOCUMIND_MODE` with an unset default that keeps today's behaviour; private must be explicit | Existing demo and cloud deployments need no change | Three modes to test |
-| 2 | FastAPI stays the only identity system; ASP.NET Core validates its tokens | One user table, one token issuer | Both services hold the signing key, so either could forge a token |
+| 2 | FastAPI stays the only identity system; ASP.NET Core validates its tokens | One user table, one token issuer | Superseded in part by row 14: the gateway no longer holds a key that can create tokens |
 | 3 | ASP.NET Core owns organizations, groups, grants, audit reading and the public gateway | These need no Python code, and the gateway lets the AI service stay unpublished | A second language and image to maintain |
 | 4 | A signed, 60-second internal token plus the user's own token on every internal call | The AI service rejects direct calls and still checks permissions itself | Another secret |
 | 5 | One SQL function defines access; RLS uses it as a second barrier | Two services cannot drift apart | A Python equivalent is needed for SQLite and is tested against it |
@@ -15,3 +15,4 @@
 | 11 | A Makefile was added | The repository had no task runner | - |
 | 12 | Answer evaluation is separate from `pagegold` | Keeps the retrieval evaluator dependency-free | Two evaluators |
 | 13 | Qwen3-Embedding-0.6B is the embedding model (owner's choice, 2026-12-29) | Intended for French and English matching on longer documents | No measured gain over Nomic yet; 639 MB instead of 84 MB, and it must be loaded with a 2,048-token context |
+| 14 | User tokens use ES256 in private mode; demo and cloud keep HS256 | The gateway is the most exposed service and never needs to issue tokens. See [token signing](TOKEN_SIGNING.md) | One more key pair, one forced sign-in at upgrade, and no overlap when the key is replaced |

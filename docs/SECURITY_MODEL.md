@@ -36,7 +36,8 @@ Records who did what, when and with which outcome, model and latency. It never s
 
 - The machine, its administrator and the local model runtime are trusted. LM Studio's own logs and settings are outside DocuMind's control.
 - LM Link in LM Studio, and cloud models in Ollama, can forward requests off the machine through a local address. Keep LM Link off. DocuMind refuses Ollama cloud models.
-- Anyone with both signing keys in `deploy/private.env` can impersonate any user.
+- Anyone who can read `deploy/private.env` can impersonate any user.
+- The gateway cannot create user tokens, because it holds only the public key. If it were compromised, it could still read passwords and tokens that pass through it, and act as any user towards its own database tables. See [token signing](private-platform/TOKEN_SIGNING.md).
 - Disk encryption and backups are the operator's responsibility. Files and database volumes are not encrypted by DocuMind.
 
 ## Known gaps

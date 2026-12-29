@@ -11,6 +11,8 @@ from urllib.parse import urlsplit
 from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings
 
+from app.core.signing_key import load_private_key
+
 CLOUD_MODEL_PREFIXES = ("gemini/", "openai/", "anthropic/", "groq/", "gpt-", "claude-")
 
 
@@ -29,7 +31,8 @@ class Settings(BaseSettings):
     FRONTEND_DIST_DIR: str = ""  # Optional built SPA served by the same process.
 
     # ─── Security ───────────────────────────────────────────────────────────
-    SECRET_KEY: str                          # Generate: openssl rand -hex 32
+    # Signs user tokens in demo and cloud mode. Generate: openssl rand -hex 32
+    SECRET_KEY: str = ""
     JWT_ALGORITHM: Literal["HS256"] = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     REFRESH_TOKEN_EXPIRE_DAYS: int = 30
@@ -131,8 +134,11 @@ class Settings(BaseSettings):
     LOCAL_EMBEDDING_TIMEOUT_SECONDS: int = 120
 
     # ─── Private mode: service trust ────────────────────────────────────────
-    # Shared by the business API and this service only; must differ from SECRET_KEY.
+    # Proves that a request came through the business API. Both services hold it.
     INTERNAL_SERVICE_KEY: str = ""
+    # Signs user tokens (P-256, base64 PKCS#8). Only this service holds it; the business API gets
+    # the public half. See docs/private-platform/TOKEN_SIGNING.md.
+    JWT_PRIVATE_KEY: str = ""
 
     # ─── RAG / Retrieval & Re-ranking ───────────────────────────────────────
     CHUNK_SIZE: int = 800                 # tokens per chunk
@@ -207,12 +213,16 @@ class Settings(BaseSettings):
                 errors.append("SYSTEM_DATABASE_URL must be PostgreSQL in private mode")
             if len(self.INTERNAL_SERVICE_KEY) < 32:
                 errors.append("INTERNAL_SERVICE_KEY must have at least 32 characters in private mode")
-            elif self.INTERNAL_SERVICE_KEY == self.SECRET_KEY:
-                errors.append("INTERNAL_SERVICE_KEY must differ from SECRET_KEY")
+            try:
+                load_private_key(self.JWT_PRIVATE_KEY)
+            except ValueError as exc:
+                errors.append(str(exc))
             for name in ("OLLAMA_API_BASE", "LMSTUDIO_API_BASE"):
                 host = urlsplit(getattr(self, name)).hostname
                 if host not in self.PRIVATE_ALLOWED_INFERENCE_HOSTS:
                     errors.append(f"{name} host is not in PRIVATE_ALLOWED_INFERENCE_HOSTS")
+        elif not self.SECRET_KEY:
+            errors.append("SECRET_KEY is required")
         if errors:
             raise ValueError("Invalid configuration: " + "; ".join(errors))
         return self

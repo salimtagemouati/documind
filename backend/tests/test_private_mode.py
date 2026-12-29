@@ -11,6 +11,7 @@ import pytest
 from app.api.routes import system
 from app.core.config import get_settings
 from app.core.security import get_current_user
+from app.core.signing_key import generate_private_key
 from app.schemas.schemas import QueryResponse
 from app.services import ai_service, llm_limiter, local_analysis, providers, rerank_service
 from app.services.providers.base import Generation, ModelInfo, ModelUnavailable, RuntimeUnavailable
@@ -251,7 +252,7 @@ def test_private_app_starts_without_any_network_lookup(tmp_path):
     env = {
         "PATH": os.environ["PATH"], "HOME": str(tmp_path), "TMPDIR": str(tmp_path), "PYTHONPATH": str(BACKEND),
         "LITELLM_LOCAL_MODEL_COST_MAP": "True", "DOCUMIND_MODE": "private", "STORAGE_BACKEND": "local",
-        "SECRET_KEY": "test-only-" + "a" * 40, "INTERNAL_SERVICE_KEY": "test-only-" + "b" * 40, "REDIS_URL": "",
+        "JWT_PRIVATE_KEY": generate_private_key(), "INTERNAL_SERVICE_KEY": "test-only-" + "b" * 40, "REDIS_URL": "",
         "DATABASE_URL": "postgresql+asyncpg://u:p@127.0.0.1:1/x",
         "SYSTEM_DATABASE_URL": "postgresql+asyncpg://u:p@127.0.0.1:1/x",
     }

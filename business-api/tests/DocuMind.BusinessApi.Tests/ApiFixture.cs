@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
@@ -21,7 +22,9 @@ namespace DocuMind.BusinessApi.Tests;
 /// <summary>The real service on Kestrel, a real PostgreSQL with every migration, and a stub in place of FastAPI.</summary>
 public sealed class ApiFixture : IAsyncLifetime
 {
-    public static readonly string SecretKey = Guid.NewGuid().ToString("N") + Guid.NewGuid().ToString("N");
+    // The service only gets the public half. FastAPI, which signs the tokens, is played by this class.
+    private static readonly ECDsa SigningKey = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+    public static readonly string PublicKey = Convert.ToBase64String(SigningKey.ExportSubjectPublicKeyInfo());
     public static readonly string InternalKey = Guid.NewGuid().ToString("N") + Guid.NewGuid().ToString("N");
 
     public static string ApiConnection => Variable("TEST_API_DATABASE");
@@ -46,11 +49,11 @@ public sealed class ApiFixture : IAsyncLifetime
     public static string Variable(string name) => Environment.GetEnvironmentVariable(name)
         ?? throw new InvalidOperationException($"{name} is not set. Run business-api/test.sh");
 
-    public static string Token(string subject, Dictionary<string, object?>? overrides = null, string? key = null,
-        string algorithm = SecurityAlgorithms.HmacSha256)
+    public static string Token(string subject, Dictionary<string, object?>? overrides = null, SigningCredentials? credentials = null)
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-        var claims = new Dictionary<string, object?> { ["sub"] = subject, ["type"] = "access", ["iat"] = now, ["exp"] = now + 600, ["role"] = "user" };
+        var claims = new Dictionary<string, object?> { ["sub"] = subject, ["type"] = "access", ["iat"] = now, ["exp"] = now + 600,
+            ["role"] = "user", ["iss"] = "documind", ["aud"] = "documind-api" };
         foreach (var (name, value) in overrides ?? [])
         {
             if (value is null)
@@ -59,7 +62,7 @@ public sealed class ApiFixture : IAsyncLifetime
                 claims[name] = value;
         }
         return new JsonWebTokenHandler { SetDefaultTimesOnTokenCreation = false }.CreateToken(JsonSerializer.Serialize(claims),
-            new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key ?? SecretKey)), algorithm));
+            credentials ?? new SigningCredentials(new ECDsaSecurityKey(SigningKey), SecurityAlgorithms.EcdsaSha256));
     }
 
     public HttpClient ClientFor(Guid? user, ApiHost? host = null)
@@ -150,7 +153,7 @@ public sealed class ApiHost : WebApplicationFactory<Program>
     {
         _settings = new Dictionary<string, string?>
         {
-            ["SECRET_KEY"] = ApiFixture.SecretKey,
+            ["JWT_PUBLIC_KEY"] = ApiFixture.PublicKey,
             ["INTERNAL_SERVICE_KEY"] = ApiFixture.InternalKey,
             ["BUSINESS_DATABASE_URL"] = ApiFixture.ApiConnection,
             ["AI_SERVICE_URL"] = aiService.ToString(),

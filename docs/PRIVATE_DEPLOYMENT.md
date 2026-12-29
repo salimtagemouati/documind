@@ -57,7 +57,7 @@ An interrupted run continues where it stopped. The previous index is kept until 
 
 ## Upgrades and backups
 
-`make private-up` applies new migrations once, in order, and refuses to start if an applied file has changed. Before an upgrade, stop the stack and copy the `documind-private_postgres_data` and `documind-private_uploads` volumes together with `deploy/private.env`. No automated backup is provided.
+`make private-up` applies new migrations once, in order, and refuses to start if an applied file has changed. Before an upgrade, stop the stack and copy the `documind-private_postgres_data` and `documind-private_uploads` volumes together with `deploy/private.env`. No automated backup is provided. It also adds a token signing key to a `private.env` created before 2026-12-29; everyone then has to sign in again once.
 
 ## Troubleshooting
 

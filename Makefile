@@ -11,7 +11,7 @@ help: ## List the available commands
 doctor: ## Check Docker, the local model server, ports, memory and disk
 	@python3 scripts/doctor.py
 
-private-env: ## Create deploy/private.env with random secrets if it does not exist
+private-env: ## Create deploy/private.env, or add keys an older one lacks
 	@python3 scripts/private_env.py
 
 private-up: private-env ## Build and start the private stack on http://127.0.0.1:8088

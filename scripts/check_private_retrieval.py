@@ -479,9 +479,12 @@ def main():
                               capture_output=True).returncode == 0:
                 break
             time.sleep(0.5)
+        sys.path.insert(0, str(ROOT / "backend"))
+        from app.core.signing_key import generate_private_key
+
         url = f"postgresql+asyncpg://postgres:{password}@127.0.0.1:{port}/postgres"
         env = {**{key: value for key, value in os.environ.items() if key in ("PATH", "HOME", "LANG")},
-               "DOCUMIND_MODE": "private", "ENVIRONMENT": "test", "SECRET_KEY": secrets.token_hex(32),
+               "DOCUMIND_MODE": "private", "ENVIRONMENT": "test", "JWT_PRIVATE_KEY": generate_private_key(),
                "INTERNAL_SERVICE_KEY": secrets.token_hex(32), "DATABASE_URL": url, "SYSTEM_DATABASE_URL": url,
                "STORAGE_BACKEND": "local", "REDIS_URL": "", "LITELLM_LOCAL_MODEL_COST_MAP": "True",
                "PRIVATE_LLM_PROVIDER": "extractive", "PRIVATE_EMBEDDING_PROVIDER": "lmstudio",

@@ -139,7 +139,7 @@ public sealed class HostTests(ApiFixture fixture)
         await client.PostAsJsonAsync("/api/v1/query?note=quiet-query", new { question = "quiet question" }).Expect(HttpStatusCode.OK);
         await client.PostAsync(world.Path + "/groups", new StringContent("{quiet body", null, "application/json")).Expect(HttpStatusCode.BadRequest);
         Assert.Contains(fixture.Api.Logs, line => line.Contains("/api/v1/query") && line.Contains(world.Owner.ToString()));
-        foreach (var secret in new[] { token, $"{world.Outsider:N}@example.com", "Quiet name", "quiet", ApiFixture.InternalKey, ApiFixture.SecretKey })
+        foreach (var secret in new[] { token, $"{world.Outsider:N}@example.com", "Quiet name", "quiet", ApiFixture.InternalKey, ApiFixture.PublicKey })
             Assert.DoesNotContain(fixture.Api.Logs, line => line.Contains(secret));
     }
 

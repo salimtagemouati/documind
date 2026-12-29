@@ -32,7 +32,7 @@ Only `web` publishes a port, on 127.0.0.1. `ai-service` and `postgres` are reach
 ## Identity and service trust
 
 - FastAPI is the only identity system: `users`, `refresh_sessions` and `/api/v1/auth/*` are unchanged.
-- The business API validates the same HS256 access token (`SECRET_KEY`, `type=access`, `sub`, `exp`) and checks that the user is active. It never issues user tokens.
+- FastAPI signs user tokens with ES256 and `JWT_PRIVATE_KEY` (`type=access`, `sub`, `exp`, `iss=documind`, `aud=documind-api`). The business API has only `JWT_PUBLIC_KEY`: it can check a token and that the user is active, but cannot create one. See [token signing](TOKEN_SIGNING.md).
 - For each proxied call the business API adds `X-Internal-Token`: an HS256 JWT signed with `INTERNAL_SERVICE_KEY`, claims `iss=documind-business-api`, `aud=documind-ai-service`, `sub=<user id, or "anonymous" for auth routes>`, `cid=<correlation id>`, `iat`, `exp` = 60 s. It strips any `X-Internal-Token` sent by the browser.
 - In private mode FastAPI rejects every route except `/health` and `/ready` without a valid internal token, and when `sub` differs from the bearer token's `sub`. It still requires the user's bearer token and performs its own permission checks. The internal token grants no access by itself.
 - `X-Correlation-ID`: accepted from the browser only if it matches `^[A-Za-z0-9-]{8,64}$`, otherwise generated. Returned on every response, logged by both services and stored on audit events.

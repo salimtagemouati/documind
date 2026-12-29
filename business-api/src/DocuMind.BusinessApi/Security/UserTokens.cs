@@ -1,5 +1,4 @@
 using System.Security.Claims;
-using System.Text;
 using DocuMind.BusinessApi.Configuration;
 using DocuMind.BusinessApi.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -12,6 +11,8 @@ public sealed class QueryTokenMetadata;
 
 public static class UserTokens
 {
+    public const string Issuer = "documind";
+    public const string Audience = "documind-api";
     private const string DemoEmail = "demo@documind.app";
 
     public static Guid? FindUserId(this ClaimsPrincipal user) =>
@@ -20,23 +21,22 @@ public static class UserTokens
     public static Guid UserId(this HttpContext context) =>
         context.User.FindUserId() ?? throw new InvalidOperationException("The endpoint requires an authenticated user");
 
-    /// <summary>Validates the access tokens that FastAPI issues. This service never issues one.</summary>
+    /// <summary>Validates the access tokens that FastAPI issues. This service holds only the public key and cannot issue one.</summary>
     public static void Configure(JwtBearerOptions options, AppSettings settings)
     {
         options.MapInboundClaims = false;
         options.IncludeErrorDetails = false;
         options.TokenValidationParameters = new TokenValidationParameters
         {
-            ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(settings.SecretKey)),
+            ValidAlgorithms = [SecurityAlgorithms.EcdsaSha256],
+            IssuerSigningKey = settings.UserTokenKey,
             ValidateIssuerSigningKey = true,
             RequireSignedTokens = true,
             RequireExpirationTime = true,
             ValidateLifetime = true,
             ClockSkew = TimeSpan.FromSeconds(30),
-            // FastAPI sets neither claim.
-            ValidateIssuer = false,
-            ValidateAudience = false,
+            ValidIssuer = Issuer,
+            ValidAudience = Audience,
             NameClaimType = "sub",
         };
         options.Events = new JwtBearerEvents { OnMessageReceived = ReadWebSocketToken, OnTokenValidated = CheckAccount };

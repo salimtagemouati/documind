@@ -85,7 +85,7 @@ services:
     environment:
       DOCUMIND_MODE: private
       ENVIRONMENT: production
-      SECRET_KEY: ${SECRET_KEY:?run make private-env}
+      JWT_PRIVATE_KEY: ${JWT_PRIVATE_KEY:?run make private-env}
       INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:?run make private-env}
       DATABASE_URL: postgresql+asyncpg://documind_ai:${POSTGRES_AI_PASSWORD}@postgres:5432/documind
       SYSTEM_DATABASE_URL: postgresql+asyncpg://documind_system:${POSTGRES_SYSTEM_PASSWORD}@postgres:5432/documind
@@ -127,7 +127,8 @@ services:
     build:
       context: ../business-api
     environment:
-      SECRET_KEY: ${SECRET_KEY}
+      # The public half only: this service verifies user tokens and cannot create them.
+      JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:?run make private-env}
       INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY}
       BUSINESS_DATABASE_URL: Host=postgres;Port=5432;Database=documind;Username=documind_api;Password=${POSTGRES_API_PASSWORD}
       AI_SERVICE_URL: http://ai-service:8080
