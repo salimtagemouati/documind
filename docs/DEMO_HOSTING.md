@@ -8,7 +8,7 @@ Checked on 30 December 2026. Supabase and Render were not changed.
 
 | Address | State | Needs Render or Supabase |
 | --- | --- | --- |
-| [Public demo](https://documind-demo-one.vercel.app/demo) | Works. The first visit after a quiet period took 19 to 21 seconds | No |
+| [Public demo](https://documind-demo-one.vercel.app/demo) | Works. The first visit after a quiet period took 7 to 21 seconds | No |
 | [Browser reader](https://documind-reader.vercel.app) | Works | No |
 | [Old frontend](https://documind-frontend-pink.vercel.app) | Redirects to the public demo. Before, it advertised prices and signing in failed | No |
 | Render API (`documind-api-fq31`) | Answers 503 after about 55 seconds: its database is unreachable | Yes |
@@ -45,5 +45,5 @@ Vercel's build log gave the cause: "Bundle size (316.78 MB) exceeds the standard
 | --- | ---: | ---: |
 | Linux packages, unpacked | 354 MB | 131 MB |
 | Loading the application on a laptop | 2.0 s | 0.5 s |
-| First answer of the server on Vercel after a quiet period | 18 to 21 s | not deployed yet |
+| First answer of the server on Vercel after a quiet period | 7 to 21 s, mostly about 18 s | not deployed yet |
 | Later answers | about 0.3 s | not deployed yet |
