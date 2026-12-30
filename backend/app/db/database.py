@@ -2,6 +2,7 @@
 import asyncio
 from collections.abc import AsyncGenerator, Generator
 from contextlib import asynccontextmanager, suppress
+from typing import TYPE_CHECKING
 from uuid import UUID
 
 from fastapi import Depends, HTTPException, status
@@ -10,13 +11,22 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import Session
-from supabase import Client, create_client
 
 from app.core.config import get_settings
 from app.core.logging import get_logger
 
+if TYPE_CHECKING:
+    from supabase import Client
+
 settings = get_settings()
 logger = get_logger(__name__)
+
+
+def create_client(*args, **kwargs) -> "Client":
+    """Imported here because only hosted storage needs the Supabase packages."""
+    from supabase import create_client as create
+    return create(*args, **kwargs)
+
 
 def validate_database_url(database_url: str) -> None:
     """Reject obvious template hosts before DNS resolution or connection attempts."""
@@ -183,8 +193,8 @@ async def get_system_db(db: AsyncSession = Depends(get_db)) -> AsyncGenerator[As
 
 # ─── Supabase client ─────────────────────────────────────────────────────────
 # Two clients: anon (user-facing) and service (admin bypass RLS)
-_supabase_client: Client | None = None
-_supabase_admin: Client | None = None
+_supabase_client: "Client | None" = None
+_supabase_admin: "Client | None" = None
 
 
 def _refuse_supabase_in_private_mode() -> None:
@@ -192,7 +202,7 @@ def _refuse_supabase_in_private_mode() -> None:
         raise RuntimeError("Supabase is not available in private mode")
 
 
-def get_supabase() -> Client:
+def get_supabase() -> "Client":
     global _supabase_client
     _refuse_supabase_in_private_mode()
     if _supabase_client is None:
@@ -203,7 +213,7 @@ def get_supabase() -> Client:
     return _supabase_client
 
 
-def get_supabase_admin() -> Client:
+def get_supabase_admin() -> "Client":
     """Service role client — bypasses RLS. Use only in trusted server code."""
     global _supabase_admin
     _refuse_supabase_in_private_mode()

@@ -17,7 +17,6 @@ from pathlib import Path
 from urllib.parse import quote
 from uuid import UUID
 
-import litellm
 from fastapi import (
     APIRouter,
     BackgroundTasks,
@@ -71,6 +70,7 @@ from app.services.cache_service import (
 )
 from app.services.document_processor import chunk_text, extract_text, validate_file
 from app.services.embeddings import EmbeddingError
+from app.services.lazy_litellm import litellm
 from app.services.local_excerpts import analyze_locally
 from app.services.progress_service import publish_progress
 from app.services.providers import ProviderError

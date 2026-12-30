@@ -18,17 +18,22 @@ from pathlib import Path
 from typing import List, Tuple
 from zipfile import BadZipFile, ZipFile
 
-import tiktoken
-from docx import Document as DocxDocument
-
 from app.core.config import get_settings
 from app.core.logging import get_logger
 
 settings = get_settings()
 logger = get_logger(__name__)
 
-# tiktoken downloads its vocabulary on first use, which private mode must never do.
-_tokenizer = None if settings.is_private else tiktoken.get_encoding("cl100k_base")
+
+def _load_tokenizer():
+    """tiktoken downloads its vocabulary: private mode must never do that, and the demo without a model need not."""
+    if settings.is_private or settings.local_excerpts:
+        return None
+    import tiktoken
+    return tiktoken.get_encoding("cl100k_base")
+
+
+_tokenizer = _load_tokenizer()
 # Offline estimate: five letters, two digits or one other symbol per token. On the evaluation texts it
 # stays between 1% under and 34% over cl100k_base; runs of long numbers can be 20% under.
 _TOKEN_ESTIMATE = re.compile(r"[A-Za-z]{1,5}|\d{1,2}|[^\sA-Za-z\d]")
@@ -62,6 +67,8 @@ def extract_text_from_docx(file_bytes: bytes) -> str:
                 raise ValueError("DOCX expanded content exceeds 50 MB.")
     except BadZipFile as exc:
         raise ValueError("Invalid DOCX file.") from exc
+    from docx import Document as DocxDocument
+
     doc = DocxDocument(io.BytesIO(file_bytes))
     paragraphs = []
     for block in doc.iter_inner_content():
