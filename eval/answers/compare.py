@@ -64,8 +64,13 @@ async def run(options, cases, pages, titles, texts):
     with MemoryWatch() as memory:
         for number, case in enumerate(cases, 1):
             named = not options.revision or len(case["documents"]) > 1
+            supplied = [tuple(key) for key in case["supplied"]]
+            if options.order != "recorded":
+                chosen = case["documents"] if options.order == "app" else case["documents"][::-1]
+                per_document = [[key for key in supplied if key[0] == document] for document in chosen]
+                supplied = [keys[0] for keys in per_document if keys] + [key for keys in per_document for key in keys[1:]]
             evidence = [{"content": pages[document, page], "page_number": page, "document_id": document,
-                         **({"document_name": titles[document]} if named else {})} for document, page in case["supplied"]]
+                         **({"document_name": titles[document]} if named else {})} for document, page in supplied]
             extra = {}
             if not options.revision:
                 # The application reads the full text of the selected documents from its database.
@@ -90,7 +95,7 @@ async def run(options, cases, pages, titles, texts):
                   f"{response.get('validation')} {response['latency_ms']} ms", flush=True)
             if options.show and not rows[-1]["correct"]:
                 print("      Q:", case["question"], "\n      A:", (response.get("answer") or "")[:300].replace("\n", " "), flush=True)
-    return {"name": options.name, "pipeline_sha256": source, "revision": options.revision or "working tree",
+    return {"name": options.name, "pipeline_sha256": source, "revision": options.revision or "working tree", "order": options.order,
             "model": model, "machine": machine(),
             "runtime": {"name": provider.label, "version": runtime_version(provider.name)},
             "generation": {"temperature": settings.LOCAL_LLM_TEMPERATURE, "context_tokens": settings.LOCAL_LLM_CONTEXT_TOKENS,
@@ -141,13 +146,15 @@ def report(results, split, names):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--dataset", choices=("3", "4"), default="3")
+    parser.add_argument("--dataset", choices=("3", "4", "5"), default="3")
     parser.add_argument("--split", choices=("dev", "heldout"), default="dev")
     parser.add_argument("--allow-heldout", action="store_true", help="score the held-out split, once, after a freeze")
     parser.add_argument("--name", default="current")
     parser.add_argument("--revision", help="git revision of backend/app/services/grounded.py")
     parser.add_argument("--model", default="qwen/qwen3.5-9b")
     parser.add_argument("--extractive", action="store_true", help="quoted sentences only, without a model")
+    parser.add_argument("--order", choices=("recorded", "app", "app-swapped"), default="recorded",
+                        help="order of the passages: as recorded, or as the application orders several documents")
     parser.add_argument("--only", help="regular expression on case ids; nothing is saved")
     parser.add_argument("--show", action="store_true", help="print the misses")
     parser.add_argument("--report", nargs="+", metavar="NAME", help="write comparison.md from saved runs")

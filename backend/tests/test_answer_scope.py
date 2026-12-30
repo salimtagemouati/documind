@@ -247,6 +247,30 @@ async def test_an_overlooked_amendment_is_pointed_out_once():
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("swapped", [False, True])
+async def test_a_contradicting_document_is_pointed_out_whatever_the_order(swapped):
+    evidence, documents = [*ORLA_PAGES, *REPORT], texts(ORLA_PAGES, REPORT)
+    if swapped:
+        evidence = evidence[::-1]
+    position = {item["content"]: f"E{number}" for number, item in enumerate(evidence, 1)}
+    four = (position[ORLA_PAGES[1]["content"]], FOUR[1])
+    six = (position[REPORT[0]["content"]], "a breakdown is answered within 6 hours of the call")
+    provider = Scripted(reply("Within 4 hours.", four),
+                        reply("The contract says 4 hours, the report 6.", four, six, status="conflicting_evidence"))
+    result = await ask(provider, "How fast is a breakdown answered at Orla Clinic?", evidence, documents)
+    assert result.status == "conflicting_evidence" and six[0] in provider.calls[1]["messages"][-1]["content"]
+
+
+@pytest.mark.asyncio
+async def test_a_figure_about_something_else_does_not_change_the_answer():
+    note = [{"content": "Orla Clinic notes. The clinic calls its cleaners 3 hours before a visit.", "page_number": 1,
+             "document_id": "n", "document_name": "n.pdf"}]
+    provider = Scripted(reply("Within 4 hours.", FOUR))
+    result = await ask(provider, "How fast is a breakdown answered at Orla Clinic?", [*ORLA_PAGES, *note], texts(ORLA_PAGES, note))
+    assert result.status == "answered" and len(provider.calls) == 1
+
+
+@pytest.mark.asyncio
 async def test_conflicts_and_questions_keep_their_own_status():
     evidence, documents = [*ORLA_PAGES, *REPORT], texts(ORLA_PAGES, REPORT)
     six = ("E4", "a breakdown is answered within 6 hours of the call")

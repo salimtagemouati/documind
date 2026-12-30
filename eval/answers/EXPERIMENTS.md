@@ -169,3 +169,29 @@ So **the shipped code is not the code measured above**. It gets its own unseen t
 - `documind-answers-v4`: 26 new questions on seven new fictional documents, all held out. SHA-256 `7160b1b6bb3cbc24e9ab717833e080fb07b2c24a16ab5911633d3ba6e7413584`. AI-drafted, unreviewed, written after the corrections by the same author.
 - Corrected pipeline: SHA-256 of `grounded.py` and `scope.py` together `3c62250d848c3372b72452750ffb576c47556ae962d663968f47caf2a281a766`. Original, grader, model and settings as before.
 - Scored once for each pipeline and reported whatever it shows. No further change to the answer rules follows from it in this release, except for a wrong-entity answer, which would block the release.
+
+### Confirmation result (v4), scored once, code of commit `1d64895`
+
+Results: [results/v4/heldout](results/v4/heldout/comparison.md), 26 questions.
+
+| Measure | Original | Corrected |
+| --- | ---: | ---: |
+| Right overall | 23 of 26 | 25 of 26 |
+| Value of another company, contract or edition | 2 of 23 | 0 of 23 |
+| Answerable questions answered at all | 18 of 18 | 18 of 18 |
+| Declined when there was no answer | 8 of 8 | 8 of 8 |
+| Latency p50 / p95 | 3.5 / 10.8 s | 5.0 / 11.1 s |
+
+3 better, 1 worse, sign test p = 0.63. The miss is a correct answer without the figure the label asks for. The fallback alone showed another entity's value 7 times with the original and never with the corrected code; it did quote "The kitchen plan in annex C is not attached" as an answer.
+
+### A contradiction missed in the running application
+
+Asked through the interface, a conflict question from the development set answered "14 lorries" and left out the second document. **The benchmark had hidden this.** The application puts the best passage of each selected document first, in the order they were selected. The recorded cases list passages in search order over both documents. With the inspection report selected first, 2 of 6 answers in the running application dropped a version.
+
+Correction: when a document that is in scope has a sentence about what was asked, with another figure, and the answer does not cite it, the model is told once. `compare.py --order app` and `app-swapped` now use the application's order.
+
+### Freeze record of the order test, written before either pipeline saw it
+
+- `documind-answers-v5`: 14 new questions on four new documents, 5 contradictions, 7 where both documents hold figures that do not contradict each other, 2 without an answer. SHA-256 `96119333033654b395a471dcd20bd8490cb4ff67e1b9147e556a8796e3bb11db`.
+- Pipeline: SHA-256 of `grounded.py` and `scope.py` together `e6e3fc9b3219e8b1b4aa050d2f7444f0920ae7d6eaae212dac8f405d8e9ac471`. Original, grader, model and settings as before.
+- Each question is asked in both document orders, once per pipeline, and reported whatever it shows.

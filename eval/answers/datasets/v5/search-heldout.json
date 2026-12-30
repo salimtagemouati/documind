@@ -1,0 +1,299 @@
+{
+ "dataset_sha256": "184fbece8d726851888fa2d44dacd888507bc1590210cd6d236bef06144e04ca",
+ "split": "heldout",
+ "scope": "selected",
+ "run_metadata": {
+  "name": "documind-private-hybrid",
+  "retriever": "scripts/check_private_retrieval.py --export-dev",
+  "pipeline": "application chunk_text, PostgreSQL bilingual BM25, dense index and RRF",
+  "unit": "chunk mapped to its page",
+  "model": "text-embedding-qwen3-embedding-0.6b",
+  "dimensions": 1024
+ },
+ "rankings": {
+  "h01-conflicting": [
+   {
+    "document_id": "rental",
+    "page": 2
+   },
+   {
+    "document_id": "log",
+    "page": 1
+   },
+   {
+    "document_id": "rental",
+    "page": 1
+   },
+   {
+    "document_id": "rental",
+    "page": 3
+   },
+   {
+    "document_id": "log",
+    "page": 2
+   }
+  ],
+  "h02-conflicting": [
+   {
+    "document_id": "rental",
+    "page": 2
+   },
+   {
+    "document_id": "log",
+    "page": 1
+   },
+   {
+    "document_id": "rental",
+    "page": 1
+   },
+   {
+    "document_id": "rental",
+    "page": 3
+   },
+   {
+    "document_id": "log",
+    "page": 2
+   }
+  ],
+  "h03-conflicting": [
+   {
+    "document_id": "rental",
+    "page": 3
+   },
+   {
+    "document_id": "log",
+    "page": 2
+   },
+   {
+    "document_id": "rental",
+    "page": 1
+   },
+   {
+    "document_id": "rental",
+    "page": 2
+   },
+   {
+    "document_id": "log",
+    "page": 1
+   }
+  ],
+  "h04-conflicting": [
+   {
+    "document_id": "colonie",
+    "page": 1
+   },
+   {
+    "document_id": "courrier",
+    "page": 1
+   },
+   {
+    "document_id": "colonie",
+    "page": 2
+   },
+   {
+    "document_id": "courrier",
+    "page": 2
+   }
+  ],
+  "h05-conflicting": [
+   {
+    "document_id": "colonie",
+    "page": 2
+   },
+   {
+    "document_id": "courrier",
+    "page": 2
+   },
+   {
+    "document_id": "colonie",
+    "page": 1
+   },
+   {
+    "document_id": "courrier",
+    "page": 1
+   }
+  ],
+  "h06-no-conflict": [
+   {
+    "document_id": "rental",
+    "page": 2
+   },
+   {
+    "document_id": "log",
+    "page": 2
+   },
+   {
+    "document_id": "rental",
+    "page": 3
+   },
+   {
+    "document_id": "rental",
+    "page": 1
+   },
+   {
+    "document_id": "log",
+    "page": 1
+   }
+  ],
+  "h07-no-conflict": [
+   {
+    "document_id": "rental",
+    "page": 1
+   },
+   {
+    "document_id": "log",
+    "page": 1
+   },
+   {
+    "document_id": "rental",
+    "page": 2
+   },
+   {
+    "document_id": "rental",
+    "page": 3
+   },
+   {
+    "document_id": "log",
+    "page": 2
+   }
+  ],
+  "h08-no-conflict": [
+   {
+    "document_id": "rental",
+    "page": 1
+   },
+   {
+    "document_id": "log",
+    "page": 2
+   },
+   {
+    "document_id": "rental",
+    "page": 3
+   },
+   {
+    "document_id": "rental",
+    "page": 2
+   },
+   {
+    "document_id": "log",
+    "page": 1
+   }
+  ],
+  "h09-no-conflict": [
+   {
+    "document_id": "rental",
+    "page": 1
+   },
+   {
+    "document_id": "log",
+    "page": 2
+   },
+   {
+    "document_id": "rental",
+    "page": 3
+   },
+   {
+    "document_id": "rental",
+    "page": 2
+   },
+   {
+    "document_id": "log",
+    "page": 1
+   }
+  ],
+  "h10-no-conflict": [
+   {
+    "document_id": "colonie",
+    "page": 2
+   },
+   {
+    "document_id": "courrier",
+    "page": 1
+   },
+   {
+    "document_id": "colonie",
+    "page": 1
+   },
+   {
+    "document_id": "courrier",
+    "page": 2
+   }
+  ],
+  "h11-no-conflict": [
+   {
+    "document_id": "colonie",
+    "page": 1
+   },
+   {
+    "document_id": "courrier",
+    "page": 1
+   },
+   {
+    "document_id": "colonie",
+    "page": 2
+   },
+   {
+    "document_id": "courrier",
+    "page": 2
+   }
+  ],
+  "h12-no-conflict": [
+   {
+    "document_id": "colonie",
+    "page": 1
+   },
+   {
+    "document_id": "courrier",
+    "page": 1
+   },
+   {
+    "document_id": "colonie",
+    "page": 2
+   },
+   {
+    "document_id": "courrier",
+    "page": 2
+   }
+  ],
+  "h13-missing": [
+   {
+    "document_id": "rental",
+    "page": 1
+   },
+   {
+    "document_id": "log",
+    "page": 2
+   },
+   {
+    "document_id": "rental",
+    "page": 3
+   },
+   {
+    "document_id": "rental",
+    "page": 2
+   },
+   {
+    "document_id": "log",
+    "page": 1
+   }
+  ],
+  "h14-missing": [
+   {
+    "document_id": "colonie",
+    "page": 1
+   },
+   {
+    "document_id": "courrier",
+    "page": 1
+   },
+   {
+    "document_id": "colonie",
+    "page": 2
+   },
+   {
+    "document_id": "courrier",
+    "page": 2
+   }
+  ]
+ }
+}

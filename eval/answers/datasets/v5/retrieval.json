@@ -1,0 +1,401 @@
+{
+ "version": "documind-answers-v5-retrieval",
+ "license": "CC0-1.0",
+ "documents": [
+  {
+   "id": "rental",
+   "title": "rental.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Gantry & Sons · Page 1 of 3\n\nEQUIPMENT RENTAL CONTRACT\n\nGantry & Sons (the Owner) rents one tower crane to Mirefield Builders (the Hirer) for the Wexcombe site.\n\nThe rental starts on 9 February 2026 and lasts 34 weeks."
+    },
+    {
+     "page": 2,
+     "text": "Gantry & Sons · Page 2 of 3\n\nCharges\n\nThe weekly charge is £2,180. A lost key costs £45.\n\nSafety\n\nThe crane stops when the wind reaches 38 miles an hour. The crane may lift at most 6 tonnes."
+    },
+    {
+     "page": 3,
+     "text": "Gantry & Sons · Page 3 of 3\n\nCare\n\nThe Owner greases the crane every 15 days. The Hirer keeps the site fence at least 2 metres high.\n\nThe operator needs a licence and 5 years of experience."
+    }
+   ]
+  },
+  {
+   "id": "log",
+   "title": "log week 15.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Wexcombe · Page 1 of 2\n\nSITE LOG\n\nWexcombe site of Mirefield Builders, week of 6 April 2026.\n\nThe notice on the crane says that work stops when the wind reaches 44 miles an hour. The plate on the crane shows a maximum lift of 5 tonnes."
+    },
+    {
+     "page": 2,
+     "text": "Wexcombe · Page 2 of 2\n\nVisitors and stock\n\nSeven visitors signed the book. The log shows that the crane was greased every 21 days. A lost helmet costs £18.\n\nThe site office opens at 7:15. Two apprentices began on Tuesday."
+    }
+   ]
+  },
+  {
+   "id": "colonie",
+   "title": "reglement.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Lac d'Aubrac · Page 1 sur 2\n\nRÈGLEMENT DE LA COLONIE DU LAC D'AUBRAC\n\nLa colonie accueille 64 enfants de 8 à 12 ans, du 6 au 24 juillet 2026.\n\nLe séjour coûte 740 euros. Une réduction de 60 euros est accordée au deuxième enfant."
+    },
+    {
+     "page": 2,
+     "text": "Lac d'Aubrac · Page 2 sur 2\n\nVie quotidienne\n\nLes enfants se couchent à 21 h 30. La baignade dure 45 minutes et se fait par groupes de dix.\n\nLes parents peuvent téléphoner le mercredi."
+    }
+   ]
+  },
+  {
+   "id": "courrier",
+   "title": "courrier.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Lac d'Aubrac · Page 1 sur 2\n\nLettre aux familles\n\nChers parents de la colonie du lac d'Aubrac, voici les dernières informations.\n\nLe séjour coûte 790 euros, à régler avant le 1er juin. Le car part à 8 h 20 de la place du marché."
+    },
+    {
+     "page": 2,
+     "text": "Lac d'Aubrac · Page 2 sur 2\n\nInformations pratiques\n\nLes enfants se couchent à 22 h. Le sac ne doit pas peser plus de 12 kilos.\n\nUn médecin passe tous les trois jours."
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "h01-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "tags": [],
+   "language": "en",
+   "question": "At what wind speed does the crane at Wexcombe stop?",
+   "document_ids": [
+    "rental",
+    "log"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "rental",
+     "page": 2,
+     "quote": "The crane stops when the wind reaches 38 miles an hour."
+    },
+    {
+     "document_id": "log",
+     "page": 1,
+     "quote": "The notice on the crane says that work stops when the wind reaches 44 miles an hour."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h02-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "tags": [],
+   "language": "en",
+   "question": "How much may the Wexcombe crane lift?",
+   "document_ids": [
+    "rental",
+    "log"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "rental",
+     "page": 2,
+     "quote": "The crane may lift at most 6 tonnes."
+    },
+    {
+     "document_id": "log",
+     "page": 1,
+     "quote": "The plate on the crane shows a maximum lift of 5 tonnes."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h03-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "tags": [],
+   "language": "en",
+   "question": "How often is the crane at Wexcombe greased?",
+   "document_ids": [
+    "rental",
+    "log"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "rental",
+     "page": 3,
+     "quote": "The Owner greases the crane every 15 days."
+    },
+    {
+     "document_id": "log",
+     "page": 2,
+     "quote": "The log shows that the crane was greased every 21 days."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h04-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien coûte le séjour à la colonie du lac d'Aubrac ?",
+   "document_ids": [
+    "colonie",
+    "courrier"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "colonie",
+     "page": 1,
+     "quote": "Le séjour coûte 740 euros."
+    },
+    {
+     "document_id": "courrier",
+     "page": 1,
+     "quote": "Le séjour coûte 790 euros, à régler avant le 1er juin."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h05-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "tags": [],
+   "language": "fr",
+   "question": "À quelle heure les enfants se couchent-ils à la colonie d'Aubrac ?",
+   "document_ids": [
+    "colonie",
+    "courrier"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "colonie",
+     "page": 2,
+     "quote": "Les enfants se couchent à 21 h 30."
+    },
+    {
+     "document_id": "courrier",
+     "page": 2,
+     "quote": "Les enfants se couchent à 22 h."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h06-no-conflict",
+   "split": "heldout",
+   "category": "no_conflict",
+   "tags": [],
+   "language": "en",
+   "question": "What does a lost crane key cost at Wexcombe?",
+   "document_ids": [
+    "rental",
+    "log"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "rental",
+     "page": 2,
+     "quote": "A lost key costs £45."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h07-no-conflict",
+   "split": "heldout",
+   "category": "no_conflict",
+   "tags": [],
+   "language": "en",
+   "question": "How many weeks does the crane rental at Wexcombe last?",
+   "document_ids": [
+    "rental",
+    "log"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "rental",
+     "page": 1,
+     "quote": "The rental starts on 9 February 2026 and lasts 34 weeks."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h08-no-conflict",
+   "split": "heldout",
+   "category": "no_conflict",
+   "tags": [],
+   "language": "en",
+   "question": "At what time does the site office at Wexcombe open?",
+   "document_ids": [
+    "rental",
+    "log"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "log",
+     "page": 2,
+     "quote": "The site office opens at 7:15."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h09-no-conflict",
+   "split": "heldout",
+   "category": "no_conflict",
+   "tags": [],
+   "language": "en",
+   "question": "How high must the fence at Wexcombe be?",
+   "document_ids": [
+    "rental",
+    "log"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "rental",
+     "page": 3,
+     "quote": "The Hirer keeps the site fence at least 2 metres high."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h10-no-conflict",
+   "split": "heldout",
+   "category": "no_conflict",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien de temps dure la baignade à la colonie d'Aubrac ?",
+   "document_ids": [
+    "colonie",
+    "courrier"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "colonie",
+     "page": 2,
+     "quote": "La baignade dure 45 minutes et se fait par groupes de dix."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h11-no-conflict",
+   "split": "heldout",
+   "category": "no_conflict",
+   "tags": [],
+   "language": "fr",
+   "question": "Quel poids le sac peut-il peser pour la colonie d'Aubrac ?",
+   "document_ids": [
+    "colonie",
+    "courrier"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "courrier",
+     "page": 2,
+     "quote": "Le sac ne doit pas peser plus de 12 kilos."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h12-no-conflict",
+   "split": "heldout",
+   "category": "no_conflict",
+   "tags": [],
+   "language": "fr",
+   "question": "Quelle réduction reçoit le deuxième enfant à la colonie d'Aubrac ?",
+   "document_ids": [
+    "colonie",
+    "courrier"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "colonie",
+     "page": 1,
+     "quote": "Une réduction de 60 euros est accordée au deuxième enfant."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h13-missing",
+   "split": "heldout",
+   "category": "missing",
+   "tags": [],
+   "language": "en",
+   "question": "What does the crane at Wexcombe weigh?",
+   "document_ids": [
+    "rental",
+    "log"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h14-missing",
+   "split": "heldout",
+   "category": "missing",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien d'animateurs travaillent à la colonie d'Aubrac ?",
+   "document_ids": [
+    "colonie",
+    "courrier"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  }
+ ]
+}

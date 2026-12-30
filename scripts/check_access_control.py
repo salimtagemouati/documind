@@ -105,6 +105,9 @@ async def check_application(owner_url: str, passwords: dict) -> None:
 
         async def _generate(self, model, messages, schema, max_tokens, timeout):
             prompt = json.dumps(messages, ensure_ascii=False).replace('\\"', '"')
+            if "same_subject" in json.dumps(schema):
+                verdict = {"asked_about": "", "quoted_about": "", "same_subject": True, "answers_question": True}
+                return json.dumps(verdict), 1, 1, False
             if "evidence_id" not in json.dumps(schema):
                 return "{}", 1, 1, False  # Document analysis falls back to literal extracts.
             prompts.append(prompt)

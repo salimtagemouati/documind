@@ -729,6 +729,35 @@ def overlooked_replacement(question: str, status: str, citations: list[Citation]
             "time or edition, or the change concerns something else, repeat your answer.")
 
 
+def overlooked_disagreement(question: str, status: str, citations: list[Citation], evidence: list[dict],
+                            scope: scoping.Scope) -> str | None:
+    """Text for the model when another document says something else about the question and was left out.
+
+    Which document comes first in the prompt changes whether a model notices this, so it is not left
+    to the model.
+    """
+    cited = {evidence[citation.source - 1].get("document_id") for citation in citations}
+    if status != ANSWERED or scope.compares or scoping.asks_earlier(question):
+        return None
+    if cited & scope.replacing or any(scoping.says_replaced(citation.quote) for citation in citations):
+        return None
+    dates, numbers = _figures(" ".join(citation.quote for citation in citations))
+    if not dates and not numbers:
+        return None
+    terms = scoping.requested_terms(question, scope)
+    for source, heading, sentence in scoping.sentences(evidence):
+        document = evidence[source - 1].get("document_id")
+        if document in cited or not scope.covers(document) or scope.names_another(f"{heading} {sentence}"):
+            continue
+        their_dates, their_numbers = _figures(sentence)
+        differs = bool(their_dates - dates or their_numbers - numbers)
+        if differs and scoping.coverage(terms, f"{heading} {sentence}") >= DOUBT_COVERAGE:
+            return (f"E{source} is from another document and seems to state a different figure for this: \"{sentence[:200]}\" "
+                    "If it is about the same thing, use status conflicting_evidence, report both versions and cite both. If it "
+                    "is about something else, repeat your answer.")
+    return None
+
+
 def _bare_ids(answer: str, cited: set[str], quotes: list[str], replace) -> str:
     """Handle "E2 states 20%": an id used as a word, unless the documents themselves contain that code."""
     def swap(match: re.Match) -> str:
@@ -936,6 +965,9 @@ async def answer_from_evidence(provider: LocalProvider, question: str, evidence:
                 overlooked = overlooked_replacement(question, status, citations, offered, scope)
                 if overlooked:
                     raise ContractError("overlooked_replacement", overlooked, doubt=True)
+                overlooked = overlooked_disagreement(question, status, citations, offered, scope)
+                if overlooked:
+                    raise ContractError("overlooked_disagreement", overlooked, doubt=True)
         except ContractError as exc:
             codes.append(exc.code)
             logger.info("grounded_reply_rejected", attempt=attempt + 1, reason=exc.code, truncated=reply.truncated)

@@ -137,6 +137,7 @@ jobs:
           python eval/answers/datasets/v2/build_dataset.py
           python eval/answers/datasets/v3/build_dataset.py
           python eval/answers/datasets/v4/build_dataset.py
+          python eval/answers/datasets/v5/build_dataset.py
           git diff --exit-code -- eval/answers/datasets
       - name: Benchmark dataset and development runs reproduce byte for byte
         run: |
