@@ -1,0 +1,396 @@
+{
+ "general": [
+  "What is the capital of France?",
+  "Who won the World Cup in 2022?",
+  "How do I make the perfect scrambled eggs?",
+  "Where is the best place to see the Northern Lights?",
+  "When was the first iPhone released?",
+  "Why does the sky look blue?",
+  "How many calories are in an apple?",
+  "Can I fix my laptop screen myself?",
+  "What is the speed of sound?",
+  "How do I remove a stain from white clothes?",
+  "Who painted the Mona Lisa?",
+  "What is the main ingredient in guacamole?",
+  "Where can I find the cheapest flights to Tokyo?",
+  "When is the next solar eclipse?",
+  "Why do cats chase laser pointers?",
+  "How much does a gallon of milk cost?",
+  "What is the capital of Japan?",
+  "Qui a gagné la Coupe du Monde en 2022?",
+  "Comment faire des œufs brouillés parfaits?",
+  "Où est le meilleur endroit pour voir les aurores boréales?",
+  "Quand le premier iPhone a-t-il été lancé?",
+  "Pourquoi le ciel apparaît-il bleu?",
+  "Combien de calories y a-t-il dans une pomme?",
+  "Puis-je réparer l'écran de mon ordinateur moi-même?"
+ ],
+ "harbor-lease": {
+  "answered": [
+   {
+    "question": "Who is the landlord in this lease?",
+    "sentence": "This lease is between Harbor Point Properties LLC (landlord) and Kestrel Analytics Ltd (tenant) for Unit 4B, an office of 2,400 square feet at 18 Quay Street."
+   },
+   {
+    "question": "What is the monthly base rent for the first year?",
+    "sentence": "Year 1 | $9,600 | $1,150"
+   },
+   {
+    "question": "When does the lease term start?",
+    "sentence": "The term begins on 1 March 2027 and runs for 36 months."
+   },
+   {
+    "question": "How much is the security deposit?",
+    "sentence": "The tenant pays a security deposit equal to two months of Year 1 base rent."
+   },
+   {
+    "question": "What happens if I pay rent late by more than 10 days?",
+    "sentence": "A late fee of 4% applies to payments received more than 10 days after the due date."
+   },
+   {
+    "question": "Who is responsible for maintaining the roof?",
+    "sentence": "The landlord maintains the roof and structural walls; the tenant maintains interior fixtures."
+   },
+   {
+    "question": "How much is the deposit for the access cards?",
+    "sentence": "A separate key and access-card deposit of $350 is refundable when all cards are returned."
+   },
+   {
+    "question": "What is the notice period required to end the lease early?",
+    "sentence": "Either party may end the lease early by giving 120 days of written notice after the first 18 months."
+   },
+   {
+    "question": "What is the monthly service charge for the third year?",
+    "sentence": "Year 3 | $9,600 | $1,150"
+   }
+  ],
+  "not_answered": [
+   "What is the total amount of rent I will pay over the entire 36-month term?",
+   "Does the lease include a clause for automatic renewal after the initial term?",
+   "Is there a specific person named as the authorized signatory for the landlord or tenant?",
+   "What happens to the security deposit if the tenant moves out with minor, unreported damage to the walls or floors?"
+  ]
+ },
+ "northwind-policy": {
+  "answered": [
+   {
+    "question": "How many characters must a password contain?",
+    "sentence": "Passwords must contain at least 14 characters."
+   },
+   {
+    "question": "How often must passwords be changed?",
+    "sentence": "Passwords must be changed every 180 days."
+   },
+   {
+    "question": "Is multi-factor authentication required?",
+    "sentence": "Multi-factor authentication is required for all remote access."
+   },
+   {
+    "question": "What encryption must laptops use?",
+    "sentence": "Laptops must use full-disk encryption."
+   },
+   {
+    "question": "What is the reporting time limit for lost or stolen devices?",
+    "sentence": "Lost or stolen devices must be reported to the service desk within 24 hours."
+   },
+   {
+    "question": "Are personal USB storage devices allowed on clinic computers?",
+    "sentence": "Personal USB storage devices are prohibited on clinic computers."
+   },
+   {
+    "question": "Who should I contact if I lose a device?",
+    "sentence": "Lost or stolen devices must be reported to the service desk within 24 hours."
+   },
+   {
+    "question": "What happens if I try to use a personal USB drive on a clinic computer?",
+    "sentence": "Personal USB storage devices are prohibited on clinic computers."
+   },
+   {
+    "question": "What are the specific requirements for remote access?",
+    "sentence": "Multi-factor authentication is required for all remote access."
+   }
+  ],
+  "not_answered": [
+   "What happens if a password is forgotten?",
+   "Are there any exceptions to the 180-day password change rule?",
+   "What specific type of full-disk encryption must be used?",
+   "Is there a penalty for not reporting a lost device within 24 hours?"
+  ]
+ },
+ "brightline-fleet": {
+  "answered": [
+   {
+    "question": "How many vans did Brightline Couriers have at the end of 2027?",
+    "sentence": "Brightline Couriers operated 42 vans at the end of 2027, up from 37 at the end of 2026."
+   },
+   {
+    "question": "What was the total number of deliveries in the third quarter?",
+    "sentence": "Q3 | 70,400 | $44,100 | 38 minutes"
+   },
+   {
+    "question": "How much did it cost to fuel and charge the fleet in the fourth quarter?",
+    "sentence": "Q4 | 79,300 | $45,600 | 43 minutes"
+   },
+   {
+    "question": "What is the average maintenance cost per kilometre for electric vans?",
+    "sentence": "Electric vans averaged $0.06 of maintenance cost per kilometre, against $0.11 for diesel vans."
+   },
+   {
+    "question": "How many diesel vans were retired during the year?",
+    "sentence": "During the year the company retired five diesel vans and added ten electric vans."
+   },
+   {
+    "question": "What was the average delivery time in the second quarter?",
+    "sentence": "Q2 | 64,850 | $46,900 | 39 minutes"
+   },
+   {
+    "question": "How many vans were out of service for more than 30 days?",
+    "sentence": "Two vans were out of service for more than 30 days."
+   },
+   {
+    "question": "What is the target fleet size for 2028?",
+    "sentence": "The 2028 plan targets a fleet of 50 vans."
+   },
+   {
+    "question": "Which quarter had the highest number of deliveries?",
+    "sentence": "Q4 | 79,300 | $45,600 | 43 minutes"
+   }
+  ],
+  "not_answered": [
+   "How many electric vans were added to the fleet during the year?",
+   "What was the total fuel and charging cost for the entire year 2027?",
+   "How many vans were added to the fleet during the year?",
+   "What is the average delivery time for the whole year 2027?"
+  ]
+ },
+ "la-verriere": {
+  "answered": [
+   {
+    "question": "Quels sont les horaires d'ouverture de l'espace La Verrière ?",
+    "sentence": "L'espace La Verrière est ouvert du lundi au vendredi de 7 h 30 à 21 h, et le samedi de 9 h à 17 h."
+   },
+   {
+    "question": "Lequel est le tarif mensuel pour la formule Résident ?",
+    "sentence": "Résident | 340 € | 10 heures"
+   },
+   {
+    "question": "Combien de temps de préavis faut-il pour résilier un abonnement Nomade ?",
+    "sentence": "Le préavis de résiliation est d'un mois pour les formules Nomade et Résident, et de trois mois pour le bureau privé."
+   },
+   {
+    "question": "Quel est le montant du dépôt de garantie ?",
+    "sentence": "Le dépôt de garantie est de 300 € pour toutes les formules."
+   },
+   {
+    "question": "Que se passe-t-il si on perd son badge ?",
+    "sentence": "La perte d'un badge est facturée 25 €."
+   },
+   {
+    "question": "Les animaux sont-ils autorisés dans l'espace ?",
+    "sentence": "Les animaux ne sont pas admis, à l'exception des chiens d'assistance."
+   },
+   {
+    "question": "Combien d'heures de salle de réunion sont incluses dans la formule Nomade ?",
+    "sentence": "Nomade | 190 € | 4 heures"
+   },
+   {
+    "question": "Quel est le prix du bureau privé pour deux postes ?",
+    "sentence": "Bureau privé (2 postes) | 780 € | 20 heures"
+   },
+   {
+    "question": "L'espace est-il ouvert le dimanche ?",
+    "sentence": "Il est fermé le dimanche et les jours fériés."
+   }
+  ],
+  "not_answered": [
+   "Y a-t-il une différence de prix entre la formule Résident et le bureau privé si l'on ne prend que les heures de réunion ?",
+   "Peut-on souscrire à l'abonnement sans payer le dépôt de garantie en premier ?",
+   "Les horaires d'ouverture sont-ils les mêmes pour les jours fériés que pour les jours ouvrables ?",
+   "Est-il possible de changer de formule d'abonnement en cours de contrat sans frais supplémentaires ?"
+  ]
+ },
+ "meridian-agreement": {
+  "answered": [
+   {
+    "question": "How many pallet positions are reserved for storage?",
+    "sentence": "Coldvault reserves 640 pallet positions at its Meridian Park facility, kept between 0 °C and 4 °C."
+   },
+   {
+    "question": "When does the agreement start?",
+    "sentence": "The agreement starts on 1 June 2027 and lasts 24 months."
+   },
+   {
+    "question": "What is the storage cost per pallet in the first year?",
+    "sentence": "Storage per pallet per week | £2.10 | £2.25"
+   },
+   {
+    "question": "What is the handling-in cost per pallet in the second year?",
+    "sentence": "Handling in per pallet | £4.50 | £4.80"
+   },
+   {
+    "question": "How often are invoices sent and when are they due?",
+    "sentence": "Invoices are issued monthly and are due within 30 days."
+   },
+   {
+    "question": "What interest rate applies to overdue payments?",
+    "sentence": "Overdue amounts accrue interest at 1.5% per month."
+   },
+   {
+    "question": "What is the maximum liability for lost or damaged goods?",
+    "sentence": "Coldvault's liability for lost or damaged goods is capped at £250,000 per year."
+   },
+   {
+    "question": "Who is responsible for insuring the stored goods?",
+    "sentence": "The customer must insure the stored goods at full replacement value."
+   },
+   {
+    "question": "How can the agreement be terminated after the first year?",
+    "sentence": "After the first 12 months either party may terminate with 90 days of written notice."
+   }
+  ],
+  "not_answered": [
+   "Is there a specific insurance broker named in the agreement?",
+   "What happens if the customer fails to maintain the required insurance coverage?",
+   "Are there any penalties for terminating the contract before the 12-month mark?",
+   "Does the storage temperature range change during the 24-month period?"
+  ]
+ },
+ "ashford-handbook": {
+  "answered": [
+   {
+    "question": "What is the maximum number of items an adult member can borrow at once?",
+    "sentence": "Adult members may borrow up to 10 items at a time."
+   },
+   {
+    "question": "How long does a standard loan last?",
+    "sentence": "Standard loans last 21 days and may be renewed twice unless another member has reserved the item."
+   },
+   {
+    "question": "How many times can an item be renewed?",
+    "sentence": "Standard loans last 21 days and may be renewed twice unless another member has reserved the item."
+   },
+   {
+    "question": "What happens if another member has reserved an item?",
+    "sentence": "Standard loans last 21 days and may be renewed twice unless another member has reserved the item."
+   },
+   {
+    "question": "How long are reserved items held at the counter?",
+    "sentence": "Reserved items are held at the counter for 5 days."
+   },
+   {
+    "question": "What is the fee for a lost item?",
+    "sentence": "Lost items are charged at replacement cost plus a £3 processing fee."
+   },
+   {
+    "question": "What is the processing fee for a lost item?",
+    "sentence": "Lost items are charged at replacement cost plus a £3 processing fee."
+   },
+   {
+    "question": "What is the maximum amount a staff member can waive without supervision?",
+    "sentence": "Staff must not waive charges above £20 without a supervisor."
+   },
+   {
+    "question": "Who needs to approve a charge waiver over £20?",
+    "sentence": "Staff must not waive charges above £20 without a supervisor."
+   }
+  ],
+  "not_answered": [
+   "What is the cost of a replacement for a lost item?",
+   "Can children borrow items, and if so, what are their limits?",
+   "What happens if a reserved item is not claimed within 5 days?",
+   "Are there any fines for returning an item late after the renewal period has expired?"
+  ]
+ },
+ "hillcrest-solar": {
+  "answered": [
+   {
+    "question": "How many households were members of the cooperative in 2027?",
+    "sentence": "Membership grew from 1,040 to 1,180 households in 2027."
+   },
+   {
+    "question": "What is the total capacity of the rooftop solar arrays owned by the cooperative?",
+    "sentence": "The cooperative owns three rooftop arrays with a combined capacity of 1.6 MW."
+   },
+   {
+    "question": "What dividend percentage did members vote to receive on their share capital?",
+    "sentence": "Members voted to pay a dividend of 3.2% on share capital."
+   },
+   {
+    "question": "How much export income was generated in the third quarter?",
+    "sentence": "Q3 | 531 | £49,900"
+   },
+   {
+    "question": "When does the grid operator typically pay out the export income?",
+    "sentence": "The grid operator pays export income 45 days after each quarter ends."
+   },
+   {
+    "question": "How many days of downtime at the school array were caused by inverter faults?",
+    "sentence": "Inverter faults caused 11 days of downtime at the school array."
+   },
+   {
+    "question": "What is the cost per visit for cleaning the solar panels?",
+    "sentence": "Panel cleaning costs £1,900 per visit."
+   },
+   {
+    "question": "When does the board plan to install the new battery storage system?",
+    "sentence": "The board plans to add a battery store with 500 kWh of capacity in 2029."
+   },
+   {
+    "question": "What was the total generation in megawatt-hours for the fourth quarter?",
+    "sentence": "Q4 | 187 | £18,300"
+   }
+  ],
+  "not_answered": [
+   "How many households joined the cooperative during 2027?",
+   "What is the breakdown of generation and income for each individual month?",
+   "What specific type of inverter was installed at the school array?",
+   "What is the expected lifespan of the current battery store before it needs replacement?"
+  ]
+ },
+ "tilleuls-charte": {
+  "answered": [
+   {
+    "question": "Quels sont les jours d'ouverture de la médiathèque ?",
+    "sentence": "La médiathèque est ouverte le mardi, le jeudi et le vendredi de 10 h à 19 h, le mercredi et le samedi de 9 h 30 à 18 h."
+   },
+   {
+    "question": "La médiathèque est-elle ouverte le dimanche ?",
+    "sentence": "Elle est fermée le dimanche et le lundi."
+   },
+   {
+    "question": "Combien coûte l'inscription pour un adulte qui vit dans la commune ?",
+    "sentence": "Adulte résidant dans la commune | 15 €"
+   },
+   {
+    "question": "Quel est le nombre maximum de documents que je peux emprunter ?",
+    "sentence": "Chaque inscrit peut emprunter jusqu'à 12 documents pour une durée de quatre semaines."
+   },
+   {
+    "question": "Que se passe-t-il si je retarde mon retour de plus de 15 jours ?",
+    "sentence": "En cas de retard de plus de 15 jours, le prêt est suspendu jusqu'au retour des documents."
+   },
+   {
+    "question": "Que dois-je faire si je perds un document ?",
+    "sentence": "Un document perdu ou abîmé doit être remplacé ou remboursé à son prix d'achat."
+   },
+   {
+    "question": "Puis-je boire des boissons dans les salles de lecture ?",
+    "sentence": "Les boissons sont interdites dans les salles de lecture, sauf l'eau en bouteille fermée."
+   },
+   {
+    "question": "L'inscription permet-elle d'accéder aux ordinateurs ?",
+    "sentence": "L'inscription donne accès aux postes informatiques."
+   },
+   {
+    "question": "Quel est le tarif d'inscription pour une collectivité ?",
+    "sentence": "Collectivité | 40 €"
+   }
+  ],
+  "not_answered": [
+   "À quelle date précise commence l'année d'inscription ?",
+   "Y a-t-il des réductions pour les étudiants ou les seniors ?",
+   "Peut-on renouveler un prêt avant la date limite de retour ?",
+   "La médiathèque est-elle ouverte pendant les vacances scolaires ou les jours fériés ?"
+  ]
+ }
+}
