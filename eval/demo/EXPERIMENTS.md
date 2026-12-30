@@ -140,3 +140,18 @@ Each file scored with weights fitted without it: 291 of 374 right sentences quot
 Answer code, now with the table and the weights: `db7ecb61ff222d0685ef89dac55c5615369d2608b10175e145bd75baedc12f7a`.
 
 The questions are again worded by the local model. The files come from `eval/datasets/v2` and were never used with the demo's rules. The 24 general questions are new too. Same rule as before: a question may be removed for a wrong label, never reworded.
+
+## Fifth unseen set (v5), scored once, code of commit `c98f50f`
+
+`documind-demo-v5`, SHA-256 `842334c6ab8a862f84d142b5e55f6e5e7411074d616d24beebc84e667ffa4b37`, 164 questions: 98 about eight new files, 66 general.
+
+| 164 questions | Original | Fifth freeze |
+| --- | ---: | ---: |
+| Right overall | 119 | 129 |
+| Answerable questions answered correctly | **58 of 72** | **42 of 72** |
+| Not quoted, but the closest passage holds the answer | - | 6 |
+| Declined when the file holds no answer | 61 of 92 | 87 of 92 |
+| Unsupported answers | 43 | 8 |
+| of which on general questions | 6 of 66 | 1 of 66 |
+
+Still too many refusals. A third of the misses are rows of a table, which the code did not read as such. Others come from rules that rule a sentence out completely: "Who maintains the roof?" was refused because "the landlord" is not a capitalised name. These files are very short (two or three sentences a page), which favours the original: it always quotes something.
