@@ -55,3 +55,17 @@ The used held-out set is a regression check from here on.
 ## Second freeze, written before the confirmation questions existed
 
 Answer code, same six files: `57324d7b9d5d305c1ad98005390f6228c64167f5416f71ee3de97a3f68db3de2`. The questions of `documind-demo-v2` are written after this record and run once.
+
+## Confirmation result (v2), scored once, code of commit `6e4d7be`: not good enough
+
+`documind-demo-v2`, SHA-256 `8ad60ec65724ae03d6d28b48c7704e405709562c37b2e5b4012f08ba71994364`, 61 new questions, mostly on new files.
+
+| 61 questions | Original | Second freeze |
+| --- | ---: | ---: |
+| Right overall | 30 | 42 |
+| Answerable questions that got an answer | 28 of 38 | **20 of 38** |
+| Answerable questions answered correctly | 21 of 38 | **19 of 38** |
+| Declined when the files hold no answer | 8 of 22 | 22 of 22 |
+| Unsupported answers | 18 | 0 |
+
+The rules never quoted something beside the point, but on files they were not tuned on they refused almost half of the questions that had an answer. The development result (43 of 44) had hidden this. This version is not used.
