@@ -20,13 +20,24 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from app.services import scope as scoping
-from app.services.excerpt_words import CONCEPTS, FILLER, GENERIC, MEMBERS, MONTHS, NUMBER_WORDS, PHRASES
+from app.services.excerpt_words import (
+    CONCEPTS,
+    FILLER,
+    GENERIC,
+    IRREGULAR,
+    MEMBERS,
+    MONTHS,
+    NUMBER_WORDS,
+    PHRASES,
+    VERBS,
+)
 from app.services.scope import fold
 
 MIN_COVERAGE = 0.6       # share of the question, by weight, that a quote must cover
 MIN_COVERAGE_OF_KIND = 0.5  # enough when the sentence also holds the amount, date or duration asked for
 MIN_TOPIC = 0.5
 UNKNOWN_WEIGHT = 1.2     # a word that occurs in none of the documents
+UNKNOWN_VERB = 0.4
 CONTEXT = 0.7            # a word found in the title or the line above, not in the sentence
 SAME_IDEA = 0.9
 TYPING_ERROR = 0.8
@@ -77,6 +88,17 @@ def _ideas(word: str) -> frozenset[int]:
     return CONCEPTS.get(word[:-3] + "e", frozenset()) if word.endswith("ing") and len(word) > 6 else frozenset()
 
 
+def _is_verb(word: str) -> bool:
+    word = IRREGULAR.get(word, word)
+    bases = {word, word + "r", word + "er"}  # French "applique", "perd"
+    for ending in ("s", "es", "ed", "d", "ing", "ies", "ied", "ent", "e", "ez", "es", "ee", "ees", "t"):
+        if word.endswith(ending) and len(word) - len(ending) > 2:
+            base = word[:-len(ending)]
+            bases |= {base, base + "e", base + "er", base + "r", base + "ir", base + "re", base + "y",
+                      base[:-1] if base[-1:] == base[-2:-1] else base}
+    return bool(bases & VERBS)
+
+
 def _trigrams(word: str) -> set[str]:
     padded = f" {word} "
     return {padded[i:i + 3] for i in range(len(padded) - 2)}
@@ -91,7 +113,7 @@ def _likeness(asked: str, word: str) -> float:
     if asked[0].isdigit() or word[0].isdigit() or _QUARTER.match(asked) and _QUARTER.match(word):
         return 0.0
     unit = _UNITS.match(asked) or _UNITS.match(word)  # "Monthly fees" are not "fees for 12 months".
-    if not unit and scoping.same_word(asked, word) and min(len(asked), len(word)) > 4:
+    if not unit and asked.endswith("able") == word.endswith("able") and scoping.same_word(asked, word) and min(len(asked), len(word)) > 4:
         return 1.0
     if _ideas(asked) & _ideas(word):
         return SAME_IDEA
@@ -176,7 +198,7 @@ def _sentences(evidence: list[dict]) -> list[_Sentence]:
 _UNIT = r"(?:ms|milliseconds?|seconds?|minutes?|hours?|days?|weeks?|months?|years?|secondes?|heures?|jours?|semaines?|mois|ans?|annees?)"
 _COUNT = rf"(?:\d[\d.,]*|{'|'.join(NUMBER_WORDS)})"
 _DURATION = re.compile(rf"\b{_COUNT}(?:\s+\(\d+\))?\s*(?:business |working |full |calendar )?{_UNIT}\b|\bone business day\b")
-_MONEY = re.compile(r"[$€£]\s?\d|\b\d[\d\s.,]*\s?(?:euros?|eur|dollars?|usd|pounds?|millions?|€|£)(?!\w)|\bfree\b|\bgratuit|\b(?:times|fois) (?:the|le|la)\b")
+_MONEY = re.compile(r"[$€£]\s?\d|\b\d[\d\s.,]*\s?(?:euros?|eur|dollars?|usd|pounds?|cents?|centimes?|pence|millions?|€|£)(?!\w)|\bfree\b|\bgratuit|\b(?:times|fois) (?:the|le|la)\b")
 _PERCENT = re.compile(r"\d\s?%|\bper ?cent\b|\bpour ?cent\b")
 _CLOCK = re.compile(r"\b\d{1,2}\s?:\s?\d{2}\b|\b\d{1,2}\s?h(?:\s?\d{2})?\b|\b\d{1,2}\s?[ap]\.?m\b|\b(?:midnight|noon|minuit|midi)\b")
 _DATE = re.compile(rf"\b(?:{'|'.join(MONTHS - {'may', 'mars'})})\b|\b(?:19|20)\d\d\b|\b(?:may|mars) \d|\d(?:er)? (?:may|mars)\b|a mars\b"
@@ -189,7 +211,8 @@ _FIGURE = re.compile(r"\d")
 _ASKS = (
     ("count", re.compile(r"\bhow many\b|\bcombien (?:de|d')(?! temps)|\bcombien y a")),
     ("clock", re.compile(r"\bwhat time\b|\bquelle heure\b|\bopeninghours\b")),
-    ("duration", re.compile(r"\bhow long\b|\bhow (?:soon|quickly|fast|far)\b|\bcombien de temps\b|\bquelle (?:est la )?duree\b"
+    ("speed", re.compile(r"\bhow fast\b|\bwhat speed\b|\bquelle vitesse\b")),
+    ("duration", re.compile(r"\bhow long\b|\bhow (?:soon|quickly|far|early)\b|\bhow many (?:minutes|hours|days|weeks|months|years)\b.{0,20}\buntil\b|\bcombien de temps\b|\bquelle (?:est la )?duree\b"
                             r"|\bquel (?:est le )?delai\b")),
     ("date", re.compile(r"^(?:(?:and|until|till|by|since|from) )*when\b|^(?:et )?(?:a partir de |depuis |jusqu'a )?quand\b|\b(?:what|which) (?:date|day|month)\b|\bquel(?:le)? (?:date|jour|mois)\b"
                         r"|\b(?:until|by|since) when\b|\ba partir de quand\b")),
@@ -226,6 +249,8 @@ def _holds(kind: str | None, sentence: _Sentence, clause: str) -> bool:
     if kind == "money":
         # A deposit may be a percentage. A price or a wage is not.
         return bool(_MONEY.search(text) or _PERCENT.search(text) and not _PRICED.search(_simplify(clause)))
+    if kind == "speed":
+        return bool(_DURATION.search(text) or _CLOCK.search(text) or re.search(r"\d.{0,20}\b(?:per|a|par) (?:second|hour|minute|seconde|heure)", text))
     if kind == "often":
         return scoping.states_frequency(sentence.text) or re.search(r"\binterv(?:al|alle)s?\b", text) is not None
     if kind == "size":
@@ -267,6 +292,7 @@ _OVERVIEW = re.compile(
     r"|\bwhat (?:does|do) (?:this|the|these) (?:document|file|text|agreement|contract|report|pdf|page)s? (?:contain|describe)\b|\bquel est (?:le sujet|l'objet)\b")
 _TOPIC = re.compile(r"^(?:and )?(?:what|where) does (?:it|the \w+|this \w+) (?:say|mention) (?:about|on|regarding) (.+)$|^(?:tell me|parle-moi) (?:more )?"
                     r"(?:about|de) (.+)$|^(?:please )?(?:explain|describe|explique[rz]?|decri[rs]\w*) (.+)$|^que dit (?:le \w+|il) (?:sur|de|a propos de) (.+)$")
+_ITSELF = {"contract", "contrat", "agreement", "accord", "policy", "lease"}
 _ASKING = re.compile(r"\b(?:what|which|who|whom|whose|when|where|why|how|is|are|was|were|do|does|did|can|may|must|will|qui|que|quoi|quand|"
                      r"ou|comment|combien|pourquoi|quels?|quelles?|est|sont|peut|peux|doit)\b")
 _JOIN = re.compile(r",?\s+(?:and|et)\s+|[?;]\s+(?=\w)")
@@ -317,6 +343,9 @@ class _Reader:
         # Words used on their own somewhere, not only inside a name such as "Harrow Street Laboratory".
         self.ordinary = {word for text in texts.values() for word in _words(_without_runs(text))}
         self.headline = {key: set(_words(next((line for line in text.splitlines() if line.strip()), ""))) for key, text in texts.items()}
+        self.asks_who = _kind(question) == "who"
+        asked = _words(question)
+        self.asked_pairs = set(zip(asked, asked[1:]))
         self._weight: dict[str, float] = {}
         self._weights: dict[tuple, dict[str, float]] = {}
         self.first_source: dict[object, int] = {}
@@ -347,7 +376,8 @@ class _Reader:
             return 0.3  # "My 11-year-old dog": the file states a limit, not this number. Years are checked apart.
         known = [word for word in self.vocabulary if _likeness(term, word) >= TYPING_ERROR]
         if not known:
-            return UNKNOWN_WEIGHT
+            # In "Who won?" the verb is what is asked.
+            return UNKNOWN_VERB if _is_verb(term) and not self.asks_who else UNKNOWN_WEIGHT
         size = max(len(self.sentences), 2)
         seen = min(size, max(1, sum(self.spread[stem] for stem in {_stem(word) for word in known})))
         return 0.4 + 0.6 * math.log(size / seen) / math.log(size)
@@ -373,9 +403,10 @@ class _Reader:
         total = sum(weights[term] for term in terms) or 1
         whole = own = 0.0
         met = set()
-        asked_pairs = set(zip(terms, terms[1:]))
-        proper = {word for run in _runs(sentence.text) for word in _words(run[0])
-                  if not asked_pairs & set(zip(_words(run[0]), _words(run[0])[1:]))} - self.ordinary
+        asked_pairs = self.asked_pairs
+        runs = [_words(run[0]) for run in _runs(sentence.text)]
+        named = {word for run in runs if asked_pairs & set(zip(run, run[1:])) for word in run}
+        proper = {word for run in runs for word in run} - named - self.ordinary
         implied = _IMPLIED.get(kind or "", frozenset())
         if kind == "clock" and len(_CLOCK.findall(_simplify(sentence.text))) > 1:
             implied = CONCEPTS["openinghours"]  # "Between 9:00 and 17:00"
@@ -473,6 +504,10 @@ def select(question: str, evidence: list[dict], texts: Mapping | None = None) ->
         missed = False
         for clause in clauses:
             terms, kind = _content(clause), _kind(clause)
+            owners = {fold(name) for name in reader.scope.names}
+            if kind and not set(terms) - owners:
+                # "How long is the contract with Tolmar?": the document itself is the subject.
+                terms += [word for word in _words(clause) if word in _ITSELF]
             if before and _POINTS_BACK.search(fold(clause)) and chosen:
                 # "...and what does it cover?" goes on about the sentence just found.
                 near = [s for s in reader.sentences if s.section == chosen[-1].section and s.document == chosen[-1].document]

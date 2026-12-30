@@ -3,7 +3,7 @@
  "dataset_sha256": "d1950d488172d5ea764caef18a051ed05eabdfe0e276a53924c8a8987aba576e",
  "split": "heldout",
  "revision": "working tree",
- "answer_code_sha256": "05c164d30d9358068298916a89d77cab05b5f07521d0448c32f62506391eb1cf",
+ "answer_code_sha256": "89662628ad4594b59cd27366709b8277a985eeef1fa06e1125b4d50a9ba48cbf",
  "summary": {
   "right_overall": [
    71,
@@ -50,8 +50,8 @@
    46
   ],
   "latency_ms": {
-   "p50": 4.9,
-   "p95": 9.6
+   "p50": 14.9,
+   "p95": 62.1
   }
  },
  "grades": [
@@ -985,7 +985,7 @@
    "id": "h01-natural",
    "answer": "Support requests receive a reply within one business day. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 8.9,
+   "ms": 19.8,
    "sources": [
     {
      "document": "linden",
@@ -997,7 +997,7 @@
    "id": "h02-natural",
    "answer": "The agreement covers one LX-40 spectrometer and its reference standard. [Source 2, Page 1]\n\nThe equipment stays at the laboratory. [Source 2, Page 1]",
    "status": "extractive",
-   "ms": 4.7,
+   "ms": 10.7,
    "sources": [
     {
      "document": "linden",
@@ -1013,7 +1013,7 @@
    "id": "h03-natural",
    "answer": "QuantumDB is a horizontally scalable, linearly scalable distributed storage engine engineered for mission-critical write-heavy workloads. [Source 1]\n\nThe architecture combines Log-Structured Merge-trees (LSM-trees) on individual storage nodes with a multi-group Raft consensus layer for distributed state machine replication. [Source 1]",
    "status": "extractive",
-   "ms": 4.1,
+   "ms": 15.3,
    "sources": [
     {
      "document": "quantum",
@@ -1025,7 +1025,7 @@
    "id": "h04-natural",
    "answer": "Harbour Desk is a shared office with 64 desks on the old ferry quay. [Source 3, Page 1]\n\nMembers can come in between 7:00 and 22:00, every day of the week. [Source 3, Page 1]",
    "status": "extractive",
-   "ms": 4.6,
+   "ms": 22.1,
    "sources": [
     {
      "document": "harbour",
@@ -1045,7 +1045,7 @@
    "id": "h05-natural",
    "answer": "Provider maintains SOC-2 Type II certification, encrypts all Customer data at rest using AES-256 and in transit using TLS 1.3. [Source 1]",
    "status": "extractive",
-   "ms": 8.1,
+   "ms": 51.5,
    "sources": [
     {
      "document": "saas",
@@ -1057,7 +1057,7 @@
    "id": "h06-natural",
    "answer": "Any dispute shall be resolved through binding arbitration in Wilmington, Delaware. [Source 1]",
    "status": "extractive",
-   "ms": 7.3,
+   "ms": 72.1,
    "sources": [
     {
      "document": "saas",
@@ -1069,7 +1069,7 @@
    "id": "h07-natural",
    "answer": "- Tiered Leveled Compaction periodically merges overlapping SSTable key ranges from L(i) into L(i+1). [Source 1]\n\n- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys. [Source 1]",
    "status": "extractive",
-   "ms": 6.0,
+   "ms": 14.5,
    "sources": [
     {
      "document": "quantum",
@@ -1081,7 +1081,7 @@
    "id": "h08-natural",
    "answer": "The architecture combines Log-Structured Merge-trees (LSM-trees) on individual storage nodes with a multi-group Raft consensus layer for distributed state machine replication. [Source 1]\n\nLeader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
    "status": "extractive",
-   "ms": 7.1,
+   "ms": 14.4,
    "sources": [
     {
      "document": "quantum",
@@ -1093,7 +1093,7 @@
    "id": "h09-natural",
    "answer": "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt. [Source 1]",
    "status": "extractive",
-   "ms": 4.6,
+   "ms": 9.4,
    "sources": [
     {
      "document": "apex",
@@ -1105,7 +1105,7 @@
    "id": "h10-natural",
    "answer": "Key investment priorities include global multi-region datacenter expansion and automated cross-document intelligence capabilities. [Source 1]",
    "status": "extractive",
-   "ms": 5.2,
+   "ms": 10.8,
    "sources": [
     {
      "document": "apex",
@@ -1117,7 +1117,7 @@
    "id": "h11-natural",
    "answer": "A fixed desk costs $290 a month and includes a locker. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 4.8,
+   "ms": 98.2,
    "sources": [
     {
      "document": "harbour",
@@ -1137,7 +1137,7 @@
    "id": "h12-natural",
    "answer": "Members can come in between 7:00 and 22:00, every day of the week. [Source 3, Page 1]",
    "status": "extractive",
-   "ms": 4.1,
+   "ms": 30.5,
    "sources": [
     {
      "document": "harbour",
@@ -1157,7 +1157,7 @@
    "id": "h13-paraphrase",
    "answer": "Prepaid service fees are refunded for the unused period. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 4.2,
+   "ms": 21.3,
    "sources": [
     {
      "document": "linden",
@@ -1169,7 +1169,7 @@
    "id": "h14-paraphrase",
    "answer": "Replacement parts and labor are included. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 4.9,
+   "ms": 11.7,
    "sources": [
     {
      "document": "linden",
@@ -1185,7 +1185,7 @@
    "id": "h15-paraphrase",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 8.0,
+   "ms": 11.4,
    "sources": [
     {
      "document": "saas",
@@ -1197,7 +1197,7 @@
    "id": "h16-paraphrase",
    "answer": "EXCEPT FOR WILLFUL MISCONDUCT, GROSS NEGLIGENCE, OR INDEMNIFICATION OBLIGATIONS UNDER SECTION 5, NEITHER PARTY SHALL BE LIABLE FOR INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF PROFITS, DATA, OR REVENUE. [Source 1]",
    "status": "extractive",
-   "ms": 7.3,
+   "ms": 14.1,
    "sources": [
     {
      "document": "saas",
@@ -1209,7 +1209,7 @@
    "id": "h17-paraphrase",
    "answer": "Key-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. [Source 1]",
    "status": "extractive",
-   "ms": 6.7,
+   "ms": 37.6,
    "sources": [
     {
      "document": "quantum",
@@ -1221,7 +1221,7 @@
    "id": "h18-paraphrase",
    "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
    "status": "extractive",
-   "ms": 5.9,
+   "ms": 17.9,
    "sources": [
     {
      "document": "apex",
@@ -1233,7 +1233,7 @@
    "id": "h19-paraphrase",
    "answer": "Dogs are welcome on Fridays. [Source 2, Page 3]",
    "status": "extractive",
-   "ms": 3.6,
+   "ms": 10.7,
    "sources": [
     {
      "document": "harbour",
@@ -1249,7 +1249,7 @@
    "id": "h20-paraphrase",
    "answer": "You can end your membership at the end of any month if you tell us 14 days before. [Source 1, Page 3]",
    "status": "extractive",
-   "ms": 4.2,
+   "ms": 36.3,
    "sources": [
     {
      "document": "harbour",
@@ -1269,7 +1269,7 @@
    "id": "h21-paraphrase",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.8,
+   "ms": 11.9,
    "sources": [
     {
      "document": "harbour",
@@ -1285,7 +1285,7 @@
    "id": "h22-french",
    "answer": "Invoices are due within 30 days of issue. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.7,
+   "ms": 10.6,
    "sources": [
     {
      "document": "linden",
@@ -1297,7 +1297,7 @@
    "id": "h23-french",
    "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.7,
+   "ms": 11.5,
    "sources": [
     {
      "document": "linden",
@@ -1309,7 +1309,7 @@
    "id": "h24-french",
    "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]",
    "status": "extractive",
-   "ms": 7.7,
+   "ms": 15.3,
    "sources": [
     {
      "document": "saas",
@@ -1321,7 +1321,7 @@
    "id": "h25-french",
    "answer": "Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) of 4 hours. [Source 1]",
    "status": "extractive",
-   "ms": 6.6,
+   "ms": 50.1,
    "sources": [
     {
      "document": "saas",
@@ -1333,7 +1333,7 @@
    "id": "h26-french",
    "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]",
    "status": "extractive",
-   "ms": 5.2,
+   "ms": 10.7,
    "sources": [
     {
      "document": "apex",
@@ -1345,7 +1345,7 @@
    "id": "h27-french",
    "answer": "La cotisation annuelle est de 210 euros, ou de 135 euros pour les étudiants. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.2,
+   "ms": 8.6,
    "sources": [
     {
      "document": "aviron",
@@ -1357,7 +1357,7 @@
    "id": "h28-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.1,
+   "ms": 20.6,
    "sources": [
     {
      "document": "aviron",
@@ -1369,7 +1369,7 @@
    "id": "h29-french",
    "answer": "Le club est ouvert à toute personne âgée d'au moins 12 ans sachant nager. [Source 1, Page 1]\n\nLa cotisation annuelle est de 210 euros, ou de 135 euros pour les étudiants. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 2.5,
+   "ms": 6.5,
    "sources": [
     {
      "document": "aviron",
@@ -1381,7 +1381,7 @@
    "id": "h30-french",
    "answer": "La cotisation annuelle est de 210 euros, ou de 135 euros pour les étudiants. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.1,
+   "ms": 5.1,
    "sources": [
     {
      "document": "aviron",
@@ -1393,7 +1393,7 @@
    "id": "h31-figures",
    "answer": "Late balances carry interest of 1.5% per month. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 4.9,
+   "ms": 6.1,
    "sources": [
     {
      "document": "linden",
@@ -1409,7 +1409,7 @@
    "id": "h32-figures",
    "answer": "Linden schedules the visit within 10 business days of delivery. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 5.0,
+   "ms": 9.9,
    "sources": [
     {
      "document": "linden",
@@ -1425,7 +1425,7 @@
    "id": "h33-figures",
    "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]",
    "status": "extractive",
-   "ms": 8.3,
+   "ms": 16.1,
    "sources": [
     {
      "document": "saas",
@@ -1437,7 +1437,7 @@
    "id": "h34-figures",
    "answer": "Service Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments. [Source 1]",
    "status": "extractive",
-   "ms": 8.4,
+   "ms": 17.6,
    "sources": [
     {
      "document": "saas",
@@ -1449,7 +1449,7 @@
    "id": "h35-figures",
    "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
    "status": "extractive",
-   "ms": 8.5,
+   "ms": 44.6,
    "sources": [
     {
      "document": "quantum",
@@ -1461,7 +1461,7 @@
    "id": "h36-figures",
    "answer": "- Adjusted EBITDA reached $31.6 million (22.2% EBITDA margin). [Source 1]",
    "status": "extractive",
-   "ms": 8.3,
+   "ms": 21.8,
    "sources": [
     {
      "document": "apex",
@@ -1473,7 +1473,7 @@
    "id": "h37-figures",
    "answer": "- Professional Services & Support: $14.2 million (10.0% of total revenue). [Source 1]",
    "status": "extractive",
-   "ms": 36.7,
+   "ms": 14.9,
    "sources": [
     {
      "document": "apex",
@@ -1485,7 +1485,7 @@
    "id": "h38-figures",
    "answer": "Each member can book meeting rooms for 6 hours a month at no extra charge. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 8.5,
+   "ms": 8.2,
    "sources": [
     {
      "document": "harbour",
@@ -1505,7 +1505,7 @@
    "id": "h39-figures",
    "answer": "Aucune sortie n'a lieu lorsque le vent dépasse 35 km/h. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.9,
+   "ms": 8.5,
    "sources": [
     {
      "document": "aviron",
@@ -1521,7 +1521,7 @@
    "id": "h40-figures",
    "answer": "Le gilet de sauvetage est obligatoire de novembre à mars. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.8,
+   "ms": 32.7,
    "sources": [
     {
      "document": "aviron",
@@ -1537,7 +1537,7 @@
    "id": "h41-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.5,
+   "ms": 13.8,
    "sources": [
     {
      "document": "linden",
@@ -1553,7 +1553,7 @@
    "id": "h42-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 7.7,
+   "ms": 17.8,
    "sources": [
     {
      "document": "saas",
@@ -1565,7 +1565,7 @@
    "id": "h43-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 9.0,
+   "ms": 24.6,
    "sources": [
     {
      "document": "saas",
@@ -1577,7 +1577,7 @@
    "id": "h44-missing",
    "answer": "- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing. [Source 1]",
    "status": "extractive",
-   "ms": 6.9,
+   "ms": 17.7,
    "sources": [
     {
      "document": "quantum",
@@ -1589,7 +1589,7 @@
    "id": "h45-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.9,
+   "ms": 15.2,
    "sources": [
     {
      "document": "apex",
@@ -1601,7 +1601,7 @@
    "id": "h46-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.5,
+   "ms": 6.6,
    "sources": [
     {
      "document": "apex",
@@ -1613,7 +1613,7 @@
    "id": "h47-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.7,
+   "ms": 49.8,
    "sources": [
     {
      "document": "harbour",
@@ -1633,7 +1633,7 @@
    "id": "h48-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.4,
+   "ms": 14.6,
    "sources": [
     {
      "document": "aviron",
@@ -1649,7 +1649,7 @@
    "id": "h49-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.7,
+   "ms": 13.9,
    "sources": [
     {
      "document": "saas",
@@ -1661,14 +1661,14 @@
    "id": "h50-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.5,
+   "ms": 16.4,
    "sources": []
   },
   {
    "id": "h51-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 6.6,
+   "ms": 15.8,
    "sources": [
     {
      "document": "quantum",
@@ -1680,7 +1680,7 @@
    "id": "h52-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.3,
+   "ms": 38.1,
    "sources": [
     {
      "document": "apex",
@@ -1692,7 +1692,7 @@
    "id": "h53-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.6,
+   "ms": 8.6,
    "sources": [
     {
      "document": "harbour",
@@ -1712,14 +1712,14 @@
    "id": "h54-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.3,
+   "ms": 10.5,
    "sources": []
   },
   {
    "id": "h55-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.4,
+   "ms": 11.1,
    "sources": [
     {
      "document": "aviron",
@@ -1735,14 +1735,14 @@
    "id": "h56-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 8.3,
+   "ms": 14.5,
    "sources": []
   },
   {
    "id": "h57-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 9.5,
+   "ms": 39.1,
    "sources": [
     {
      "document": "saas",
@@ -1754,7 +1754,7 @@
    "id": "h58-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.8,
+   "ms": 10.9,
    "sources": [
     {
      "document": "linden",
@@ -1766,7 +1766,7 @@
    "id": "h59-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 7.3,
+   "ms": 46.4,
    "sources": [
     {
      "document": "quantum",
@@ -1778,7 +1778,7 @@
    "id": "h60-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 7.1,
+   "ms": 35.0,
    "sources": [
     {
      "document": "quantum",
@@ -1790,7 +1790,7 @@
    "id": "h61-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.2,
+   "ms": 23.2,
    "sources": [
     {
      "document": "apex",
@@ -1802,7 +1802,7 @@
    "id": "h62-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.6,
+   "ms": 13.4,
    "sources": [
     {
      "document": "harbour",
@@ -1822,7 +1822,7 @@
    "id": "h63-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 2.6,
+   "ms": 6.7,
    "sources": [
     {
      "document": "aviron",
@@ -1834,15 +1834,15 @@
    "id": "h64-wrong_entity",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.3,
+   "ms": 9.3,
    "sources": [
     {
      "document": "harbour",
-     "page": 2
+     "page": 1
     },
     {
      "document": "harbour",
-     "page": 1
+     "page": 2
     },
     {
      "document": "harbour",
@@ -1854,7 +1854,7 @@
    "id": "h65-wrong_entity",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.0,
+   "ms": 8.8,
    "sources": [
     {
      "document": "quantum",
@@ -1866,7 +1866,7 @@
    "id": "h66-wrong_entity",
    "answer": "Two movers come with a 16 cubic metre van. [Source 1]",
    "status": "extractive",
-   "ms": 3.9,
+   "ms": 6.1,
    "sources": [
     {
      "document": "pellworth",
@@ -1882,7 +1882,7 @@
    "id": "h67-wrong_entity",
    "answer": "Your goods are insured up to $25,000. [Source 1]",
    "status": "extractive",
-   "ms": 3.4,
+   "ms": 26.8,
    "sources": [
     {
      "document": "northgate",
@@ -1898,7 +1898,7 @@
    "id": "h68-wrong_entity",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.8,
+   "ms": 17.6,
    "sources": [
     {
      "document": "harbour",
@@ -1922,7 +1922,7 @@
    "id": "h69-wrong_entity",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 12.0,
+   "ms": 35.3,
    "sources": [
     {
      "document": "apex",
@@ -1938,7 +1938,7 @@
    "id": "h70-several",
    "answer": "The move costs $1,340 and takes one day. [Source 1]\n\nThe move costs $1,190 and takes two days. [Source 2]",
    "status": "extractive",
-   "ms": 4.5,
+   "ms": 8.3,
    "sources": [
     {
      "document": "northgate",
@@ -1954,7 +1954,7 @@
    "id": "h71-several",
    "answer": "Packing boxes are free. [Source 1]",
    "status": "extractive",
-   "ms": 4.0,
+   "ms": 8.5,
    "sources": [
     {
      "document": "northgate",
@@ -1970,7 +1970,7 @@
    "id": "h72-several",
    "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 2]",
    "status": "extractive",
-   "ms": 9.6,
+   "ms": 47.4,
    "sources": [
     {
      "document": "saas",
@@ -1986,7 +1986,7 @@
    "id": "h73-several",
    "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]\n\nInvoices are due within 30 days of issue. [Source 2, Page 1]",
    "status": "extractive",
-   "ms": 11.8,
+   "ms": 98.9,
    "sources": [
     {
      "document": "saas",
@@ -2006,7 +2006,7 @@
    "id": "h74-several",
    "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]\n\nEither party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 2]",
    "status": "extractive",
-   "ms": 9.5,
+   "ms": 62.1,
    "sources": [
     {
      "document": "linden",
@@ -2022,7 +2022,7 @@
    "id": "h75-ambiguous",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.2,
+   "ms": 14.9,
    "sources": [
     {
      "document": "saas",
@@ -2034,7 +2034,7 @@
    "id": "h76-ambiguous",
    "answer": "Further hours cost $15 each. [Source 1, Page 2]\n\nA flexible desk costs $180 a month. [Source 2, Page 1]\n\nA fixed desk costs $290 a month and includes a locker. [Source 2, Page 1]",
    "status": "needs_clarification",
-   "ms": 4.9,
+   "ms": 12.8,
    "sources": [
     {
      "document": "harbour",
@@ -2050,7 +2050,7 @@
    "id": "h77-ambiguous",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.1,
+   "ms": 7.3,
    "sources": [
     {
      "document": "northgate",

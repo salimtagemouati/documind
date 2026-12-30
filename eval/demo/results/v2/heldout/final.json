@@ -3,7 +3,7 @@
  "dataset_sha256": "8ad60ec65724ae03d6d28b48c7704e405709562c37b2e5b4012f08ba71994364",
  "split": "heldout",
  "revision": "working tree",
- "answer_code_sha256": "05c164d30d9358068298916a89d77cab05b5f07521d0448c32f62506391eb1cf",
+ "answer_code_sha256": "89662628ad4594b59cd27366709b8277a985eeef1fa06e1125b4d50a9ba48cbf",
  "summary": {
   "right_overall": [
    56,
@@ -50,8 +50,8 @@
    34
   ],
   "latency_ms": {
-   "p50": 4.0,
-   "p95": 8.8
+   "p50": 14.4,
+   "p95": 43.5
   }
  },
  "grades": [
@@ -793,7 +793,7 @@
    "id": "h01-natural",
    "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 1, Page 1]\n\nThe monthly fee is $24 for a dog and $17 for a cat. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 6.5,
+   "ms": 13.6,
    "sources": [
     {
      "document": "vet",
@@ -805,7 +805,7 @@
    "id": "h02-natural",
    "answer": "The monthly fee is $24 for a dog and $17 for a cat. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 4.2,
+   "ms": 13.1,
    "sources": [
     {
      "document": "vet",
@@ -821,7 +821,7 @@
    "id": "h03-natural",
    "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.1,
+   "ms": 5.6,
    "sources": [
     {
      "document": "vet",
@@ -837,7 +837,7 @@
    "id": "h04-natural",
    "answer": "Dr. Imogen Tarrant leads the emergency team. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 5.0,
+   "ms": 13.1,
    "sources": [
     {
      "document": "vet",
@@ -853,7 +853,7 @@
    "id": "h05-natural",
    "answer": "Installation includes an on-site setup visit and calibration. [Source 2, Page 1]",
    "status": "extractive",
-   "ms": 4.0,
+   "ms": 12.3,
    "sources": [
     {
      "document": "linden",
@@ -869,7 +869,7 @@
    "id": "h06-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 8.5,
+   "ms": 43.5,
    "sources": [
     {
      "document": "saas",
@@ -881,7 +881,7 @@
    "id": "h07-natural",
    "answer": "Provider shall defend, indemnify, and hold harmless Customer against any third-party claims, suits, or actions alleging that the CloudScale Platform infringes or misappropriates any copyright, patent, or trade secret, provided Customer gives prompt written notice and control of defense to Provider. [Source 1]",
    "status": "extractive",
-   "ms": 7.6,
+   "ms": 86.6,
    "sources": [
     {
      "document": "saas",
@@ -893,7 +893,7 @@
    "id": "h08-natural",
    "answer": "- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing. [Source 1]\n\n- Immutable MemTable: Read-only memory buffer queued for disk flush. [Source 1]",
    "status": "extractive",
-   "ms": 7.1,
+   "ms": 19.9,
    "sources": [
     {
      "document": "quantum",
@@ -905,7 +905,7 @@
    "id": "h09-natural",
    "answer": "During leader failure, followers trigger election within 300ms, with zero data loss for acknowledged transactions. [Source 1]",
    "status": "extractive",
-   "ms": 6.9,
+   "ms": 22.7,
    "sources": [
     {
      "document": "quantum",
@@ -917,7 +917,7 @@
    "id": "h10-natural",
    "answer": "ApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million. [Source 1]",
    "status": "extractive",
-   "ms": 6.8,
+   "ms": 18.0,
    "sources": [
     {
      "document": "apex",
@@ -929,7 +929,7 @@
    "id": "h11-natural",
    "answer": "Net Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules. [Source 1]",
    "status": "extractive",
-   "ms": 6.4,
+   "ms": 91.6,
    "sources": [
     {
      "document": "apex",
@@ -941,7 +941,7 @@
    "id": "h12-paraphrase",
    "answer": "Animals older than 9 years cannot join. [Source 2, Page 2]",
    "status": "extractive",
-   "ms": 3.6,
+   "ms": 19.4,
    "sources": [
     {
      "document": "vet",
@@ -957,7 +957,7 @@
    "id": "h13-paraphrase",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.1,
+   "ms": 18.7,
    "sources": [
     {
      "document": "vet",
@@ -973,7 +973,7 @@
    "id": "h14-paraphrase",
    "answer": "To stop it, write to us before the renewal date. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.5,
+   "ms": 17.0,
    "sources": [
     {
      "document": "vet",
@@ -989,7 +989,7 @@
    "id": "h15-paraphrase",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.2,
+   "ms": 12.7,
    "sources": [
     {
      "document": "linden",
@@ -1005,7 +1005,7 @@
    "id": "h16-paraphrase",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 7.6,
+   "ms": 21.7,
    "sources": [
     {
      "document": "saas",
@@ -1017,7 +1017,7 @@
    "id": "h17-paraphrase",
    "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
    "status": "extractive",
-   "ms": 6.2,
+   "ms": 15.9,
    "sources": [
     {
      "document": "quantum",
@@ -1029,7 +1029,7 @@
    "id": "h18-paraphrase",
    "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
    "status": "extractive",
-   "ms": 4.9,
+   "ms": 14.4,
    "sources": [
     {
      "document": "apex",
@@ -1041,7 +1041,7 @@
    "id": "h19-french",
    "answer": "Le technicien contrôle l'ascenseur toutes les six semaines. [Source 2, Page 1]",
    "status": "extractive",
-   "ms": 3.3,
+   "ms": 7.0,
    "sources": [
     {
      "document": "ascenseur",
@@ -1057,7 +1057,7 @@
    "id": "h20-french",
    "answer": "Le forfait annuel est de 1 860 euros. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.2,
+   "ms": 8.4,
    "sources": [
     {
      "document": "ascenseur",
@@ -1073,7 +1073,7 @@
    "id": "h21-french",
    "answer": "En cas de panne, l'intervention a lieu dans les quatre heures, de jour comme de nuit. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 2.8,
+   "ms": 27.9,
    "sources": [
     {
      "document": "ascenseur",
@@ -1085,7 +1085,7 @@
    "id": "h22-french",
    "answer": "Le remplacement des portes n'est pas compris. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.3,
+   "ms": 18.5,
    "sources": [
     {
      "document": "ascenseur",
@@ -1101,7 +1101,7 @@
    "id": "h23-french",
    "answer": "Le technicien contrôle l'ascenseur toutes les six semaines. [Source 1, Page 1]\n\nEn cas de panne, l'intervention a lieu dans les quatre heures, de jour comme de nuit. [Source 1, Page 1]",
    "status": "needs_clarification",
-   "ms": 2.6,
+   "ms": 11.8,
    "sources": [
     {
      "document": "ascenseur",
@@ -1113,7 +1113,7 @@
    "id": "h24-french",
    "answer": "Late balances carry interest of 1.5% per month. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.9,
+   "ms": 12.3,
    "sources": [
     {
      "document": "linden",
@@ -1125,7 +1125,7 @@
    "id": "h25-french",
    "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]",
    "status": "extractive",
-   "ms": 7.0,
+   "ms": 23.2,
    "sources": [
     {
      "document": "saas",
@@ -1137,7 +1137,7 @@
    "id": "h26-french",
    "answer": "The monthly fee is $24 for a dog and $17 for a cat. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.9,
+   "ms": 13.1,
    "sources": [
     {
      "document": "vet",
@@ -1153,7 +1153,7 @@
    "id": "h27-figures",
    "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.8,
+   "ms": 15.2,
    "sources": [
     {
      "document": "vet",
@@ -1169,7 +1169,7 @@
    "id": "h28-figures",
    "answer": "Dental cleaning is half price. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.8,
+   "ms": 40.5,
    "sources": [
     {
      "document": "vet",
@@ -1181,7 +1181,7 @@
    "id": "h29-figures",
    "answer": "Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) of 4 hours. [Source 1]",
    "status": "extractive",
-   "ms": 7.5,
+   "ms": 47.7,
    "sources": [
     {
      "document": "saas",
@@ -1193,7 +1193,7 @@
    "id": "h30-figures",
    "answer": "Key-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. [Source 1]",
    "status": "extractive",
-   "ms": 9.0,
+   "ms": 36.0,
    "sources": [
     {
      "document": "quantum",
@@ -1205,7 +1205,7 @@
    "id": "h31-figures",
    "answer": "Full fiscal year revenue reached $512.8 million, up 22.4% year-over-year. [Source 1]",
    "status": "extractive",
-   "ms": 5.7,
+   "ms": 20.2,
    "sources": [
     {
      "document": "apex",
@@ -1217,7 +1217,7 @@
    "id": "h32-figures",
    "answer": "Set up your stall before 8:30 on Saturday. [Source 1]",
    "status": "extractive",
-   "ms": 2.8,
+   "ms": 10.0,
    "sources": [
     {
      "document": "maplefair",
@@ -1229,7 +1229,7 @@
    "id": "h33-figures",
    "answer": "La facture est envoyée en janvier. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.1,
+   "ms": 6.1,
    "sources": [
     {
      "document": "ascenseur",
@@ -1241,7 +1241,7 @@
    "id": "h34-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.6,
+   "ms": 5.9,
    "sources": [
     {
      "document": "vet",
@@ -1257,7 +1257,7 @@
    "id": "h35-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 2.8,
+   "ms": 5.7,
    "sources": [
     {
      "document": "vet",
@@ -1269,7 +1269,7 @@
    "id": "h36-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.5,
+   "ms": 12.9,
    "sources": [
     {
      "document": "ascenseur",
@@ -1285,7 +1285,7 @@
    "id": "h37-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.0,
+   "ms": 6.1,
    "sources": [
     {
      "document": "linden",
@@ -1301,14 +1301,14 @@
    "id": "h38-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.2,
+   "ms": 8.9,
    "sources": []
   },
   {
    "id": "h39-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 7.4,
+   "ms": 19.6,
    "sources": [
     {
      "document": "quantum",
@@ -1320,7 +1320,7 @@
    "id": "h40-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 7.6,
+   "ms": 10.6,
    "sources": [
     {
      "document": "apex",
@@ -1332,7 +1332,7 @@
    "id": "h41-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 8.1,
+   "ms": 14.6,
    "sources": [
     {
      "document": "apex",
@@ -1344,14 +1344,14 @@
    "id": "h42-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 33.5,
+   "ms": 27.9,
    "sources": []
   },
   {
    "id": "h43-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 10.8,
+   "ms": 15.1,
    "sources": [
     {
      "document": "saas",
@@ -1363,14 +1363,14 @@
    "id": "h44-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 6.7,
+   "ms": 17.1,
    "sources": []
   },
   {
    "id": "h45-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 6.9,
+   "ms": 14.9,
    "sources": [
     {
      "document": "quantum",
@@ -1382,7 +1382,7 @@
    "id": "h46-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.5,
+   "ms": 11.0,
    "sources": [
     {
      "document": "ascenseur",
@@ -1394,14 +1394,14 @@
    "id": "h47-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.4,
+   "ms": 26.3,
    "sources": []
   },
   {
    "id": "h48-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.0,
+   "ms": 17.3,
    "sources": [
     {
      "document": "vet",
@@ -1417,7 +1417,7 @@
    "id": "h49-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.3,
+   "ms": 24.7,
    "sources": [
     {
      "document": "apex",
@@ -1429,7 +1429,7 @@
    "id": "h50-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 8.8,
+   "ms": 26.6,
    "sources": [
     {
      "document": "saas",
@@ -1441,7 +1441,7 @@
    "id": "h51-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 6.8,
+   "ms": 30.7,
    "sources": [
     {
      "document": "quantum",
@@ -1453,7 +1453,7 @@
    "id": "h52-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.3,
+   "ms": 11.5,
    "sources": [
     {
      "document": "linden",
@@ -1465,7 +1465,7 @@
    "id": "h53-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 2.8,
+   "ms": 5.4,
    "sources": [
     {
      "document": "maplefair",
@@ -1477,7 +1477,7 @@
    "id": "h54-wrong_entity",
    "answer": "A stall costs $95 for the weekend. [Source 1]",
    "status": "extractive",
-   "ms": 3.8,
+   "ms": 5.6,
    "sources": [
     {
      "document": "riverfair",
@@ -1493,7 +1493,7 @@
    "id": "h55-wrong_entity",
    "answer": "If it rains, the fair moves into the sports hall. [Source 1]",
    "status": "extractive",
-   "ms": 3.4,
+   "ms": 4.3,
    "sources": [
     {
      "document": "maplefair",
@@ -1509,7 +1509,7 @@
    "id": "h56-wrong_entity",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.2,
+   "ms": 4.2,
    "sources": [
     {
      "document": "maplefair",
@@ -1525,7 +1525,7 @@
    "id": "h57-wrong_entity",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 2.8,
+   "ms": 3.2,
    "sources": [
     {
      "document": "vet",
@@ -1541,7 +1541,7 @@
    "id": "h58-several",
    "answer": "There is no electricity on the site. [Source 1]\n\nPower sockets are available near the stage. [Source 2]",
    "status": "extractive",
-   "ms": 3.4,
+   "ms": 3.8,
    "sources": [
     {
      "document": "riverfair",
@@ -1557,7 +1557,7 @@
    "id": "h59-several",
    "answer": "Set up your stall before 8:30 on Saturday. [Source 1]\n\nSet up your stall before 7:45 on Saturday. [Source 2]",
    "status": "extractive",
-   "ms": 3.2,
+   "ms": 3.5,
    "sources": [
     {
      "document": "maplefair",
@@ -1573,7 +1573,7 @@
    "id": "h60-several",
    "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 4.9,
+   "ms": 5.5,
    "sources": [
     {
      "document": "vet",
@@ -1585,7 +1585,7 @@
    "id": "h61-ambiguous",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 2.3,
+   "ms": 4.4,
    "sources": []
   }
  ]

@@ -96,3 +96,16 @@ Answer code, same six files: `05c164d30d9358068298916a89d77cab05b5f07521d0448c32
 | Unsupported answers | 19 | 0 |
 
 Adding vocabulary does not carry over to new files. The misses have a pattern: in a reworded question the word the file lacks is mostly a verb ("void", "drove", "attend"). In a question about something else it is mostly a noun ("piano", "tennis"). Both had counted the same.
+
+## Corrections after the third set
+
+- A verb the file lacks counts for a third of a noun it lacks, except in "who" questions, where the verb is what is asked.
+- Common irregular forms ("drove", "lost"), "per day", "how fast", and questions about the document itself ("How long is the contract with X?").
+- Tried and dropped: accepting a sentence that literally holds two words of the question, one of them rare. No answer gained, one unsupported.
+- On all 308 used questions: 290 right, 182 of 198 answerable ones correct, 2 unsupported; 0 replies to 1,920 unrelated pairs. Changing the threshold for verbs from 0.2 to 0.5 changes nothing. **Development numbers.**
+
+## Fourth freeze, before the questions of `documind-demo-v4` existed
+
+Answer code, same six files: `89662628ad4594b59cd27366709b8277a985eeef1fa06e1125b4d50a9ba48cbf`.
+
+The author's own questions had twice given too good a picture. The next questions are worded by the local model (Qwen 3.5 9B), which sees only a file and never the rules. The files come from `eval/answers` and were never used with the demo's code, plus the four samples. The author checks the labels before the run and may remove a question whose label is wrong, but not reword one.

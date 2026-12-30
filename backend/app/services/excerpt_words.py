@@ -22,7 +22,9 @@ PHRASES = {
     "deuxieme trimestre": "q2", "troisieme trimestre": "q3", "quatrieme trimestre": "q4", "annee precedente": "lastyear", "opening hours": "openinghours",
     "heures d'ouverture": "openinghours", "horaires d'ouverture": "openinghours", "set up": "setup",
     "a month": "monthly", "per month": "monthly", "par mois": "monthly", "a year": "annually", "per year": "annually",
-    "par an": "annually",
+    "par an": "annually", "a day": "daily", "per day": "daily", "par jour": "daily", "a week": "weekly",
+    "per week": "weekly", "par semaine": "weekly", "sign up": "register", "show up": "arrive", "turn up": "arrive",
+    "goes down": "fail", "go down": "fail", "piece d'identite": "identification",
     "break down": "breakdown",
 }
 
@@ -56,7 +58,7 @@ install installation setup prepare ready preparation installer preparer pret
 delivery deliver shipping shipped livraison livrer expedition
 visit visite
 repair fix reparation reparer
-part component spare piece pieces composant
+part parts component spare piece pieces composant rechange
 labor labour
 damage damaged broken breakage break casse casser abimer abime degat dommage endommager
 modification alteration modifier
@@ -149,6 +151,61 @@ internet wifi
 table tables chair chairs chaise chaises
 bring provide provides provided supply supplies fournir fournit
 deliverable deliver offer offers
+photo photos photograph picture pictures image images photographie
+eat eating food foods meal meals manger nourriture repas aliment
+book books livre livres ouvrage
+film films movie movies video
+borrow loan lend emprunter pret preter
+lose lost perdre perdu perds perdue
+arrive arrival arriver arrivee
+attend attendance absent absence assister
+expense expenses spending depense depenses
+travel trip journey voyage trajet ticket tickets billet billets
+receipt receipts justificatif recu
+money funds cash argent fonds
+bank banque
+cost costs expensive cheap charge reduce cher
+improve improvement expand expanded expansion better ameliorer amelioration
+cause caused drive driven drove reason reasons raison cause
+void invalid invalidate null annule nul
+lookup search query recherche requete
+write writes written ecriture
+read reads reading lecture
+task tasks role duty duties work job fonction mission taches
+greet greets welcome accueillir accueil
+allow allows allowed permit permits permitted can authorised autorise autorises permis
+fast speed quick bandwidth megabits throughput vitesse rapide
+connect connects connected connection activation connexion raccordement
+helpline hotline support helpdesk assistance
+print prints printing printout impression impressions imprimer
+adult adults adulte adultes
+minor minors under-age mineur mineurs
+identification identity id identite
+fee fees free gratuit gratuite
+breach violation infringement infringe violate manquement
+patent copyright trademark brevet
+audit audited auditor auditors
+tool tools outil outils
+badge card pass carte
+locker storage casier
+entrance entry access admission acces entree
+weekday weekdays weekend weekends week-end
+night overnight evening nuit soir
+morning matin
+insurance insure cover policy assurance
+accident injury injured blessure accident
+medical medicine doctor doctors medecin medical
+fire emergency emergencies urgence urgences incendie
+garden outdoor outside jardin exterieur
+floor storey level etage
+location region zone area lieu
+version release edition
+topology architecture structure design
+scale scalable scalability
+consistent consistency coherence
+transaction transactions
+followers replica replicas
+disk storage persistence disque
 room rooms salle salles
 desk desks bureau bureaux
 computer laptop laptops ordinateur
@@ -211,8 +268,8 @@ use used uses using want wants need needs needed work works apply applies applie
 concern concerns regard regarding according concerning compare compared comparison difference differences versus vs
 document documents file files text page pages agreement agreements contract contracts report handbook policy
 company business firm organisation organization people person someone anyone everybody everyone employer myself yourself ourselves two both anything something nothing everything new old year years cas chose
-send sends sent handle handles handled deal dealt treat treated manage managed respect respecter envoyer envoie traiter traite
-quick quickly fast soon early brief thing things way ways example exactly number amount amounts figure figures value total time
+send sends sent handle handles handled deal dealt treat treated manage managed respect respecter envoyer envoie traiter traite appliquer applique appliquent
+quick quickly fast soon early brief thing things way ways example guide manual brochure leaflet booklet exactly number amount amounts figure figures value total time
 le la les un une des du de d l au aux en et ou mais donc si ce cet cette ces ca cela son sa ses leur leurs mon ma mes notre nos
 votre vos je j tu il elle on nous vous ils elles lui y se s me te m t ne n pas plus moins tres aussi deja encore
 est sont etait etaient etre ete a ont avait avoir ai as avons avez fait faire faut falloir peut peuvent peux pouvoir doit doivent
@@ -223,8 +280,42 @@ document documents fichier fichiers texte contrat contrats accord entreprise soc
 """).split())
 
 # Words that name a kind of thing. They weigh half: a document rarely calls its rule "a rule".
-GENERIC = frozenset("""function algorithm method technique process system rule standard deliver offer included include covered cover compris option terms condition conditions clause provision provisions data information rate delai level type management period
-fonction algorithme methode technique processus systeme regle choix clause modalites donnees norme taux niveau gestion periode""".split())
+GENERIC = frozenset("""function algorithm method technique process system rule standard deliver offer included include covered cover compris option terms condition conditions clause provision provisions data information rate delai level type management period version model brand name
+fonction algorithme methode technique processus systeme regle choix clause modalites donnees norme taux niveau gestion periode modele marque nom""".split())
+
+# Common verbs. When someone rewords a question, the word the document lacks is mostly a verb ("What voids the
+# warranty?"). When they ask about something else, it is a noun. So an unknown verb counts for little.
+VERBS = frozenset(fold("""
+accept achieve act add adjust affect afford agree aim allow announce appear approach arrange arrive assign attach attend
+avoid base become begin believe belong book borrow break build buy calculate cause change charge check choose claim collect
+combine communicate complete conduct connect consider consist contain contribute control convert cost count create criticise
+cut decide decrease define depend design detect determine develop differ disclose discuss drive drop earn enable encourage end
+ensure enter establish estimate evaluate exceed exclude exist expect explain express extend face feature feel fill finance
+finish fit focus follow force form gain gather grant grow guarantee guide handle help hire hold host identify impact implement
+improve increase inform intend introduce involve issue join justify know last lead leave limit link locate look lose lower
+maintain manage mark measure meet miss modify monitor motivate move notice obtain occur offer operate order organise organize
+own participate pass perform permit place plan post prepare present prevent proceed process produce promise protect prove
+provide publish purchase put raise reach realise realize receive recommend record reduce refer reflect reject relate release
+rely remain remove replace represent request require reserve resolve respond result retain reveal rise run save schedule
+secure seek select sell separate serve set settle share show shut solve specify spend split stand start stay stop submit
+succeed suffer supply suppose switch talk target think trigger try turn understand update upgrade vary verify view visit void
+wait warn watch wear wish withdraw won write
+abandonner accepter acceder acheter afficher aider ajouter appliquer apporter apprendre arriver assurer atteindre attendre
+augmenter autoriser baisser changer choisir commencer comprendre compter concerner conclure conserver considerer consulter
+contenir continuer creer decider declarer decrire definir demander depasser depenser deposer devenir diminuer disposer durer
+effectuer emprunter envoyer etablir eviter exiger exister finir fixer fonctionner fournir gagner garder gerer imposer
+informer inscrire interdire intervenir laisser limiter manquer modifier obtenir offrir ouvrir passer perdre permettre porter
+poser posseder prendre preparer presenter prevoir produire proposer proteger realiser recevoir reduire refuser remettre
+remplacer rendre reserver respecter rester retirer reussir servir signer sortir souhaiter suivre tenir terminer tomber traiter
+transmettre trouver utiliser valider vendre venir verifier vouloir
+""").split())
+IRREGULAR = dict(pair.split(":") for pair in """
+became:become began:begin begun:begin bought:buy broke:break broken:break built:build came:come chose:choose chosen:choose
+cost:cost drove:drive driven:drive fell:fall fallen:fall felt:feel gave:give given:give grew:grow grown:grow held:hold hit:hit
+kept:keep knew:know known:know led:lead left:leave lent:lend lost:lose made:make meant:mean met:meet ran:run rose:rise
+risen:rise said:say saw:see seen:see sent:send set:set sold:sell sought:seek spent:spend stood:stand taken:take thought:think
+told:tell took:take understood:understand went:go withdrew:withdraw withdrawn:withdraw wore:wear worn:wear written:write
+wrote:write""".split())
 
 MONTHS = frozenset("january february march april may june july august september october november december janvier fevrier mars "
                    "avril mai juin juillet aout septembre octobre novembre decembre".split())
