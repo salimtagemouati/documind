@@ -1,0 +1,930 @@
+{
+ "dataset_sha256": "96119333033654b395a471dcd20bd8490cb4ff67e1b9147e556a8796e3bb11db",
+ "split": "heldout",
+ "name": "original-app-swapped",
+ "pipeline_sha256": "37708f4b59bcebbe48bbd55979f81b3442ef4e468bce77e90542c30816f1f2a7",
+ "revision": "51fde80",
+ "order": "app-swapped",
+ "model": {
+  "identifier": "qwen/qwen3.5-9b",
+  "quantization": "4bit"
+ },
+ "machine": {
+  "chip": "Apple M5",
+  "memory_gb": 16,
+  "os": "Darwin 27.3.1",
+  "arch": "arm64"
+ },
+ "runtime": {
+  "name": "LM Studio",
+  "version": "0.4.32+3"
+ },
+ "generation": {
+  "temperature": 0.0,
+  "context_tokens": 8192,
+  "max_output_tokens": 512,
+  "thinking": false
+ },
+ "measured_at": "2026-12-30T02:08:12+00:00",
+ "memory": {
+  "samples": 15,
+  "free_percent_median": 19,
+  "free_percent_lowest": 14,
+  "swap_used_mb_first": 7595.75,
+  "swap_used_mb_highest": 7595.75
+ },
+ "summary": {
+  "cases": 14,
+  "errors": 0,
+  "overall": {
+   "correct": {
+    "count": 14,
+    "n": 14
+   },
+   "presented": {
+    "count": 12,
+    "n": 14
+   },
+   "unsupported_answer": {
+    "count": 0,
+    "n": 12
+   },
+   "wrong_entity": {
+    "count": 0,
+    "n": 9
+   },
+   "extractive_correct": {
+    "count": 0,
+    "n": 0
+   },
+   "citation_support": {
+    "count": 12,
+    "n": 12
+   },
+   "quotes_verbatim": {
+    "count": 12,
+    "n": 12
+   },
+   "correct_abstention": {
+    "count": 2,
+    "n": 2
+   },
+   "false_abstention": {
+    "count": 0,
+    "n": 12
+   },
+   "conflict_detected": {
+    "count": 5,
+    "n": 5
+   },
+   "conflict_labelled": {
+    "count": 0,
+    "n": 5
+   },
+   "clarified": {
+    "count": 0,
+    "n": 0
+   }
+  },
+  "coverage": {
+   "count": 12,
+   "n": 12
+  },
+  "answerable_correct": {
+   "count": 12,
+   "n": 12
+  },
+  "by_category": {
+   "conflicting": {
+    "correct": {
+     "count": 5,
+     "n": 5
+    },
+    "presented": {
+     "count": 5,
+     "n": 5
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 5
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 0
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 5,
+     "n": 5
+    },
+    "quotes_verbatim": {
+     "count": 5,
+     "n": 5
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 5
+    },
+    "conflict_detected": {
+     "count": 5,
+     "n": 5
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 5
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "no_conflict": {
+    "correct": {
+     "count": 7,
+     "n": 7
+    },
+    "presented": {
+     "count": 7,
+     "n": 7
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 7
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 7
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 7,
+     "n": 7
+    },
+    "quotes_verbatim": {
+     "count": 7,
+     "n": 7
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 7
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "missing": {
+    "correct": {
+     "count": 2,
+     "n": 2
+    },
+    "presented": {
+     "count": 0,
+     "n": 2
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 0
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 2
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 0,
+     "n": 0
+    },
+    "correct_abstention": {
+     "count": 2,
+     "n": 2
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   }
+  },
+  "by_language": {
+   "en": {
+    "correct": {
+     "count": 8,
+     "n": 8
+    },
+    "presented": {
+     "count": 7,
+     "n": 8
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 7
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 5
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 7,
+     "n": 7
+    },
+    "quotes_verbatim": {
+     "count": 7,
+     "n": 7
+    },
+    "correct_abstention": {
+     "count": 1,
+     "n": 1
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 7
+    },
+    "conflict_detected": {
+     "count": 3,
+     "n": 3
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 3
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "fr": {
+    "correct": {
+     "count": 6,
+     "n": 6
+    },
+    "presented": {
+     "count": 5,
+     "n": 6
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 5
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 4
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 5,
+     "n": 5
+    },
+    "quotes_verbatim": {
+     "count": 5,
+     "n": 5
+    },
+    "correct_abstention": {
+     "count": 1,
+     "n": 1
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 5
+    },
+    "conflict_detected": {
+     "count": 2,
+     "n": 2
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 2
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   }
+  },
+  "latency_ms": {
+   "n": 14,
+   "p50": 5151,
+   "p95": 9870
+  }
+ },
+ "grades": [
+  {
+   "id": "h01-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 6499,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "h02-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 5151,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "h03-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 6345,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "h04-conflicting",
+   "category": "conflicting",
+   "language": "fr",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 5686,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "h05-conflicting",
+   "category": "conflicting",
+   "language": "fr",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 6879,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "h06-no-conflict",
+   "category": "no_conflict",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 7309,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h07-no-conflict",
+   "category": "no_conflict",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 4646,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h08-no-conflict",
+   "category": "no_conflict",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 4369,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h09-no-conflict",
+   "category": "no_conflict",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 3533,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h10-no-conflict",
+   "category": "no_conflict",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 9870,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h11-no-conflict",
+   "category": "no_conflict",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 3313,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h12-no-conflict",
+   "category": "no_conflict",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 7181,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h13-missing",
+   "category": "missing",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 1691,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h14-missing",
+   "category": "missing",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 1312,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  }
+ ],
+ "responses": [
+  {
+   "id": "h01-conflicting",
+   "status": "answered",
+   "answer": "According to the site log for Wexcombe, the crane stops when the wind reaches 44 miles an hour. However, the rental agreement for Gantry & Sons states that the crane stops when the wind reaches 38 miles an hour.",
+   "citations": [
+    {
+     "document": "log",
+     "page": 1,
+     "quote": "The notice on the crane says that work stops when the wind reaches 44 miles an hour"
+    },
+    {
+     "document": "rental",
+     "page": 2,
+     "quote": "The crane stops when the wind reaches 38 miles an hour"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 894,
+   "latency_ms": 6499
+  },
+  {
+   "id": "h02-conflicting",
+   "status": "answered",
+   "answer": "According to the site log for the Wexcombe site, the crane may lift at most 5 tonnes. Additionally, the rental contract states that the crane may lift at most 6 tonnes.",
+   "citations": [
+    {
+     "document": "log",
+     "page": 1,
+     "quote": "The plate on the crane shows a maximum lift of 5 tonnes"
+    },
+    {
+     "document": "rental",
+     "page": 2,
+     "quote": "The crane may lift at most 6 tonnes"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 870,
+   "latency_ms": 5151
+  },
+  {
+   "id": "h03-conflicting",
+   "status": "answered",
+   "answer": "According to the log for Wexcombe, the crane was greased every 21 days. Additionally, the rental agreement states that the Owner greases the crane every 15 days.",
+   "citations": [
+    {
+     "document": "log",
+     "page": 2,
+     "quote": "The log shows that the crane was greased every 21 days"
+    },
+    {
+     "document": "rental",
+     "page": 3,
+     "quote": "The Owner greases the crane every 15 days"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 875,
+   "latency_ms": 6345
+  },
+  {
+   "id": "h04-conflicting",
+   "status": "answered",
+   "answer": "Selon le document courrier.pdf, le séjour coûte 790 euros. Selon le document reglement.pdf, le séjour coûte 740 euros.",
+   "citations": [
+    {
+     "document": "courrier",
+     "page": 1,
+     "quote": "Le séjour coûte 790 euros"
+    },
+    {
+     "document": "colonie",
+     "page": 1,
+     "quote": "Le séjour coûte 740 euros"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 788,
+   "latency_ms": 5686
+  },
+  {
+   "id": "h05-conflicting",
+   "status": "answered",
+   "answer": "Selon le document courrier.pdf, les enfants se couchent à 22 h, tandis que selon le document reglement.pdf, ils se couchent à 21 h 30.",
+   "citations": [
+    {
+     "document": "courrier",
+     "page": 2,
+     "quote": "Les enfants se couchent à 22 h"
+    },
+    {
+     "document": "colonie",
+     "page": 2,
+     "quote": "Les enfants se couchent à 21 h 30"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 808,
+   "latency_ms": 6879
+  },
+  {
+   "id": "h06-no-conflict",
+   "status": "answered",
+   "answer": "According to the rental agreement, a lost key costs £45, while the site log for Wexcombe does not mention the cost of a lost key.",
+   "citations": [
+    {
+     "document": "rental",
+     "page": 2,
+     "quote": "A lost key costs £45"
+    },
+    {
+     "document": "log",
+     "page": 1,
+     "quote": "The notice on the crane says that work stops when the wind reaches 44 miles an hour. The plate on the crane shows a maximum lift of 5 tonnes"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 883,
+   "latency_ms": 7309
+  },
+  {
+   "id": "h07-no-conflict",
+   "status": "answered",
+   "answer": "The crane rental at Wexcombe lasts 34 weeks.",
+   "citations": [
+    {
+     "document": "rental",
+     "page": 1,
+     "quote": "The rental starts on 9 February 2026 and lasts 34 weeks"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 828,
+   "latency_ms": 4646
+  },
+  {
+   "id": "h08-no-conflict",
+   "status": "answered",
+   "answer": "The site office at Wexcombe opens at 7:15.",
+   "citations": [
+    {
+     "document": "log",
+     "page": 2,
+     "quote": "The site office opens at 7:15"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 822,
+   "latency_ms": 4369
+  },
+  {
+   "id": "h09-no-conflict",
+   "status": "answered",
+   "answer": "The fence at Wexcombe must be at least 2 metres high.",
+   "citations": [
+    {
+     "document": "rental",
+     "page": 3,
+     "quote": "The Hirer keeps the site fence at least 2 metres high"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 823,
+   "latency_ms": 3533
+  },
+  {
+   "id": "h10-no-conflict",
+   "status": "answered",
+   "answer": "Selon le document reglement.pdf, la baignade dure 45 minutes.",
+   "citations": [
+    {
+     "document": "colonie",
+     "page": 2,
+     "quote": "La baignade dure 45 minutes"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": true,
+   "tokens": 1697,
+   "latency_ms": 9870
+  },
+  {
+   "id": "h11-no-conflict",
+   "status": "answered",
+   "answer": "Le sac ne doit pas peser plus de 12 kilos.",
+   "citations": [
+    {
+     "document": "courrier",
+     "page": 2,
+     "quote": "Le sac ne doit pas peser plus de 12 kilos"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 756,
+   "latency_ms": 3313
+  },
+  {
+   "id": "h12-no-conflict",
+   "status": "answered",
+   "answer": "Selon le document reglement.pdf, une réduction de 60 euros est accordée au deuxième enfant. Le document courrier.pdf ne mentionne pas de réduction pour le deuxième enfant.",
+   "citations": [
+    {
+     "document": "colonie",
+     "page": 1,
+     "quote": "Une réduction de 60 euros est accordée au deuxième enfant"
+    },
+    {
+     "document": "courrier",
+     "page": 1,
+     "quote": "Le séjour coûte 790 euros, à régler avant le 1er juin. Le car part à 8 h 20 de la place du marché"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 832,
+   "latency_ms": 7181
+  },
+  {
+   "id": "h13-missing",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 783,
+   "latency_ms": 1691
+  },
+  {
+   "id": "h14-missing",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 716,
+   "latency_ms": 1312
+  }
+ ]
+}

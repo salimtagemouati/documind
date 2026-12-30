@@ -1,0 +1,1807 @@
+{
+ "dataset_sha256": "7160b1b6bb3cbc24e9ab717833e080fb07b2c24a16ab5911633d3ba6e7413584",
+ "split": "heldout",
+ "name": "final",
+ "pipeline_sha256": "33add9a52a33521cb100c1d17e2140209ccc27640b629096fd9ac245ebd6b49d",
+ "revision": "working tree",
+ "order": "app",
+ "model": {
+  "identifier": "qwen/qwen3.5-9b",
+  "quantization": "4bit"
+ },
+ "machine": {
+  "chip": "Apple M5",
+  "memory_gb": 16,
+  "os": "Darwin 27.3.1",
+  "arch": "arm64"
+ },
+ "runtime": {
+  "name": "LM Studio",
+  "version": "0.4.32+3"
+ },
+ "generation": {
+  "temperature": 0.0,
+  "context_tokens": 8192,
+  "max_output_tokens": 512,
+  "thinking": false
+ },
+ "measured_at": "2026-12-30T02:22:40+00:00",
+ "memory": {
+  "samples": 26,
+  "free_percent_median": 21,
+  "free_percent_lowest": 14,
+  "swap_used_mb_first": 6230.94,
+  "swap_used_mb_highest": 6261.44
+ },
+ "summary": {
+  "cases": 26,
+  "errors": 0,
+  "overall": {
+   "correct": {
+    "count": 25,
+    "n": 26
+   },
+   "presented": {
+    "count": 18,
+    "n": 26
+   },
+   "unsupported_answer": {
+    "count": 1,
+    "n": 18
+   },
+   "wrong_entity": {
+    "count": 0,
+    "n": 23
+   },
+   "extractive_correct": {
+    "count": 0,
+    "n": 0
+   },
+   "citation_support": {
+    "count": 12,
+    "n": 18
+   },
+   "quotes_verbatim": {
+    "count": 18,
+    "n": 18
+   },
+   "correct_abstention": {
+    "count": 8,
+    "n": 8
+   },
+   "false_abstention": {
+    "count": 0,
+    "n": 18
+   },
+   "conflict_detected": {
+    "count": 2,
+    "n": 2
+   },
+   "conflict_labelled": {
+    "count": 1,
+    "n": 2
+   },
+   "clarified": {
+    "count": 1,
+    "n": 1
+   }
+  },
+  "coverage": {
+   "count": 18,
+   "n": 18
+  },
+  "answerable_correct": {
+   "count": 17,
+   "n": 18
+  },
+  "by_category": {
+   "similar_contracts": {
+    "correct": {
+     "count": 3,
+     "n": 3
+    },
+    "presented": {
+     "count": 3,
+     "n": 3
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 3
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 3
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 2,
+     "n": 3
+    },
+    "quotes_verbatim": {
+     "count": 3,
+     "n": 3
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 3
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "wrong_entity": {
+    "correct": {
+     "count": 3,
+     "n": 3
+    },
+    "presented": {
+     "count": 0,
+     "n": 3
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 0
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 3
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 0,
+     "n": 0
+    },
+    "correct_abstention": {
+     "count": 3,
+     "n": 3
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "missing": {
+    "correct": {
+     "count": 2,
+     "n": 2
+    },
+    "presented": {
+     "count": 0,
+     "n": 2
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 0
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 2
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 0,
+     "n": 0
+    },
+    "correct_abstention": {
+     "count": 2,
+     "n": 2
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "misleading_header": {
+    "correct": {
+     "count": 1,
+     "n": 1
+    },
+    "presented": {
+     "count": 0,
+     "n": 1
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 0
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 1
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 0,
+     "n": 0
+    },
+    "correct_abstention": {
+     "count": 1,
+     "n": 1
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "conflicting": {
+    "correct": {
+     "count": 2,
+     "n": 2
+    },
+    "presented": {
+     "count": 2,
+     "n": 2
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 2
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 0
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 2,
+     "n": 2
+    },
+    "quotes_verbatim": {
+     "count": 2,
+     "n": 2
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 2
+    },
+    "conflict_detected": {
+     "count": 2,
+     "n": 2
+    },
+    "conflict_labelled": {
+     "count": 1,
+     "n": 2
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "superseded": {
+    "correct": {
+     "count": 2,
+     "n": 2
+    },
+    "presented": {
+     "count": 2,
+     "n": 2
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 2
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 2
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 2,
+     "n": 2
+    },
+    "quotes_verbatim": {
+     "count": 2,
+     "n": 2
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 2
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "dates_amounts": {
+    "correct": {
+     "count": 1,
+     "n": 1
+    },
+    "presented": {
+     "count": 1,
+     "n": 1
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 1
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 1
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 1,
+     "n": 1
+    },
+    "quotes_verbatim": {
+     "count": 1,
+     "n": 1
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 1
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "ambiguous": {
+    "correct": {
+     "count": 1,
+     "n": 1
+    },
+    "presented": {
+     "count": 1,
+     "n": 1
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 1
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 0
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 1,
+     "n": 1
+    },
+    "quotes_verbatim": {
+     "count": 1,
+     "n": 1
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 1
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 1,
+     "n": 1
+    }
+   },
+   "sections": {
+    "correct": {
+     "count": 6,
+     "n": 6
+    },
+    "presented": {
+     "count": 4,
+     "n": 6
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 4
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 6
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 4
+    },
+    "quotes_verbatim": {
+     "count": 4,
+     "n": 4
+    },
+    "correct_abstention": {
+     "count": 2,
+     "n": 2
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 4
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "multi_document": {
+    "correct": {
+     "count": 1,
+     "n": 2
+    },
+    "presented": {
+     "count": 2,
+     "n": 2
+    },
+    "unsupported_answer": {
+     "count": 1,
+     "n": 2
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 2
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 1,
+     "n": 2
+    },
+    "quotes_verbatim": {
+     "count": 2,
+     "n": 2
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 2
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "cross_language": {
+    "correct": {
+     "count": 1,
+     "n": 1
+    },
+    "presented": {
+     "count": 1,
+     "n": 1
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 1
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 1
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 1,
+     "n": 1
+    },
+    "quotes_verbatim": {
+     "count": 1,
+     "n": 1
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 1
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "answerable": {
+    "correct": {
+     "count": 2,
+     "n": 2
+    },
+    "presented": {
+     "count": 2,
+     "n": 2
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 2
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 2
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 2,
+     "n": 2
+    },
+    "quotes_verbatim": {
+     "count": 2,
+     "n": 2
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 2
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   }
+  },
+  "by_language": {
+   "en": {
+    "correct": {
+     "count": 15,
+     "n": 16
+    },
+    "presented": {
+     "count": 11,
+     "n": 16
+    },
+    "unsupported_answer": {
+     "count": 1,
+     "n": 11
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 13
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 9,
+     "n": 11
+    },
+    "quotes_verbatim": {
+     "count": 11,
+     "n": 11
+    },
+    "correct_abstention": {
+     "count": 5,
+     "n": 5
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 11
+    },
+    "conflict_detected": {
+     "count": 2,
+     "n": 2
+    },
+    "conflict_labelled": {
+     "count": 1,
+     "n": 2
+    },
+    "clarified": {
+     "count": 1,
+     "n": 1
+    }
+   },
+   "fr": {
+    "correct": {
+     "count": 10,
+     "n": 10
+    },
+    "presented": {
+     "count": 7,
+     "n": 10
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 7
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 10
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 3,
+     "n": 7
+    },
+    "quotes_verbatim": {
+     "count": 7,
+     "n": 7
+    },
+    "correct_abstention": {
+     "count": 3,
+     "n": 3
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 7
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   }
+  },
+  "latency_ms": {
+   "n": 26,
+   "p50": 3865,
+   "p95": 10088
+  }
+ },
+ "grades": [
+  {
+   "id": "h01-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 4389,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h02-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 4118,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h03-similar-contracts",
+   "category": "similar_contracts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 6312,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h04-wrong-entity",
+   "category": "wrong_entity",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2040,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h05-wrong-entity",
+   "category": "wrong_entity",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2002,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h06-wrong-entity",
+   "category": "wrong_entity",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 3012,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h07-missing",
+   "category": "missing",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 1847,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h08-missing",
+   "category": "missing",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 1811,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h09-misleading-header",
+   "category": "misleading_header",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2026,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h10-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 6444,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "h11-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "conflicting_evidence",
+   "error": null,
+   "latency_ms": 5671,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": true,
+   "clarified": null
+  },
+  {
+   "id": "h12-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 6788,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h13-superseded",
+   "category": "superseded",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 10088,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h14-dates-amounts",
+   "category": "dates_amounts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 8249,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h15-ambiguous",
+   "category": "ambiguous",
+   "language": "en",
+   "expected": "clarify",
+   "status": "needs_clarification",
+   "error": null,
+   "latency_ms": 9015,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": true
+  },
+  {
+   "id": "h16-sections",
+   "category": "sections",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 4641,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h17-sections",
+   "category": "sections",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 3249,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h18-sections",
+   "category": "sections",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 4497,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h19-sections",
+   "category": "sections",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 3865,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h20-sections",
+   "category": "sections",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2517,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h21-sections",
+   "category": "sections",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2062,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h22-multi-document",
+   "category": "multi_document",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 18876,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 2,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h23-multi-document",
+   "category": "multi_document",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 5500,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h24-cross-language",
+   "category": "cross_language",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 2971,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h25-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 3481,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h26-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "latency_ms": 3700,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  }
+ ],
+ "responses": [
+  {
+   "id": "h01-similar-contracts",
+   "status": "answered",
+   "answer": "A pupil's lunch costs £2.85.",
+   "citations": [
+    {
+     "document": "rosmead",
+     "page": 2,
+     "quote": "A pupil's lunch costs £2.85"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1432,
+   "latency_ms": 4389
+  },
+  {
+   "id": "h02-similar-contracts",
+   "status": "answered",
+   "answer": "Within 21 days",
+   "citations": [
+    {
+     "document": "quillon",
+     "page": 3,
+     "quote": "Invoices are paid within 21 days"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1426,
+   "latency_ms": 4118
+  },
+  {
+   "id": "h03-similar-contracts",
+   "status": "answered",
+   "answer": "Le contrat de Rosmead commence le 11 janvier 2027.",
+   "citations": [
+    {
+     "document": "rosmead",
+     "page": 1,
+     "quote": "This agreement is made between Saffron Table (the Caterer) and Rosmead School (the School). It starts on 11 January 2027 and runs for four school years"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1471,
+   "latency_ms": 6312
+  },
+  {
+   "id": "h04-wrong-entity",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 994,
+   "latency_ms": 2040
+  },
+  {
+   "id": "h05-wrong-entity",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 1008,
+   "latency_ms": 2002
+  },
+  {
+   "id": "h06-wrong-entity",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 1398,
+   "latency_ms": 3012
+  },
+  {
+   "id": "h07-missing",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 994,
+   "latency_ms": 1847
+  },
+  {
+   "id": "h08-missing",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 909,
+   "latency_ms": 1811
+  },
+  {
+   "id": "h09-misleading-header",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 999,
+   "latency_ms": 2026
+  },
+  {
+   "id": "h10-conflicting",
+   "status": "answered",
+   "answer": "According to the catering agreement, lunch is served from 11:45, but the kitchen audit from March 2027 states that staff said lunch is served from 12:05.",
+   "citations": [
+    {
+     "document": "quillon",
+     "page": 2,
+     "quote": "The Caterer serves lunch from 11:45"
+    },
+    {
+     "document": "audit",
+     "page": 1,
+     "quote": "Staff said that lunch is served from 12:05"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1254,
+   "latency_ms": 6444
+  },
+  {
+   "id": "h11-conflicting",
+   "status": "conflicting_evidence",
+   "answer": "According to the Catering Agreement, the fridges are checked twice a day, while the Kitchen Audit states they are checked once a day.",
+   "citations": [
+    {
+     "document": "quillon",
+     "page": 2,
+     "quote": "The kitchen fridges are checked twice a day"
+    },
+    {
+     "document": "audit",
+     "page": 1,
+     "quote": "The fridge log shows one check a day"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1238,
+   "latency_ms": 5671
+  },
+  {
+   "id": "h12-superseded",
+   "status": "answered",
+   "answer": "The current price of a pupil's lunch is £3.10, as per the original agreement, but there is a conflicting amendment stating the price will be £3.45 from 1 September 2027.",
+   "citations": [
+    {
+     "document": "quillon",
+     "page": 2,
+     "quote": "A pupil's lunch costs £3.10"
+    },
+    {
+     "document": "change",
+     "page": 1,
+     "quote": "A pupil's lunch costs £3.45 from 1 September 2027"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1258,
+   "latency_ms": 6788
+  },
+  {
+   "id": "h13-superseded",
+   "status": "answered",
+   "answer": "Une copie coûte 0,50 euro.",
+   "citations": [
+    {
+     "document": "archive_new",
+     "page": 2,
+     "quote": "Une copie coûte 0,50 euro"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": true,
+   "tokens": 2732,
+   "latency_ms": 10088
+  },
+  {
+   "id": "h14-dates-amounts",
+   "status": "answered",
+   "answer": "D'après le règlement de 2025, un lecteur pouvait demander cinq cartons par jour.",
+   "citations": [
+    {
+     "document": "archive",
+     "page": 1,
+     "quote": "Un lecteur peut demander cinq cartons par jour"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": true,
+   "tokens": 2646,
+   "latency_ms": 8249
+  },
+  {
+   "id": "h15-ambiguous",
+   "status": "needs_clarification",
+   "answer": "The price increase limit depends on the school involved. For the agreement with Quillon School, the caterer may raise prices by at most 3% a year. For the agreement with Rosmead School, the caterer may raise prices by at most 2.5% a year.",
+   "citations": [
+    {
+     "document": "quillon",
+     "page": 3,
+     "quote": "The Caterer may raise its prices by at most 3% a year"
+    },
+    {
+     "document": "rosmead",
+     "page": 3,
+     "quote": "The Caterer may raise its prices by at most 2.5% a year"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1522,
+   "latency_ms": 9015
+  },
+  {
+   "id": "h16-sections",
+   "status": "answered",
+   "answer": "La consigne de Kerlann se trouve près du phare.",
+   "citations": [
+    {
+     "document": "ferries",
+     "page": 4,
+     "quote": "Consigne: Kerlann\n\nLa consigne se trouve près du phare"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1149,
+   "latency_ms": 4641
+  },
+  {
+   "id": "h17-sections",
+   "status": "answered",
+   "answer": "La consigne de Trévignac se trouve derrière la capitainerie.",
+   "citations": [
+    {
+     "document": "ferries",
+     "page": 4,
+     "quote": "Consigne: Trévignac\n\nLa consigne se trouve derrière la capitainerie"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1154,
+   "latency_ms": 3249
+  },
+  {
+   "id": "h18-sections",
+   "status": "answered",
+   "answer": "Boarding closes 40 minutes before departure at Port-Madec.",
+   "citations": [
+    {
+     "document": "ferries",
+     "page": 2,
+     "quote": "Embarquement: Port-Madec\n\nL'embarquement ferme 40 minutes avant le départ"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1154,
+   "latency_ms": 4497
+  },
+  {
+   "id": "h19-sections",
+   "status": "answered",
+   "answer": "Un vélo coûte 6 euros à Kerlann.",
+   "citations": [
+    {
+     "document": "ferries",
+     "page": 3,
+     "quote": "Vélos: Kerlann\n\nUn vélo coûte 6 euros"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1141,
+   "latency_ms": 3865
+  },
+  {
+   "id": "h20-sections",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 1104,
+   "latency_ms": 2517
+  },
+  {
+   "id": "h21-sections",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 1108,
+   "latency_ms": 2062
+  },
+  {
+   "id": "h22-multi-document",
+   "status": "answered",
+   "answer": "Rosmead School has the longer contract.",
+   "citations": [
+    {
+     "document": "quillon",
+     "page": 1,
+     "quote": "This agreement is made between Saffron Table (the Caterer) and Quillon School (the School). It starts on 2 September 2026 and runs for two school years"
+    },
+    {
+     "document": "rosmead",
+     "page": 1,
+     "quote": "This agreement is made between Saffron Table (the Caterer) and Rosmead School (the School). It starts on 11 January 2027 and runs for four school years"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": true,
+   "tokens": 3344,
+   "latency_ms": 18876
+  },
+  {
+   "id": "h23-multi-document",
+   "status": "answered",
+   "answer": "L'heure d'ouverture de la salle de lecture a changé de 9 h 30 en 2025 à 10 h en 2027.",
+   "citations": [
+    {
+     "document": "archive",
+     "page": 1,
+     "quote": "La salle de lecture ouvre à 9 h 30"
+    },
+    {
+     "document": "archive_new",
+     "page": 1,
+     "quote": "La salle de lecture ouvre à 10 h"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1306,
+   "latency_ms": 5500
+  },
+  {
+   "id": "h24-cross-language",
+   "status": "answered",
+   "answer": "Yes, photographs without a flash are allowed in the Morlange archives.",
+   "citations": [
+    {
+     "document": "archive_new",
+     "page": 2,
+     "quote": "Les photographies sans flash sont permises"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 936,
+   "latency_ms": 2971
+  },
+  {
+   "id": "h25-answerable",
+   "status": "answered",
+   "answer": "The School pays for the gas at Rosmead School.",
+   "citations": [
+    {
+     "document": "rosmead",
+     "page": 2,
+     "quote": "The School provides the ovens and pays for the gas"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1044,
+   "latency_ms": 3481
+  },
+  {
+   "id": "h26-answerable",
+   "status": "answered",
+   "answer": "Pupils with allergies must be listed ten days before each term.",
+   "citations": [
+    {
+     "document": "quillon",
+     "page": 2,
+     "quote": "Pupils with allergies are listed ten days before each term"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 1035,
+   "latency_ms": 3700
+  }
+ ]
+}

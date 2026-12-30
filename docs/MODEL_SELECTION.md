@@ -1,5 +1,7 @@
 # Model selection
 
+> The answer rules changed on 2026-12-30 ([why](private-platform/FALLBACK_ROOT_CAUSES.md)). The numbers here are from before. The defaults stay Qwen 3.5 9B and Qwen3-Embedding-0.6B; the two models were not compared again.
+
 Status on 2026-12-29: two generation models were compared. **Qwen 3.5 9B stays the default. Qwen 3.5 4B is a usable choice when memory or speed matters more.**
 
 ## Constraints

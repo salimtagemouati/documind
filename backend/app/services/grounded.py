@@ -751,11 +751,40 @@ def overlooked_disagreement(question: str, status: str, citations: list[Citation
             continue
         their_dates, their_numbers = _figures(sentence)
         differs = bool(their_dates - dates or their_numbers - numbers)
-        if differs and scoping.coverage(terms, f"{heading} {sentence}") >= DOUBT_COVERAGE:
+        asked = _asked(terms, [evidence[source - 1], *(evidence[citation.source - 1] for citation in citations)], scope)
+        if differs and scoping.coverage(asked, f"{heading} {sentence}") >= DOUBT_COVERAGE:
             return (f"E{source} is from another document and seems to state a different figure for this: \"{sentence[:200]}\" "
                     "If it is about the same thing, use status conflicting_evidence, report both versions and cite both. If it "
                     "is about something else, repeat your answer.")
     return None
+
+
+def one_sided_conflict(question: str, status: str, citations: list[Citation], evidence: list[dict],
+                       scope: scoping.Scope) -> str | None:
+    """Text for the model when a "conflict" cites a document that says nothing about the question.
+
+    Words are compared, so only quotes in the language of the question are judged.
+    """
+    terms, language = scoping.requested_terms(question, scope), question_language(question)
+    if status != CONFLICTING or not terms or language is None:
+        return None
+    terms = _asked(terms, [evidence[citation.source - 1] for citation in citations], scope)
+    said: dict[object, str] = {}
+    for citation in citations:
+        item = evidence[citation.source - 1]
+        said[item.get("document_id")] = f"{said.get(item.get('document_id'), '')} {_with_heading(citation.quote, item)}"
+    covered = {document: scoping.coverage(terms, text) for document, text in said.items()
+               if question_language(text) == language}
+    if len(covered) < 2 or len(covered) < len(said) or max(covered.values()) < DOUBT_COVERAGE:
+        return None
+    little = max(covered.values()) / 2  # "lost helmet" against "lost key"
+    if min(covered.values()) > little:
+        return None
+    silent = ", ".join(f"E{number}" for number in sorted({citation.source for citation in citations if covered[
+        evidence[citation.source - 1].get("document_id")] <= little}))
+    return (f"{silent} seems to be about something else. A document that does not mention what was asked does not contradict "
+            "one that does. If only one document states it, use status answered and cite that one alone. If both really "
+            "state it differently, repeat your answer.")
 
 
 def _bare_ids(answer: str, cited: set[str], quotes: list[str], replace) -> str:
@@ -805,6 +834,15 @@ def _figures(sentence: str) -> tuple:
     return frozenset(facts.dates), frozenset(values for values, _ in facts.numbers)
 
 
+def _asked(terms: list[str], items: list[dict], scope: scoping.Scope) -> list[str]:
+    """The terms that say what is asked. "lease" in "the Morrow lease" only says which document.
+
+    Such a word opens every document concerned. A short letter may open with the answer itself.
+    """
+    titles = [f"{item.get('document_name') or ''} {scope.openings.get(item.get('document_id'), '')[:120]}" for item in items]
+    return [term for term in terms if not all(scoping.coverage([term], title) for title in titles)] or terms
+
+
 def _supported_sentences(question: str, evidence: list[dict], scope: scoping.Scope) -> dict[object, tuple[int, str]]:
     """The one sentence of each document that answers the question, or nothing for that document.
 
@@ -823,9 +861,7 @@ def _supported_sentences(question: str, evidence: list[dict], scope: scoping.Sco
         document = item.get("document_id")
         if not scope.covers(document) or scope.names_another(f"{heading} {sentence}"):
             continue
-        # "lease" in "the Morrow lease" says which document, not what is asked.
-        title = f"{item.get('document_name') or ''} {scope.openings.get(document, '')[:120]}"
-        needed = [term for term in terms if not scoping.coverage([term], title)] or terms
+        needed = _asked(terms, [item], scope)
         covered, alone = scoping.coverage(needed, f"{heading} {sentence}"), scoping.coverage(needed, sentence)
         figures = _figures(sentence)
         if any(figures) and covered >= DOUBT_COVERAGE:
@@ -878,6 +914,9 @@ def extract(question: str, evidence: list[dict], validation: str, scope: scoping
         return declined
     lines = [render(sentence, [citation], evidence) for (_, sentence), citation in zip(chosen.values(), citations)]
     if status != EXTRACTIVE:
+        # Two contracts can state their versions in the same words on the same page number.
+        names = [evidence[citation.source - 1].get("document_name") for citation in citations]
+        lines = [f"{name}: {line}" if name else line for name, line in zip(names, lines)]
         lines.insert(0, LEADS[status][question_language(question) or "en"])
     return GroundedAnswer(status, "\n\n".join(lines), citations, used=len(evidence), validation=validation, extracted=True)
 
@@ -962,12 +1001,10 @@ async def answer_from_evidence(provider: LocalProvider, question: str, evidence:
         try:
             status, answer, citations = validate_reply(reply.text, offered, scope)
             if attempt == 0 and status != INSUFFICIENT:
-                overlooked = overlooked_replacement(question, status, citations, offered, scope)
-                if overlooked:
-                    raise ContractError("overlooked_replacement", overlooked, doubt=True)
-                overlooked = overlooked_disagreement(question, status, citations, offered, scope)
-                if overlooked:
-                    raise ContractError("overlooked_disagreement", overlooked, doubt=True)
+                for question_again in (overlooked_replacement, overlooked_disagreement, one_sided_conflict):
+                    doubt = question_again(question, status, citations, offered, scope)
+                    if doubt:
+                        raise ContractError(question_again.__name__, doubt, doubt=True)
         except ContractError as exc:
             codes.append(exc.code)
             logger.info("grounded_reply_rejected", attempt=attempt + 1, reason=exc.code, truncated=reply.truncated)

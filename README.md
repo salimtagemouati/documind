@@ -78,7 +78,9 @@ On 144 harder questions about long documents, with six pages of search results a
 | Conflicting documents reported | 4 of 8 | 4 of 8 |
 | Time per answer, median / 95th percentile | 11.8 s / 20.9 s | 5.0 s / 9.8 s |
 
-About 1 answer in 7 is incomplete or wrong here, so check the cited page. Why 9B stays the default: [model selection](docs/MODEL_SELECTION.md).
+These were measured before the answer rules changed on 2026-12-30. About 1 answer in 7 is incomplete or wrong here, so check the cited page.
+
+On 84 new questions about similar contracts, missing answers, contradictions and replaced editions, the new rules never gave another company's or edition's value (the old ones did 7 times in 74 cases) and answered 58 of the 60 answerable questions. Some rules changed again after these tests; see the [evaluation report](docs/EVALUATION_REPORT.md). Why 9B stays the default: [model selection](docs/MODEL_SELECTION.md).
 
 ### Page search in long documents
 
@@ -106,6 +108,7 @@ Each split also has four questions without gold pages, excluded from these means
 
 ## Security and limitations
 
+- DocuMind tells you when sources disagree or a question fits several documents, but only if search found both passages.
 - A valid quote proves the text exists, **not that the answer is right**. Check the page before relying on it.
 - Private mode is a tested prototype for one machine. It has not had an independent security review. It has no TLS, single sign-on or automatic backups, and registration is open to anyone who can reach it.
 - The audit log is not tamper-proof: the database owner can change it.

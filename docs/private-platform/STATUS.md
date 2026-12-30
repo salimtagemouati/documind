@@ -1,6 +1,6 @@
 # Private platform: status ledger
 
-Branch `feat/private-platform`, created from `8557aa1`. Draft pull request: <https://github.com/salimtagemouati/documind/pull/8>. Not merged, not deployed. Update this file after every milestone.
+Branch `feat/private-platform`, created from `8557aa1`. Draft pull request: <https://github.com/salimtagemouati/documind/pull/8>. Update this file after every milestone.
 
 ## Milestone 0: baseline, 2026-12-29
 
@@ -15,6 +15,10 @@ Host: MacBook Air M5, 16 GB, macOS 27.3.1. Docker through OrbStack 29.8.2 (8 GB 
 | `scripts/smoke_test.py` | passed |
 
 No failures existed before this work.
+
+## Release blocker fixed, 2026-12-30: the fallback
+
+The fallback could present another company's clause or a page header as the answer. [Root causes](FALLBACK_ROOT_CAUSES.md), [how it works now](ARCHITECTURE.md#kinds-of-answer), [every measurement and failure](../../eval/answers/EXPERIMENTS.md).
 
 ## State on 2026-12-29
 
@@ -32,21 +36,21 @@ No failures existed before this work.
 
 | Command | Result |
 | --- | --- |
-| `pytest backend/tests -q` | 401 passed |
-| `scripts/check_access_control.py` | 87 checks passed |
+| `pytest backend/tests -q` | 463 passed |
+| `scripts/check_access_control.py` | 89 checks passed |
 | `scripts/check_private_retrieval.py`, `check_pgvector.py`, `smoke_test.py` | Passed; `check_pgvector.py` 3 of 3 |
 | `business-api/test.sh` | 141 passed, image check passed |
 | Frontend lint, `tsc`, tests, both builds | Passed |
-| Evaluator / answer grader tests | 54 / 10 passed |
+| Evaluator / answer grader tests | 54 / 16 passed |
 | `sqlite-dev.json`, v2 dev run, committed benchmark | Reproduced exactly |
 | Ruff, scope and rules of CI | Clean. `eval/answers` is outside it and has 23 lines over 120 characters |
-| `scripts/private_e2e.py` with the real model | 37 of 37 on the running stack, and 37 of 37 on a stack started from a fresh clone of the branch (cached image layers) |
+| `scripts/private_e2e.py` with the real model | 37 of 37 on the running stack, repeated on 2026-12-30 with the new answer rules. On 2026-12-29 also from a fresh clone |
 
 Model results: [evaluation report](../EVALUATION_REPORT.md).
 
 ## Checked by hand in a browser
 
-Sign-in, file list, a cited answer, an abstention, sharing dialog, private panel, an English question on a French document, audit log, evaluation page. Real screenshots: `docs/screenshots/private`. **Not clicked:** the CSV download, "Open the original", people and group editing. The end-to-end check covers their APIs.
+2026-12-30: a contradiction and a question that fits two contracts, in both cases with the new labels. 2026-12-29: sign-in, file list, a cited answer, an abstention, sharing dialog, private panel, an English question on a French document, audit log, evaluation page. Real screenshots: `docs/screenshots/private`. **Not clicked:** the CSV download, "Open the original", people and group editing. The end-to-end check covers their APIs.
 
 ## Decisions waiting for the owner
 
@@ -72,4 +76,4 @@ Apply migrations 007 and 008 first. The code reads `documents.organization_id` i
 
 ## Next action
 
-Improve the extractive fallback, on new development questions: it can quote the wrong contract or only a page header, and it is where most missed conflicts end. Then study fusion for long documents, where keywords pull down good vector results.
+Test the final answer rules on questions written by someone else, on real documents. Give the model today's date, so that a later amendment is not taken as already in force. Then study fusion for long documents, where keywords pull down good vector results.

@@ -1,4 +1,4 @@
-# Evaluation report, 2026-12-29
+# Evaluation report, 2026-12-30
 
 Three separate questions, three separate measurements. No combined score is given.
 
@@ -29,7 +29,27 @@ The last row is enforced by the application and says nothing about correctness. 
 | Conflicts, both versions reported | 4 of 8 | 4 of 8 |
 | Latency p50 / p95 | 11.8 s / 20.9 s | 5.0 s / 9.8 s |
 
-**This is harder, and closer to real use, than the first set.** About 1 answer in 7 lacks a fact. Two of the 9B answers were wrong although their quotes were valid. When a reply is rejected twice, the application shows a passage instead, and that passage can come from the wrong contract or be only a page header. That is the clearest thing to improve. See [model selection](MODEL_SELECTION.md).
+**This is harder, and closer to real use, than the first set.** About 1 answer in 7 lacks a fact. Two of the 9B answers were wrong although their quotes were valid. When a reply was rejected twice, the application showed a passage instead, and that passage could come from the wrong contract or be only a page header. That has been changed; see the next section. These numbers are from before the change. See also [model selection](MODEL_SELECTION.md).
+
+### Does the answer belong to the company, contract or site that was asked about?
+
+New questions about similar contracts, missing answers, contradictions, replaced editions and ambiguous wording, in English and French. The original and the improved answer rules were compared with the same model, the same search results and the same settings. Each set was scored once with frozen code.
+
+| Unseen questions | Original | Improved |
+| --- | ---: | ---: |
+| **Value of another company, contract or edition**, v3 / v4 | 5 of 51 / 2 of 23 | **0 of 51 / 0 of 23** |
+| Right overall, v3 / v4 | 51 of 58 / 23 of 26 | 54 of 58 / 25 of 26 |
+| Answerable questions answered at all, v3 / v4 | 42 of 42 / 18 of 18 | 40 of 42 / 18 of 18 |
+| Declined when there was no answer, v3 / v4 | 16 of 16 / 8 of 8 | 16 of 16 / 8 of 8 |
+| Quoted fallback alone, another entity's value, v3 / v4 | 13 of 51 / 7 of 23 | 1 of 51 / 0 of 23 |
+| Latency p50, v3 / v4 | 4.7 s / 3.5 s | 6.2 s / 5.0 s |
+
+- Fewer wrong-company answers did not come from refusing more: two more answerable questions out of 60 were declined.
+- **The overall gain is small enough to be chance** (sign test p = 0.51 and 0.63), and answers take about 1.5 seconds longer.
+- Defects seen in v3 were corrected before v4 was scored. Two later checks for contradictions were added after v4, and their own unseen test (v5) first showed a new mistake: "the sources disagree" when one source was only silent. That was corrected, but the final version has only been checked on questions already examined.
+- The same author wrote the documents, the questions and the rules. The full record, with every failure: [experiments](../eval/answers/EXPERIMENTS.md).
+
+[Why the old fallback misled](private-platform/FALLBACK_ROOT_CAUSES.md) · [How it works now](private-platform/ARCHITECTURE.md#kinds-of-answer)
 
 ## 2. Does search find the right page?
 
@@ -94,5 +114,6 @@ Concurrent users were not measured: one answer is generated at a time and others
 
 - Quality on real, scanned or badly formatted documents
 - How models other than Qwen 3.5 9B and 4B compare
-- Reliable reporting of conflicting documents
+- Reliable reporting of conflicting documents on real files. It depends on search finding both passages
+- The final answer rules on questions nobody has looked at
 - Whether the expected answers are themselves right: a human should follow [RUBRIC.md](../eval/answers/RUBRIC.md)

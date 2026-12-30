@@ -16,3 +16,5 @@
 | 12 | Answer evaluation is separate from `pagegold` | Keeps the retrieval evaluator dependency-free | Two evaluators |
 | 13 | Qwen3-Embedding-0.6B is the embedding model (owner's choice, 2026-12-29) | Intended for French and English matching on longer documents | No measured gain over Nomic yet; 639 MB instead of 84 MB, and it must be loaded with a 2,048-token context |
 | 14 | User tokens use ES256 in private mode; demo and cloud keep HS256 | The gateway is the most exposed service and never needs to issue tokens. See [token signing](TOKEN_SIGNING.md) | One more key pair, one forced sign-in at upgrade, and no overlap when the key is replaced |
+| 15 | An answer must belong to the subject of the question, checked by name in code; the model is asked only when names cannot decide (2026-12-30) | A second model call on every answer refused 7 of 30 right answers and changed its mind between runs | Lower-case or misspelled names are not recognised |
+| 16 | The quoted fallback declines unless one sentence passes every test | No answer is better than unrelated evidence shown with confidence | Without a model, most questions are declined |

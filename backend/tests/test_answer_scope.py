@@ -95,6 +95,9 @@ def test_rank_never_decides():
 
 
 def test_an_unnamed_document_is_asked_for():
+    named = [{**page, "document_name": f"{page['document_id']}.pdf"} for page in BOTH]
+    lines = quoted("What is the yearly charge?", named, BOTH_TEXTS).answer.split("\n\n")
+    assert lines[1].startswith("orla.pdf: ") and lines[2].startswith("pendle.pdf: ")
     result = quoted("What is the yearly charge?", documents=BOTH_TEXTS)
     assert result.status == "needs_clarification" and result.answer.startswith(grounded.LEADS["needs_clarification"]["en"])
     assert "£6,300" in result.answer and "£2,150" in result.answer and len(result.citations) == 2
@@ -259,6 +262,30 @@ async def test_a_contradicting_document_is_pointed_out_whatever_the_order(swappe
                         reply("The contract says 4 hours, the report 6.", four, six, status="conflicting_evidence"))
     result = await ask(provider, "How fast is a breakdown answered at Orla Clinic?", evidence, documents)
     assert result.status == "conflicting_evidence" and six[0] in provider.calls[1]["messages"][-1]["content"]
+
+
+@pytest.mark.asyncio
+async def test_silence_is_not_a_contradiction():
+    note = [{"content": "The clinic pays £12 for a lost badge at Orla.", "page_number": 1, "document_id": "n",
+             "document_name": "n.pdf"}]
+    badge = ("E4", "The clinic pays £12 for a lost badge at Orla.")
+    provider = Scripted(reply("4 hours; the note does not mention it.", FOUR, badge, status="conflicting_evidence"),
+                        reply("Within 4 hours.", FOUR))
+    result = await ask(provider, "How fast is a breakdown answered at Orla Clinic?", [*ORLA_PAGES, *note], texts(ORLA_PAGES, note))
+    assert result.status == "answered" and "E4" in provider.calls[1]["messages"][-1]["content"]
+
+
+@pytest.mark.asyncio
+async def test_words_that_name_the_document_do_not_decide_a_conflict():
+    rules = [{"content": "Rules of the lake camp\n\nThese rules apply to every family that "
+              "comes to the lake camp in summer, and they are read out on the first evening.\n\nThe lake camp costs £70 a stay.", "page_number": 1, "document_id": "r"}]
+    letter = [{"content": "Letter\n\nDear parents of the lake camp, here is the news.\n\nThe stay costs £85.", "page_number": 1,
+               "document_id": "l"}]
+    both = reply("£70 or £85.", ("E1", "The lake camp costs £70 a stay."), ("E2", "The stay costs £85."),
+                 status="conflicting_evidence")
+    provider = Scripted(both)
+    result = await ask(provider, "What does a stay at the lake camp cost?", [*rules, *letter], texts(rules, letter))
+    assert result.status == "conflicting_evidence" and len(provider.calls) == 1
 
 
 @pytest.mark.asyncio

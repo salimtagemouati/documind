@@ -195,3 +195,42 @@ Correction: when a document that is in scope has a sentence about what was asked
 - `documind-answers-v5`: 14 new questions on four new documents, 5 contradictions, 7 where both documents hold figures that do not contradict each other, 2 without an answer. SHA-256 `96119333033654b395a471dcd20bd8490cb4ff67e1b9147e556a8796e3bb11db`.
 - Pipeline: SHA-256 of `grounded.py` and `scope.py` together `e6e3fc9b3219e8b1b4aa050d2f7444f0920ae7d6eaae212dac8f405d8e9ac471`. Original, grader, model and settings as before.
 - Each question is asked in both document orders, once per pipeline, and reported whatever it shows.
+
+### Result of the order test (v5), scored once, code of commit `53bd139`
+
+Results: [results/v5/heldout](results/v5/heldout/comparison.md). 14 questions, each in both document orders.
+
+| Measure | Original | With the contradiction check |
+| --- | ---: | ---: |
+| Contradictions: both versions given | 10 of 10 | 10 of 10 |
+| Contradictions: labelled as such | 0 of 10 | 10 of 10 |
+| No contradiction: answered plainly and correctly | 13 of 14 | **10 of 14** |
+| Declined when there was no answer | 4 of 4 | 4 of 4 |
+
+**The new check did not show the benefit it was written for on this set**: the original also gave both versions here. And it exposed a new mistake. Four answers were labelled "the sources disagree" although the second document only failed to mention the subject. In one question, asked in both orders, the price of a lost helmet was shown beside that of a lost key.
+
+One last correction followed: when one side of a "conflict" speaks about something else, the model is told once. The first version of this correction broke a real conflict, because it counted words that only name the document. It was corrected twice with this set, which is therefore spent.
+
+### Final code, on questions already examined
+
+SHA-256 of `grounded.py` and `scope.py` together: `33add9a52a33521cb100c1d17e2140209ccc27640b629096fd9ac245ebd6b49d`. Passages in the application's order. The committed code has one more change, to display only: quoted versions are preceded by the name of their document (`3a6fe73f859ef91f61dde225048960ef91af1faacc596b9b737dafc9cc117afc`). **This is a regression check, not evidence on unseen questions.**
+
+| Set | Right overall | Another entity's value | Answerable questions answered | Declined when it should | Latency p50 / p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| v3 development | 45 of 45 | 0 of 40 | 33 of 33 | 12 of 12 | 4.8 / 10.2 s |
+| v3 held-out | 54 of 58 | 0 of 51 | 39 of 42 | 16 of 16 | 4.4 / 23.1 s |
+| v4 | 25 of 26 | 0 of 23 | 18 of 18 | 8 of 8 | 3.9 / 10.1 s |
+| v5, both orders | 28 of 28 | 0 of 18 | 24 of 24 | 4 of 4 | 3.3 / 7.7 s and 4.4 / 10.2 s |
+
+Misses: `h26` and `h44` (v3) are declined because the model's quote is not exact twice in a row; `h41` as before; `h54` gives an incomplete answer; `h22` (v4) is right but shorter than the label. The cause of the inexact quotes was not studied.
+
+What the unseen results support: across the v3 and v4 held-out questions, before each correction that followed, the original showed another entity's value in 7 of 74 cases and the improved versions in none. The final code differs from those versions by the two contradiction checks above, which have no unseen test of their own beyond the one they first failed.
+
+### Known limits after this work
+
+- It compares words and names. Names written in lower case, abbreviations and misspelled names are not recognised, and the model is then the only safeguard.
+- A name that no selected document contains is judged by the model. That check refused right answers when it was tried on everything.
+- The application does not know today's date for this purpose. An amendment that takes effect later may be given as the current value.
+- A contradiction is reported only if search returned both passages.
+- Without a model, the fallback declines most questions (33 of the 93 answerable v3 and v4 questions got an answer) and can still quote a true but useless sentence.
+- Reworded questions are declined although the passage was supplied: 9 of the 144 examined v2 questions.
