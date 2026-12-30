@@ -83,3 +83,16 @@ On all 242 used questions: 231 right, 146 of 156 answerable ones correct, 2 unsu
 ## Third freeze, written before the questions of `documind-demo-v3` existed
 
 Answer code, same six files: `05c164d30d9358068298916a89d77cab05b5f07521d0448c32f62506391eb1cf`.
+
+## Third unseen set (v3), scored once, code of commit `73efb5f`: still refuses too much
+
+`documind-demo-v3`, SHA-256 `5ecf506855803a4372a21301230ef123a5df434c50ee35fafe45621c25744da6`, 66 questions.
+
+| 66 questions | Original | Third freeze |
+| --- | ---: | ---: |
+| Right overall | 35 | 42 |
+| Answerable questions answered correctly | 23 of 42 | **19 of 42** |
+| Declined when the files hold no answer | 11 of 22 | 22 of 22 |
+| Unsupported answers | 19 | 0 |
+
+Adding vocabulary does not carry over to new files. The misses have a pattern: in a reworded question the word the file lacks is mostly a verb ("void", "drove", "attend"). In a question about something else it is mostly a noun ("piano", "tennis"). Both had counted the same.
