@@ -27,6 +27,26 @@ describe('guided library', () => {
     expect(screen.getByText('linden-agreement.pdf, page 2')).toBeVisible()
   })
 
+  it('explains an unanswered question and offers one the file does answer', async () => {
+    vi.mocked(queryApi.ask, { partial: true }).mockResolvedValueOnce({ data: {
+      question: 'What is the setup cost of a spaceship?', model_used: 'local/excerpts', status: 'insufficient_evidence',
+      answer: 'This information is not found in the provided document evidence.', sources: [],
+    } }).mockResolvedValueOnce({ data: { model_used: 'local/excerpts', status: 'extractive', answer: 'It is $90. [Source 1, Page 2]',
+      sources: [{ content: 'It is $90.', page_number: 2 }] } })
+    render(<MemoryRouter><SampleLibrary documents={documents} /></MemoryRouter>)
+    fireEvent.click(screen.getByRole('button', { name: /Try a missing fact/ }))
+    expect(await screen.findByText('Not enough information')).toBeVisible()
+    expect(screen.queryByText(/not found in the provided/)).toBeNull()
+    expect(screen.getByRole('link', { name: 'The private version' })).toHaveAttribute('href', expect.stringContaining('/docs/PRIVATE_DEPLOYMENT.md'))
+    // The closest question comes first.
+    const offered = screen.getByText('This file does cover').nextElementSibling!
+    expect(offered.querySelectorAll('button')).toHaveLength(3)
+    expect(offered.querySelector('button')).toHaveTextContent('How much is the setup fee?')
+    fireEvent.click(offered.querySelector('button')!)
+    expect(await screen.findByText('Quoted from the source')).toBeVisible()
+    expect(queryApi.ask).toHaveBeenLastCalledWith('0', 'How much is the setup fee?')
+  })
+
   it('uses both documents and recovers from a failed comparison', async () => {
     vi.mocked(queryApi.askMulti, { partial: true }).mockRejectedValueOnce(new Error()).mockResolvedValueOnce({
       data: { answer: 'No evidence.', sources: [] },

@@ -2,17 +2,17 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Brand from '../components/Brand'
 import Specimen from '../components/Specimen'
+import { PRIVATE_GUIDE, REPO } from '../links'
 import { prewarmApi } from '../services/api'
 import '../evidence/evidence.css'
 import './LandingPage.css'
 
-const REPO = 'https://github.com/salimtagemouati/documind'
 const code = (path: string) => `${REPO}/blob/main/${path}`
 
 const steps = [
   { title: 'Split', text: 'Text is cut into passages that keep their physical page number. PDFs are parsed in a separate process with time and memory limits.', file: 'backend/app/services/document_processor.py' },
   { title: 'Find', text: 'PostgreSQL blends vector similarity with full-text search. The demo runs on SQLite with word matching, so it needs no model key.', file: 'backend/app/services/rag_service.py' },
-  { title: 'Answer', text: 'A model writes from those passages only. Without a model, DocuMind quotes the best matching sentences.', file: 'backend/app/services/ai_service.py' },
+  { title: 'Answer', text: 'A model writes from those passages only. The demo has no model: it quotes the sentences that match, or says the files don’t cover the question.', file: 'backend/app/services/ai_service.py' },
   { title: 'Check', text: 'Source numbers and pages are compared with what was retrieved. If the references don’t hold up, there is no answer.', file: 'backend/app/services/ai_service.py' },
 ]
 
@@ -64,6 +64,7 @@ export default function LandingPage() {
             <a className="link" href={code(step.file)}>{step.file.split('/').pop()}</a>
           </li>)}
         </ol>
+        <p className="band-note">The private version runs on your own computer: a local model writes the answers, files are shared by permission and an audit log records who did what. It isn’t part of this site. <a className="link" href={PRIVATE_GUIDE}>Read the private setup guide</a></p>
       </section>
 
       <section className="benchmark" id="benchmark">

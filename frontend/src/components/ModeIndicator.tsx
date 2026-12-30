@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { useSystemStatus } from '../hooks/useSystemStatus'
 import { diagnose, providerName } from '../services/runtime'
 import type { RuntimeStatus, SystemStatus } from '../types'
+import { PRIVATE_GUIDE } from '../links'
 import './platform.css'
 
 const names = { private: 'Private', demo: 'Demo', cloud: 'Cloud' }
@@ -30,6 +31,7 @@ function Details({ status }: { status: SystemStatus }) {
   ].filter(Boolean).join(', ')
   return <>
     {about(status) && <p>{about(status)}</p>}
+    {status.mode === 'demo' && <p>The private version runs on your own computer. A local model writes the answers there, and it adds teams, file permissions and an audit log. <a className="link" href={PRIVATE_GUIDE} target="_blank" rel="noreferrer">Read the private setup guide</a></p>}
     {diagnose(status).map(item => <div className="notice is-bad" key={item.title}><strong>{item.title}</strong><p>{item.next}</p></div>)}
     <dl className="facts">
       <div><dt>Document text</dt><dd>{status.external_processing === true ? <strong>Leaves this deployment</strong>

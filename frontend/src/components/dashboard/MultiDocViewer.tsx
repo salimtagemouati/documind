@@ -4,6 +4,7 @@ import Answer from '../../evidence/Answer'
 import { getApiErrorMessage, queryApi } from '../../services/api'
 import type { DocumentItem, MultiQueryAnswer } from '../../types'
 import { may } from '../../services/access'
+import { suggestionsFor } from '../../evidence/suggestions'
 import RuntimeNotice from '../RuntimeNotice'
 import AskForm from './AskForm'
 
@@ -27,6 +28,8 @@ export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll
   const [error, setError] = useState('')
   const client = useQueryClient()
   const ready = selectedDocs.every(doc => doc.status === 'ready')
+  const names = selectedDocs.map(doc => doc.original_filename || doc.filename)
+  const known = suggestionsFor(names)
   const closed = selectedDocs.filter(doc => !may(doc, 'query'))
 
   const ask = async (prompt = question) => {
@@ -67,10 +70,11 @@ export default function MultiDocViewer({ selectedDocs, onDeselectDoc, onClearAll
     {error && <p className="notice is-bad" role="alert">{error}</p>}
     {!answers.length && ready && !closed.length && <div className="starters">
       <p>Or start with one of these</p>
-      {suggestions.map(prompt => <button key={prompt} type="button" disabled={asking} onClick={() => void ask(prompt)}>{prompt}</button>)}
+      {(isDemo && known.length ? known : suggestions).map(prompt => <button key={prompt} type="button" disabled={asking} onClick={() => void ask(prompt)}>{prompt}</button>)}
     </div>}
     <div className="answers" aria-live="polite">
-      {answers.map((answer, i) => <Answer key={`${answer.query_id}-${answers.length - i}`} result={answer} file={{ id: '', name: '' }} isDemo={isDemo} startClosed={i > 0} />)}
+      {answers.map((answer, i) => <Answer key={`${answer.query_id}-${answers.length - i}`} result={answer} file={{ id: '', name: '' }} isDemo={isDemo} startClosed={i > 0}
+        suggestions={suggestionsFor(names, answer.question).map(question => ({ label: question, question }))} onAsk={next => void ask(next)} busy={asking} />)}
     </div>
   </section>
 }

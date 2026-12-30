@@ -8,6 +8,12 @@
 .answer-text { margin-top: 18px; font-size: 1.375rem; line-height: 1.45; letter-spacing: -.012em; text-wrap: pretty; overflow-wrap: anywhere; white-space: pre-line; }
 .answer-text + .answer-text { margin-top: 12px; }
 .answer-hint { margin-top: 12px; color: var(--muted); max-width: 46ch; }
+.answer-next { margin-top: 24px; }
+.answer-next > p { font-size: .9375rem; font-weight: 600; }
+.answer-next ul { margin-top: 4px; }
+.answer-next .link { min-height: 40px; text-align: left; font-size: 1rem; }
+.answer-note { margin-top: 20px; max-width: 60ch; color: var(--muted); font-size: .8125rem; }
+.answer-note .link { font-size: inherit; }
 .answer-meta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
 
 .cite {

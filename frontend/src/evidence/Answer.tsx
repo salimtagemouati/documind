@@ -3,6 +3,7 @@ import type { MultiQueryAnswer, QueryAnswer, SourceChunk } from '../types'
 import { locateAll, parseAnswer, quotesFor } from './cite'
 import { useOriginal } from './originals'
 import PdfPage from './PdfPage'
+import { PRIVATE_GUIDE } from '../links'
 import './evidence.css'
 
 interface Props {
@@ -12,6 +13,10 @@ interface Props {
   isDemo?: boolean
   /** Older answers in a conversation start with their evidence closed. */
   startClosed?: boolean
+  /** Questions these files do answer, offered when this one went unanswered. */
+  suggestions?: { label: string; question: string }[]
+  onAsk?: (question: string) => void
+  busy?: boolean
 }
 
 const label = (name: string) => name.replace(/_/g, ' ')
@@ -26,7 +31,7 @@ function Marked({ text, quotes }: { text: string; quotes: string[] }) {
   return <>{nodes}{text.slice(from)}</>
 }
 
-export default function Answer({ result, file, isDemo = false, startClosed = false }: Props) {
+export default function Answer({ result, file, isDemo = false, startClosed = false, suggestions = [], onAsk, busy = false }: Props) {
   const exists = (n: number) => n >= 1 && n <= result.sources.length
   const inline = [...new Set(parseAnswer(result.answer).flat().flatMap(part => part.sources))].filter(exists)
   // Quotes the server checked, for sources the text doesn't already point at.
@@ -46,6 +51,9 @@ export default function Answer({ result, file, isDemo = false, startClosed = fal
   const fellBack = result.status === 'extractive_fallback' && !isDemo
   const disagrees = result.status === 'conflicting_evidence'
   const unclear = result.status === 'needs_clarification'
+  const files = several ? 'files' : 'file'
+  // Without a model there is no written answer to show, so the page explains the empty result itself.
+  const nothingQuoted = quotedAnswer && (abstained || !result.sources.length)
 
   const source = result.sources[active - 1]
   const original = useOriginal(source && idOf(source), source ? nameOf(source) : '', isDemo, open)
@@ -73,19 +81,30 @@ export default function Answer({ result, file, isDemo = false, startClosed = fal
     <div className="answer-body">
       <h3>{result.question}</h3>
       <p className={`answer-kind ${abstained || fellBack || disagrees || unclear ? 'is-notable' : ''}`}>
-        {!source ? 'No matching evidence' : abstained ? 'Not enough evidence' : disagrees ? 'The sources disagree' : unclear ? 'Which one do you mean?'
+        {nothingQuoted ? 'Not enough information' : !source ? 'No matching evidence' : abstained ? 'Not enough evidence' : disagrees ? 'The sources disagree' : unclear ? 'Which one do you mean?'
           : fellBack ? 'Quoted from the source, not a written answer'
           : quotedAnswer ? 'Quoted from the source' : 'Answer'}
       </p>
-      {parseAnswer(result.answer).map((parts, i) => <p className="answer-text" key={i}>
+      {nothingQuoted ? <>
+        <p className="answer-text">{several ? 'These files don’t' : 'This file doesn’t'} seem to say.</p>
+        <p className="answer-hint">No sentence in the {files} matched your question closely enough to quote, so the demo shows none. If you expected an answer, try the words the {files} would use.</p>
+      </> : parseAnswer(result.answer).map((parts, i) => <p className="answer-text" key={i}>
         {parts.map((part, j) => <span key={j}>{part.text}{part.sources.map(cite)}</span>)}
       </p>)}
+      {nothingQuoted && onAsk && suggestions.length > 0 && <div className="answer-next">
+        <p>{several ? 'These files do' : 'This file does'} cover</p>
+        <ul>{suggestions.map(item => <li key={item.question}>
+          <button type="button" className="link" disabled={busy} onClick={() => onAsk(item.question)}>{item.label}</button>
+        </li>)}</ul>
+      </div>}
       {unplaced.length > 0 && <p className="answer-cites">{unplaced.map(cite)}</p>}
-      {!source && <p className="answer-hint">DocuMind only answers from a passage it can show. Try words that appear in the {several ? 'files' : 'file'}.</p>}
-      {source && abstained && <p className="answer-hint">The closest passages don’t settle this question, so DocuMind left it open. You can read them and judge for yourself.</p>}
-      {source && fellBack && <p className="answer-hint">The model didn’t give an answer that could be checked against the {several ? 'files' : 'file'}. The text above is quoted word for word instead.</p>}
-      {source && disagrees && <p className="answer-hint">Nothing in the {several ? 'files' : 'file'} says which version applies, so DocuMind shows each one and doesn’t choose.</p>}
-      {source && unclear && <p className="answer-hint">The answer isn’t the same for each document. Ask again and name the company or document you mean.</p>}
+      {!source && !nothingQuoted && <p className="answer-hint">DocuMind only answers from a passage it can show. Try words that appear in the {files}.</p>}
+      {source && abstained && !nothingQuoted && <p className="answer-hint">The closest passages don’t settle this question, so DocuMind left it open. You can read them and judge for yourself.</p>}
+      {source && fellBack && <p className="answer-hint">The model didn’t give an answer that could be checked against the {files}. The text above is quoted word for word instead.</p>}
+      {source && disagrees && <p className="answer-hint">Nothing in the {files} says which version applies, so DocuMind shows each one and doesn’t choose.</p>}
+      {source && unclear && <p className="answer-hint">{quotedAnswer && !several ? 'More than one sentence fits. Ask again and add the detail you mean.'
+        : 'The answer isn’t the same for each document. Ask again and name the company or document you mean.'}</p>}
+      {quotedAnswer && !startClosed && <p className="answer-note">This demo quotes sentences and runs no language model. <a className="link" href={PRIVATE_GUIDE} target="_blank" rel="noreferrer">The private version</a> writes its answers with a model on your own computer.</p>}
       <p className="answer-meta">
         <span>{source ? 'Found' : 'Searched'} in {result.latency_ms} ms{result.from_cache && ', from cache'}
         {!quotedAnswer && result.tokens_used ? `, about ${result.tokens_used.toLocaleString()} tokens` : ''}</span>

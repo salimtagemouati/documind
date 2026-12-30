@@ -1,0 +1,26 @@
+{
+  "linden-agreement.pdf": [
+    { "question": "How long does the warranty last?", "shows": "24 months" },
+    { "question": "How much is the setup fee?", "shows": "$90" },
+    { "question": "When are invoices due?", "shows": "within 30 days" },
+    { "question": "How much notice ends the agreement?", "shows": "60 days" }
+  ],
+  "SaaS_Master_Services_Agreement_2025.txt": [
+    { "question": "What monthly uptime percentage does the provider guarantee?", "shows": "99.9%" },
+    { "question": "Which law governs the agreement?", "shows": "Delaware" },
+    { "question": "How is customer data encrypted?", "shows": "AES-256" },
+    { "question": "How do I terminate for convenience?", "shows": "60 days" }
+  ],
+  "QuantumDB_Distributed_Architecture_Spec.txt": [
+    { "question": "How long are the Raft election timeouts?", "shows": "150ms" },
+    { "question": "What is the replication factor?", "shows": "configured to 3" },
+    { "question": "When are tombstones dropped?", "shows": "Tombstones are dropped" },
+    { "question": "What do Bloom filters do?", "shows": "Bloom filters" }
+  ],
+  "ApexGlobal_Q4_Financial_Performance.txt": [
+    { "question": "How much revenue did ApexGlobal generate in Q4?", "shows": "$142.4 million" },
+    { "question": "What was the gross margin?", "shows": "74.2%" },
+    { "question": "How much free cash flow was generated?", "shows": "$28.3 million" },
+    { "question": "What are the investment priorities?", "shows": "Key investment priorities" }
+  ]
+}
