@@ -3,10 +3,10 @@
  "dataset_sha256": "d1950d488172d5ea764caef18a051ed05eabdfe0e276a53924c8a8987aba576e",
  "split": "heldout",
  "revision": "working tree",
- "answer_code_sha256": "db7ecb61ff222d0685ef89dac55c5615369d2608b10175e145bd75baedc12f7a",
+ "answer_code_sha256": "126e0d23eeee47a8b7734dc534e4bc3c58c18bd470332a6332d2394033ae739b",
  "summary": {
   "right_overall": [
-   69,
+   68,
    77
   ],
   "answerable_answered": [
@@ -26,7 +26,7 @@
    5
   ],
   "closest_offered_without_answer": [
-   2,
+   4,
    27
   ],
   "incomplete": [
@@ -34,15 +34,15 @@
    47
   ],
   "unanswerable_declined": [
-   26,
+   25,
    27
   ],
   "unsupported": [
-   1,
+   2,
    77
   ],
   "unsupported_unrelated": [
-   0,
+   1,
    15
   ],
   "wrong_entity": [
@@ -50,16 +50,16 @@
    77
   ],
   "answers_with_unrelated_extra": [
-   2,
-   43
+   3,
+   44
   ],
   "citations_valid": [
-   43,
-   43
+   44,
+   44
   ],
   "latency_ms": {
-   "p50": 9.1,
-   "p95": 19.1
+   "p50": 9.5,
+   "p95": 21.4
   }
  },
  "grades": [
@@ -661,7 +661,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
+   "closest_offered": true,
    "closest_right": false,
    "extra": false
   },
@@ -921,15 +921,15 @@
    "id": "h62-overlap",
    "category": "overlap",
    "expect": "decline",
-   "correct": true,
-   "shown": false,
-   "unsupported": false,
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
-   "extra": false
+   "extra": true
   },
   {
    "id": "h63-overlap",
@@ -1011,7 +1011,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
+   "closest_offered": true,
    "closest_right": false,
    "extra": false
   },
@@ -1148,7 +1148,7 @@
    "answer": "Support requests receive a reply within one business day. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 30.2,
+   "ms": 34.7,
    "sources": [
     {
      "document": "linden",
@@ -1161,7 +1161,7 @@
    "answer": "The agreement covers one LX-40 spectrometer and its reference standard. [Source 2, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 10.5,
+   "ms": 12.5,
    "sources": [
     {
      "document": "linden",
@@ -1178,7 +1178,7 @@
    "answer": "QuantumDB is a horizontally scalable, linearly scalable distributed storage engine engineered for mission-critical write-heavy workloads. [Source 1]\n\nThe architecture combines Log-Structured Merge-trees (LSM-trees) on individual storage nodes with a multi-group Raft consensus layer for distributed state machine replication. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.9,
+   "ms": 7.8,
    "sources": [
     {
      "document": "quantum",
@@ -1191,7 +1191,7 @@
    "answer": "Harbour Desk is a shared office with 64 desks on the old ferry quay. [Source 3, Page 1]\n\nMembers can come in between 7:00 and 22:00, every day of the week. [Source 3, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 10.3,
+   "ms": 6.9,
    "sources": [
     {
      "document": "harbour",
@@ -1212,7 +1212,7 @@
    "answer": "Provider maintains SOC-2 Type II certification, encrypts all Customer data at rest using AES-256 and in transit using TLS 1.3. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 14.2,
+   "ms": 10.0,
    "sources": [
     {
      "document": "saas",
@@ -1225,7 +1225,7 @@
    "answer": "Any dispute shall be resolved through binding arbitration in Wilmington, Delaware. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 14.0,
+   "ms": 11.6,
    "sources": [
     {
      "document": "saas",
@@ -1240,7 +1240,7 @@
    "closest": [
     "- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys."
    ],
-   "ms": 10.0,
+   "ms": 18.0,
    "sources": [
     {
      "document": "quantum",
@@ -1255,7 +1255,7 @@
    "closest": [
     "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms."
    ],
-   "ms": 8.8,
+   "ms": 14.3,
    "sources": [
     {
      "document": "quantum",
@@ -1268,7 +1268,7 @@
    "answer": "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.6,
+   "ms": 11.1,
    "sources": [
     {
      "document": "apex",
@@ -1281,7 +1281,7 @@
    "answer": "Key investment priorities include global multi-region datacenter expansion and automated cross-document intelligence capabilities. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.4,
+   "ms": 9.4,
    "sources": [
     {
      "document": "apex",
@@ -1294,7 +1294,7 @@
    "answer": "A fixed desk costs $290 a month and includes a locker. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 10.6,
+   "ms": 7.1,
    "sources": [
     {
      "document": "harbour",
@@ -1315,7 +1315,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.5,
+   "ms": 9.5,
    "sources": [
     {
      "document": "harbour",
@@ -1336,7 +1336,7 @@
    "answer": "Prepaid service fees are refunded for the unused period. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.1,
+   "ms": 7.2,
    "sources": [
     {
      "document": "linden",
@@ -1349,7 +1349,7 @@
    "answer": "Replacement parts and labor are included. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 10.5,
+   "ms": 8.9,
    "sources": [
     {
      "document": "linden",
@@ -1368,7 +1368,7 @@
    "closest": [
     "Service Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments."
    ],
-   "ms": 10.6,
+   "ms": 11.0,
    "sources": [
     {
      "document": "saas",
@@ -1381,7 +1381,7 @@
    "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.5,
+   "ms": 11.1,
    "sources": [
     {
      "document": "saas",
@@ -1394,7 +1394,7 @@
    "answer": "Key-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.1,
+   "ms": 14.0,
    "sources": [
     {
      "document": "quantum",
@@ -1407,7 +1407,7 @@
    "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.5,
+   "ms": 14.7,
    "sources": [
     {
      "document": "apex",
@@ -1420,7 +1420,7 @@
    "answer": "Dogs are welcome on Fridays. [Source 2, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.0,
+   "ms": 6.5,
    "sources": [
     {
      "document": "harbour",
@@ -1437,7 +1437,7 @@
    "answer": "You can end your membership at the end of any month if you tell us 14 days before. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.9,
+   "ms": 9.2,
    "sources": [
     {
      "document": "harbour",
@@ -1460,7 +1460,7 @@
    "closest": [
     "Lock laptops away at night."
    ],
-   "ms": 6.9,
+   "ms": 6.1,
    "sources": [
     {
      "document": "harbour",
@@ -1477,7 +1477,7 @@
    "answer": "Invoices are due within 30 days of issue. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.7,
+   "ms": 9.5,
    "sources": [
     {
      "document": "linden",
@@ -1490,7 +1490,7 @@
    "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.5,
+   "ms": 9.3,
    "sources": [
     {
      "document": "linden",
@@ -1503,7 +1503,7 @@
    "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 13.8,
+   "ms": 15.1,
    "sources": [
     {
      "document": "saas",
@@ -1516,7 +1516,7 @@
    "answer": "Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) of 4 hours. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 14.4,
+   "ms": 10.9,
    "sources": [
     {
      "document": "saas",
@@ -1529,7 +1529,7 @@
    "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.4,
+   "ms": 12.7,
    "sources": [
     {
      "document": "apex",
@@ -1542,7 +1542,7 @@
    "answer": "La cotisation annuelle est de 210 euros, ou de 135 euros pour les étudiants. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.0,
+   "ms": 6.7,
    "sources": [
     {
      "document": "aviron",
@@ -1557,7 +1557,7 @@
    "closest": [
     "Toute casse est signalée le jour même à Bastien Lormeau, responsable du matériel."
    ],
-   "ms": 7.0,
+   "ms": 5.8,
    "sources": [
     {
      "document": "aviron",
@@ -1570,7 +1570,7 @@
    "answer": "Le club est ouvert à toute personne âgée d'au moins 12 ans sachant nager. [Source 1, Page 1]\n\nLa cotisation annuelle est de 210 euros, ou de 135 euros pour les étudiants. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.5,
+   "ms": 4.6,
    "sources": [
     {
      "document": "aviron",
@@ -1583,7 +1583,7 @@
    "answer": "La cotisation annuelle est de 210 euros, ou de 135 euros pour les étudiants. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.1,
+   "ms": 6.5,
    "sources": [
     {
      "document": "aviron",
@@ -1596,7 +1596,7 @@
    "answer": "Late balances carry interest of 1.5% per month. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.4,
+   "ms": 11.7,
    "sources": [
     {
      "document": "linden",
@@ -1613,7 +1613,7 @@
    "answer": "Linden schedules the visit within 10 business days of delivery. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.5,
+   "ms": 12.0,
    "sources": [
     {
      "document": "linden",
@@ -1630,7 +1630,7 @@
    "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.7,
+   "ms": 11.9,
    "sources": [
     {
      "document": "saas",
@@ -1643,7 +1643,7 @@
    "answer": "Service Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 10.2,
+   "ms": 10.7,
    "sources": [
     {
      "document": "saas",
@@ -1656,7 +1656,7 @@
    "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.2,
+   "ms": 8.8,
    "sources": [
     {
      "document": "quantum",
@@ -1669,7 +1669,7 @@
    "answer": "- Adjusted EBITDA reached $31.6 million (22.2% EBITDA margin). [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.8,
+   "ms": 12.7,
    "sources": [
     {
      "document": "apex",
@@ -1682,7 +1682,7 @@
    "answer": "- Professional Services & Support: $14.2 million (10.0% of total revenue). [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 12.4,
+   "ms": 13.6,
    "sources": [
     {
      "document": "apex",
@@ -1695,7 +1695,7 @@
    "answer": "Each member can book meeting rooms for 6 hours a month at no extra charge. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 10.5,
+   "ms": 9.3,
    "sources": [
     {
      "document": "harbour",
@@ -1716,7 +1716,7 @@
    "answer": "Aucune sortie n'a lieu lorsque le vent dépasse 35 km/h. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.3,
+   "ms": 5.5,
    "sources": [
     {
      "document": "aviron",
@@ -1733,7 +1733,7 @@
    "answer": "Le gilet de sauvetage est obligatoire de novembre à mars. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.7,
+   "ms": 6.9,
    "sources": [
     {
      "document": "aviron",
@@ -1750,7 +1750,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 11.6,
+   "ms": 10.2,
    "sources": [
     {
      "document": "linden",
@@ -1767,7 +1767,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 10.4,
+   "ms": 10.8,
    "sources": [
     {
      "document": "saas",
@@ -1779,8 +1779,10 @@
    "id": "h43-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 17.7,
+   "closest": [
+    "Parties: CloudScale Systems Inc. (\"Provider\") and Enterprise Customer (\"Customer\")"
+   ],
+   "ms": 15.0,
    "sources": [
     {
      "document": "saas",
@@ -1793,7 +1795,7 @@
    "answer": "- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.9,
+   "ms": 10.6,
    "sources": [
     {
      "document": "quantum",
@@ -1806,7 +1808,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 9.4,
+   "ms": 18.1,
    "sources": [
     {
      "document": "apex",
@@ -1819,7 +1821,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 8.3,
+   "ms": 9.1,
    "sources": [
     {
      "document": "apex",
@@ -1832,7 +1834,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 10.0,
+   "ms": 10.9,
    "sources": [
     {
      "document": "harbour",
@@ -1853,7 +1855,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.5,
+   "ms": 7.6,
    "sources": [
     {
      "document": "aviron",
@@ -1870,7 +1872,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 12.2,
+   "ms": 7.7,
    "sources": [
     {
      "document": "saas",
@@ -1883,7 +1885,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.4,
+   "ms": 5.2,
    "sources": []
   },
   {
@@ -1891,7 +1893,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 10.6,
+   "ms": 10.1,
    "sources": [
     {
      "document": "quantum",
@@ -1904,7 +1906,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.6,
+   "ms": 7.0,
    "sources": [
     {
      "document": "apex",
@@ -1917,7 +1919,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 8.7,
+   "ms": 8.5,
    "sources": [
     {
      "document": "harbour",
@@ -1938,7 +1940,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.3,
+   "ms": 7.8,
    "sources": []
   },
   {
@@ -1946,7 +1948,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.9,
+   "ms": 5.8,
    "sources": [
     {
      "document": "aviron",
@@ -1963,7 +1965,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 13.5,
+   "ms": 14.1,
    "sources": []
   },
   {
@@ -1971,7 +1973,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 12.2,
+   "ms": 12.8,
    "sources": [
     {
      "document": "saas",
@@ -1986,7 +1988,7 @@
    "closest": [
     "Either party may end this agreement with 60 days of written notice."
    ],
-   "ms": 9.4,
+   "ms": 8.3,
    "sources": [
     {
      "document": "linden",
@@ -1999,7 +2001,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 11.0,
+   "ms": 11.1,
    "sources": [
     {
      "document": "quantum",
@@ -2012,7 +2014,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 14.3,
+   "ms": 12.0,
    "sources": [
     {
      "document": "quantum",
@@ -2025,7 +2027,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.5,
+   "ms": 8.3,
    "sources": [
     {
      "document": "apex",
@@ -2035,10 +2037,10 @@
   },
   {
    "id": "h62-overlap",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "Phone calls belong in the booths, not at the desks. [Source 2, Page 3]",
+   "status": "extractive",
    "closest": [],
-   "ms": 9.0,
+   "ms": 7.7,
    "sources": [
     {
      "document": "harbour",
@@ -2072,7 +2074,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.6,
+   "ms": 6.9,
    "sources": [
     {
      "document": "harbour",
@@ -2093,7 +2095,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 9.7,
+   "ms": 9.8,
    "sources": [
     {
      "document": "quantum",
@@ -2106,7 +2108,7 @@
    "answer": "Two movers come with a 16 cubic metre van. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.6,
+   "ms": 7.3,
    "sources": [
     {
      "document": "pellworth",
@@ -2123,7 +2125,7 @@
    "answer": "Your goods are insured up to $25,000. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.8,
+   "ms": 8.2,
    "sources": [
     {
      "document": "northgate",
@@ -2139,8 +2141,10 @@
    "id": "h68-wrong_entity",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 10.3,
+   "closest": [
+    "Harbour Desk is a shared office with 64 desks on the old ferry quay."
+   ],
+   "ms": 11.3,
    "sources": [
     {
      "document": "harbour",
@@ -2167,7 +2171,7 @@
    "closest": [
     "Parties: CloudScale Systems Inc. (\"Provider\") and Enterprise Customer (\"Customer\")"
    ],
-   "ms": 15.4,
+   "ms": 21.4,
    "sources": [
     {
      "document": "apex",
@@ -2201,7 +2205,7 @@
    "answer": "Packing boxes are free. [Source 1]\n\nPacking boxes cost $3 each. [Source 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.6,
+   "ms": 9.0,
    "sources": [
     {
      "document": "northgate",
@@ -2218,7 +2222,7 @@
    "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 19.1,
+   "ms": 22.7,
    "sources": [
     {
      "document": "saas",
@@ -2235,7 +2239,7 @@
    "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]\n\nInvoices are due within 30 days of issue. [Source 2, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 21.9,
+   "ms": 27.8,
    "sources": [
     {
      "document": "saas",
@@ -2256,7 +2260,7 @@
    "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]\n\nEither party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 19.2,
+   "ms": 14.2,
    "sources": [
     {
      "document": "linden",
@@ -2286,7 +2290,7 @@
    "answer": "Further hours cost $15 each. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.6,
+   "ms": 6.4,
    "sources": [
     {
      "document": "harbour",
@@ -2303,7 +2307,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.2,
+   "ms": 6.9,
    "sources": [
     {
      "document": "northgate",

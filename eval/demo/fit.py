@@ -23,7 +23,7 @@ os.environ.update(DATABASE_URL="sqlite+aiosqlite:///:memory:", SECRET_KEY="x" * 
 sys.path.insert(0, str(ROOT / "backend"))
 from app.services import excerpt_answers as answers
 
-SETS = [name for name in ("v1", "v2", "v3", "v4", "fit") if (HERE / "datasets" / name / "dataset.json").exists()]
+SETS = [name for name in ("v1", "v2", "v3", "v4", "v5", "fit") if (HERE / "datasets" / name / "dataset.json").exists()]
 SOFTNESS = 3.0
 
 

@@ -175,12 +175,13 @@ class QueryResponse(BaseModel):
     from_cache: bool
     query_id: UUID
     reranked: bool = False
-    # Filled in private mode:
+    # Filled in private mode and in the demo, which only uses extractive, needs_clarification and insufficient_evidence:
+    #   extractive             sentences quoted from the documents; no model runs
     #   answered               written by the model, every figure and quote checked
     #   extractive_fallback    a sentence quoted from the documents, not a written answer
     #   conflicting_evidence   sources disagree; every version is cited and none is chosen
     #   needs_clarification    the answer depends on which company or document is meant
-    #   insufficient_evidence  no supported answer
+    #   insufficient_evidence  no supported answer; in the demo, a citation then marks the closest passage
     status: Optional[str] = None
     citations: List[AnswerCitation] = []
     # Private mode: "lexical" means embeddings were not used, for the reason given.

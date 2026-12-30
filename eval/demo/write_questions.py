@@ -20,7 +20,12 @@ SETS = {
     # These come from eval/datasets/v2, which the demo's rules were never tried on.
     "v5": {"v2": ["harbor-lease", "northwind-policy", "brightline-fleet", "la-verriere", "meridian-agreement", "ashford-handbook",
                   "hillcrest-solar", "tilleuls-charte"]},
+    # The four sample files again, in a recruiter's words, and files of eval/datasets that were never used here.
+    "v6": {"v2": ["harbor-amendment", "quarry-manual", "ward-handbook"], "v1": ["atlas", "cedar", "gale"]},
 }
+RECRUITER = """You are a recruiter with five minutes to try a document question tool on a portfolio site. You are not an expert in the \
+subject and you type quickly, the way you would type into a chat. Do not copy the wording of the file.
+"""
 GENERAL = {"type": "object", "properties": {"questions": {"type": "array", "items": {"type": "string"}, "minItems": 24, "maxItems": 24}},
            "required": ["questions"], "additionalProperties": False}
 GENERAL_PROMPT = """Write 24 questions that people ask a search engine and that have nothing to do with contracts, reports or staff rules: \
@@ -51,11 +56,11 @@ async def main(name, out):
     from app.services.providers import get_provider
     provider = get_provider()
     texts = {}
-    if name == "v4":
-        samples = json.loads((Path(__file__).parent / "datasets/v4/samples.json").read_text())
+    if name in ("v4", "v6"):
+        samples = json.loads((Path(__file__).parent / "datasets/v1/samples.json").read_text())
         texts = {key: ("English", "\n".join(item["pages"])) for key, item in samples.items()}
     for version, keys in SETS[name].items():
-        folder = "eval/datasets" if name == "v5" else "eval/answers/datasets"
+        folder = "eval/datasets" if name in ("v5", "v6") else "eval/answers/datasets"
         data = json.loads((ROOT / folder / version / "dataset.json").read_text())
         for item in data["documents"]:
             if item["id"] in keys:
@@ -64,11 +69,14 @@ async def main(name, out):
     if name == "v4":  # The samples are in English, and French visitors ask about them too.
         texts |= {f"{key}-fr": ("French", texts[key][1]) for key in ("linden", "saas")}
     drafts = {}
-    if name == "v5":
-        reply = await provider.generate([{"role": "user", "content": GENERAL_PROMPT}], schema=GENERAL, max_tokens=1500)
+    if name == "v6":
+        texts |= {f"{key}-fr": ("French", texts[key][1]) for key in ("linden", "apex")}
+    if name in ("v5", "v6"):
+        reply = await provider.generate([{"role": "user", "content": GENERAL_PROMPT + (" Avoid the most common trivia questions." if name == "v6" else "")}], schema=GENERAL, max_tokens=1500)
         drafts["general"] = json.loads(reply.text)["questions"]
     for key, (language, text) in texts.items():
-        reply = await provider.generate([{"role": "user", "content": PROMPT.format(language=language, text=text)}],
+        prompt = (RECRUITER if name == "v6" else "") + PROMPT.format(language=language, text=text)
+        reply = await provider.generate([{"role": "user", "content": prompt}],
                                         schema=SCHEMA, max_tokens=1800)
         drafts[key] = json.loads(reply.text)
         print(key, file=sys.stderr, flush=True)

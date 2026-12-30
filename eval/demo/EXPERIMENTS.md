@@ -155,3 +155,15 @@ The questions are again worded by the local model. The files come from `eval/dat
 | of which on general questions | 6 of 66 | 1 of 66 |
 
 Still too many refusals. A third of the misses are rows of a table, which the code did not read as such. Others come from rules that rule a sentence out completely: "Who maintains the roof?" was refused because "the landlord" is not a capitalised name. These files are very short (two or three sentences a page), which favours the original: it always quotes something.
+
+## Corrections after the fifth set
+
+- Rows of a table are read with their column names, and "the third year" matches "Year 3".
+- "Up to 10 items" says "maximum". "Twice" answers "how many times". "What happens if the rent is late?" does not ask for a price. "The landlord" answers "who".
+- A sentence without the kind of thing asked for is no longer ruled out: it can be the closest passage, never the answer.
+
+Each file scored with weights fitted without it (899 practice questions): 346 of 442 right sentences quoted, 8 wrong ones, 23 of 209 answered although the file holds no answer, 0 of 248 general questions. Development result.
+
+## Sixth and last freeze, before the questions of `documind-demo-v6` existed
+
+Answer code: `126e0d23eeee47a8b7734dc534e4bc3c58c18bd470332a6332d2394033ae739b`. The last set is about the four sample files, asked in a recruiter's words, two 30-page manuals, four short files and new general questions. Whatever it shows is the result that is reported: no change to the answers follows it.

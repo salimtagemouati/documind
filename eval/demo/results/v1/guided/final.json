@@ -3,7 +3,7 @@
  "dataset_sha256": "d1950d488172d5ea764caef18a051ed05eabdfe0e276a53924c8a8987aba576e",
  "split": "guided",
  "revision": "working tree",
- "answer_code_sha256": "db7ecb61ff222d0685ef89dac55c5615369d2608b10175e145bd75baedc12f7a",
+ "answer_code_sha256": "126e0d23eeee47a8b7734dc534e4bc3c58c18bd470332a6332d2394033ae739b",
  "summary": {
   "right_overall": [
    30,
@@ -58,8 +58,8 @@
    27
   ],
   "latency_ms": {
-   "p50": 9.4,
-   "p95": 28.6
+   "p50": 11.4,
+   "p95": 21.1
   }
  },
  "grades": [
@@ -185,7 +185,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
+   "closest_offered": true,
    "closest_right": false,
    "extra": false
   },
@@ -490,7 +490,7 @@
    "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 28.7,
+   "ms": 40.7,
    "sources": [
     {
      "document": "linden",
@@ -507,7 +507,7 @@
    "answer": "The standard setup fee is $90. [Source 2, Page 1]\n\nProvider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 28.6,
+   "ms": 21.1,
    "sources": [
     {
      "document": "saas",
@@ -528,7 +528,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 9.6,
+   "ms": 9.5,
    "sources": []
   },
   {
@@ -536,7 +536,7 @@
    "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 18.9,
+   "ms": 13.0,
    "sources": [
     {
      "document": "apex",
@@ -549,7 +549,7 @@
    "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 14.5,
+   "ms": 12.1,
    "sources": [
     {
      "document": "quantum",
@@ -562,7 +562,7 @@
    "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 13.7,
+   "ms": 11.4,
    "sources": [
     {
      "document": "saas",
@@ -575,7 +575,7 @@
    "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]\n\nEither party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 13.9,
+   "ms": 16.7,
    "sources": [
     {
      "document": "linden",
@@ -596,7 +596,7 @@
    "answer": "The standard setup fee is $90. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 18.7,
+   "ms": 15.3,
    "sources": [
     {
      "document": "linden",
@@ -616,8 +616,10 @@
    "id": "g09-suggestion",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 12.4,
+   "closest": [
+    "Support requests receive a reply within one business day."
+   ],
+   "ms": 14.7,
    "sources": [
     {
      "document": "saas",
@@ -638,7 +640,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 12.5,
+   "ms": 14.7,
    "sources": [
     {
      "document": "apex",
@@ -655,7 +657,7 @@
    "answer": "Installation includes an on-site setup visit and calibration. [Source 1, Page 1]\n\nThe warranty lasts 24 months from the installation date. [Source 2, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.8,
+   "ms": 8.1,
    "sources": [
     {
      "document": "linden",
@@ -672,7 +674,7 @@
    "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.3,
+   "ms": 6.1,
    "sources": [
     {
      "document": "linden",
@@ -685,7 +687,7 @@
    "answer": "Installation includes an on-site setup visit and calibration. [Source 1, Page 1]\n\nThe laboratory receives one calibration visit each year at no charge. [Source 2, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.1,
+   "ms": 5.0,
    "sources": [
     {
      "document": "linden",
@@ -702,7 +704,7 @@
    "answer": "Invoices are due within 30 days of issue. [Source 1, Page 1]\n\nLate balances carry interest of 1.5% per month. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.7,
+   "ms": 5.6,
    "sources": [
     {
      "document": "linden",
@@ -715,7 +717,7 @@
    "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.6,
+   "ms": 7.8,
    "sources": [
     {
      "document": "linden",
@@ -728,7 +730,7 @@
    "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]\n\n- 99.0% to 99.89% uptime: 10% credit of monthly fees. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.0,
+   "ms": 12.5,
    "sources": [
     {
      "document": "saas",
@@ -741,7 +743,7 @@
    "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.2,
+   "ms": 12.4,
    "sources": [
     {
      "document": "saas",
@@ -754,7 +756,7 @@
    "answer": "EXCEPT FOR WILLFUL MISCONDUCT, GROSS NEGLIGENCE, OR INDEMNIFICATION OBLIGATIONS UNDER SECTION 5, NEITHER PARTY SHALL BE LIABLE FOR INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF PROFITS, DATA, OR REVENUE. [Source 1]\n\nProvider shall defend, indemnify, and hold harmless Customer against any third-party claims, suits, or actions alleging that the CloudScale Platform infringes or misappropriates any copyright, patent, or trade secret, provided Customer gives prompt written notice and control of defense to Provider. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.2,
+   "ms": 8.3,
    "sources": [
     {
      "document": "saas",
@@ -767,7 +769,7 @@
    "answer": "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.6,
+   "ms": 10.0,
    "sources": [
     {
      "document": "saas",
@@ -780,7 +782,7 @@
    "answer": "This Agreement is governed by Delaware law without regard to conflict of law principles. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.6,
+   "ms": 12.7,
    "sources": [
     {
      "document": "saas",
@@ -793,7 +795,7 @@
    "answer": "The architecture combines Log-Structured Merge-trees (LSM-trees) on individual storage nodes with a multi-group Raft consensus layer for distributed state machine replication. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.6,
+   "ms": 9.8,
    "sources": [
     {
      "document": "quantum",
@@ -806,7 +808,7 @@
    "answer": "- Quorum Write (W=2, R=2, N=3) guarantees strong consistency (linearizability) under network partitions not exceeding minority quorum. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.5,
+   "ms": 7.9,
    "sources": [
     {
      "document": "quantum",
@@ -819,7 +821,7 @@
    "answer": "The architecture combines Log-Structured Merge-trees (LSM-trees) on individual storage nodes with a multi-group Raft consensus layer for distributed state machine replication. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.2,
+   "ms": 11.8,
    "sources": [
     {
      "document": "quantum",
@@ -832,7 +834,7 @@
    "answer": "- Tiered Leveled Compaction periodically merges overlapping SSTable key ranges from L(i) into L(i+1). [Source 1]\n\n- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.3,
+   "ms": 11.6,
    "sources": [
     {
      "document": "quantum",
@@ -845,7 +847,7 @@
    "answer": "Deletions are recorded by appending a tombstone entry to the MemTable. [Source 1]\n\n- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.2,
+   "ms": 10.1,
    "sources": [
     {
      "document": "quantum",
@@ -858,7 +860,7 @@
    "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.1,
+   "ms": 7.6,
    "sources": [
     {
      "document": "apex",
@@ -871,7 +873,7 @@
    "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.4,
+   "ms": 11.7,
    "sources": [
     {
      "document": "apex",
@@ -884,7 +886,7 @@
    "answer": "ApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million. [Source 1]\n\n- Free Cash Flow conversion exceeding 22% of revenue. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 10.2,
+   "ms": 6.8,
    "sources": [
     {
      "document": "apex",
@@ -897,7 +899,7 @@
    "answer": "Net Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.7,
+   "ms": 6.9,
    "sources": [
     {
      "document": "apex",
@@ -910,7 +912,7 @@
    "answer": "- Adjusted EBITDA reached $31.6 million (22.2% EBITDA margin). [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.6,
+   "ms": 9.4,
    "sources": [
     {
      "document": "apex",

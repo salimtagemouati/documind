@@ -281,6 +281,7 @@ document documents fichier fichiers texte contrat contrats accord entreprise soc
 
 # Words that name a kind of thing. They weigh half: a document rarely calls its rule "a rule".
 GENERIC = frozenset("""function algorithm method technique process system rule standard deliver offer included include covered cover compris option terms condition conditions clause provision provisions data information rate delai level type management period version model brand name
+first last next responsible responsable premier premiere dernier derniere
 fonction algorithme methode technique processus systeme regle choix clause modalites donnees norme taux niveau gestion periode modele marque nom""".split())
 
 # Common verbs. When someone rewords a question, the word the document lacks is mostly a verb ("What voids the

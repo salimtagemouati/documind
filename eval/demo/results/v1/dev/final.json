@@ -3,22 +3,22 @@
  "dataset_sha256": "d1950d488172d5ea764caef18a051ed05eabdfe0e276a53924c8a8987aba576e",
  "split": "dev",
  "revision": "working tree",
- "answer_code_sha256": "db7ecb61ff222d0685ef89dac55c5615369d2608b10175e145bd75baedc12f7a",
+ "answer_code_sha256": "126e0d23eeee47a8b7734dc534e4bc3c58c18bd470332a6332d2394033ae739b",
  "summary": {
   "right_overall": [
-   71,
+   72,
    74
   ],
   "answerable_answered": [
-   42,
+   43,
    44
   ],
   "answerable_correct": [
-   42,
+   43,
    44
   ],
   "false_abstention": [
-   2,
+   1,
    44
   ],
   "closest_passage_right": [
@@ -26,7 +26,7 @@
    1
   ],
   "closest_offered_without_answer": [
-   8,
+   9,
    27
   ],
   "incomplete": [
@@ -51,14 +51,14 @@
   ],
   "answers_with_unrelated_extra": [
    3,
-   43
+   44
   ],
   "citations_valid": [
-   43,
-   43
+   44,
+   44
   ],
   "latency_ms": {
-   "p50": 9.0,
+   "p50": 10.1,
    "p95": 17.3
   }
  },
@@ -269,8 +269,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
-   "closest_right": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -487,14 +487,14 @@
    "id": "d31-figures",
    "category": "figures",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
-   "closest_offered": true,
-   "closest_right": true,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -829,7 +829,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
+   "closest_offered": true,
    "closest_right": false,
    "extra": false
   },
@@ -1106,7 +1106,7 @@
    "answer": "This agreement is between Linden Instruments and Harrow Street Laboratory. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 35.4,
+   "ms": 31.5,
    "sources": [
     {
      "document": "linden",
@@ -1123,7 +1123,7 @@
    "answer": "Invoices are due within 30 days of issue. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.5,
+   "ms": 13.5,
    "sources": [
     {
      "document": "linden",
@@ -1140,7 +1140,7 @@
    "answer": "This agreement is between Linden Instruments and Harrow Street Laboratory. [Source 1, Page 1]\n\nThe agreement covers one LX-40 spectrometer and its reference standard. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.4,
+   "ms": 10.2,
    "sources": [
     {
      "document": "linden",
@@ -1157,7 +1157,7 @@
    "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]\n\nFull fiscal year revenue reached $512.8 million, up 22.4% year-over-year. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.2,
+   "ms": 5.9,
    "sources": [
     {
      "document": "apex",
@@ -1170,7 +1170,7 @@
    "answer": "Provider maintains SOC-2 Type II certification, encrypts all Customer data at rest using AES-256 and in transit using TLS 1.3. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 13.5,
+   "ms": 15.0,
    "sources": [
     {
      "document": "saas",
@@ -1183,7 +1183,7 @@
    "answer": "Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) of 4 hours. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.7,
+   "ms": 13.5,
    "sources": [
     {
      "document": "saas",
@@ -1196,7 +1196,7 @@
    "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.8,
+   "ms": 13.5,
    "sources": [
     {
      "document": "saas",
@@ -1209,7 +1209,7 @@
    "answer": "Key-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.1,
+   "ms": 10.6,
    "sources": [
     {
      "document": "quantum",
@@ -1222,7 +1222,7 @@
    "answer": "During leader failure, followers trigger election within 300ms, with zero data loss for acknowledged transactions. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.5,
+   "ms": 11.5,
    "sources": [
     {
      "document": "quantum",
@@ -1235,7 +1235,7 @@
    "answer": "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 12.8,
+   "ms": 12.5,
    "sources": [
     {
      "document": "apex",
@@ -1248,7 +1248,7 @@
    "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.6,
+   "ms": 12.4,
    "sources": [
     {
      "document": "apex",
@@ -1261,7 +1261,7 @@
    "answer": "Each employee has 28 days of paid leave a year. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.6,
+   "ms": 7.5,
    "sources": [
     {
      "document": "bakery",
@@ -1282,7 +1282,7 @@
    "answer": "Late balances carry interest of 1.5% per month. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.9,
+   "ms": 8.0,
    "sources": [
     {
      "document": "linden",
@@ -1295,7 +1295,7 @@
    "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.3,
+   "ms": 10.6,
    "sources": [
     {
      "document": "linden",
@@ -1311,8 +1311,10 @@
    "id": "d15-paraphrase",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 13.6,
+   "closest": [
+    "Replication factor N is configured to 3 across distinct availability zones."
+   ],
+   "ms": 12.4,
    "sources": [
     {
      "document": "quantum",
@@ -1325,7 +1327,7 @@
    "answer": "- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 10.5,
+   "ms": 10.1,
    "sources": [
     {
      "document": "quantum",
@@ -1364,7 +1366,7 @@
    "answer": "Wages are paid on the 27th of each month. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.1,
+   "ms": 8.1,
    "sources": [
     {
      "document": "bakery",
@@ -1381,7 +1383,7 @@
    "answer": "Report every burn to Priya Nandakumar, the safety officer. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.6,
+   "ms": 6.3,
    "sources": [
     {
      "document": "bakery",
@@ -1407,7 +1409,7 @@
    "answer": "The standard setup fee is $90. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.8,
+   "ms": 7.2,
    "sources": [
     {
      "document": "linden",
@@ -1424,7 +1426,7 @@
    "answer": "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.5,
+   "ms": 16.6,
    "sources": [
     {
      "document": "saas",
@@ -1437,7 +1439,7 @@
    "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.1,
+   "ms": 14.1,
    "sources": [
     {
      "document": "apex",
@@ -1450,7 +1452,7 @@
    "answer": "QuantumDB is a horizontally scalable, linearly scalable distributed storage engine engineered for mission-critical write-heavy workloads. [Source 1]\n\nThe architecture combines Log-Structured Merge-trees (LSM-trees) on individual storage nodes with a multi-group Raft consensus layer for distributed state machine replication. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.6,
+   "ms": 8.4,
    "sources": [
     {
      "document": "quantum",
@@ -1463,7 +1465,7 @@
    "answer": "Le loyer mensuel s'élève à 615 euros, payable le 5 de chaque mois. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.4,
+   "ms": 7.2,
    "sources": [
     {
      "document": "bail",
@@ -1497,7 +1499,7 @@
    "answer": "Les animaux sont acceptés s'ils ne causent aucun trouble. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.0,
+   "ms": 7.8,
    "sources": [
     {
      "document": "bail",
@@ -1510,7 +1512,7 @@
    "answer": "Le bail est conclu pour un an à compter du 1er mars 2026. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.3,
+   "ms": 5.9,
    "sources": [
     {
      "document": "bail",
@@ -1527,7 +1529,7 @@
    "answer": "Effective Date: January 15, 2025 [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 15.0,
+   "ms": 12.7,
    "sources": [
     {
      "document": "saas",
@@ -1537,12 +1539,10 @@
   },
   {
    "id": "d31-figures",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "closest": [
-    "- Less than 95.0% uptime: 50% credit of monthly fees."
-   ],
-   "ms": 11.0,
+   "answer": "- Less than 95.0% uptime: 50% credit of monthly fees. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 17.0,
    "sources": [
     {
      "document": "saas",
@@ -1555,7 +1555,7 @@
    "answer": "- Subscription Revenue: $128.2 million (90.0% of total revenue). [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 12.0,
+   "ms": 9.6,
    "sources": [
     {
      "document": "apex",
@@ -1568,7 +1568,7 @@
    "answer": "- Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 12.6,
+   "ms": 9.0,
    "sources": [
     {
      "document": "apex",
@@ -1581,7 +1581,7 @@
    "answer": "Everyone has a paid break of 25 minutes. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.3,
+   "ms": 8.0,
    "sources": [
     {
      "document": "bakery",
@@ -1602,7 +1602,7 @@
    "answer": "You may cancel free of charge until 20 days before the event. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.7,
+   "ms": 6.6,
    "sources": [
     {
      "document": "brightwater",
@@ -1615,7 +1615,7 @@
    "answer": "Le bail est conclu pour un an à compter du 1er mars 2026. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.6,
+   "ms": 9.2,
    "sources": [
     {
      "document": "bail",
@@ -1632,7 +1632,7 @@
    "answer": "Damage caused by unapproved modifications is not covered. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.8,
+   "ms": 8.4,
    "sources": [
     {
      "document": "linden",
@@ -1649,7 +1649,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.2,
+   "ms": 10.7,
    "sources": [
     {
      "document": "linden",
@@ -1666,7 +1666,7 @@
    "answer": "The agreement covers one LX-40 spectrometer and its reference standard. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.3,
+   "ms": 12.2,
    "sources": [
     {
      "document": "linden",
@@ -1683,7 +1683,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 12.8,
+   "ms": 12.2,
    "sources": [
     {
      "document": "saas",
@@ -1698,7 +1698,7 @@
    "closest": [
     "ApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million."
    ],
-   "ms": 12.0,
+   "ms": 11.2,
    "sources": [
     {
      "document": "apex",
@@ -1711,7 +1711,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 10.6,
+   "ms": 8.4,
    "sources": [
     {
      "document": "apex",
@@ -1726,7 +1726,7 @@
    "closest": [
     "- Quorum Write (W=2, R=2, N=3) guarantees strong consistency (linearizability) under network partitions not exceeding minority quorum."
    ],
-   "ms": 12.2,
+   "ms": 13.2,
    "sources": [
     {
      "document": "quantum",
@@ -1741,7 +1741,7 @@
    "closest": [
     "Ask for leave at least three weeks ahead."
    ],
-   "ms": 6.5,
+   "ms": 8.5,
    "sources": [
     {
      "document": "bakery",
@@ -1758,7 +1758,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.0,
+   "ms": 7.1,
    "sources": [
     {
      "document": "bail",
@@ -1775,7 +1775,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 10.2,
+   "ms": 7.6,
    "sources": [
     {
      "document": "saas",
@@ -1788,7 +1788,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 5.2,
+   "ms": 5.3,
    "sources": [
     {
      "document": "linden",
@@ -1805,7 +1805,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 10.2,
+   "ms": 10.6,
    "sources": []
   },
   {
@@ -1813,7 +1813,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 8.2,
+   "ms": 6.9,
    "sources": [
     {
      "document": "quantum",
@@ -1826,7 +1826,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.0,
+   "ms": 6.2,
    "sources": [
     {
      "document": "apex",
@@ -1839,7 +1839,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 10.5,
+   "ms": 17.3,
    "sources": []
   },
   {
@@ -1847,7 +1847,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 5.4,
+   "ms": 6.1,
    "sources": []
   },
   {
@@ -1855,7 +1855,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 13.3,
+   "ms": 14.3,
    "sources": []
   },
   {
@@ -1865,7 +1865,7 @@
    "closest": [
     "Provider shall defend, indemnify, and hold harmless Customer against any third-party claims, suits, or actions alleging that the CloudScale Platform infringes or misappropriates any copyright, patent, or trade secret, provided Customer gives prompt written notice and control of defense to Provider."
    ],
-   "ms": 15.7,
+   "ms": 12.1,
    "sources": [
     {
      "document": "saas",
@@ -1877,8 +1877,10 @@
    "id": "d55-overlap",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 14.8,
+   "closest": [
+    "Provider shall defend, indemnify, and hold harmless Customer against any third-party claims, suits, or actions alleging that the CloudScale Platform infringes or misappropriates any copyright, patent, or trade secret, provided Customer gives prompt written notice and control of defense to Provider."
+   ],
+   "ms": 12.7,
    "sources": [
     {
      "document": "saas",
@@ -1893,7 +1895,7 @@
    "closest": [
     "This agreement is between Linden Instruments and Harrow Street Laboratory."
    ],
-   "ms": 7.4,
+   "ms": 6.9,
    "sources": [
     {
      "document": "linden",
@@ -1912,7 +1914,7 @@
    "closest": [
     "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms."
    ],
-   "ms": 11.0,
+   "ms": 10.3,
    "sources": [
     {
      "document": "quantum",
@@ -1925,7 +1927,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 12.5,
+   "ms": 14.0,
    "sources": [
     {
      "document": "apex",
@@ -1938,7 +1940,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 8.5,
+   "ms": 6.9,
    "sources": [
     {
      "document": "bakery",
@@ -1957,7 +1959,7 @@
    "closest": [
     "- Bloom Filters: Block-level Bloom filters with 10 bits per key reduce point lookup read amplification to under 1.2 I/O operations per query."
    ],
-   "ms": 10.0,
+   "ms": 14.1,
    "sources": [
     {
      "document": "quantum",
@@ -1970,7 +1972,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 5.8,
+   "ms": 10.1,
    "sources": [
     {
      "document": "linden",
@@ -1983,7 +1985,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 9.0,
+   "ms": 7.6,
    "sources": [
     {
      "document": "apex",
@@ -1996,7 +1998,7 @@
    "answer": "A deposit of 30% confirms the date. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.1,
+   "ms": 9.4,
    "sources": [
     {
      "document": "oakfield",
@@ -2013,7 +2015,7 @@
    "answer": "Brightwater brings six waiters and stays until midnight. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.3,
+   "ms": 7.7,
    "sources": [
     {
      "document": "brightwater",
@@ -2032,7 +2034,7 @@
    "closest": [
     "The warranty lasts 24 months from the installation date."
    ],
-   "ms": 17.3,
+   "ms": 14.9,
    "sources": [
     {
      "document": "linden",
@@ -2053,7 +2055,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 13.5,
+   "ms": 16.2,
    "sources": [
     {
      "document": "apex",
@@ -2070,7 +2072,7 @@
    "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]\n\nEither party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 18.8,
+   "ms": 20.2,
    "sources": [
     {
      "document": "linden",
@@ -2091,7 +2093,7 @@
    "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 17.7,
+   "ms": 19.4,
    "sources": [
     {
      "document": "linden",
@@ -2112,7 +2114,7 @@
    "answer": "Replication factor N is configured to 3 across distinct availability zones. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 13.7,
+   "ms": 16.2,
    "sources": [
     {
      "document": "quantum",
@@ -2129,7 +2131,7 @@
    "answer": "The buffet costs $46 per guest for 80 guests. [Source 1]\n\nThe buffet costs $52 per guest for 80 guests. [Source 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.8,
+   "ms": 7.9,
    "sources": [
     {
      "document": "brightwater",
@@ -2146,7 +2148,7 @@
    "answer": "Each employee has 28 days of paid leave a year. [Source 1, Page 2]\n\nThe warranty lasts 24 months from the installation date. [Source 2, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.9,
+   "ms": 12.5,
    "sources": [
     {
      "document": "bakery",
@@ -2175,7 +2177,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.4,
+   "ms": 8.5,
    "sources": [
     {
      "document": "linden",
@@ -2192,7 +2194,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.4,
+   "ms": 11.1,
    "sources": [
     {
      "document": "apex",
@@ -2205,7 +2207,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.4,
+   "ms": 7.0,
    "sources": []
   }
  ]

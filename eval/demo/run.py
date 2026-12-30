@@ -80,7 +80,7 @@ async def ask_all(cases, documents):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--dataset", choices=("1", "2", "3", "4", "5"), default="1")
+    parser.add_argument("--dataset", choices=("1", "2", "3", "4", "5", "6"), default="1")
     parser.add_argument("--split", choices=("guided", "dev", "heldout"), required=True)
     parser.add_argument("--name", required=True)
     parser.add_argument("--revision", help="run the application code of this git revision")

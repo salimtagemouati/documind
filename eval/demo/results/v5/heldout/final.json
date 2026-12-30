@@ -3,30 +3,30 @@
  "dataset_sha256": "842334c6ab8a862f84d142b5e55f6e5e7411074d616d24beebc84e667ffa4b37",
  "split": "heldout",
  "revision": "working tree",
- "answer_code_sha256": "db7ecb61ff222d0685ef89dac55c5615369d2608b10175e145bd75baedc12f7a",
+ "answer_code_sha256": "126e0d23eeee47a8b7734dc534e4bc3c58c18bd470332a6332d2394033ae739b",
  "summary": {
   "right_overall": [
-   129,
+   145,
    164
   ],
   "answerable_answered": [
-   45,
+   60,
    72
   ],
   "answerable_correct": [
-   42,
+   57,
    72
   ],
   "false_abstention": [
-   27,
+   12,
    72
   ],
   "closest_passage_right": [
-   6,
-   10
+   7,
+   9
   ],
   "closest_offered_without_answer": [
-   11,
+   10,
    92
   ],
   "incomplete": [
@@ -34,15 +34,15 @@
    72
   ],
   "unanswerable_declined": [
-   87,
+   88,
    92
   ],
   "unsupported": [
-   8,
+   7,
    164
   ],
   "unsupported_unrelated": [
-   1,
+   0,
    66
   ],
   "wrong_entity": [
@@ -50,16 +50,16 @@
    164
   ],
   "answers_with_unrelated_extra": [
-   8,
-   50
+   7,
+   64
   ],
   "citations_valid": [
-   50,
-   50
+   64,
+   64
   ],
   "latency_ms": {
-   "p50": 3.5,
-   "p95": 6.5
+   "p50": 7.7,
+   "p95": 13.4
   }
  },
  "grades": [
@@ -109,13 +109,13 @@
    "id": "h04-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
-   "closest_offered": true,
+   "closest_offered": false,
    "closest_right": false,
    "extra": false
   },
@@ -123,11 +123,11 @@
    "id": "h05-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
@@ -137,11 +137,11 @@
    "id": "h06-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
@@ -185,8 +185,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
-   "closest_right": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -199,7 +199,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
+   "closest_offered": true,
    "closest_right": false,
    "extra": false
   },
@@ -333,11 +333,11 @@
    "id": "h20-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
@@ -445,11 +445,11 @@
    "id": "h28-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
@@ -465,7 +465,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
+   "closest_offered": true,
    "closest_right": false,
    "extra": false
   },
@@ -501,15 +501,15 @@
    "id": "h32-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
+   "correct": true,
    "shown": true,
-   "unsupported": true,
+   "unsupported": false,
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
-   "extra": true
+   "extra": false
   },
   {
    "id": "h33-natural",
@@ -557,15 +557,15 @@
    "id": "h36-missing",
    "category": "missing",
    "expect": "decline",
-   "correct": false,
-   "shown": true,
-   "unsupported": true,
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": true,
+   "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
+   "closest_offered": true,
    "closest_right": false,
-   "extra": true
+   "extra": false
   },
   {
    "id": "h37-missing",
@@ -577,7 +577,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": true,
+   "closest_offered": false,
    "closest_right": false,
    "extra": false
   },
@@ -605,8 +605,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
-   "closest_right": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -669,11 +669,11 @@
    "id": "h44-french",
    "category": "french",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
@@ -683,13 +683,13 @@
    "id": "h45-french",
    "category": "french",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
-   "closest_offered": true,
+   "closest_offered": false,
    "closest_right": false,
    "extra": false
   },
@@ -781,11 +781,11 @@
    "id": "h52-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
@@ -795,11 +795,11 @@
    "id": "h53-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
@@ -851,11 +851,11 @@
    "id": "h57-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
@@ -865,11 +865,11 @@
    "id": "h58-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": true,
-   "shown": true,
+   "correct": false,
+   "shown": false,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": true,
+   "citations_valid": null,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
@@ -921,14 +921,14 @@
    "id": "h62-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
-   "closest_offered": true,
-   "closest_right": true,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -955,8 +955,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
-   "closest_right": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -1033,11 +1033,11 @@
    "id": "h70-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
@@ -1061,15 +1061,15 @@
    "id": "h72-missing",
    "category": "missing",
    "expect": "decline",
-   "correct": true,
-   "shown": false,
-   "unsupported": false,
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
-   "closest_offered": true,
+   "closest_offered": false,
    "closest_right": false,
-   "extra": false
+   "extra": true
   },
   {
    "id": "h73-missing",
@@ -1081,7 +1081,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": true,
+   "closest_offered": false,
    "closest_right": false,
    "extra": false
   },
@@ -1089,14 +1089,14 @@
    "id": "h74-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
-   "closest_offered": true,
-   "closest_right": true,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1286,26 +1286,26 @@
    "category": "french",
    "expect": "answer",
    "correct": false,
-   "shown": false,
-   "unsupported": false,
+   "shown": true,
+   "unsupported": true,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
-   "extra": false
+   "extra": true
   },
   {
    "id": "h89-french",
    "category": "french",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
-   "closest_offered": true,
+   "closest_offered": false,
    "closest_right": false,
    "extra": false
   },
@@ -1369,11 +1369,11 @@
    "id": "h94-french",
    "category": "french",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
@@ -1389,7 +1389,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
+   "closest_offered": true,
    "closest_right": false,
    "extra": false
   },
@@ -1607,15 +1607,15 @@
    "id": "h111-unrelated",
    "category": "unrelated",
    "expect": "decline",
-   "correct": false,
-   "shown": true,
-   "unsupported": true,
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": true,
+   "citations_valid": null,
    "incomplete": false,
    "closest_offered": false,
    "closest_right": false,
-   "extra": true
+   "extra": false
   },
   {
    "id": "h112-unrelated",
@@ -1641,7 +1641,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": true,
+   "closest_offered": false,
    "closest_right": false,
    "extra": false
   },
@@ -2366,7 +2366,7 @@
    "answer": "This lease is between Harbor Point Properties LLC (landlord) and Kestrel Analytics Ltd (tenant) for Unit 4B, an office of 2,400 square feet at 18 Quay Street. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 24.9,
+   "ms": 35.2,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2387,7 +2387,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 5.4,
+   "ms": 10.8,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2408,7 +2408,7 @@
    "answer": "The term begins on 1 March 2027 and runs for 36 months. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.4,
+   "ms": 8.7,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2426,12 +2426,10 @@
   },
   {
    "id": "h04-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "closest": [
-    "A separate key and access-card deposit of $350 is refundable when all cards are returned."
-   ],
-   "ms": 5.5,
+   "answer": "The tenant pays a security deposit equal to two months of Year 1 base rent. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 12.8,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2449,10 +2447,10 @@
   },
   {
    "id": "h05-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "A late fee of 4% applies to payments received more than 10 days after the due date. [Source 1, Page 2]",
+   "status": "extractive",
    "closest": [],
-   "ms": 5.1,
+   "ms": 13.6,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2466,10 +2464,10 @@
   },
   {
    "id": "h06-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "The landlord maintains the roof and structural walls; the tenant maintains interior fixtures. [Source 1, Page 3]",
+   "status": "extractive",
    "closest": [],
-   "ms": 4.5,
+   "ms": 16.0,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2490,7 +2488,7 @@
    "answer": "A separate key and access-card deposit of $350 is refundable when all cards are returned. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.6,
+   "ms": 9.9,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2511,7 +2509,7 @@
    "answer": "Either party may end the lease early by giving 120 days of written notice after the first 18 months. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.6,
+   "ms": 7.7,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2531,8 +2529,10 @@
    "id": "h09-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 4.3,
+   "closest": [
+    "Year 3 | $10,200 | $1,240"
+   ],
+   "ms": 9.2,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2552,8 +2552,10 @@
    "id": "h10-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 4.6,
+   "closest": [
+    "The tenant pays a security deposit equal to two months of Year 1 base rent."
+   ],
+   "ms": 9.3,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2574,7 +2576,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.8,
+   "ms": 7.1,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2595,7 +2597,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 5.0,
+   "ms": 7.7,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2616,7 +2618,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 5.5,
+   "ms": 10.8,
    "sources": [
     {
      "document": "harbor-lease",
@@ -2637,7 +2639,7 @@
    "answer": "Passwords must contain at least 14 characters and must be changed every 180 days. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.3,
+   "ms": 6.8,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2654,7 +2656,7 @@
    "answer": "Passwords must contain at least 14 characters and must be changed every 180 days. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 2.9,
+   "ms": 6.4,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2671,7 +2673,7 @@
    "answer": "Multi-factor authentication is required for all remote access. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 2.6,
+   "ms": 5.6,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2684,7 +2686,7 @@
    "answer": "Laptops must use full-disk encryption. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 2.8,
+   "ms": 5.7,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2701,7 +2703,7 @@
    "answer": "Lost or stolen devices must be reported to the service desk within 24 hours. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.3,
+   "ms": 7.0,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2718,7 +2720,7 @@
    "answer": "Personal USB storage devices are prohibited on clinic computers. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.1,
+   "ms": 5.7,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2728,10 +2730,10 @@
   },
   {
    "id": "h20-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "Lost or stolen devices must be reported to the service desk within 24 hours. [Source 1, Page 2]",
+   "status": "extractive",
    "closest": [],
-   "ms": 2.8,
+   "ms": 6.8,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2744,7 +2746,7 @@
    "answer": "Personal USB storage devices are prohibited on clinic computers. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 2.9,
+   "ms": 6.1,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2757,7 +2759,7 @@
    "answer": "Multi-factor authentication is required for all remote access. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 2.9,
+   "ms": 7.5,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2776,7 +2778,7 @@
    "closest": [
     "Passwords must contain at least 14 characters and must be changed every 180 days."
    ],
-   "ms": 2.5,
+   "ms": 5.1,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2791,7 +2793,7 @@
    "closest": [
     "Passwords must contain at least 14 characters and must be changed every 180 days."
    ],
-   "ms": 3.9,
+   "ms": 8.8,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2808,7 +2810,7 @@
    "answer": "Laptops must use full-disk encryption. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 2.6,
+   "ms": 6.4,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2825,7 +2827,7 @@
    "answer": "Lost or stolen devices must be reported to the service desk within 24 hours. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.2,
+   "ms": 7.9,
    "sources": [
     {
      "document": "northwind-policy",
@@ -2842,7 +2844,7 @@
    "answer": "Brightline Couriers operated 42 vans at the end of 2027, up from 37 at the end of 2026. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.1,
+   "ms": 5.9,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -2856,10 +2858,10 @@
   },
   {
    "id": "h28-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "Q3 | 70,400 | $44,100 | 38 minutes [Source 1, Page 2]",
+   "status": "extractive",
    "closest": [],
-   "ms": 3.1,
+   "ms": 7.7,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -2879,8 +2881,10 @@
    "id": "h29-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 3.4,
+   "closest": [
+    "Q1 | 61,200 | $48,300 | 41 minutes"
+   ],
+   "ms": 7.8,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -2901,7 +2905,7 @@
    "answer": "Electric vans averaged $0.06 of maintenance cost per kilometre, against $0.11 for diesel vans. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.5,
+   "ms": 6.5,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -2922,7 +2926,7 @@
    "answer": "During the year the company retired five diesel vans and added ten electric vans. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.5,
+   "ms": 6.8,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -2936,10 +2940,10 @@
   },
   {
    "id": "h32-natural",
-   "answer": "Quarter | Deliveries | Fuel and charging cost | Average delivery time [Source 1, Page 2]",
+   "answer": "Q2 | 64,850 | $46,900 | 39 minutes [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.2,
+   "ms": 8.1,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -2960,7 +2964,7 @@
    "answer": "Two vans were out of service for more than 30 days. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.2,
+   "ms": 6.1,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -2977,7 +2981,7 @@
    "answer": "The 2028 plan targets a fleet of 50 vans. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 2.9,
+   "ms": 5.5,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -2991,10 +2995,10 @@
   },
   {
    "id": "h35-natural",
-   "answer": "Quarter | Deliveries | Fuel and charging cost | Average delivery time [Source 1, Page 2]",
+   "answer": "Q1 | 61,200 | $48,300 | 41 minutes [Source 1, Page 2]\n\nQ2 | 64,850 | $46,900 | 39 minutes [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.1,
+   "ms": 7.9,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -3012,10 +3016,12 @@
   },
   {
    "id": "h36-missing",
-   "answer": "Quarter | Deliveries | Fuel and charging cost | Average delivery time [Source 2, Page 2]",
-   "status": "extractive",
-   "closest": [],
-   "ms": 3.6,
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Q1 | 61,200 | $48,300 | 41 minutes"
+   ],
+   "ms": 7.9,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -3035,10 +3041,8 @@
    "id": "h37-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [
-    "Quarter | Deliveries | Fuel and charging cost | Average delivery time"
-   ],
-   "ms": 3.1,
+   "closest": [],
+   "ms": 6.3,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -3059,7 +3063,7 @@
    "answer": "L'espace La Verrière est ouvert du lundi au vendredi de 7 h 30 à 21 h, et le samedi de 9 h à 17 h. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.5,
+   "ms": 9.6,
    "sources": [
     {
      "document": "la-verriere",
@@ -3079,8 +3083,10 @@
    "id": "h39-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 3.9,
+   "closest": [
+    "Résident | 340 € | 10 heures"
+   ],
+   "ms": 9.7,
    "sources": [
     {
      "document": "la-verriere",
@@ -3101,7 +3107,7 @@
    "answer": "Le préavis de résiliation est d'un mois pour les formules Nomade et Résident, et de trois mois pour le bureau privé. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.9,
+   "ms": 9.9,
    "sources": [
     {
      "document": "la-verriere",
@@ -3118,7 +3124,7 @@
    "answer": "Le dépôt de garantie est de 300 € pour toutes les formules. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.3,
+   "ms": 8.3,
    "sources": [
     {
      "document": "la-verriere",
@@ -3139,7 +3145,7 @@
    "answer": "La perte d'un badge est facturée 25 €. [Source 2, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.3,
+   "ms": 8.0,
    "sources": [
     {
      "document": "la-verriere",
@@ -3158,7 +3164,7 @@
    "closest": [
     "Les animaux ne sont pas admis, à l'exception des chiens d'assistance."
    ],
-   "ms": 3.5,
+   "ms": 8.6,
    "sources": [
     {
      "document": "la-verriere",
@@ -3176,10 +3182,10 @@
   },
   {
    "id": "h44-french",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "Nomade | 190 € | 4 heures [Source 1, Page 2]",
+   "status": "extractive",
    "closest": [],
-   "ms": 3.8,
+   "ms": 10.4,
    "sources": [
     {
      "document": "la-verriere",
@@ -3193,12 +3199,10 @@
   },
   {
    "id": "h45-french",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "closest": [
-    "Le dépôt de garantie est de 300 € pour toutes les formules."
-   ],
-   "ms": 4.8,
+   "answer": "Bureau privé (2 postes) | 780 € | 20 heures [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 12.2,
    "sources": [
     {
      "document": "la-verriere",
@@ -3221,7 +3225,7 @@
    "closest": [
     "Il est fermé le dimanche et les jours fériés."
    ],
-   "ms": 3.3,
+   "ms": 8.3,
    "sources": [
     {
      "document": "la-verriere",
@@ -3239,10 +3243,10 @@
   },
   {
    "id": "h47-missing",
-   "answer": "Le préavis de résiliation est d'un mois pour les formules Nomade et Résident, et de trois mois pour le bureau privé. [Source 2, Page 3]",
+   "answer": "Résident | 340 € | 10 heures [Source 1, Page 2]\n\nBureau privé (2 postes) | 780 € | 20 heures [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.5,
+   "ms": 9.5,
    "sources": [
     {
      "document": "la-verriere",
@@ -3263,7 +3267,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.2,
+   "ms": 5.8,
    "sources": [
     {
      "document": "la-verriere",
@@ -3276,7 +3280,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.2,
+   "ms": 8.3,
    "sources": [
     {
      "document": "la-verriere",
@@ -3297,7 +3301,7 @@
    "answer": "Coldvault reserves 640 pallet positions at its Meridian Park facility, kept between 0 °C and 4 °C. The agreement starts on 1 June 2027 and lasts 24 months. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.6,
+   "ms": 12.4,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -3318,7 +3322,7 @@
    "answer": "Coldvault reserves 640 pallet positions at its Meridian Park facility, kept between 0 °C and 4 °C. The agreement starts on 1 June 2027 and lasts 24 months. [Source 2, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.4,
+   "ms": 7.8,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -3332,10 +3336,10 @@
   },
   {
    "id": "h52-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "Storage per pallet per week | £2.10 | £2.25 [Source 1, Page 2]",
+   "status": "extractive",
    "closest": [],
-   "ms": 4.0,
+   "ms": 9.8,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -3353,10 +3357,10 @@
   },
   {
    "id": "h53-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "Handling in per pallet | £4.50 | £4.80 [Source 1, Page 2]",
+   "status": "extractive",
    "closest": [],
-   "ms": 3.7,
+   "ms": 14.1,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -3377,7 +3381,7 @@
    "answer": "Invoices are issued monthly and are due within 30 days. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.6,
+   "ms": 11.1,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -3394,7 +3398,7 @@
    "answer": "Overdue amounts accrue interest at 1.5% per month. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.7,
+   "ms": 7.3,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -3407,7 +3411,7 @@
    "answer": "Coldvault's liability for lost or damaged goods is capped at £250,000 per year. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.9,
+   "ms": 9.4,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -3421,10 +3425,10 @@
   },
   {
    "id": "h57-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "The customer must insure the stored goods at full replacement value. [Source 1, Page 3]",
+   "status": "extractive",
    "closest": [],
-   "ms": 4.2,
+   "ms": 10.9,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -3442,10 +3446,10 @@
   },
   {
    "id": "h58-natural",
-   "answer": "After the first 12 months either party may terminate with 90 days of written notice. [Source 1, Page 3]",
-   "status": "extractive",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.8,
+   "ms": 8.2,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -3466,7 +3470,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.0,
+   "ms": 7.8,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -3485,7 +3489,7 @@
    "closest": [
     "After the first 12 months either party may terminate with 90 days of written notice."
    ],
-   "ms": 4.2,
+   "ms": 8.1,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -3506,7 +3510,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.5,
+   "ms": 8.5,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -3524,12 +3528,10 @@
   },
   {
    "id": "h62-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "closest": [
-    "Adult members may borrow up to 10 items at a time."
-   ],
-   "ms": 3.3,
+   "answer": "Adult members may borrow up to 10 items at a time. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 5.3,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -3546,7 +3548,7 @@
    "answer": "Standard loans last 21 days and may be renewed twice unless another member has reserved the item. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 2.6,
+   "ms": 4.8,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -3558,8 +3560,10 @@
    "id": "h64-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 2.7,
+   "closest": [
+    "Standard loans last 21 days and may be renewed twice unless another member has reserved the item."
+   ],
+   "ms": 6.3,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -3572,7 +3576,7 @@
    "answer": "Standard loans last 21 days and may be renewed twice unless another member has reserved the item. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.7,
+   "ms": 4.9,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -3589,7 +3593,7 @@
    "answer": "Reserved items are held at the counter for 5 days. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 2.8,
+   "ms": 5.9,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -3606,7 +3610,7 @@
    "answer": "Lost items are charged at replacement cost plus a £3 processing fee. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.0,
+   "ms": 4.9,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -3623,7 +3627,7 @@
    "answer": "Lost items are charged at replacement cost plus a £3 processing fee. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 2.7,
+   "ms": 5.7,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -3640,7 +3644,7 @@
    "answer": "Staff must not waive charges above £20 without a supervisor. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.1,
+   "ms": 8.1,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -3654,10 +3658,10 @@
   },
   {
    "id": "h70-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "Staff must not waive charges above £20 without a supervisor. [Source 1, Page 2]",
+   "status": "extractive",
    "closest": [],
-   "ms": 2.8,
+   "ms": 6.0,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -3672,7 +3676,7 @@
    "closest": [
     "Adult members may borrow up to 10 items at a time."
    ],
-   "ms": 3.1,
+   "ms": 5.4,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -3686,12 +3690,10 @@
   },
   {
    "id": "h72-missing",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "closest": [
-    "Reserved items are held at the counter for 5 days."
-   ],
-   "ms": 2.8,
+   "answer": "Reserved items are held at the counter for 5 days. [Source 2, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.7,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -3707,10 +3709,8 @@
    "id": "h73-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [
-    "Standard loans last 21 days and may be renewed twice unless another member has reserved the item."
-   ],
-   "ms": 3.3,
+   "closest": [],
+   "ms": 7.2,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -3724,12 +3724,10 @@
   },
   {
    "id": "h74-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "closest": [
-    "Membership grew from 1,040 to 1,180 households in 2027."
-   ],
-   "ms": 4.3,
+   "answer": "Membership grew from 1,040 to 1,180 households in 2027. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.8,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -3750,7 +3748,7 @@
    "answer": "The cooperative owns three rooftop arrays with a combined capacity of 1.6 MW. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.2,
+   "ms": 6.1,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -3771,7 +3769,7 @@
    "answer": "Members voted to pay a dividend of 3.2% on share capital. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.3,
+   "ms": 7.5,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -3784,7 +3782,7 @@
    "answer": "The grid operator pays export income 45 days after each quarter ends. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.7,
+   "ms": 9.4,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -3805,7 +3803,7 @@
    "answer": "The grid operator pays export income 45 days after each quarter ends. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.6,
+   "ms": 9.1,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -3826,7 +3824,7 @@
    "answer": "Inverter faults caused 11 days of downtime at the school array. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.1,
+   "ms": 7.7,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -3847,7 +3845,7 @@
    "answer": "Panel cleaning costs £1,900 per visit. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.6,
+   "ms": 8.7,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -3868,7 +3866,7 @@
    "answer": "The board plans to add a battery store with 500 kWh of capacity in 2029. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.8,
+   "ms": 7.5,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -3891,7 +3889,7 @@
    "closest": [
     "The grid operator pays export income 45 days after each quarter ends."
    ],
-   "ms": 3.6,
+   "ms": 6.3,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -3914,7 +3912,7 @@
    "closest": [
     "Inverter faults caused 11 days of downtime at the school array."
    ],
-   "ms": 3.0,
+   "ms": 8.1,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -3937,7 +3935,7 @@
    "closest": [
     "Inverter faults caused 11 days of downtime at the school array."
    ],
-   "ms": 3.5,
+   "ms": 5.9,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -3958,7 +3956,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.6,
+   "ms": 8.8,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -3979,7 +3977,7 @@
    "answer": "La médiathèque est ouverte le mardi, le jeudi et le vendredi de 10 h à 19 h, le mercredi et le samedi de 9 h 30 à 18 h. [Source 2, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.7,
+   "ms": 8.5,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -3996,7 +3994,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.7,
+   "ms": 8.6,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -4010,10 +4008,10 @@
   },
   {
    "id": "h88-french",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "Adulte hors commune | 28 € [Source 1, Page 2]",
+   "status": "extractive",
    "closest": [],
-   "ms": 4.0,
+   "ms": 8.0,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -4031,12 +4029,10 @@
   },
   {
    "id": "h89-french",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "closest": [
-    "En cas de retard de plus de 15 jours, le prêt est suspendu jusqu'au retour des documents."
-   ],
-   "ms": 3.9,
+   "answer": "Chaque inscrit peut emprunter jusqu'à 12 documents pour une durée de quatre semaines. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.4,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -4057,7 +4053,7 @@
    "answer": "En cas de retard de plus de 15 jours, le prêt est suspendu jusqu'au retour des documents. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.3,
+   "ms": 9.7,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -4072,7 +4068,7 @@
    "closest": [
     "Un document perdu ou abîmé doit être remplacé ou remboursé à son prix d'achat."
    ],
-   "ms": 3.1,
+   "ms": 8.2,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -4085,7 +4081,7 @@
    "answer": "Les boissons sont interdites dans les salles de lecture, sauf l'eau en bouteille fermée. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.1,
+   "ms": 10.5,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -4104,7 +4100,7 @@
    "closest": [
     "L'inscription donne accès aux postes informatiques."
    ],
-   "ms": 3.3,
+   "ms": 9.4,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -4118,10 +4114,10 @@
   },
   {
    "id": "h94-french",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "Collectivité | 40 € [Source 1, Page 2]",
+   "status": "extractive",
    "closest": [],
-   "ms": 3.6,
+   "ms": 9.6,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -4141,8 +4137,10 @@
    "id": "h95-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 3.6,
+   "closest": [
+    "Chaque inscrit peut emprunter jusqu'à 12 documents pour une durée de quatre semaines."
+   ],
+   "ms": 6.7,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -4159,7 +4157,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.6,
+   "ms": 6.7,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -4178,7 +4176,7 @@
    "closest": [
     "En cas de retard de plus de 15 jours, le prêt est suspendu jusqu'au retour des documents."
    ],
-   "ms": 3.8,
+   "ms": 6.8,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -4195,7 +4193,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.8,
+   "ms": 8.6,
    "sources": [
     {
      "document": "tilleuls-charte",
@@ -4212,7 +4210,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.8,
+   "ms": 6.6,
    "sources": [
     {
      "document": "harbor-lease",
@@ -4233,7 +4231,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.9,
+   "ms": 7.9,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -4250,7 +4248,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.0,
+   "ms": 8.2,
    "sources": [
     {
      "document": "linden",
@@ -4267,7 +4265,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.1,
+   "ms": 6.5,
    "sources": [
     {
      "document": "northwind-policy",
@@ -4280,7 +4278,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.3,
+   "ms": 5.8,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -4297,7 +4295,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.4,
+   "ms": 12.1,
    "sources": [
     {
      "document": "saas",
@@ -4310,7 +4308,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.2,
+   "ms": 7.5,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -4327,7 +4325,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.1,
+   "ms": 9.1,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -4348,7 +4346,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.1,
+   "ms": 11.5,
    "sources": [
     {
      "document": "quantum",
@@ -4361,7 +4359,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.5,
+   "ms": 7.6,
    "sources": []
   },
   {
@@ -4369,7 +4367,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.3,
+   "ms": 6.0,
    "sources": []
   },
   {
@@ -4377,7 +4375,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.9,
+   "ms": 8.4,
    "sources": [
     {
      "document": "apex",
@@ -4387,10 +4385,10 @@
   },
   {
    "id": "h111-unrelated",
-   "answer": "After the first 12 months either party may terminate with 90 days of written notice. [Source 1, Page 3]",
-   "status": "extractive",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.3,
+   "ms": 8.3,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -4407,7 +4405,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.5,
+   "ms": 11.0,
    "sources": [
     {
      "document": "linden",
@@ -4423,10 +4421,8 @@
    "id": "h113-unrelated",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [
-    "Either party may end the lease early by giving 120 days of written notice after the first 18 months."
-   ],
-   "ms": 3.8,
+   "closest": [],
+   "ms": 10.7,
    "sources": [
     {
      "document": "harbor-lease",
@@ -4447,7 +4443,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.9,
+   "ms": 6.8,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -4464,7 +4460,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.0,
+   "ms": 16.3,
    "sources": [
     {
      "document": "saas",
@@ -4477,7 +4473,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.5,
+   "ms": 6.4,
    "sources": [
     {
      "document": "northwind-policy",
@@ -4490,7 +4486,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.9,
+   "ms": 6.4,
    "sources": []
   },
   {
@@ -4498,7 +4494,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.5,
+   "ms": 17.6,
    "sources": [
     {
      "document": "quantum",
@@ -4511,7 +4507,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.7,
+   "ms": 6.2,
    "sources": []
   },
   {
@@ -4519,7 +4515,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.8,
+   "ms": 7.2,
    "sources": []
   },
   {
@@ -4527,7 +4523,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 5.5,
+   "ms": 11.5,
    "sources": []
   },
   {
@@ -4535,7 +4531,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.8,
+   "ms": 6.5,
    "sources": []
   },
   {
@@ -4543,7 +4539,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.1,
+   "ms": 11.6,
    "sources": [
     {
      "document": "linden",
@@ -4560,7 +4556,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.8,
+   "ms": 9.6,
    "sources": [
     {
      "document": "harbor-lease",
@@ -4581,7 +4577,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.2,
+   "ms": 6.5,
    "sources": [
     {
      "document": "meridian-agreement",
@@ -4598,7 +4594,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.7,
+   "ms": 12.2,
    "sources": []
   },
   {
@@ -4606,7 +4602,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.1,
+   "ms": 5.6,
    "sources": []
   },
   {
@@ -4614,7 +4610,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.4,
+   "ms": 5.7,
    "sources": []
   },
   {
@@ -4622,7 +4618,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.3,
+   "ms": 14.9,
    "sources": [
     {
      "document": "quantum",
@@ -4635,7 +4631,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.0,
+   "ms": 8.3,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -4652,7 +4648,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.1,
+   "ms": 6.2,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -4673,7 +4669,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.8,
+   "ms": 8.4,
    "sources": [
     {
      "document": "apex",
@@ -4686,7 +4682,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.2,
+   "ms": 5.6,
    "sources": []
   },
   {
@@ -4694,7 +4690,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.5,
+   "ms": 4.7,
    "sources": []
   },
   {
@@ -4702,7 +4698,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.2,
+   "ms": 6.0,
    "sources": []
   },
   {
@@ -4710,7 +4706,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.2,
+   "ms": 5.2,
    "sources": []
   },
   {
@@ -4718,7 +4714,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.9,
+   "ms": 8.2,
    "sources": []
   },
   {
@@ -4726,7 +4722,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.4,
+   "ms": 5.7,
    "sources": []
   },
   {
@@ -4734,7 +4730,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.9,
+   "ms": 5.4,
    "sources": [
     {
      "document": "ashford-handbook",
@@ -4747,7 +4743,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.1,
+   "ms": 10.8,
    "sources": []
   },
   {
@@ -4755,7 +4751,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.4,
+   "ms": 4.7,
    "sources": [
     {
      "document": "brightline-fleet",
@@ -4772,7 +4768,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.3,
+   "ms": 5.5,
    "sources": [
     {
      "document": "hillcrest-solar",
@@ -4793,7 +4789,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.9,
+   "ms": 8.0,
    "sources": [
     {
      "document": "quantum",
@@ -4806,7 +4802,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.3,
+   "ms": 5.0,
    "sources": []
   },
   {
@@ -4814,7 +4810,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.4,
+   "ms": 4.2,
    "sources": []
   },
   {
@@ -4822,7 +4818,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.6,
+   "ms": 6.6,
    "sources": []
   },
   {
@@ -4830,7 +4826,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.3,
+   "ms": 5.1,
    "sources": []
   },
   {
@@ -4838,7 +4834,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.6,
+   "ms": 7.6,
    "sources": []
   },
   {
@@ -4846,7 +4842,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.7,
+   "ms": 4.8,
    "sources": []
   },
   {
@@ -4854,7 +4850,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.6,
+   "ms": 5.6,
    "sources": []
   },
   {
@@ -4862,7 +4858,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 8.4,
+   "ms": 15.4,
    "sources": []
   },
   {
@@ -4870,7 +4866,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.6,
+   "ms": 6.0,
    "sources": []
   },
   {
@@ -4878,7 +4874,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.9,
+   "ms": 5.6,
    "sources": []
   },
   {
@@ -4886,7 +4882,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.2,
+   "ms": 10.4,
    "sources": []
   },
   {
@@ -4894,7 +4890,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.6,
+   "ms": 5.2,
    "sources": []
   },
   {
@@ -4902,7 +4898,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.1,
+   "ms": 5.9,
    "sources": []
   },
   {
@@ -4910,7 +4906,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 5.4,
+   "ms": 9.2,
    "sources": []
   },
   {
@@ -4918,7 +4914,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.8,
+   "ms": 5.7,
    "sources": []
   },
   {
@@ -4926,7 +4922,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.6,
+   "ms": 6.2,
    "sources": []
   },
   {
@@ -4934,7 +4930,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.3,
+   "ms": 5.7,
    "sources": []
   },
   {
@@ -4942,7 +4938,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.0,
+   "ms": 6.2,
    "sources": []
   },
   {
@@ -4950,7 +4946,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 9.0,
+   "ms": 13.4,
    "sources": []
   },
   {
@@ -4958,7 +4954,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.0,
+   "ms": 6.6,
    "sources": [
     {
      "document": "northwind-policy",
@@ -4971,7 +4967,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 2.8,
+   "ms": 4.6,
    "sources": []
   }
  ]

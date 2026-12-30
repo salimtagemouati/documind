@@ -67,12 +67,17 @@ class Excerpts:
 _WORD = re.compile(r"\d+(?:[.,]\d+)*|[^\W\d_]+(?:\d+)?")
 
 
+_NTH = {word: str(number) for number, words in enumerate((
+    "first premiere", "second deuxieme seconde", "third troisieme", "fourth quatrieme", "fifth cinquieme"), 1) for word in words.split()}
+_NTH_YEAR = re.compile(rf"\b({'|'.join(_NTH)}) (year|annee)\b")
+
+
 def _simplify(text: str) -> str:
     text = fold(text)
     for phrase, word in PHRASES.items():
         if phrase in text:
             text = re.sub(rf"(?<!\w){re.escape(phrase)}(?!\w)", word, text)
-    return text
+    return _NTH_YEAR.sub(lambda m: f"{m[2]} {_NTH[m[1]]}", text)  # "the third year" is "Year 3" in a table
 
 
 def _number(word: str) -> str:
@@ -159,6 +164,8 @@ class _Sentence:
 
 def _is_heading(line: str, following: str = "") -> bool:
     """A line that names what follows. "Effective date: 15 January" and "- Overtime: 1.5 times" say something themselves."""
+    if _CELL.search(line):
+        return False
     if re.search(r"[.!?][\"'»)\]]*$", line) and not re.fullmatch(r"\s*\d+(?:\.\d+)*\.?\s*[^.]*", line):
         return False
     label, colon, value = line.partition(":")
@@ -166,6 +173,9 @@ def _is_heading(line: str, following: str = "") -> bool:
         # "Dogs: Dunley" above "Dogs are not allowed." names a section of its own.
         return len(line.split()) < 5 and not re.search(r"\d", line) and following.rstrip().endswith(".") and not _is_label(following)
     return not (re.match(r"\s*[-•*|]", line) and re.search(r"\d", line)) and len(line.split()) < 12
+
+
+_CELL = re.compile(r" \| |\t")
 
 
 def _is_label(line: str) -> bool:
@@ -189,6 +199,10 @@ def _sentences(evidence: list[dict]) -> list[_Sentence]:
         for line, following in zip(lines, [*lines[1:], ""]):
             if _PAGE.search(fold(line)) and len(line.split()) < 14 or len(pages_with[document, fold(line)]) > 1:
                 continue
+            if _CELL.search(line) and not re.search(r"\d", line) and _CELL.search(following):
+                section += 1
+                intro = line  # the column names, which every row below shares
+                continue
             if _is_heading(line, following):
                 section += 1
                 if line.endswith(":"):
@@ -196,7 +210,7 @@ def _sentences(evidence: list[dict]) -> list[_Sentence]:
                 else:
                     heading, intro = line, ""
                 continue
-            if not re.match(r"\s*[-•*]", line):
+            if not re.match(r"\s*[-•*]", line) and not (_CELL.search(line) and _CELL.search(intro)):
                 intro = ""
             for part in _SENTENCE_END.split(line):
                 part = part.strip()
@@ -225,6 +239,11 @@ _OFTEN = re.compile(rf"\binterv(?:al|alle)s?\b|\b(?:once|twice|{_COUNT} (?:times
                     r"|\b(?:daily|weekly|monthly|quarterly|yearly|annually|quotidien|hebdomadaire|mensuel|trimestriel|annuel)")
 _SIZE = re.compile(r"\d\s?(?:[kmgt]?b|bits?|bytes?|m2|m²|metres?|meters?|cm|km|kg|tonnes?|cubic|square|litres?)\b")
 _NAME = re.compile(r"(?<=[a-zà-ÿ,(] )[A-ZÀ-Ý][a-zà-ÿ]+|[A-ZÀ-Ý][a-zà-ÿ]+ [A-ZÀ-Ý][a-zà-ÿ]+")
+# "Who maintains the roof?" "The landlord does."
+_ROLE = re.compile(r"\b(?:landlord|tenant|lessor|lessee|owner|customer|client|provider|supplier|contractor|employer|employee|staff|manager|supervisor|"
+                   r"director|coordinator|chair|board|council|committee|department|desk|office|team|crew|members?|volunteers?|insurer|"
+                   r"policyholder|operator|technician|teacher|doctor|nurse|driver|author|bailleur|locataire|proprietaire|fournisseur|prestataire|"
+                   r"employeur|salarie|responsable|directeur|directrice|gardien|equipe|service|mairie|conseil|syndic|membres?|enseignant|medecin)s?\b")
 _FIGURE = re.compile(r"\d")
 
 _ASKS = (
@@ -245,12 +264,15 @@ _ASKS = (
                           r"ages?|limite|hauteur|poids|largeur|longueur|capacite|vitesse|taux|nombre|numero)\b")),
     ("who", re.compile(r"\bwho\b|\bwhom\b|\bqui (?!est obligatoire)|\bwhose\b")),
 )
+_CONSEQUENCE = re.compile(r"\bwhat (?:happens|if|are the consequences)\b|\bque (?:se passe|faire|dois)\b|\bqu'arrive\b")
 _PRICED = re.compile(r"\b(?:price|prices|cost|costs|fees?|wages?|salary|salaries|loyer|rent|prix|tarif|frais|cout|coute|coutent|salaire)\b")
 _ABOUT_MONEY = re.compile(r"\b(?:what|which|how much|quels?|quelles?|combien)\b")
 
 
 def _kind(clause: str) -> str | None:
     text = _simplify(clause)
+    if _CONSEQUENCE.search(text):
+        return None  # "What happens if the rent is late?" does not ask for a price.
     for name, pattern in _ASKS:
         if pattern.search(text) and (name != "money" or _ABOUT_MONEY.search(text)):
             return name
@@ -261,6 +283,8 @@ def _holds(kind: str | None, sentence: _Sentence, clause: str) -> bool:
     """Does the sentence hold the kind of thing that was asked for?"""
     text = _simplify(sentence.text)
     if kind == "count":
+        if re.search(r"\bhow many times\b|\bcombien de fois\b", _simplify(clause)):
+            return re.search(rf"\b(?:once|twice|{_COUNT} (?:times|fois)|une fois)\b", text) is not None
         counted = [word for word in _words(re.split(r"\bhow many\b|\bcombien (?:de |d')?", _simplify(clause))[-1]) if word not in FILLER]
         unit = next((word for word in counted[:2] if _UNITS.match(word)), None)  # "vacation days"
         return not counted or _counts(unit or counted[0], sentence.words, text)
@@ -269,7 +293,7 @@ def _holds(kind: str | None, sentence: _Sentence, clause: str) -> bool:
             re.search(r"\b(?:only (?:when|if|after)|during|once|before|until|pendant|avant|lorsque|des que)\b", text))
     if kind == "money":
         # A deposit may be a percentage. A price or a wage is not.
-        return bool(_MONEY.search(text) or _PERCENT.search(text) and not _PRICED.search(_simplify(clause)))
+        return bool(_MONEY.search(text) or re.search(r"\b(?:equal to|equivalent|egal[e]? a)\b", text) or _PERCENT.search(text) and not _PRICED.search(_simplify(clause)))
     if kind == "speed":
         return bool(_DURATION.search(text) or _CLOCK.search(text) or re.search(r"\d.{0,20}\b(?:per|a|par) (?:second|hour|minute|seconde|heure)", text))
     if kind == "often":
@@ -279,7 +303,7 @@ def _holds(kind: str | None, sentence: _Sentence, clause: str) -> bool:
     if kind == "figure":
         text = re.sub(r"\b(?:section|article|clause|page|version|chapter|chapitre) \d+", "", text)
     if kind == "who":
-        return bool(_NAME.search(sentence.text))
+        return bool(_NAME.search(sentence.text) or _ROLE.search(text))
     patterns = {"clock": (_CLOCK,), "duration": (_DURATION, _CLOCK), "percent": (_PERCENT,), "figure": (_FIGURE, _MONEY)}
     return kind is None or any(pattern.search(text) for pattern in patterns[kind])
 
@@ -351,6 +375,15 @@ def _without_runs(text: str) -> str:
 
 _IMPLIED = {"money": CONCEPTS["price"] | CONCEPTS["pay"], "size": CONCEPTS["size"], "duration": CONCEPTS["duration"]}
 _IMPLIED["figure"] = _IMPLIED["money"]
+# "Up to 10 items" says "maximum" by itself.
+_BOUNDS = ((frozenset("maximum max limit limite plafond".split()),
+            re.compile(r"\b(?:up to|at most|no more than|not (?:to )?exceed|capped|limited to|maximum|jusqu'a|au plus|plafonne|limite a)\b")),
+           (frozenset("minimum min".split()), re.compile(r"\b(?:at least|no less than|minimum|au moins)\b")))
+
+
+def _bounds(sentence: _Sentence) -> set[str]:
+    text = fold(sentence.text)
+    return {word for words, pattern in _BOUNDS if pattern.search(text) for word in words}
 
 
 class _Reader:
@@ -441,6 +474,7 @@ class _Reader:
         elif implied and not _holds("money" if kind == "figure" else kind, sentence, ""):
             implied = frozenset()
         asked_names = {fold(name) for name in self.scope.names}
+        bounds = _bounds(sentence)
         halves = {part for word in re.findall(r"\w+-\w+", fold(sentence.text)) for part in word.split("-")
                   if not {_stem(half) for half in word.split("-")} <= {_stem(term) for term in terms}}
         for term in terms:
@@ -452,6 +486,8 @@ class _Reader:
                 inside = max(inside, likeness)
             if _ideas(term) & implied:
                 inside = max(inside, SAME_IDEA)  # "$90" says "costs" and "24 m²" says "area" by itself.
+            if term in bounds:
+                inside = SAME_IDEA
             before = max((_likeness(term, word) for word in sentence.intro_words), default=0)
             inside = max(inside, (CONTEXT if topic else SAME_IDEA) * before)
             around = CONTEXT * max((_likeness(term, word) for word in sentence.context_words), default=0)
@@ -503,7 +539,8 @@ def signs(reader: _Reader, clause: str, terms: list[str], kind: str | None) -> n
         share, own, _ = reader.cover(terms, by_term, sentence, kind)
         holds = _holds(kind, sentence, clause)
         other = _other_time(terms, sentence)
-        inside = np.array([SAME_IDEA if holds and _ideas(term) & implied else 0.0 for term in terms])
+        bounds = _bounds(sentence)
+        inside = np.array([SAME_IDEA if holds and _ideas(term) & implied or term in bounds else 0.0 for term in terms])
         inside = np.maximum(inside, [max((_likeness(term, word) for word in sentence.words), default=0.0) for term in terms])
         around = np.array([max((_likeness(term, word) for word in sentence.context_words | sentence.intro_words), default=0.0) for term in terms])
         heading = around.max()
@@ -552,14 +589,17 @@ def _fitted() -> dict:
 
 
 def chances(table: np.ndarray, fitted: dict) -> np.ndarray:
-    """How likely each sentence is to answer, by the practice questions. Zero without the kind of thing asked for,
-    or when nothing but the price word fits: "What does an iPhone cost?" is not answered by any other price."""
+    """How likely each sentence is to answer, by the practice questions."""
+    def sign(name):
+        return table[:, SIGNS.index(name)]
     total = fitted["base"] + (table - np.array(fitted["mean"])) / np.array(fitted["spread"]) @ np.array(fitted["weight"])
-    possible = (table[:, SIGNS.index("fails")] == 0) & (table[:, SIGNS.index("subject_met")] >= MIN_SUBJECT)
-    found = np.where(possible, 1 / (1 + np.exp(-np.clip(total, -30, 30))), 0.0)
-    # Close in meaning, but no word in common and a word the files lack: worth offering, never quoted as the answer.
-    vague = (table[:, SIGNS.index("literal")] == 0) & (table[:, SIGNS.index("unmet_nouns")] > 0)
-    return np.where(vague, np.minimum(found, ANSWER - 0.01), found)
+    found = 1 / (1 + np.exp(-np.clip(total, -30, 30)))
+    # Only the price word fits: "What does an iPhone cost?" is not answered by any other price.
+    found = np.where(sign("subject_met") >= MIN_SUBJECT, found, 0.0)
+    # Without the kind of thing asked for, or without one word in common while a word is missing from the files,
+    # a sentence may be offered as the closest one but is never quoted as the answer.
+    doubtful = (sign("fails") > 0) | (sign("literal") == 0) & (sign("unmet_nouns") > 0)
+    return np.where(doubtful, np.minimum(found, ANSWER - 0.01), found)
 
 
 def _on_topic(reader: _Reader, terms: list[str]) -> list[tuple[float, _Sentence, set[str]]]:

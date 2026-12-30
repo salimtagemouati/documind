@@ -3,30 +3,30 @@
  "dataset_sha256": "8ad60ec65724ae03d6d28b48c7704e405709562c37b2e5b4012f08ba71994364",
  "split": "heldout",
  "revision": "working tree",
- "answer_code_sha256": "db7ecb61ff222d0685ef89dac55c5615369d2608b10175e145bd75baedc12f7a",
+ "answer_code_sha256": "126e0d23eeee47a8b7734dc534e4bc3c58c18bd470332a6332d2394033ae739b",
  "summary": {
   "right_overall": [
-   50,
+   51,
    61
   ],
   "answerable_answered": [
-   30,
+   31,
    38
   ],
   "answerable_correct": [
-   28,
+   29,
    38
   ],
   "false_abstention": [
-   8,
+   7,
    38
   ],
   "closest_passage_right": [
-   5,
-   7
+   4,
+   6
   ],
   "closest_offered_without_answer": [
-   3,
+   4,
    22
   ],
   "incomplete": [
@@ -51,15 +51,15 @@
   ],
   "answers_with_unrelated_extra": [
    4,
-   31
+   32
   ],
   "citations_valid": [
-   31,
-   31
+   32,
+   32
   ],
   "latency_ms": {
-   "p50": 7.8,
-   "p95": 12.9
+   "p50": 9.0,
+   "p95": 17.9
   }
  },
  "grades": [
@@ -165,14 +165,14 @@
    "id": "h08-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
-   "closest_offered": true,
-   "closest_right": true,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -619,7 +619,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
+   "closest_offered": true,
    "closest_right": false,
    "extra": false
   },
@@ -924,7 +924,7 @@
    "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 1, Page 1]\n\nThe monthly fee is $24 for a dog and $17 for a cat. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.0,
+   "ms": 13.6,
    "sources": [
     {
      "document": "vet",
@@ -937,7 +937,7 @@
    "answer": "Animals older than 9 years cannot join. [Source 2, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 30.4,
+   "ms": 24.9,
    "sources": [
     {
      "document": "vet",
@@ -954,7 +954,7 @@
    "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.0,
+   "ms": 12.2,
    "sources": [
     {
      "document": "vet",
@@ -971,7 +971,7 @@
    "answer": "Dr. Imogen Tarrant leads the emergency team. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.9,
+   "ms": 11.0,
    "sources": [
     {
      "document": "vet",
@@ -988,7 +988,7 @@
    "answer": "Installation includes an on-site setup visit and calibration. [Source 2, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.4,
+   "ms": 12.0,
    "sources": [
     {
      "document": "linden",
@@ -1007,7 +1007,7 @@
    "closest": [
     "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance."
    ],
-   "ms": 12.7,
+   "ms": 16.4,
    "sources": [
     {
      "document": "saas",
@@ -1020,7 +1020,7 @@
    "answer": "Provider shall defend, indemnify, and hold harmless Customer against any third-party claims, suits, or actions alleging that the CloudScale Platform infringes or misappropriates any copyright, patent, or trade secret, provided Customer gives prompt written notice and control of defense to Provider. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.7,
+   "ms": 16.1,
    "sources": [
     {
      "document": "saas",
@@ -1030,12 +1030,10 @@
   },
   {
    "id": "h08-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "closest": [
-    "- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing."
-   ],
-   "ms": 12.7,
+   "answer": "- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing. [Source 1]\n\n- Immutable MemTable: Read-only memory buffer queued for disk flush. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 18.4,
    "sources": [
     {
      "document": "quantum",
@@ -1050,7 +1048,7 @@
    "closest": [
     "During leader failure, followers trigger election within 300ms, with zero data loss for acknowledged transactions."
    ],
-   "ms": 12.6,
+   "ms": 17.6,
    "sources": [
     {
      "document": "quantum",
@@ -1063,7 +1061,7 @@
    "answer": "ApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 12.9,
+   "ms": 9.0,
    "sources": [
     {
      "document": "apex",
@@ -1076,7 +1074,7 @@
    "answer": "Net Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.8,
+   "ms": 16.2,
    "sources": [
     {
      "document": "apex",
@@ -1091,7 +1089,7 @@
    "closest": [
     "Animals older than 9 years cannot join."
    ],
-   "ms": 6.7,
+   "ms": 7.0,
    "sources": [
     {
      "document": "vet",
@@ -1108,7 +1106,7 @@
    "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 2, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.8,
+   "ms": 6.4,
    "sources": [
     {
      "document": "vet",
@@ -1125,7 +1123,7 @@
    "answer": "To stop it, write to us before the renewal date. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.3,
+   "ms": 4.8,
    "sources": [
     {
      "document": "vet",
@@ -1142,9 +1140,9 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [
-    "The standard setup fee is $90."
+    "The equipment stays at the laboratory."
    ],
-   "ms": 9.2,
+   "ms": 10.8,
    "sources": [
     {
      "document": "linden",
@@ -1163,7 +1161,7 @@
    "closest": [
     "- 99.0% to 99.89% uptime: 10% credit of monthly fees."
    ],
-   "ms": 9.8,
+   "ms": 16.3,
    "sources": [
     {
      "document": "saas",
@@ -1176,7 +1174,7 @@
    "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 10.3,
+   "ms": 10.5,
    "sources": [
     {
      "document": "quantum",
@@ -1191,7 +1189,7 @@
    "closest": [
     "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year."
    ],
-   "ms": 10.6,
+   "ms": 7.6,
    "sources": [
     {
      "document": "apex",
@@ -1204,7 +1202,7 @@
    "answer": "Le technicien contrôle l'ascenseur toutes les six semaines. [Source 2, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.6,
+   "ms": 7.8,
    "sources": [
     {
      "document": "ascenseur",
@@ -1221,7 +1219,7 @@
    "answer": "Le forfait annuel est de 1 860 euros. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.1,
+   "ms": 5.6,
    "sources": [
     {
      "document": "ascenseur",
@@ -1238,7 +1236,7 @@
    "answer": "En cas de panne, l'intervention a lieu dans les quatre heures, de jour comme de nuit. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.1,
+   "ms": 5.3,
    "sources": [
     {
      "document": "ascenseur",
@@ -1251,7 +1249,7 @@
    "answer": "Le remplacement des portes n'est pas compris. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.9,
+   "ms": 5.6,
    "sources": [
     {
      "document": "ascenseur",
@@ -1268,7 +1266,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.8,
+   "ms": 7.6,
    "sources": []
   },
   {
@@ -1276,7 +1274,7 @@
    "answer": "Late balances carry interest of 1.5% per month. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.0,
+   "ms": 7.9,
    "sources": [
     {
      "document": "linden",
@@ -1289,7 +1287,7 @@
    "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 10.0,
+   "ms": 14.1,
    "sources": [
     {
      "document": "saas",
@@ -1302,7 +1300,7 @@
    "answer": "The monthly fee is $24 for a dog and $17 for a cat. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.1,
+   "ms": 6.3,
    "sources": [
     {
      "document": "vet",
@@ -1319,7 +1317,7 @@
    "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.4,
+   "ms": 9.4,
    "sources": [
     {
      "document": "vet",
@@ -1336,7 +1334,7 @@
    "answer": "Dental cleaning is half price. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.5,
+   "ms": 6.0,
    "sources": [
     {
      "document": "vet",
@@ -1349,7 +1347,7 @@
    "answer": "Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) of 4 hours. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 12.0,
+   "ms": 17.9,
    "sources": [
     {
      "document": "saas",
@@ -1362,7 +1360,7 @@
    "answer": "Key-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.7,
+   "ms": 20.8,
    "sources": [
     {
      "document": "quantum",
@@ -1375,7 +1373,7 @@
    "answer": "Full fiscal year revenue reached $512.8 million, up 22.4% year-over-year. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.0,
+   "ms": 11.7,
    "sources": [
     {
      "document": "apex",
@@ -1388,7 +1386,7 @@
    "answer": "Set up your stall before 8:30 on Saturday. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.1,
+   "ms": 5.2,
    "sources": [
     {
      "document": "maplefair",
@@ -1401,7 +1399,7 @@
    "answer": "La facture est envoyée en janvier. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.3,
+   "ms": 5.3,
    "sources": [
     {
      "document": "ascenseur",
@@ -1433,7 +1431,7 @@
    "closest": [
     "The monthly fee is $24 for a dog and $17 for a cat."
    ],
-   "ms": 5.3,
+   "ms": 5.0,
    "sources": [
     {
      "document": "vet",
@@ -1446,7 +1444,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.2,
+   "ms": 6.0,
    "sources": [
     {
      "document": "ascenseur",
@@ -1463,7 +1461,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.6,
+   "ms": 10.1,
    "sources": [
     {
      "document": "linden",
@@ -1480,7 +1478,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.2,
+   "ms": 9.6,
    "sources": []
   },
   {
@@ -1488,7 +1486,7 @@
    "answer": "Author: Distributed Systems Core Team [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.6,
+   "ms": 11.2,
    "sources": [
     {
      "document": "quantum",
@@ -1500,8 +1498,10 @@
    "id": "h40-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 8.7,
+   "closest": [
+    "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt."
+   ],
+   "ms": 10.1,
    "sources": [
     {
      "document": "apex",
@@ -1514,7 +1514,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 13.0,
+   "ms": 13.1,
    "sources": [
     {
      "document": "apex",
@@ -1527,7 +1527,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.6,
+   "ms": 5.6,
    "sources": []
   },
   {
@@ -1535,7 +1535,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 8.2,
+   "ms": 7.9,
    "sources": [
     {
      "document": "saas",
@@ -1548,7 +1548,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 9.3,
+   "ms": 15.0,
    "sources": []
   },
   {
@@ -1556,7 +1556,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 9.1,
+   "ms": 10.0,
    "sources": [
     {
      "document": "quantum",
@@ -1569,7 +1569,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 7.8,
+   "ms": 7.5,
    "sources": [
     {
      "document": "ascenseur",
@@ -1582,7 +1582,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 8.8,
+   "ms": 8.6,
    "sources": []
   },
   {
@@ -1590,7 +1590,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.0,
+   "ms": 10.2,
    "sources": [
     {
      "document": "vet",
@@ -1607,7 +1607,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 8.9,
+   "ms": 10.0,
    "sources": [
     {
      "document": "apex",
@@ -1620,7 +1620,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 15.7,
+   "ms": 11.7,
    "sources": [
     {
      "document": "saas",
@@ -1633,7 +1633,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 9.8,
+   "ms": 9.9,
    "sources": [
     {
      "document": "quantum",
@@ -1648,7 +1648,7 @@
    "closest": [
     "The warranty lasts 24 months from the installation date."
    ],
-   "ms": 8.5,
+   "ms": 10.2,
    "sources": [
     {
      "document": "linden",
@@ -1663,7 +1663,7 @@
    "closest": [
     "Set up your stall before 8:30 on Saturday."
    ],
-   "ms": 7.3,
+   "ms": 5.7,
    "sources": [
     {
      "document": "maplefair",
@@ -1676,7 +1676,7 @@
    "answer": "A stall costs $95 for the weekend. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.6,
+   "ms": 7.0,
    "sources": [
     {
      "document": "riverfair",
@@ -1693,7 +1693,7 @@
    "answer": "If it rains, the fair moves into the sports hall. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.9,
+   "ms": 7.0,
    "sources": [
     {
      "document": "maplefair",
@@ -1710,7 +1710,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.0,
+   "ms": 5.5,
    "sources": [
     {
      "document": "maplefair",
@@ -1727,7 +1727,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 5.5,
+   "ms": 4.9,
    "sources": [
     {
      "document": "vet",
@@ -1744,7 +1744,7 @@
    "answer": "There is no electricity on the site. [Source 1]\n\nPower sockets are available near the stage. [Source 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.7,
+   "ms": 6.0,
    "sources": [
     {
      "document": "riverfair",
@@ -1761,7 +1761,7 @@
    "answer": "Set up your stall before 8:30 on Saturday. [Source 1]\n\nSet up your stall before 7:45 on Saturday. [Source 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 5.5,
+   "ms": 6.7,
    "sources": [
     {
      "document": "maplefair",
@@ -1778,7 +1778,7 @@
    "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.3,
+   "ms": 8.2,
    "sources": [
     {
      "document": "vet",
@@ -1791,7 +1791,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.5,
+   "ms": 4.8,
    "sources": []
   }
  ]

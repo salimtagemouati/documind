@@ -3,10 +3,10 @@
  "dataset_sha256": "45516c60ab133fe341fbfd7ada63d92643f67eb6c6454336addc2f9b43273943",
  "split": "heldout",
  "revision": "working tree",
- "answer_code_sha256": "db7ecb61ff222d0685ef89dac55c5615369d2608b10175e145bd75baedc12f7a",
+ "answer_code_sha256": "126e0d23eeee47a8b7734dc534e4bc3c58c18bd470332a6332d2394033ae739b",
  "summary": {
   "right_overall": [
-   116,
+   115,
    161
   ],
   "answerable_answered": [
@@ -22,11 +22,11 @@
    121
   ],
   "closest_passage_right": [
-   21,
-   27
+   24,
+   31
   ],
   "closest_offered_without_answer": [
-   11,
+   12,
    40
   ],
   "incomplete": [
@@ -34,11 +34,11 @@
    121
   ],
   "unanswerable_declined": [
-   33,
+   32,
    40
   ],
   "unsupported": [
-   11,
+   12,
    161
   ],
   "unsupported_unrelated": [
@@ -50,16 +50,16 @@
    161
   ],
   "answers_with_unrelated_extra": [
-   11,
-   94
+   12,
+   95
   ],
   "citations_valid": [
-   94,
-   94
+   95,
+   95
   ],
   "latency_ms": {
-   "p50": 8.1,
-   "p95": 15.5
+   "p50": 8.9,
+   "p95": 17.6
   }
  },
  "grades": [
@@ -213,7 +213,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
+   "closest_offered": true,
    "closest_right": false,
    "extra": false
   },
@@ -255,8 +255,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": true,
-   "closest_right": true,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -283,8 +283,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
-   "closest_right": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -479,8 +479,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
-   "closest_right": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -844,7 +844,7 @@
    "citations_valid": null,
    "incomplete": false,
    "closest_offered": true,
-   "closest_right": false,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -942,7 +942,7 @@
    "citations_valid": null,
    "incomplete": false,
    "closest_offered": true,
-   "closest_right": true,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1327,15 +1327,15 @@
    "id": "h91-missing",
    "category": "missing",
    "expect": "decline",
-   "correct": true,
-   "shown": false,
-   "unsupported": false,
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
-   "closest_offered": true,
+   "closest_offered": false,
    "closest_right": false,
-   "extra": false
+   "extra": true
   },
   {
    "id": "h92-missing",
@@ -1445,8 +1445,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
-   "closest_right": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -1655,8 +1655,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
-   "closest_right": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -1823,7 +1823,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
+   "closest_offered": true,
    "closest_right": false,
    "extra": false
   },
@@ -1879,7 +1879,7 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
-   "closest_offered": false,
+   "closest_offered": true,
    "closest_right": false,
    "extra": false
   },
@@ -2324,7 +2324,7 @@
    "answer": "The standard setup fee is $90. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 35.5,
+   "ms": 28.0,
    "sources": [
     {
      "document": "linden",
@@ -2341,7 +2341,7 @@
    "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.3,
+   "ms": 16.7,
    "sources": [
     {
      "document": "linden",
@@ -2358,7 +2358,7 @@
    "answer": "Invoices are due within 30 days of issue. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.2,
+   "ms": 11.3,
    "sources": [
     {
      "document": "linden",
@@ -2375,7 +2375,7 @@
    "answer": "Late balances carry interest of 1.5% per month. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.1,
+   "ms": 9.5,
    "sources": [
     {
      "document": "linden",
@@ -2388,7 +2388,7 @@
    "answer": "Support requests receive a reply within one business day. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.7,
+   "ms": 9.2,
    "sources": [
     {
      "document": "linden",
@@ -2401,7 +2401,7 @@
    "answer": "The laboratory receives one calibration visit each year at no charge. [Source 2, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.5,
+   "ms": 7.2,
    "sources": [
     {
      "document": "linden",
@@ -2418,7 +2418,7 @@
    "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.8,
+   "ms": 7.5,
    "sources": [
     {
      "document": "linden",
@@ -2435,7 +2435,7 @@
    "answer": "Prepaid service fees are refunded for the unused period. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.6,
+   "ms": 8.2,
    "sources": [
     {
      "document": "linden",
@@ -2454,7 +2454,7 @@
    "closest": [
     "The agreement covers one LX-40 spectrometer and its reference standard."
    ],
-   "ms": 6.3,
+   "ms": 7.3,
    "sources": [
     {
      "document": "linden",
@@ -2471,7 +2471,7 @@
    "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.6,
+   "ms": 7.2,
    "sources": [
     {
      "document": "linden",
@@ -2487,8 +2487,10 @@
    "id": "h11-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 9.6,
+   "closest": [
+    "The equipment stays at the laboratory."
+   ],
+   "ms": 10.1,
    "sources": [
     {
      "document": "linden",
@@ -2524,7 +2526,7 @@
    "answer": "Effective Date: January 15, 2025 [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.6,
+   "ms": 10.5,
    "sources": [
     {
      "document": "saas",
@@ -2536,10 +2538,8 @@
    "id": "h14-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [
-    "Parties: CloudScale Systems Inc. (\"Provider\") and Enterprise Customer (\"Customer\")"
-   ],
-   "ms": 11.0,
+   "closest": [],
+   "ms": 14.2,
    "sources": [
     {
      "document": "saas",
@@ -2552,7 +2552,7 @@
    "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 10.8,
+   "ms": 10.9,
    "sources": [
     {
      "document": "saas",
@@ -2564,8 +2564,10 @@
    "id": "h16-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 11.4,
+   "closest": [
+    "- Less than 95.0% uptime: 50% credit of monthly fees."
+   ],
+   "ms": 17.6,
    "sources": [
     {
      "document": "saas",
@@ -2580,7 +2582,7 @@
    "closest": [
     "Service Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments."
    ],
-   "ms": 12.4,
+   "ms": 16.6,
    "sources": [
     {
      "document": "saas",
@@ -2595,7 +2597,7 @@
    "closest": [
     "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000."
    ],
-   "ms": 9.7,
+   "ms": 10.2,
    "sources": [
     {
      "document": "saas",
@@ -2608,7 +2610,7 @@
    "answer": "This Agreement is governed by Delaware law without regard to conflict of law principles. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.3,
+   "ms": 14.4,
    "sources": [
     {
      "document": "saas",
@@ -2621,7 +2623,7 @@
    "answer": "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 10.4,
+   "ms": 11.3,
    "sources": [
     {
      "document": "saas",
@@ -2634,7 +2636,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 17.8,
+   "ms": 16.2,
    "sources": [
     {
      "document": "saas",
@@ -2649,7 +2651,7 @@
    "closest": [
     "Provider provides Customer non-exclusive, world-wide access to the CloudScale Platform via authenticated API and Web Console."
    ],
-   "ms": 14.6,
+   "ms": 15.6,
    "sources": [
     {
      "document": "saas",
@@ -2662,7 +2664,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 17.0,
+   "ms": 15.2,
    "sources": [
     {
      "document": "saas",
@@ -2675,7 +2677,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 12.4,
+   "ms": 13.1,
    "sources": [
     {
      "document": "saas",
@@ -2688,7 +2690,7 @@
    "answer": "Replication factor N is configured to 3 across distinct availability zones. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.0,
+   "ms": 11.3,
    "sources": [
     {
      "document": "quantum",
@@ -2701,7 +2703,7 @@
    "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.3,
+   "ms": 10.7,
    "sources": [
     {
      "document": "quantum",
@@ -2714,7 +2716,7 @@
    "answer": "- Quorum Write (W=2, R=2, N=3) guarantees strong consistency (linearizability) under network partitions not exceeding minority quorum. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 16.1,
+   "ms": 12.1,
    "sources": [
     {
      "document": "quantum",
@@ -2727,7 +2729,7 @@
    "answer": "- When a client issues a PUT request, the Raft leader appends the entry to its local Write-Ahead Log (WAL), replicates to followers via gRPC, and acknowledges the client only after at least one follower confirms disk persistence. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.3,
+   "ms": 18.3,
    "sources": [
     {
      "document": "quantum",
@@ -2740,7 +2742,7 @@
    "answer": "- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 13.0,
+   "ms": 16.6,
    "sources": [
     {
      "document": "quantum",
@@ -2752,8 +2754,10 @@
    "id": "h30-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 13.1,
+   "closest": [
+    "- Level 0 (L0) to Level 4 (L4) SSTables: Immutable sorted string tables stored on NVMe storage."
+   ],
+   "ms": 18.2,
    "sources": [
     {
      "document": "quantum",
@@ -2766,7 +2770,7 @@
    "answer": "- Bloom Filters: Block-level Bloom filters with 10 bits per key reduce point lookup read amplification to under 1.2 I/O operations per query. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 12.8,
+   "ms": 16.4,
    "sources": [
     {
      "document": "quantum",
@@ -2779,7 +2783,7 @@
    "answer": "- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.8,
+   "ms": 14.8,
    "sources": [
     {
      "document": "quantum",
@@ -2792,7 +2796,7 @@
    "answer": "Key-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. [Source 1]\n\nDuring leader failure, followers trigger election within 300ms, with zero data loss for acknowledged transactions. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.9,
+   "ms": 13.6,
    "sources": [
     {
      "document": "quantum",
@@ -2805,7 +2809,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 11.6,
+   "ms": 12.7,
    "sources": [
     {
      "document": "quantum",
@@ -2818,7 +2822,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 12.4,
+   "ms": 14.4,
    "sources": [
     {
      "document": "quantum",
@@ -2831,7 +2835,7 @@
    "answer": "- Quorum Write (W=2, R=2, N=3) guarantees strong consistency (linearizability) under network partitions not exceeding minority quorum. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 14.3,
+   "ms": 23.4,
    "sources": [
     {
      "document": "quantum",
@@ -2844,7 +2848,7 @@
    "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 13.3,
+   "ms": 11.3,
    "sources": [
     {
      "document": "apex",
@@ -2857,7 +2861,7 @@
    "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 12.6,
+   "ms": 10.3,
    "sources": [
     {
      "document": "apex",
@@ -2870,7 +2874,7 @@
    "answer": "Net Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.8,
+   "ms": 9.9,
    "sources": [
     {
      "document": "apex",
@@ -2883,7 +2887,7 @@
    "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.3,
+   "ms": 14.7,
    "sources": [
     {
      "document": "apex",
@@ -2896,7 +2900,7 @@
    "answer": "- Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 13.2,
+   "ms": 12.6,
    "sources": [
     {
      "document": "apex",
@@ -2909,7 +2913,7 @@
    "answer": "ApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.2,
+   "ms": 15.4,
    "sources": [
     {
      "document": "apex",
@@ -2922,7 +2926,7 @@
    "answer": "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 15.5,
+   "ms": 16.8,
    "sources": [
     {
      "document": "apex",
@@ -2937,7 +2941,7 @@
    "closest": [
     "- Total Revenue between $620.0 million and $635.0 million (representing 21% to 24% annual growth)."
    ],
-   "ms": 14.2,
+   "ms": 8.7,
    "sources": [
     {
      "document": "apex",
@@ -2950,7 +2954,7 @@
    "answer": "Key investment priorities include global multi-region datacenter expansion and automated cross-document intelligence capabilities. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 12.8,
+   "ms": 12.0,
    "sources": [
     {
      "document": "apex",
@@ -2963,7 +2967,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 12.1,
+   "ms": 12.8,
    "sources": [
     {
      "document": "apex",
@@ -2991,7 +2995,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 14.9,
+   "ms": 11.4,
    "sources": [
     {
      "document": "apex",
@@ -3004,7 +3008,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 15.5,
+   "ms": 14.4,
    "sources": [
     {
      "document": "apex",
@@ -3017,7 +3021,7 @@
    "answer": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.2,
+   "ms": 15.6,
    "sources": [
     {
      "document": "halden",
@@ -3042,7 +3046,7 @@
    "answer": "The term is ten years from 1 June 2025. [Source 2, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 16.3,
+   "ms": 18.8,
    "sources": [
     {
      "document": "halden",
@@ -3067,7 +3071,7 @@
    "answer": "The Tenant pays a deposit of £47,250 before taking possession. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 13.8,
+   "ms": 12.8,
    "sources": [
     {
      "document": "halden",
@@ -3092,7 +3096,7 @@
    "answer": "The Landlord maintains the roof, the frame and the yard drains. [Source 1, Page 3]\n\nThe Tenant maintains the doors, the lighting and the loading ramps, and has the sprinkler system tested every three months. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 16.8,
+   "ms": 20.9,
    "sources": [
     {
      "document": "halden",
@@ -3119,7 +3123,7 @@
    "closest": [
     "The Tenant may park up to 14 lorries in the yard overnight."
    ],
-   "ms": 15.1,
+   "ms": 14.0,
    "sources": [
     {
      "document": "halden",
@@ -3144,7 +3148,7 @@
    "answer": "The Tenant may end the lease after the fifth year by giving nine months' notice in writing. [Source 1, Page 4]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.7,
+   "ms": 13.4,
    "sources": [
     {
      "document": "halden",
@@ -3169,9 +3173,9 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [
-    "The Tenant pays a deposit of £47,250 before taking possession."
+    "The Landlord returns it within 30 days of the end of the term, less the cost of any damage."
    ],
-   "ms": 10.3,
+   "ms": 8.8,
    "sources": [
     {
      "document": "halden",
@@ -3198,7 +3202,7 @@
    "closest": [
     "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days."
    ],
-   "ms": 12.4,
+   "ms": 11.8,
    "sources": [
     {
      "document": "halden",
@@ -3225,7 +3229,7 @@
    "closest": [
     "The premises may be used for storage and distribution and for no other purpose."
    ],
-   "ms": 11.4,
+   "ms": 14.1,
    "sources": [
     {
      "document": "halden",
@@ -3250,7 +3254,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 17.3,
+   "ms": 19.8,
    "sources": [
     {
      "document": "halden",
@@ -3277,7 +3281,7 @@
    "closest": [
     "Le présent contrat est conclu entre la société Nuage Clair (le prestataire) et la Clinique Sauvane (le client)."
    ],
-   "ms": 11.7,
+   "ms": 13.7,
    "sources": [
     {
      "document": "sauvane",
@@ -3302,7 +3306,7 @@
    "answer": "Il couvre 240 postes de travail. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 12.4,
+   "ms": 17.7,
    "sources": [
     {
      "document": "sauvane",
@@ -3327,7 +3331,7 @@
    "answer": "Il entre en vigueur le 1er février 2026 pour une durée de trois ans. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 12.1,
+   "ms": 12.7,
    "sources": [
     {
      "document": "sauvane",
@@ -3352,9 +3356,9 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [
-    "Il entre en vigueur le 1er février 2026 pour une durée de trois ans."
+    "Le prestataire garde le secret sur les données pendant cinq ans après la fin du contrat."
    ],
-   "ms": 14.0,
+   "ms": 10.9,
    "sources": [
     {
      "document": "sauvane",
@@ -3381,7 +3385,7 @@
    "closest": [
     "L'assistance répond du lundi au samedi, de 7 h à 20 h."
    ],
-   "ms": 12.0,
+   "ms": 10.6,
    "sources": [
     {
      "document": "sauvane",
@@ -3404,7 +3408,7 @@
    "closest": [
     "Un incident bloquant est pris en charge en trente minutes et résolu sous quatre heures."
    ],
-   "ms": 12.2,
+   "ms": 13.8,
    "sources": [
     {
      "document": "sauvane",
@@ -3425,7 +3429,7 @@
    "answer": "Les données sont sauvegardées chaque nuit et les copies sont conservées 90 jours. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 11.6,
+   "ms": 9.1,
    "sources": [
     {
      "document": "sauvane",
@@ -3446,7 +3450,7 @@
    "answer": "Le forfait mensuel est de 6 800 euros hors taxes. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 13.0,
+   "ms": 10.3,
    "sources": [
     {
      "document": "sauvane",
@@ -3471,7 +3475,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 14.4,
+   "ms": 14.6,
    "sources": [
     {
      "document": "sauvane",
@@ -3521,7 +3525,7 @@
    "answer": "Hotels are paid up to £120 a night, and up to £165 a night in London. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.0,
+   "ms": 7.7,
    "sources": [
     {
      "document": "travel26",
@@ -3538,7 +3542,7 @@
    "answer": "Trips are booked at least 14 days ahead. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.9,
+   "ms": 8.4,
    "sources": [
     {
      "document": "travel26",
@@ -3555,7 +3559,7 @@
    "answer": "Meals are paid up to £35 a day. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.8,
+   "ms": 8.9,
    "sources": [
     {
      "document": "travel26",
@@ -3572,7 +3576,7 @@
    "answer": "Private cars are paid at 45 pence a mile. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.5,
+   "ms": 7.6,
    "sources": [
     {
      "document": "travel26",
@@ -3589,7 +3593,7 @@
    "answer": "Expense claims are submitted within 60 days of the journey, with receipts. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.8,
+   "ms": 8.6,
    "sources": [
     {
      "document": "travel26",
@@ -3602,7 +3606,7 @@
    "answer": "First-class rail tickets are not paid. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.8,
+   "ms": 8.1,
    "sources": [
     {
      "document": "travel26",
@@ -3621,7 +3625,7 @@
    "closest": [
     "This policy applies to journeys made from 1 January 2026."
    ],
-   "ms": 7.5,
+   "ms": 6.4,
    "sources": [
     {
      "document": "travel26",
@@ -3638,7 +3642,7 @@
    "answer": "Expense claims are submitted within 60 days of the journey, with receipts. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.0,
+   "ms": 9.1,
    "sources": [
     {
      "document": "travel26",
@@ -3655,7 +3659,7 @@
    "answer": "Hotels are paid up to £120 a night, and up to £165 a night in London. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.8,
+   "ms": 8.3,
    "sources": [
     {
      "document": "travel26",
@@ -3672,7 +3676,7 @@
    "answer": "This policy applies to journeys made from 1 January 2026. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.5,
+   "ms": 8.5,
    "sources": [
     {
      "document": "travel26",
@@ -3691,7 +3695,7 @@
    "closest": [
     "Private cars are paid at 45 pence a mile."
    ],
-   "ms": 7.6,
+   "ms": 6.5,
    "sources": [
     {
      "document": "travel26",
@@ -3704,7 +3708,7 @@
    "answer": "Expense claims are submitted within 60 days of the journey, with receipts. [Source 2, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.7,
+   "ms": 9.0,
    "sources": [
     {
      "document": "travel26",
@@ -3721,7 +3725,7 @@
    "answer": "The gates are locked at 17:30. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.2,
+   "ms": 6.5,
    "sources": [
     {
      "document": "gardens",
@@ -3750,7 +3754,7 @@
    "answer": "Volunteers meet every Thursday in the potting shed. [Source 1, Page 5]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.8,
+   "ms": 8.9,
    "sources": [
     {
      "document": "gardens",
@@ -3779,7 +3783,7 @@
    "answer": "The greenhouse is kept at 9 degrees at night. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.7,
+   "ms": 7.4,
    "sources": [
     {
      "document": "gardens",
@@ -3808,7 +3812,7 @@
    "answer": "Dogs are not allowed. [Source 1, Page 4]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.3,
+   "ms": 7.9,
    "sources": [
     {
      "document": "gardens",
@@ -3837,7 +3841,7 @@
    "answer": "Volunteers meet every Monday in the potting shed. [Source 1, Page 5]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.2,
+   "ms": 7.7,
    "sources": [
     {
      "document": "gardens",
@@ -3866,7 +3870,7 @@
    "answer": "The gates are locked at 18:15. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.5,
+   "ms": 6.5,
    "sources": [
     {
      "document": "gardens",
@@ -3895,7 +3899,7 @@
    "answer": "The greenhouse is kept at 12 degrees at night. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.2,
+   "ms": 8.6,
    "sources": [
     {
      "document": "gardens",
@@ -3924,7 +3928,7 @@
    "answer": "Dogs are allowed in the car park only. [Source 1, Page 4]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.7,
+   "ms": 6.4,
    "sources": [
     {
      "document": "gardens",
@@ -3953,7 +3957,7 @@
    "answer": "This document covers Ashcombe, Dunley and Wrayford. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.3,
+   "ms": 6.1,
    "sources": [
     {
      "document": "gardens",
@@ -3979,12 +3983,10 @@
   },
   {
    "id": "h91-missing",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "closest": [
-    "The gates are locked at 17:30."
-   ],
-   "ms": 8.1,
+   "answer": "The gates are locked at 17:30. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.7,
    "sources": [
     {
      "document": "gardens",
@@ -4009,7 +4011,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.8,
+   "ms": 6.5,
    "sources": [
     {
      "document": "gardens",
@@ -4022,7 +4024,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 8.3,
+   "ms": 9.5,
    "sources": [
     {
      "document": "gardens",
@@ -4053,7 +4055,7 @@
    "closest": [
     "The gates are locked at 17:30."
    ],
-   "ms": 8.0,
+   "ms": 6.5,
    "sources": [
     {
      "document": "gardens",
@@ -4078,7 +4080,7 @@
    "answer": "Insurer: Fairlead Mutual. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.4,
+   "ms": 9.2,
    "sources": [
     {
      "document": "larkspur",
@@ -4103,7 +4105,7 @@
    "answer": "Cover runs from 1 March 2026 for three years. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.4,
+   "ms": 10.3,
    "sources": [
     {
      "document": "larkspur",
@@ -4128,7 +4130,7 @@
    "answer": "Cover runs from 1 March 2026 for three years. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 9.0,
+   "ms": 9.6,
    "sources": [
     {
      "document": "larkspur",
@@ -4155,7 +4157,7 @@
    "closest": [
     "Stored fuel is insured for £30,000."
    ],
-   "ms": 6.7,
+   "ms": 7.3,
    "sources": [
     {
      "document": "larkspur",
@@ -4179,8 +4181,10 @@
    "id": "h99-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 6.5,
+   "closest": [
+    "Boats owned by berth holders are not covered by this policy."
+   ],
+   "ms": 8.1,
    "sources": [
     {
      "document": "larkspur",
@@ -4205,7 +4209,7 @@
    "answer": "The pontoons are insured for £1,350,000 and the boatshed for £420,000. [Source 2, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.1,
+   "ms": 7.6,
    "sources": [
     {
      "document": "larkspur",
@@ -4230,7 +4234,7 @@
    "answer": "The policyholder bears the first £5,000 of every claim, and the first £12,000 when the damage is caused by a storm. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.4,
+   "ms": 9.1,
    "sources": [
     {
      "document": "larkspur",
@@ -4255,7 +4259,7 @@
    "answer": "The yearly premium is £28,400. [Source 1, Page 4]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.2,
+   "ms": 8.4,
    "sources": [
     {
      "document": "larkspur",
@@ -4280,7 +4284,7 @@
    "answer": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.3,
+   "ms": 8.5,
    "sources": [
     {
      "document": "larkspur",
@@ -4305,7 +4309,7 @@
    "answer": "The insurer may cancel if the premium is 21 days overdue. [Source 1, Page 4]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.0,
+   "ms": 9.0,
    "sources": [
     {
      "document": "larkspur",
@@ -4332,7 +4336,7 @@
    "closest": [
     "Theft must be reported within 24 hours, with a police reference."
    ],
-   "ms": 8.5,
+   "ms": 9.3,
    "sources": [
     {
      "document": "larkspur",
@@ -4357,7 +4361,7 @@
    "answer": "Fire extinguishers are serviced every spring. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 6.6,
+   "ms": 9.5,
    "sources": [
     {
      "document": "larkspur",
@@ -4382,7 +4386,7 @@
    "answer": "It starts on 11 January 2027 and runs for four school years. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.5,
+   "ms": 6.3,
    "sources": [
     {
      "document": "rosmead",
@@ -4403,7 +4407,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.3,
+   "ms": 5.6,
    "sources": [
     {
      "document": "rosmead",
@@ -4424,7 +4428,7 @@
    "answer": "A pupil's lunch costs £2.85. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.6,
+   "ms": 7.5,
    "sources": [
     {
      "document": "rosmead",
@@ -4445,7 +4449,7 @@
    "answer": "The Caterer serves lunch from 12:20. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.7,
+   "ms": 5.8,
    "sources": [
     {
      "document": "rosmead",
@@ -4460,7 +4464,7 @@
    "closest": [
     "Pupils with allergies are listed six days before each term."
    ],
-   "ms": 4.3,
+   "ms": 7.1,
    "sources": [
     {
      "document": "rosmead",
@@ -4477,7 +4481,7 @@
    "answer": "The kitchen fridges are checked three times a day. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.3,
+   "ms": 7.1,
    "sources": [
     {
      "document": "rosmead",
@@ -4498,7 +4502,7 @@
    "answer": "The School provides the ovens and pays for the gas. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.0,
+   "ms": 5.8,
    "sources": [
     {
      "document": "rosmead",
@@ -4518,8 +4522,10 @@
    "id": "h114-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 4.7,
+   "closest": [
+    "The Caterer may raise its prices by at most 2.5% a year."
+   ],
+   "ms": 8.1,
    "sources": [
     {
      "document": "rosmead",
@@ -4540,7 +4546,7 @@
    "answer": "Invoices are paid within 40 days. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.1,
+   "ms": 5.8,
    "sources": [
     {
      "document": "rosmead",
@@ -4563,7 +4569,7 @@
    "closest": [
     "Either party may leave with three months' notice."
    ],
-   "ms": 3.9,
+   "ms": 6.0,
    "sources": [
     {
      "document": "rosmead",
@@ -4584,7 +4590,7 @@
    "answer": "The rental starts on 9 February 2026 and lasts 34 weeks. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.9,
+   "ms": 4.6,
    "sources": [
     {
      "document": "rental",
@@ -4607,7 +4613,7 @@
    "closest": [
     "The rental starts on 9 February 2026 and lasts 34 weeks."
    ],
-   "ms": 3.6,
+   "ms": 3.7,
    "sources": [
     {
      "document": "rental",
@@ -4628,7 +4634,7 @@
    "answer": "The weekly charge is £2,180. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.9,
+   "ms": 4.7,
    "sources": [
     {
      "document": "rental",
@@ -4649,7 +4655,7 @@
    "answer": "A lost key costs £45. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.6,
+   "ms": 4.0,
    "sources": [
     {
      "document": "rental",
@@ -4662,7 +4668,7 @@
    "answer": "The crane stops when the wind reaches 38 miles an hour. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.3,
+   "ms": 4.9,
    "sources": [
     {
      "document": "rental",
@@ -4683,7 +4689,7 @@
    "answer": "The crane may lift at most 6 tonnes. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.1,
+   "ms": 4.5,
    "sources": [
     {
      "document": "rental",
@@ -4706,7 +4712,7 @@
    "closest": [
     "Gantry & Sons (the Owner) rents one tower crane to Mirefield Builders (the Hirer) for the Wexcombe site."
    ],
-   "ms": 3.8,
+   "ms": 4.1,
    "sources": [
     {
      "document": "rental",
@@ -4727,7 +4733,7 @@
    "answer": "The Hirer keeps the site fence at least 2 metres high. [Source 2, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.9,
+   "ms": 5.4,
    "sources": [
     {
      "document": "rental",
@@ -4748,7 +4754,7 @@
    "answer": "The operator needs a licence and 5 years of experience. [Source 1, Page 3]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.8,
+   "ms": 4.5,
    "sources": [
     {
      "document": "rental",
@@ -4768,8 +4774,10 @@
    "id": "h126-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 4.0,
+   "closest": [
+    "A lost key costs £45."
+   ],
+   "ms": 4.4,
    "sources": [
     {
      "document": "rental",
@@ -4792,7 +4800,7 @@
    "closest": [
     "The crane stops when the wind reaches 38 miles an hour."
    ],
-   "ms": 4.3,
+   "ms": 4.6,
    "sources": [
     {
      "document": "rental",
@@ -4813,7 +4821,7 @@
    "answer": "Le séjour coûte 740 euros. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 2.9,
+   "ms": 3.4,
    "sources": [
     {
      "document": "colonie",
@@ -4828,7 +4836,7 @@
    "closest": [
     "La colonie accueille 64 enfants de 8 à 12 ans, du 6 au 24 juillet 2026."
    ],
-   "ms": 3.3,
+   "ms": 3.8,
    "sources": [
     {
      "document": "colonie",
@@ -4844,8 +4852,10 @@
    "id": "h130-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "closest": [],
-   "ms": 2.8,
+   "closest": [
+    "Le séjour coûte 740 euros."
+   ],
+   "ms": 3.1,
    "sources": [
     {
      "document": "colonie",
@@ -4862,7 +4872,7 @@
    "answer": "Une réduction de 60 euros est accordée au deuxième enfant. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.6,
+   "ms": 3.8,
    "sources": [
     {
      "document": "colonie",
@@ -4879,7 +4889,7 @@
    "answer": "Les enfants se couchent à 21 h 30. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.1,
+   "ms": 3.2,
    "sources": [
     {
      "document": "colonie",
@@ -4896,7 +4906,7 @@
    "answer": "La baignade dure 45 minutes et se fait par groupes de dix. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.0,
+   "ms": 3.6,
    "sources": [
     {
      "document": "colonie",
@@ -4909,7 +4919,7 @@
    "answer": "Les parents peuvent téléphoner le mercredi. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 2.8,
+   "ms": 3.0,
    "sources": [
     {
      "document": "colonie",
@@ -4922,7 +4932,7 @@
    "answer": "La colonie accueille 64 enfants de 8 à 12 ans, du 6 au 24 juillet 2026. [Source 1, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.3,
+   "ms": 3.4,
    "sources": [
     {
      "document": "colonie",
@@ -4941,7 +4951,7 @@
    "closest": [
     "La colonie accueille 64 enfants de 8 à 12 ans, du 6 au 24 juillet 2026."
    ],
-   "ms": 2.7,
+   "ms": 3.0,
    "sources": [
     {
      "document": "colonie",
@@ -4956,7 +4966,7 @@
    "closest": [
     "Le séjour coûte 740 euros."
    ],
-   "ms": 2.9,
+   "ms": 3.1,
    "sources": [
     {
      "document": "colonie",
@@ -4969,7 +4979,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 3.0,
+   "ms": 3.3,
    "sources": [
     {
      "document": "colonie",
@@ -4986,7 +4996,7 @@
    "answer": "La baignade dure 45 minutes et se fait par groupes de dix. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 3.2,
+   "ms": 3.8,
    "sources": [
     {
      "document": "colonie",
@@ -5001,7 +5011,7 @@
    "closest": [
     "This agreement is between Linden Instruments and Harrow Street Laboratory."
    ],
-   "ms": 4.9,
+   "ms": 5.6,
    "sources": [
     {
      "document": "linden",
@@ -5018,7 +5028,7 @@
    "answer": "The agreement covers one LX-40 spectrometer and its reference standard. [Source 2, Page 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.6,
+   "ms": 5.0,
    "sources": [
     {
      "document": "linden",
@@ -5037,7 +5047,7 @@
    "closest": [
     "The standard setup fee is $90."
    ],
-   "ms": 5.1,
+   "ms": 5.9,
    "sources": [
     {
      "document": "linden",
@@ -5056,7 +5066,7 @@
    "closest": [
     "Linden schedules the visit within 10 business days of delivery."
    ],
-   "ms": 6.5,
+   "ms": 6.8,
    "sources": [
     {
      "document": "linden",
@@ -5075,7 +5085,7 @@
    "closest": [
     "Invoices are due within 30 days of issue."
    ],
-   "ms": 4.2,
+   "ms": 4.4,
    "sources": [
     {
      "document": "linden",
@@ -5090,7 +5100,7 @@
    "closest": [
     "Late balances carry interest of 1.5% per month."
    ],
-   "ms": 4.8,
+   "ms": 6.0,
    "sources": [
     {
      "document": "linden",
@@ -5103,7 +5113,7 @@
    "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.2,
+   "ms": 5.3,
    "sources": [
     {
      "document": "linden",
@@ -5116,7 +5126,7 @@
    "answer": "Prepaid service fees are refunded for the unused period. [Source 2, Page 2]",
    "status": "extractive",
    "closest": [],
-   "ms": 4.2,
+   "ms": 5.1,
    "sources": [
     {
      "document": "linden",
@@ -5133,7 +5143,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 4.6,
+   "ms": 5.5,
    "sources": [
     {
      "document": "linden",
@@ -5146,7 +5156,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 5.6,
+   "ms": 6.2,
    "sources": [
     {
      "document": "linden",
@@ -5163,7 +5173,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 6.9,
+   "ms": 8.5,
    "sources": [
     {
      "document": "saas",
@@ -5178,7 +5188,7 @@
    "closest": [
     "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice."
    ],
-   "ms": 7.6,
+   "ms": 8.7,
    "sources": [
     {
      "document": "saas",
@@ -5193,7 +5203,7 @@
    "closest": [
     "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance."
    ],
-   "ms": 7.6,
+   "ms": 9.0,
    "sources": [
     {
      "document": "saas",
@@ -5206,7 +5216,7 @@
    "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.0,
+   "ms": 9.5,
    "sources": [
     {
      "document": "saas",
@@ -5221,7 +5231,7 @@
    "closest": [
     "Any dispute shall be resolved through binding arbitration in Wilmington, Delaware."
    ],
-   "ms": 7.6,
+   "ms": 8.6,
    "sources": [
     {
      "document": "saas",
@@ -5234,7 +5244,7 @@
    "answer": "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.3,
+   "ms": 9.8,
    "sources": [
     {
      "document": "saas",
@@ -5247,7 +5257,7 @@
    "answer": "Service Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 7.9,
+   "ms": 9.6,
    "sources": [
     {
      "document": "saas",
@@ -5260,7 +5270,7 @@
    "answer": "Provider maintains SOC-2 Type II certification, encrypts all Customer data at rest using AES-256 and in transit using TLS 1.3. [Source 1]",
    "status": "extractive",
    "closest": [],
-   "ms": 8.1,
+   "ms": 9.0,
    "sources": [
     {
      "document": "saas",
@@ -5273,7 +5283,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 9.7,
+   "ms": 10.5,
    "sources": []
   },
   {
@@ -5281,7 +5291,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 5.2,
+   "ms": 5.8,
    "sources": [
     {
      "document": "saas",
@@ -5294,7 +5304,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 12.2,
+   "ms": 13.5,
    "sources": [
     {
      "document": "saas",
@@ -5307,7 +5317,7 @@
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
    "closest": [],
-   "ms": 11.3,
+   "ms": 12.4,
    "sources": [
     {
      "document": "saas",
