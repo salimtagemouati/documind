@@ -26,7 +26,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 from grade import grade, summary
 
-ANSWER_CODE = ("local_excerpts.py", "excerpt_answers.py", "excerpt_words.py", "ai_service.py", "rag_service.py", "scope.py")
+ANSWER_CODE = ("local_excerpts.py", "excerpt_answers.py", "excerpt_words.py", "ai_service.py", "rag_service.py", "scope.py", "word_vectors.py", "word_vectors.npz", "excerpt_weights.json")
 
 
 async def ask_all(cases, documents):
@@ -71,6 +71,7 @@ async def ask_all(cases, documents):
                                                                                for key in case["documents"]])
             responses.append({
                 "id": case["id"], "answer": result.answer, "status": result.status,
+                "closest": [item.quote for item in getattr(result, "citations", None) or [] if result.status == "insufficient_evidence"],
                 "ms": round((time.perf_counter() - start) * 1000, 1),
                 "sources": [{"document": keys[getattr(source, "document_id", wanted[0])], "page": source.page_number,
                              "content": source.content} for source in result.sources]})
@@ -79,7 +80,7 @@ async def ask_all(cases, documents):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--dataset", choices=("1", "2", "3", "4"), default="1")
+    parser.add_argument("--dataset", choices=("1", "2", "3", "4", "5"), default="1")
     parser.add_argument("--split", choices=("guided", "dev", "heldout"), required=True)
     parser.add_argument("--name", required=True)
     parser.add_argument("--revision", help="run the application code of this git revision")

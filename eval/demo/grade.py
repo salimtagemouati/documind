@@ -42,6 +42,9 @@ def grade(case, response, documents):
     return {"id": case["id"], "category": case["category"], "expect": case["expect"], "correct": correct, "shown": shown,
             "unsupported": unsupported, "wrong_entity": other, "citations_valid": cited if shown else None,
             "incomplete": case["expect"] == "answer" and any(met) and not all(met),
+            "closest_offered": not shown and bool(response.get("closest")),
+            "closest_right": not shown and all(any(one in flat(quote) for one in group for quote in response.get("closest", []))
+                                               for group in case["required"]) and case["expect"] == "answer",
             "extra": shown and any(not any(one in quote for one in relevant) for quote, _, _ in quotes)}
 
 
@@ -58,6 +61,8 @@ def summary(grades, latencies):
         "answerable_answered": share(answerable, "shown"),
         "answerable_correct": share(answerable, "correct"),
         "false_abstention": [sum(not item["shown"] for item in answerable), len(answerable)],
+        "closest_passage_right": share((item for item in answerable if item["closest_offered"]), "closest_right"),
+        "closest_offered_without_answer": share(unanswerable, "closest_offered"),
         "incomplete": share(answerable, "incomplete"),
         "unanswerable_declined": share(unanswerable, "correct"),
         "unsupported": share(grades, "unsupported"),

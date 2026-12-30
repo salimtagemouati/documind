@@ -126,18 +126,21 @@ async def _answer_by_quoting(question: str, db: AsyncSession, user_id: UUID, nam
     evidence = ranked + openings
     result = excerpt_answers.select(question, evidence, await document_texts(db, user_id, list(names)))
     # Show what is quoted, then the closest other passages.
-    quoted = {index for index, _ in result.quotes}
+    shown = result.quotes or result.closest
+    quoted = {index for index, _ in shown}
     others = [index for index in range(len(ranked)) if index not in quoted]
     kept = sorted(quoted | set(others[:max(limit - len(quoted), 0)]))
     place = {index: number for number, index in enumerate(kept)}
     sources = [evidence[index] for index in kept]
     quotes = tuple((place[index], text) for index, text in result.quotes)
+    # An unanswered question still points at the closest sentence. The status says that it is not an answer.
+    marked = [(place[index], text) for index, text in shown]
     return {
         "answer": excerpt_answers.render(excerpt_answers.Excerpts(quotes, result.status), sources, ABSTENTION),
         "status": result.status,
         "chunks": sources,
         "citations": [AnswerCitation(source=index + 1, document_id=sources[index]["document_id"],
-                                     page_number=sources[index].get("page_number"), quote=text) for index, text in quotes],
+                                     page_number=sources[index].get("page_number"), quote=text) for index, text in marked],
     }
 
 

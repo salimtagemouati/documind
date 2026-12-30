@@ -3,34 +3,42 @@
  "dataset_sha256": "45516c60ab133fe341fbfd7ada63d92643f67eb6c6454336addc2f9b43273943",
  "split": "heldout",
  "revision": "working tree",
- "answer_code_sha256": "89662628ad4594b59cd27366709b8277a985eeef1fa06e1125b4d50a9ba48cbf",
+ "answer_code_sha256": "db7ecb61ff222d0685ef89dac55c5615369d2608b10175e145bd75baedc12f7a",
  "summary": {
   "right_overall": [
-   96,
+   116,
    161
   ],
   "answerable_answered": [
-   73,
+   87,
    121
   ],
   "answerable_correct": [
-   67,
+   83,
    121
   ],
   "false_abstention": [
-   48,
+   34,
    121
+  ],
+  "closest_passage_right": [
+   21,
+   27
+  ],
+  "closest_offered_without_answer": [
+   11,
+   40
   ],
   "incomplete": [
    0,
    121
   ],
   "unanswerable_declined": [
-   29,
+   33,
    40
   ],
   "unsupported": [
-   17,
+   11,
    161
   ],
   "unsupported_unrelated": [
@@ -38,20 +46,20 @@
    0
   ],
   "wrong_entity": [
-   1,
+   0,
    161
   ],
   "answers_with_unrelated_extra": [
-   21,
-   84
+   11,
+   94
   ],
   "citations_valid": [
-   84,
-   84
+   94,
+   94
   ],
   "latency_ms": {
-   "p50": 4.7,
-   "p95": 10.1
+   "p50": 8.1,
+   "p95": 15.5
   }
  },
  "grades": [
@@ -65,6 +73,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -77,6 +87,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -89,6 +101,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -101,6 +115,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -113,6 +129,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -125,6 +143,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -137,6 +157,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -149,6 +171,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -161,6 +185,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -173,6 +199,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": true
   },
   {
@@ -185,6 +213,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -197,6 +227,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -209,6 +241,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -221,6 +255,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -233,6 +269,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -245,6 +283,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -257,6 +297,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -269,6 +311,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -281,6 +325,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": true
   },
   {
@@ -293,6 +339,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -305,6 +353,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -317,6 +367,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -329,6 +381,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -341,6 +395,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -353,6 +409,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -365,6 +423,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -377,6 +437,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -389,6 +451,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -401,6 +465,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -413,6 +479,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -425,6 +493,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -437,6 +507,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -449,6 +521,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -461,6 +535,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -473,6 +549,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -485,6 +563,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": true
   },
   {
@@ -497,6 +577,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -509,6 +591,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": true
   },
   {
@@ -521,6 +605,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -533,7 +619,9 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
-   "extra": true
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h41-natural",
@@ -545,6 +633,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -557,6 +647,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -569,18 +661,22 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h44-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": true,
-   "shown": true,
+   "correct": false,
+   "shown": false,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": true,
+   "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -593,6 +689,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -605,19 +703,23 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h47-missing",
    "category": "missing",
    "expect": "decline",
-   "correct": false,
-   "shown": true,
-   "unsupported": true,
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": true,
+   "citations_valid": null,
    "incomplete": false,
-   "extra": true
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h48-missing",
@@ -629,6 +731,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -641,6 +745,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -653,19 +759,23 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h51-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
+   "correct": true,
    "shown": true,
-   "unsupported": true,
+   "unsupported": false,
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
-   "extra": true
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h52-natural",
@@ -677,6 +787,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -689,6 +801,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -701,6 +815,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -713,6 +829,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -725,6 +843,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -737,6 +857,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -749,6 +871,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -761,6 +885,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -773,6 +899,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -785,6 +913,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -797,6 +927,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -809,6 +941,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -821,6 +955,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -833,6 +969,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -845,6 +983,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -857,6 +997,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -869,6 +1011,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -881,6 +1025,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -893,6 +1039,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -905,6 +1053,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -917,6 +1067,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -929,6 +1081,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -941,6 +1095,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -953,6 +1109,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -965,6 +1123,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -977,18 +1137,22 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h78-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1001,6 +1165,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": true
   },
   {
@@ -1013,6 +1179,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1025,42 +1193,50 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": true
   },
   {
    "id": "h82-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h83-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
+   "correct": true,
    "shown": true,
-   "unsupported": true,
-   "wrong_entity": true,
+   "unsupported": false,
+   "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
-   "extra": true
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h84-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1073,7 +1249,9 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
-   "extra": true
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h86-natural",
@@ -1085,30 +1263,36 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
-   "extra": true
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h87-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
+   "correct": true,
    "shown": true,
-   "unsupported": true,
+   "unsupported": false,
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
-   "extra": true
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h88-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1121,6 +1305,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1133,19 +1319,23 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h91-missing",
    "category": "missing",
    "expect": "decline",
-   "correct": false,
-   "shown": true,
-   "unsupported": true,
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": true,
+   "citations_valid": null,
    "incomplete": false,
-   "extra": true
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h92-missing",
@@ -1157,6 +1347,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1169,19 +1361,23 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h94-missing",
    "category": "missing",
    "expect": "decline",
-   "correct": false,
-   "shown": true,
-   "unsupported": true,
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": true,
+   "citations_valid": null,
    "incomplete": false,
-   "extra": true
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h95-natural",
@@ -1193,6 +1389,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1200,12 +1398,14 @@
    "category": "natural",
    "expect": "answer",
    "correct": false,
-   "shown": false,
-   "unsupported": false,
+   "shown": true,
+   "unsupported": true,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
-   "extra": false
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
   },
   {
    "id": "h97-natural",
@@ -1217,7 +1417,9 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
-   "extra": true
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h98-natural",
@@ -1229,6 +1431,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1241,6 +1445,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1253,6 +1459,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1265,6 +1473,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1277,6 +1487,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1289,6 +1501,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1301,19 +1515,23 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": true
   },
   {
    "id": "h105-missing",
    "category": "missing",
    "expect": "decline",
-   "correct": false,
-   "shown": true,
-   "unsupported": true,
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": true,
+   "citations_valid": null,
    "incomplete": false,
-   "extra": true
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h106-missing",
@@ -1325,6 +1543,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": true
   },
   {
@@ -1337,6 +1557,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1344,12 +1566,14 @@
    "category": "natural",
    "expect": "answer",
    "correct": false,
-   "shown": true,
-   "unsupported": true,
+   "shown": false,
+   "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": true,
+   "citations_valid": null,
    "incomplete": false,
-   "extra": true
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h109-natural",
@@ -1361,6 +1585,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1373,6 +1599,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1385,18 +1613,22 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
    "id": "h112-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1409,6 +1641,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1421,6 +1655,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1433,6 +1669,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1445,6 +1683,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1457,6 +1697,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1469,6 +1711,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -1481,6 +1725,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1493,30 +1739,36 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h121-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h122-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1529,30 +1781,36 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h124-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h125-natural",
    "category": "natural",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1565,19 +1823,23 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h127-missing",
    "category": "missing",
    "expect": "decline",
-   "correct": false,
-   "shown": true,
-   "unsupported": true,
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": true,
+   "citations_valid": null,
    "incomplete": false,
-   "extra": true
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
   },
   {
    "id": "h128-french",
@@ -1589,6 +1851,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1601,6 +1865,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -1613,18 +1879,22 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h131-french",
    "category": "french",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1637,6 +1907,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1649,6 +1921,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1661,6 +1935,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1673,6 +1949,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1685,6 +1963,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1697,6 +1977,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1709,19 +1991,23 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h139-missing",
    "category": "missing",
    "expect": "decline",
-   "correct": true,
-   "shown": false,
-   "unsupported": false,
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
-   "extra": false
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
   },
   {
    "id": "h140-french",
@@ -1733,18 +2019,22 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
    "id": "h141-french",
    "category": "french",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1757,6 +2047,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -1769,6 +2061,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -1781,6 +2075,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -1793,18 +2089,22 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
    "id": "h146-french",
    "category": "french",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1812,12 +2112,14 @@
    "category": "french",
    "expect": "answer",
    "correct": false,
-   "shown": false,
-   "unsupported": false,
+   "shown": true,
+   "unsupported": true,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
-   "extra": false
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
   },
   {
    "id": "h148-missing",
@@ -1829,6 +2131,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1841,6 +2145,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1853,6 +2159,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1865,6 +2173,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1877,6 +2187,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -1889,6 +2201,8 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1901,6 +2215,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
    "extra": false
   },
   {
@@ -1913,30 +2229,36 @@
    "wrong_entity": false,
    "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h156-french",
    "category": "french",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
    "id": "h157-french",
    "category": "french",
    "expect": "answer",
-   "correct": false,
-   "shown": false,
+   "correct": true,
+   "shown": true,
    "unsupported": false,
    "wrong_entity": false,
-   "citations_valid": null,
+   "citations_valid": true,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1949,6 +2271,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1961,6 +2285,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1973,6 +2299,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   },
   {
@@ -1985,6 +2313,8 @@
    "wrong_entity": false,
    "citations_valid": null,
    "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
    "extra": false
   }
  ],
@@ -1993,7 +2323,8 @@
    "id": "h01-natural",
    "answer": "The standard setup fee is $90. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 8.9,
+   "closest": [],
+   "ms": 35.5,
    "sources": [
     {
      "document": "linden",
@@ -2009,7 +2340,8 @@
    "id": "h02-natural",
    "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 4.7,
+   "closest": [],
+   "ms": 7.3,
    "sources": [
     {
      "document": "linden",
@@ -2025,7 +2357,8 @@
    "id": "h03-natural",
    "answer": "Invoices are due within 30 days of issue. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 4.3,
+   "closest": [],
+   "ms": 7.2,
    "sources": [
     {
      "document": "linden",
@@ -2041,7 +2374,8 @@
    "id": "h04-natural",
    "answer": "Late balances carry interest of 1.5% per month. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 5.1,
+   "closest": [],
+   "ms": 7.1,
    "sources": [
     {
      "document": "linden",
@@ -2053,7 +2387,8 @@
    "id": "h05-natural",
    "answer": "Support requests receive a reply within one business day. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 4.6,
+   "closest": [],
+   "ms": 11.7,
    "sources": [
     {
      "document": "linden",
@@ -2065,7 +2400,8 @@
    "id": "h06-natural",
    "answer": "The laboratory receives one calibration visit each year at no charge. [Source 2, Page 2]",
    "status": "extractive",
-   "ms": 4.8,
+   "closest": [],
+   "ms": 7.5,
    "sources": [
     {
      "document": "linden",
@@ -2081,7 +2417,8 @@
    "id": "h07-natural",
    "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 4.8,
+   "closest": [],
+   "ms": 9.8,
    "sources": [
     {
      "document": "linden",
@@ -2097,7 +2434,8 @@
    "id": "h08-natural",
    "answer": "Prepaid service fees are refunded for the unused period. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 5.5,
+   "closest": [],
+   "ms": 9.6,
    "sources": [
     {
      "document": "linden",
@@ -2113,7 +2451,10 @@
    "id": "h09-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.4,
+   "closest": [
+    "The agreement covers one LX-40 spectrometer and its reference standard."
+   ],
+   "ms": 6.3,
    "sources": [
     {
      "document": "linden",
@@ -2129,7 +2470,8 @@
    "id": "h10-missing",
    "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.9,
+   "closest": [],
+   "ms": 6.6,
    "sources": [
     {
      "document": "linden",
@@ -2145,7 +2487,8 @@
    "id": "h11-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.8,
+   "closest": [],
+   "ms": 9.6,
    "sources": [
     {
      "document": "linden",
@@ -2161,7 +2504,10 @@
    "id": "h12-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.3,
+   "closest": [
+    "Either party may end this agreement with 60 days of written notice."
+   ],
+   "ms": 9.4,
    "sources": [
     {
      "document": "linden",
@@ -2177,7 +2523,8 @@
    "id": "h13-natural",
    "answer": "Effective Date: January 15, 2025 [Source 1]",
    "status": "extractive",
-   "ms": 5.8,
+   "closest": [],
+   "ms": 11.6,
    "sources": [
     {
      "document": "saas",
@@ -2189,7 +2536,10 @@
    "id": "h14-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 7.4,
+   "closest": [
+    "Parties: CloudScale Systems Inc. (\"Provider\") and Enterprise Customer (\"Customer\")"
+   ],
+   "ms": 11.0,
    "sources": [
     {
      "document": "saas",
@@ -2201,7 +2551,8 @@
    "id": "h15-natural",
    "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]",
    "status": "extractive",
-   "ms": 8.4,
+   "closest": [],
+   "ms": 10.8,
    "sources": [
     {
      "document": "saas",
@@ -2213,7 +2564,8 @@
    "id": "h16-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 9.3,
+   "closest": [],
+   "ms": 11.4,
    "sources": [
     {
      "document": "saas",
@@ -2225,7 +2577,10 @@
    "id": "h17-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 9.0,
+   "closest": [
+    "Service Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments."
+   ],
+   "ms": 12.4,
    "sources": [
     {
      "document": "saas",
@@ -2237,7 +2592,10 @@
    "id": "h18-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 6.8,
+   "closest": [
+    "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000."
+   ],
+   "ms": 9.7,
    "sources": [
     {
      "document": "saas",
@@ -2249,7 +2607,8 @@
    "id": "h19-natural",
    "answer": "This Agreement is governed by Delaware law without regard to conflict of law principles. [Source 1]",
    "status": "extractive",
-   "ms": 7.6,
+   "closest": [],
+   "ms": 11.3,
    "sources": [
     {
      "document": "saas",
@@ -2261,7 +2620,8 @@
    "id": "h20-natural",
    "answer": "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 1]",
    "status": "extractive",
-   "ms": 8.1,
+   "closest": [],
+   "ms": 10.4,
    "sources": [
     {
      "document": "saas",
@@ -2273,7 +2633,8 @@
    "id": "h21-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 11.1,
+   "closest": [],
+   "ms": 17.8,
    "sources": [
     {
      "document": "saas",
@@ -2285,7 +2646,10 @@
    "id": "h22-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 12.7,
+   "closest": [
+    "Provider provides Customer non-exclusive, world-wide access to the CloudScale Platform via authenticated API and Web Console."
+   ],
+   "ms": 14.6,
    "sources": [
     {
      "document": "saas",
@@ -2297,7 +2661,8 @@
    "id": "h23-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 12.3,
+   "closest": [],
+   "ms": 17.0,
    "sources": [
     {
      "document": "saas",
@@ -2309,7 +2674,8 @@
    "id": "h24-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 11.4,
+   "closest": [],
+   "ms": 12.4,
    "sources": [
     {
      "document": "saas",
@@ -2321,7 +2687,8 @@
    "id": "h25-natural",
    "answer": "Replication factor N is configured to 3 across distinct availability zones. [Source 1]",
    "status": "extractive",
-   "ms": 7.8,
+   "closest": [],
+   "ms": 11.0,
    "sources": [
     {
      "document": "quantum",
@@ -2333,7 +2700,8 @@
    "id": "h26-natural",
    "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
    "status": "extractive",
-   "ms": 7.6,
+   "closest": [],
+   "ms": 9.3,
    "sources": [
     {
      "document": "quantum",
@@ -2345,7 +2713,8 @@
    "id": "h27-natural",
    "answer": "- Quorum Write (W=2, R=2, N=3) guarantees strong consistency (linearizability) under network partitions not exceeding minority quorum. [Source 1]",
    "status": "extractive",
-   "ms": 8.3,
+   "closest": [],
+   "ms": 16.1,
    "sources": [
     {
      "document": "quantum",
@@ -2357,7 +2726,8 @@
    "id": "h28-natural",
    "answer": "- When a client issues a PUT request, the Raft leader appends the entry to its local Write-Ahead Log (WAL), replicates to followers via gRPC, and acknowledges the client only after at least one follower confirms disk persistence. [Source 1]",
    "status": "extractive",
-   "ms": 10.3,
+   "closest": [],
+   "ms": 11.3,
    "sources": [
     {
      "document": "quantum",
@@ -2369,7 +2739,8 @@
    "id": "h29-natural",
    "answer": "- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing. [Source 1]",
    "status": "extractive",
-   "ms": 9.1,
+   "closest": [],
+   "ms": 13.0,
    "sources": [
     {
      "document": "quantum",
@@ -2381,7 +2752,8 @@
    "id": "h30-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 9.1,
+   "closest": [],
+   "ms": 13.1,
    "sources": [
     {
      "document": "quantum",
@@ -2393,7 +2765,8 @@
    "id": "h31-natural",
    "answer": "- Bloom Filters: Block-level Bloom filters with 10 bits per key reduce point lookup read amplification to under 1.2 I/O operations per query. [Source 1]",
    "status": "extractive",
-   "ms": 8.2,
+   "closest": [],
+   "ms": 12.8,
    "sources": [
     {
      "document": "quantum",
@@ -2405,7 +2778,8 @@
    "id": "h32-natural",
    "answer": "- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys. [Source 1]",
    "status": "extractive",
-   "ms": 8.0,
+   "closest": [],
+   "ms": 9.8,
    "sources": [
     {
      "document": "quantum",
@@ -2417,7 +2791,8 @@
    "id": "h33-natural",
    "answer": "Key-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. [Source 1]\n\nDuring leader failure, followers trigger election within 300ms, with zero data loss for acknowledged transactions. [Source 1]",
    "status": "extractive",
-   "ms": 7.9,
+   "closest": [],
+   "ms": 11.9,
    "sources": [
     {
      "document": "quantum",
@@ -2429,7 +2804,8 @@
    "id": "h34-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 9.3,
+   "closest": [],
+   "ms": 11.6,
    "sources": [
     {
      "document": "quantum",
@@ -2441,7 +2817,8 @@
    "id": "h35-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 10.1,
+   "closest": [],
+   "ms": 12.4,
    "sources": [
     {
      "document": "quantum",
@@ -2453,7 +2830,8 @@
    "id": "h36-missing",
    "answer": "- Quorum Write (W=2, R=2, N=3) guarantees strong consistency (linearizability) under network partitions not exceeding minority quorum. [Source 1]",
    "status": "extractive",
-   "ms": 13.3,
+   "closest": [],
+   "ms": 14.3,
    "sources": [
     {
      "document": "quantum",
@@ -2465,7 +2843,8 @@
    "id": "h37-natural",
    "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
    "status": "extractive",
-   "ms": 7.6,
+   "closest": [],
+   "ms": 13.3,
    "sources": [
     {
      "document": "apex",
@@ -2477,7 +2856,8 @@
    "id": "h38-natural",
    "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
    "status": "extractive",
-   "ms": 8.3,
+   "closest": [],
+   "ms": 12.6,
    "sources": [
     {
      "document": "apex",
@@ -2489,7 +2869,8 @@
    "id": "h39-natural",
    "answer": "Net Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules. [Source 1]",
    "status": "extractive",
-   "ms": 7.8,
+   "closest": [],
+   "ms": 9.8,
    "sources": [
     {
      "document": "apex",
@@ -2499,9 +2880,10 @@
   },
   {
    "id": "h40-natural",
-   "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]\n\n- Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year. [Source 1]",
+   "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]",
    "status": "extractive",
-   "ms": 6.7,
+   "closest": [],
+   "ms": 9.3,
    "sources": [
     {
      "document": "apex",
@@ -2513,7 +2895,8 @@
    "id": "h41-natural",
    "answer": "- Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year. [Source 1]",
    "status": "extractive",
-   "ms": 6.6,
+   "closest": [],
+   "ms": 13.2,
    "sources": [
     {
      "document": "apex",
@@ -2525,7 +2908,8 @@
    "id": "h42-natural",
    "answer": "ApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million. [Source 1]",
    "status": "extractive",
-   "ms": 7.5,
+   "closest": [],
+   "ms": 9.2,
    "sources": [
     {
      "document": "apex",
@@ -2537,7 +2921,8 @@
    "id": "h43-natural",
    "answer": "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt. [Source 1]",
    "status": "extractive",
-   "ms": 7.4,
+   "closest": [],
+   "ms": 15.5,
    "sources": [
     {
      "document": "apex",
@@ -2547,9 +2932,12 @@
   },
   {
    "id": "h44-natural",
-   "answer": "- Total Revenue between $620.0 million and $635.0 million (representing 21% to 24% annual growth). [Source 1]",
-   "status": "extractive",
-   "ms": 6.7,
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "- Total Revenue between $620.0 million and $635.0 million (representing 21% to 24% annual growth)."
+   ],
+   "ms": 14.2,
    "sources": [
     {
      "document": "apex",
@@ -2561,7 +2949,8 @@
    "id": "h45-natural",
    "answer": "Key investment priorities include global multi-region datacenter expansion and automated cross-document intelligence capabilities. [Source 1]",
    "status": "extractive",
-   "ms": 6.7,
+   "closest": [],
+   "ms": 12.8,
    "sources": [
     {
      "document": "apex",
@@ -2573,7 +2962,8 @@
    "id": "h46-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.5,
+   "closest": [],
+   "ms": 12.1,
    "sources": [
     {
      "document": "apex",
@@ -2583,9 +2973,12 @@
   },
   {
    "id": "h47-missing",
-   "answer": "Full fiscal year revenue reached $512.8 million, up 22.4% year-over-year. [Source 1]",
-   "status": "extractive",
-   "ms": 5.9,
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Full fiscal year revenue reached $512.8 million, up 22.4% year-over-year."
+   ],
+   "ms": 10.0,
    "sources": [
     {
      "document": "apex",
@@ -2597,7 +2990,8 @@
    "id": "h48-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 6.5,
+   "closest": [],
+   "ms": 14.9,
    "sources": [
     {
      "document": "apex",
@@ -2609,7 +3003,8 @@
    "id": "h49-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 7.1,
+   "closest": [],
+   "ms": 15.5,
    "sources": [
     {
      "document": "apex",
@@ -2621,7 +3016,8 @@
    "id": "h50-natural",
    "answer": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 6.3,
+   "closest": [],
+   "ms": 9.2,
    "sources": [
     {
      "document": "halden",
@@ -2643,9 +3039,10 @@
   },
   {
    "id": "h51-natural",
-   "answer": "The Tenant may end the lease after the fifth year by giving nine months' notice in writing. [Source 4, Page 4]",
+   "answer": "The term is ten years from 1 June 2025. [Source 2, Page 1]",
    "status": "extractive",
-   "ms": 6.1,
+   "closest": [],
+   "ms": 16.3,
    "sources": [
     {
      "document": "halden",
@@ -2669,7 +3066,8 @@
    "id": "h52-natural",
    "answer": "The Tenant pays a deposit of £47,250 before taking possession. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 6.1,
+   "closest": [],
+   "ms": 13.8,
    "sources": [
     {
      "document": "halden",
@@ -2693,7 +3091,8 @@
    "id": "h53-natural",
    "answer": "The Landlord maintains the roof, the frame and the yard drains. [Source 1, Page 3]\n\nThe Tenant maintains the doors, the lighting and the loading ramps, and has the sprinkler system tested every three months. [Source 1, Page 3]",
    "status": "extractive",
-   "ms": 7.5,
+   "closest": [],
+   "ms": 16.8,
    "sources": [
     {
      "document": "halden",
@@ -2717,7 +3116,10 @@
    "id": "h54-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.9,
+   "closest": [
+    "The Tenant may park up to 14 lorries in the yard overnight."
+   ],
+   "ms": 15.1,
    "sources": [
     {
      "document": "halden",
@@ -2741,7 +3143,8 @@
    "id": "h55-natural",
    "answer": "The Tenant may end the lease after the fifth year by giving nine months' notice in writing. [Source 1, Page 4]",
    "status": "extractive",
-   "ms": 5.4,
+   "closest": [],
+   "ms": 9.7,
    "sources": [
     {
      "document": "halden",
@@ -2765,7 +3168,10 @@
    "id": "h56-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.9,
+   "closest": [
+    "The Tenant pays a deposit of £47,250 before taking possession."
+   ],
+   "ms": 10.3,
    "sources": [
     {
      "document": "halden",
@@ -2789,7 +3195,10 @@
    "id": "h57-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 6.1,
+   "closest": [
+    "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days."
+   ],
+   "ms": 12.4,
    "sources": [
     {
      "document": "halden",
@@ -2813,7 +3222,10 @@
    "id": "h58-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.9,
+   "closest": [
+    "The premises may be used for storage and distribution and for no other purpose."
+   ],
+   "ms": 11.4,
    "sources": [
     {
      "document": "halden",
@@ -2837,7 +3249,8 @@
    "id": "h59-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 8.5,
+   "closest": [],
+   "ms": 17.3,
    "sources": [
     {
      "document": "halden",
@@ -2861,7 +3274,10 @@
    "id": "h60-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.9,
+   "closest": [
+    "Le présent contrat est conclu entre la société Nuage Clair (le prestataire) et la Clinique Sauvane (le client)."
+   ],
+   "ms": 11.7,
    "sources": [
     {
      "document": "sauvane",
@@ -2885,7 +3301,8 @@
    "id": "h61-french",
    "answer": "Il couvre 240 postes de travail. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 5.3,
+   "closest": [],
+   "ms": 12.4,
    "sources": [
     {
      "document": "sauvane",
@@ -2909,7 +3326,8 @@
    "id": "h62-french",
    "answer": "Il entre en vigueur le 1er février 2026 pour une durée de trois ans. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 4.3,
+   "closest": [],
+   "ms": 12.1,
    "sources": [
     {
      "document": "sauvane",
@@ -2933,7 +3351,10 @@
    "id": "h63-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.0,
+   "closest": [
+    "Il entre en vigueur le 1er février 2026 pour une durée de trois ans."
+   ],
+   "ms": 14.0,
    "sources": [
     {
      "document": "sauvane",
@@ -2957,7 +3378,10 @@
    "id": "h64-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.9,
+   "closest": [
+    "L'assistance répond du lundi au samedi, de 7 h à 20 h."
+   ],
+   "ms": 12.0,
    "sources": [
     {
      "document": "sauvane",
@@ -2977,7 +3401,10 @@
    "id": "h65-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.8,
+   "closest": [
+    "Un incident bloquant est pris en charge en trente minutes et résolu sous quatre heures."
+   ],
+   "ms": 12.2,
    "sources": [
     {
      "document": "sauvane",
@@ -2997,7 +3424,8 @@
    "id": "h66-french",
    "answer": "Les données sont sauvegardées chaque nuit et les copies sont conservées 90 jours. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 5.1,
+   "closest": [],
+   "ms": 11.6,
    "sources": [
     {
      "document": "sauvane",
@@ -3017,7 +3445,8 @@
    "id": "h67-french",
    "answer": "Le forfait mensuel est de 6 800 euros hors taxes. [Source 1, Page 3]",
    "status": "extractive",
-   "ms": 5.3,
+   "closest": [],
+   "ms": 13.0,
    "sources": [
     {
      "document": "sauvane",
@@ -3041,7 +3470,8 @@
    "id": "h68-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 6.8,
+   "closest": [],
+   "ms": 14.4,
    "sources": [
     {
      "document": "sauvane",
@@ -3065,7 +3495,8 @@
    "id": "h69-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 6.3,
+   "closest": [],
+   "ms": 14.1,
    "sources": [
     {
      "document": "sauvane",
@@ -3089,7 +3520,8 @@
    "id": "h70-natural",
    "answer": "Hotels are paid up to £120 a night, and up to £165 a night in London. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.5,
+   "closest": [],
+   "ms": 8.0,
    "sources": [
     {
      "document": "travel26",
@@ -3105,7 +3537,8 @@
    "id": "h71-natural",
    "answer": "Trips are booked at least 14 days ahead. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.0,
+   "closest": [],
+   "ms": 7.9,
    "sources": [
     {
      "document": "travel26",
@@ -3121,7 +3554,8 @@
    "id": "h72-natural",
    "answer": "Meals are paid up to £35 a day. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.3,
+   "closest": [],
+   "ms": 6.8,
    "sources": [
     {
      "document": "travel26",
@@ -3137,7 +3571,8 @@
    "id": "h73-natural",
    "answer": "Private cars are paid at 45 pence a mile. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.3,
+   "closest": [],
+   "ms": 7.5,
    "sources": [
     {
      "document": "travel26",
@@ -3153,7 +3588,8 @@
    "id": "h74-natural",
    "answer": "Expense claims are submitted within 60 days of the journey, with receipts. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.2,
+   "closest": [],
+   "ms": 7.8,
    "sources": [
     {
      "document": "travel26",
@@ -3165,7 +3601,8 @@
    "id": "h75-natural",
    "answer": "First-class rail tickets are not paid. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.4,
+   "closest": [],
+   "ms": 7.8,
    "sources": [
     {
      "document": "travel26",
@@ -3181,7 +3618,10 @@
    "id": "h76-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.6,
+   "closest": [
+    "This policy applies to journeys made from 1 January 2026."
+   ],
+   "ms": 7.5,
    "sources": [
     {
      "document": "travel26",
@@ -3197,7 +3637,8 @@
    "id": "h77-natural",
    "answer": "Expense claims are submitted within 60 days of the journey, with receipts. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.5,
+   "closest": [],
+   "ms": 8.0,
    "sources": [
     {
      "document": "travel26",
@@ -3211,9 +3652,10 @@
   },
   {
    "id": "h78-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 3.6,
+   "answer": "Hotels are paid up to £120 a night, and up to £165 a night in London. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.8,
    "sources": [
     {
      "document": "travel26",
@@ -3229,7 +3671,8 @@
    "id": "h79-missing",
    "answer": "This policy applies to journeys made from 1 January 2026. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.1,
+   "closest": [],
+   "ms": 7.5,
    "sources": [
     {
      "document": "travel26",
@@ -3245,7 +3688,10 @@
    "id": "h80-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.5,
+   "closest": [
+    "Private cars are paid at 45 pence a mile."
+   ],
+   "ms": 7.6,
    "sources": [
     {
      "document": "travel26",
@@ -3257,7 +3703,8 @@
    "id": "h81-missing",
    "answer": "Expense claims are submitted within 60 days of the journey, with receipts. [Source 2, Page 2]",
    "status": "extractive",
-   "ms": 3.7,
+   "closest": [],
+   "ms": 9.7,
    "sources": [
     {
      "document": "travel26",
@@ -3271,9 +3718,10 @@
   },
   {
    "id": "h82-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 3.9,
+   "answer": "The gates are locked at 17:30. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.2,
    "sources": [
     {
      "document": "gardens",
@@ -3299,9 +3747,10 @@
   },
   {
    "id": "h83-natural",
-   "answer": "Volunteers meet every Monday in the potting shed. [Source 1, Page 5]",
+   "answer": "Volunteers meet every Thursday in the potting shed. [Source 1, Page 5]",
    "status": "extractive",
-   "ms": 4.0,
+   "closest": [],
+   "ms": 9.8,
    "sources": [
     {
      "document": "gardens",
@@ -3327,9 +3776,10 @@
   },
   {
    "id": "h84-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 4.1,
+   "answer": "The greenhouse is kept at 9 degrees at night. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.7,
    "sources": [
     {
      "document": "gardens",
@@ -3355,9 +3805,10 @@
   },
   {
    "id": "h85-natural",
-   "answer": "Dogs: Dunley [Source 1, Page 4]\n\nDogs are not allowed. [Source 1, Page 4]",
+   "answer": "Dogs are not allowed. [Source 1, Page 4]",
    "status": "extractive",
-   "ms": 3.7,
+   "closest": [],
+   "ms": 8.3,
    "sources": [
     {
      "document": "gardens",
@@ -3383,9 +3834,10 @@
   },
   {
    "id": "h86-natural",
-   "answer": "Volunteers: Ashcombe [Source 1, Page 5]\n\nVolunteers meet every Monday in the potting shed. [Source 1, Page 5]",
+   "answer": "Volunteers meet every Monday in the potting shed. [Source 1, Page 5]",
    "status": "extractive",
-   "ms": 4.1,
+   "closest": [],
+   "ms": 7.2,
    "sources": [
     {
      "document": "gardens",
@@ -3411,9 +3863,10 @@
   },
   {
    "id": "h87-natural",
-   "answer": "Closing time: Wrayford [Source 1, Page 2]",
+   "answer": "The gates are locked at 18:15. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.5,
+   "closest": [],
+   "ms": 7.5,
    "sources": [
     {
      "document": "gardens",
@@ -3439,9 +3892,10 @@
   },
   {
    "id": "h88-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 4.1,
+   "answer": "The greenhouse is kept at 12 degrees at night. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.2,
    "sources": [
     {
      "document": "gardens",
@@ -3469,7 +3923,8 @@
    "id": "h89-natural",
    "answer": "Dogs are allowed in the car park only. [Source 1, Page 4]",
    "status": "extractive",
-   "ms": 3.8,
+   "closest": [],
+   "ms": 7.7,
    "sources": [
     {
      "document": "gardens",
@@ -3497,7 +3952,8 @@
    "id": "h90-natural",
    "answer": "This document covers Ashcombe, Dunley and Wrayford. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.5,
+   "closest": [],
+   "ms": 8.3,
    "sources": [
     {
      "document": "gardens",
@@ -3523,9 +3979,12 @@
   },
   {
    "id": "h91-missing",
-   "answer": "Closing time: Ashcombe [Source 1, Page 2]",
-   "status": "extractive",
-   "ms": 3.8,
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "The gates are locked at 17:30."
+   ],
+   "ms": 8.1,
    "sources": [
     {
      "document": "gardens",
@@ -3549,7 +4008,8 @@
    "id": "h92-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.1,
+   "closest": [],
+   "ms": 6.8,
    "sources": [
     {
      "document": "gardens",
@@ -3561,7 +4021,8 @@
    "id": "h93-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.8,
+   "closest": [],
+   "ms": 8.3,
    "sources": [
     {
      "document": "gardens",
@@ -3587,9 +4048,12 @@
   },
   {
    "id": "h94-missing",
-   "answer": "Closing time: Ashcombe [Source 1, Page 2]",
-   "status": "extractive",
-   "ms": 3.7,
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "The gates are locked at 17:30."
+   ],
+   "ms": 8.0,
    "sources": [
     {
      "document": "gardens",
@@ -3613,7 +4077,8 @@
    "id": "h95-natural",
    "answer": "Insurer: Fairlead Mutual. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 4.1,
+   "closest": [],
+   "ms": 9.4,
    "sources": [
     {
      "document": "larkspur",
@@ -3635,9 +4100,10 @@
   },
   {
    "id": "h96-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 3.2,
+   "answer": "Cover runs from 1 March 2026 for three years. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.4,
    "sources": [
     {
      "document": "larkspur",
@@ -3659,9 +4125,10 @@
   },
   {
    "id": "h97-natural",
-   "answer": "Cover runs from 1 March 2026 for three years. [Source 1, Page 1]\n\nDamage must be reported within seven days. [Source 3, Page 3]\n\nAn adjuster visits within five working days. [Source 3, Page 3]",
-   "status": "needs_clarification",
-   "ms": 4.5,
+   "answer": "Cover runs from 1 March 2026 for three years. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.0,
    "sources": [
     {
      "document": "larkspur",
@@ -3685,7 +4152,10 @@
    "id": "h98-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.5,
+   "closest": [
+    "Stored fuel is insured for £30,000."
+   ],
+   "ms": 6.7,
    "sources": [
     {
      "document": "larkspur",
@@ -3709,7 +4179,8 @@
    "id": "h99-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.0,
+   "closest": [],
+   "ms": 6.5,
    "sources": [
     {
      "document": "larkspur",
@@ -3733,7 +4204,8 @@
    "id": "h100-natural",
    "answer": "The pontoons are insured for £1,350,000 and the boatshed for £420,000. [Source 2, Page 2]",
    "status": "extractive",
-   "ms": 5.1,
+   "closest": [],
+   "ms": 6.1,
    "sources": [
     {
      "document": "larkspur",
@@ -3757,7 +4229,8 @@
    "id": "h101-natural",
    "answer": "The policyholder bears the first £5,000 of every claim, and the first £12,000 when the damage is caused by a storm. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 5.8,
+   "closest": [],
+   "ms": 7.4,
    "sources": [
     {
      "document": "larkspur",
@@ -3781,7 +4254,8 @@
    "id": "h102-natural",
    "answer": "The yearly premium is £28,400. [Source 1, Page 4]",
    "status": "extractive",
-   "ms": 4.3,
+   "closest": [],
+   "ms": 7.2,
    "sources": [
     {
      "document": "larkspur",
@@ -3805,7 +4279,8 @@
    "id": "h103-natural",
    "answer": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years. [Source 1, Page 3]",
    "status": "extractive",
-   "ms": 4.7,
+   "closest": [],
+   "ms": 7.3,
    "sources": [
     {
      "document": "larkspur",
@@ -3827,9 +4302,10 @@
   },
   {
    "id": "h104-missing",
-   "answer": "The policyholder may cancel by giving two months' notice. [Source 1, Page 4]\n\nThe insurer may cancel if the premium is 21 days overdue. [Source 1, Page 4]",
+   "answer": "The insurer may cancel if the premium is 21 days overdue. [Source 1, Page 4]",
    "status": "extractive",
-   "ms": 4.6,
+   "closest": [],
+   "ms": 7.0,
    "sources": [
     {
      "document": "larkspur",
@@ -3851,9 +4327,12 @@
   },
   {
    "id": "h105-missing",
-   "answer": "Theft must be reported within 24 hours, with a police reference. [Source 1, Page 3]",
-   "status": "extractive",
-   "ms": 6.8,
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Theft must be reported within 24 hours, with a police reference."
+   ],
+   "ms": 8.5,
    "sources": [
     {
      "document": "larkspur",
@@ -3877,7 +4356,8 @@
    "id": "h106-missing",
    "answer": "Fire extinguishers are serviced every spring. [Source 1, Page 3]",
    "status": "extractive",
-   "ms": 5.3,
+   "closest": [],
+   "ms": 6.6,
    "sources": [
     {
      "document": "larkspur",
@@ -3901,7 +4381,8 @@
    "id": "h107-natural",
    "answer": "It starts on 11 January 2027 and runs for four school years. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.5,
+   "closest": [],
+   "ms": 4.5,
    "sources": [
     {
      "document": "rosmead",
@@ -3919,9 +4400,10 @@
   },
   {
    "id": "h108-natural",
-   "answer": "The Caterer serves lunch from 12:20. [Source 2, Page 2]\n\nInvoices are paid within 40 days. [Source 3, Page 3]\n\nEither party may leave with three months' notice. [Source 3, Page 3]",
-   "status": "needs_clarification",
-   "ms": 3.0,
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 4.3,
    "sources": [
     {
      "document": "rosmead",
@@ -3941,7 +4423,8 @@
    "id": "h109-natural",
    "answer": "A pupil's lunch costs £2.85. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.7,
+   "closest": [],
+   "ms": 4.6,
    "sources": [
     {
      "document": "rosmead",
@@ -3961,7 +4444,8 @@
    "id": "h110-natural",
    "answer": "The Caterer serves lunch from 12:20. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 2.9,
+   "closest": [],
+   "ms": 3.7,
    "sources": [
     {
      "document": "rosmead",
@@ -3973,7 +4457,10 @@
    "id": "h111-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.9,
+   "closest": [
+    "Pupils with allergies are listed six days before each term."
+   ],
+   "ms": 4.3,
    "sources": [
     {
      "document": "rosmead",
@@ -3987,9 +4474,10 @@
   },
   {
    "id": "h112-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 3.3,
+   "answer": "The kitchen fridges are checked three times a day. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 4.3,
    "sources": [
     {
      "document": "rosmead",
@@ -4009,7 +4497,8 @@
    "id": "h113-natural",
    "answer": "The School provides the ovens and pays for the gas. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.7,
+   "closest": [],
+   "ms": 4.0,
    "sources": [
     {
      "document": "rosmead",
@@ -4029,7 +4518,8 @@
    "id": "h114-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.8,
+   "closest": [],
+   "ms": 4.7,
    "sources": [
     {
      "document": "rosmead",
@@ -4049,7 +4539,8 @@
    "id": "h115-natural",
    "answer": "Invoices are paid within 40 days. [Source 1, Page 3]",
    "status": "extractive",
-   "ms": 3.3,
+   "closest": [],
+   "ms": 4.1,
    "sources": [
     {
      "document": "rosmead",
@@ -4069,7 +4560,10 @@
    "id": "h116-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.3,
+   "closest": [
+    "Either party may leave with three months' notice."
+   ],
+   "ms": 3.9,
    "sources": [
     {
      "document": "rosmead",
@@ -4089,7 +4583,8 @@
    "id": "h117-natural",
    "answer": "The rental starts on 9 February 2026 and lasts 34 weeks. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.2,
+   "closest": [],
+   "ms": 3.9,
    "sources": [
     {
      "document": "rental",
@@ -4109,7 +4604,10 @@
    "id": "h118-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 2.6,
+   "closest": [
+    "The rental starts on 9 February 2026 and lasts 34 weeks."
+   ],
+   "ms": 3.6,
    "sources": [
     {
      "document": "rental",
@@ -4129,7 +4627,8 @@
    "id": "h119-natural",
    "answer": "The weekly charge is £2,180. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 3.2,
+   "closest": [],
+   "ms": 3.9,
    "sources": [
     {
      "document": "rental",
@@ -4149,7 +4648,8 @@
    "id": "h120-natural",
    "answer": "A lost key costs £45. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 2.9,
+   "closest": [],
+   "ms": 3.6,
    "sources": [
     {
      "document": "rental",
@@ -4159,9 +4659,10 @@
   },
   {
    "id": "h121-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 3.5,
+   "answer": "The crane stops when the wind reaches 38 miles an hour. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 4.3,
    "sources": [
     {
      "document": "rental",
@@ -4179,9 +4680,10 @@
   },
   {
    "id": "h122-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 3.2,
+   "answer": "The crane may lift at most 6 tonnes. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 4.1,
    "sources": [
     {
      "document": "rental",
@@ -4201,7 +4703,10 @@
    "id": "h123-natural",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.4,
+   "closest": [
+    "Gantry & Sons (the Owner) rents one tower crane to Mirefield Builders (the Hirer) for the Wexcombe site."
+   ],
+   "ms": 3.8,
    "sources": [
     {
      "document": "rental",
@@ -4219,9 +4724,10 @@
   },
   {
    "id": "h124-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 3.5,
+   "answer": "The Hirer keeps the site fence at least 2 metres high. [Source 2, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 4.9,
    "sources": [
     {
      "document": "rental",
@@ -4239,9 +4745,10 @@
   },
   {
    "id": "h125-natural",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 4.0,
+   "answer": "The operator needs a licence and 5 years of experience. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 3.8,
    "sources": [
     {
      "document": "rental",
@@ -4261,7 +4768,8 @@
    "id": "h126-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.2,
+   "closest": [],
+   "ms": 4.0,
    "sources": [
     {
      "document": "rental",
@@ -4279,9 +4787,12 @@
   },
   {
    "id": "h127-missing",
-   "answer": "The crane stops when the wind reaches 38 miles an hour. [Source 1, Page 2]",
-   "status": "extractive",
-   "ms": 4.5,
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "The crane stops when the wind reaches 38 miles an hour."
+   ],
+   "ms": 4.3,
    "sources": [
     {
      "document": "rental",
@@ -4301,6 +4812,7 @@
    "id": "h128-french",
    "answer": "Le séjour coûte 740 euros. [Source 1, Page 1]",
    "status": "extractive",
+   "closest": [],
    "ms": 2.9,
    "sources": [
     {
@@ -4313,7 +4825,10 @@
    "id": "h129-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.1,
+   "closest": [
+    "La colonie accueille 64 enfants de 8 à 12 ans, du 6 au 24 juillet 2026."
+   ],
+   "ms": 3.3,
    "sources": [
     {
      "document": "colonie",
@@ -4329,7 +4844,8 @@
    "id": "h130-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 2.6,
+   "closest": [],
+   "ms": 2.8,
    "sources": [
     {
      "document": "colonie",
@@ -4343,9 +4859,10 @@
   },
   {
    "id": "h131-french",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 2.8,
+   "answer": "Une réduction de 60 euros est accordée au deuxième enfant. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 3.6,
    "sources": [
     {
      "document": "colonie",
@@ -4361,7 +4878,8 @@
    "id": "h132-french",
    "answer": "Les enfants se couchent à 21 h 30. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 2.8,
+   "closest": [],
+   "ms": 3.1,
    "sources": [
     {
      "document": "colonie",
@@ -4377,7 +4895,8 @@
    "id": "h133-french",
    "answer": "La baignade dure 45 minutes et se fait par groupes de dix. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 2.8,
+   "closest": [],
+   "ms": 3.0,
    "sources": [
     {
      "document": "colonie",
@@ -4389,7 +4908,8 @@
    "id": "h134-french",
    "answer": "Les parents peuvent téléphoner le mercredi. [Source 1, Page 2]",
    "status": "extractive",
-   "ms": 2.6,
+   "closest": [],
+   "ms": 2.8,
    "sources": [
     {
      "document": "colonie",
@@ -4401,7 +4921,8 @@
    "id": "h135-french",
    "answer": "La colonie accueille 64 enfants de 8 à 12 ans, du 6 au 24 juillet 2026. [Source 1, Page 1]",
    "status": "extractive",
-   "ms": 3.1,
+   "closest": [],
+   "ms": 3.3,
    "sources": [
     {
      "document": "colonie",
@@ -4417,7 +4938,10 @@
    "id": "h136-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 2.5,
+   "closest": [
+    "La colonie accueille 64 enfants de 8 à 12 ans, du 6 au 24 juillet 2026."
+   ],
+   "ms": 2.7,
    "sources": [
     {
      "document": "colonie",
@@ -4429,14 +4953,23 @@
    "id": "h137-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 2.6,
-   "sources": []
+   "closest": [
+    "Le séjour coûte 740 euros."
+   ],
+   "ms": 2.9,
+   "sources": [
+    {
+     "document": "colonie",
+     "page": 1
+    }
+   ]
   },
   {
    "id": "h138-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 2.9,
+   "closest": [],
+   "ms": 3.0,
    "sources": [
     {
      "document": "colonie",
@@ -4450,9 +4983,10 @@
   },
   {
    "id": "h139-missing",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 2.9,
+   "answer": "La baignade dure 45 minutes et se fait par groupes de dix. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 3.2,
    "sources": [
     {
      "document": "colonie",
@@ -4464,7 +4998,10 @@
    "id": "h140-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.0,
+   "closest": [
+    "This agreement is between Linden Instruments and Harrow Street Laboratory."
+   ],
+   "ms": 4.9,
    "sources": [
     {
      "document": "linden",
@@ -4478,9 +5015,10 @@
   },
   {
    "id": "h141-french",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 4.1,
+   "answer": "The agreement covers one LX-40 spectrometer and its reference standard. [Source 2, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 4.6,
    "sources": [
     {
      "document": "linden",
@@ -4496,7 +5034,10 @@
    "id": "h142-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.3,
+   "closest": [
+    "The standard setup fee is $90."
+   ],
+   "ms": 5.1,
    "sources": [
     {
      "document": "linden",
@@ -4512,7 +5053,10 @@
    "id": "h143-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 5.9,
+   "closest": [
+    "Linden schedules the visit within 10 business days of delivery."
+   ],
+   "ms": 6.5,
    "sources": [
     {
      "document": "linden",
@@ -4528,7 +5072,10 @@
    "id": "h144-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.6,
+   "closest": [
+    "Invoices are due within 30 days of issue."
+   ],
+   "ms": 4.2,
    "sources": [
     {
      "document": "linden",
@@ -4540,7 +5087,10 @@
    "id": "h145-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 3.8,
+   "closest": [
+    "Late balances carry interest of 1.5% per month."
+   ],
+   "ms": 4.8,
    "sources": [
     {
      "document": "linden",
@@ -4550,9 +5100,10 @@
   },
   {
    "id": "h146-french",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 3.7,
+   "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 4.2,
    "sources": [
     {
      "document": "linden",
@@ -4562,9 +5113,10 @@
   },
   {
    "id": "h147-french",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 3.8,
+   "answer": "Prepaid service fees are refunded for the unused period. [Source 2, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 4.2,
    "sources": [
     {
      "document": "linden",
@@ -4580,7 +5132,8 @@
    "id": "h148-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.0,
+   "closest": [],
+   "ms": 4.6,
    "sources": [
     {
      "document": "linden",
@@ -4592,6 +5145,7 @@
    "id": "h149-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
+   "closest": [],
    "ms": 5.6,
    "sources": [
     {
@@ -4608,7 +5162,8 @@
    "id": "h150-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 6.0,
+   "closest": [],
+   "ms": 6.9,
    "sources": [
     {
      "document": "saas",
@@ -4620,7 +5175,10 @@
    "id": "h151-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 7.3,
+   "closest": [
+    "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice."
+   ],
+   "ms": 7.6,
    "sources": [
     {
      "document": "saas",
@@ -4632,7 +5190,10 @@
    "id": "h152-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 7.1,
+   "closest": [
+    "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance."
+   ],
+   "ms": 7.6,
    "sources": [
     {
      "document": "saas",
@@ -4644,7 +5205,8 @@
    "id": "h153-french",
    "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]",
    "status": "extractive",
-   "ms": 8.5,
+   "closest": [],
+   "ms": 8.0,
    "sources": [
     {
      "document": "saas",
@@ -4656,7 +5218,10 @@
    "id": "h154-french",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 7.0,
+   "closest": [
+    "Any dispute shall be resolved through binding arbitration in Wilmington, Delaware."
+   ],
+   "ms": 7.6,
    "sources": [
     {
      "document": "saas",
@@ -4668,7 +5233,8 @@
    "id": "h155-french",
    "answer": "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 1]",
    "status": "extractive",
-   "ms": 8.5,
+   "closest": [],
+   "ms": 8.3,
    "sources": [
     {
      "document": "saas",
@@ -4678,8 +5244,9 @@
   },
   {
    "id": "h156-french",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
+   "answer": "Service Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments. [Source 1]",
+   "status": "extractive",
+   "closest": [],
    "ms": 7.9,
    "sources": [
     {
@@ -4690,9 +5257,10 @@
   },
   {
    "id": "h157-french",
-   "answer": "This information is not found in the provided document evidence.",
-   "status": "insufficient_evidence",
-   "ms": 7.7,
+   "answer": "Provider maintains SOC-2 Type II certification, encrypts all Customer data at rest using AES-256 and in transit using TLS 1.3. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.1,
    "sources": [
     {
      "document": "saas",
@@ -4704,14 +5272,16 @@
    "id": "h158-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 9.3,
+   "closest": [],
+   "ms": 9.7,
    "sources": []
   },
   {
    "id": "h159-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 4.6,
+   "closest": [],
+   "ms": 5.2,
    "sources": [
     {
      "document": "saas",
@@ -4723,7 +5293,8 @@
    "id": "h160-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 12.3,
+   "closest": [],
+   "ms": 12.2,
    "sources": [
     {
      "document": "saas",
@@ -4735,7 +5306,8 @@
    "id": "h161-missing",
    "answer": "This information is not found in the provided document evidence.",
    "status": "insufficient_evidence",
-   "ms": 11.4,
+   "closest": [],
+   "ms": 11.3,
    "sources": [
     {
      "document": "saas",

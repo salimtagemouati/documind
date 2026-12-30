@@ -122,3 +122,21 @@ The author's own questions had twice given too good a picture. The next question
 | Unsupported answers | 65 | 17 |
 
 Fewer unsupported answers, but also fewer correct ones. Three rounds of adding words and moving thresholds by hand did not fix this, because each round fitted the questions already seen. The method has to change, not the word list.
+
+## A fitted score instead of hand-set thresholds
+
+Changed after the fourth set:
+
+- **How much each sign counts is fitted, not chosen.** A logistic regression over 27 signs (words covered, kind of answer, heading, how far ahead of the next sentence, ...) replaces the thresholds. `fit.py` fits it on 761 practice questions and stores plain numbers in `excerpt_weights.json`.
+- **A table of word meanings.** 22,090 English and French words with 96 numbers each (1.8 MB), computed once with Qwen3-Embedding-0.6B on the author's computer. Reading it runs no model.
+- **More practice questions.** The local model wrote questions about 12 more files (`datasets/fit`), and general questions are put to files that cannot answer them.
+- **A level between answer and refusal.** From a chance of 0.5 a sentence is quoted. From 0.1 it is only offered as the closest passage, under the heading "Not enough information".
+- Plain bugs: "three times a day" was not a frequency, "maximum weight" did not ask for a figure, "Dogs: Dunley" was not a heading, a question about Q2 accepted a sentence about Q4.
+
+Each file scored with weights fitted without it: 291 of 374 right sentences quoted, 6 wrong ones, 19 of 139 answered although the file holds no answer, 0 of 248 general questions answered. The hand-written words were tuned on many of these questions, so this is still a development result.
+
+## Fifth freeze, before the questions of `documind-demo-v5` existed
+
+Answer code, now with the table and the weights: `db7ecb61ff222d0685ef89dac55c5615369d2608b10175e145bd75baedc12f7a`.
+
+The questions are again worded by the local model. The files come from `eval/datasets/v2` and were never used with the demo's rules. The 24 general questions are new too. Same rule as before: a question may be removed for a wrong label, never reworded.

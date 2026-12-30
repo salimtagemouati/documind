@@ -10,14 +10,20 @@ only if all of this holds:
 - it holds the kind of thing asked for: an amount, a date, a duration, a number of something;
 - it is a sentence or a filled-in line, not a title, a running header or a page number.
 
-Words are compared by form, by shared meaning (`excerpt_words`) and, for typing errors, by letters.
-The thresholds were set on the development questions of `eval/demo` and nowhere else.
+Words are compared by form, by shared meaning (`excerpt_words`, `word_vectors`) and, for typing errors,
+by letters. How much each sign counts is fitted on practice questions (`eval/demo/fit.py`) and stored as
+plain numbers in `excerpt_weights.json`. The same question about the same files always gets the same quote.
 """
+import json
 import math
 import re
 from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
 
 from app.services import scope as scoping
 from app.services.excerpt_words import (
@@ -32,10 +38,14 @@ from app.services.excerpt_words import (
     VERBS,
 )
 from app.services.scope import fold
+from app.services.word_vectors import vectors
 
-MIN_COVERAGE = 0.6       # share of the question, by weight, that a quote must cover
-MIN_COVERAGE_OF_KIND = 0.5  # enough when the sentence also holds the amount, date or duration asked for
+WEIGHTS = Path(__file__).with_name("excerpt_weights.json")
+MIN_COVERAGE = 0.6       # share of the question, by weight, that a follow-up sentence must cover
 MIN_TOPIC = 0.5
+ANSWER = 0.5             # chance from which a sentence is quoted as the answer
+CLOSEST = 0.1            # from here it is only offered as the closest passage
+MIN_SUBJECT = 0.6        # how close the sentence must come to at least one word of the subject
 UNKNOWN_WEIGHT = 1.2     # a word that occurs in none of the documents
 UNKNOWN_VERB = 0.4
 CONTEXT = 0.7            # a word found in the title or the line above, not in the sentence
@@ -47,9 +57,10 @@ MAX_QUOTE = 1200
 
 @dataclass(frozen=True)
 class Excerpts:
-    """What to quote. `status` is None when nothing fits."""
+    """What to quote."""
     quotes: tuple[tuple[int, str], ...] = ()  # (index in the evidence, text)
     status: str = "insufficient_evidence"     # extractive | needs_clarification | insufficient_evidence
+    closest: tuple[tuple[int, str], ...] = ()  # when nothing is quoted: worth a look, but it may not answer
 
 
 # ─── Words ───────────────────────────────────────────────────────────────────
@@ -107,6 +118,7 @@ def _trigrams(word: str) -> set[str]:
 _QUARTER = re.compile(r"q[1-4]$")
 
 
+@lru_cache(maxsize=100_000)
 def _likeness(asked: str, word: str) -> float:
     if asked == word or _stem(asked) == _stem(word):
         return 1.0
@@ -145,14 +157,19 @@ class _Sentence:
     intro_words: set[str] = field(default_factory=set)
 
 
-def _is_heading(line: str) -> bool:
+def _is_heading(line: str, following: str = "") -> bool:
     """A line that names what follows. "Effective date: 15 January" and "- Overtime: 1.5 times" say something themselves."""
     if re.search(r"[.!?][\"'»)\]]*$", line) and not re.fullmatch(r"\s*\d+(?:\.\d+)*\.?\s*[^.]*", line):
         return False
     label, colon, value = line.partition(":")
     if colon and value.strip():
-        return False
+        # "Dogs: Dunley" above "Dogs are not allowed." names a section of its own.
+        return len(line.split()) < 5 and not re.search(r"\d", line) and following.rstrip().endswith(".") and not _is_label(following)
     return not (re.match(r"\s*[-•*|]", line) and re.search(r"\d", line)) and len(line.split()) < 12
+
+
+def _is_label(line: str) -> bool:
+    return re.match(r"[^.!?]{2,40}: \S", line) is not None
 
 
 def _sentences(evidence: list[dict]) -> list[_Sentence]:
@@ -169,10 +186,10 @@ def _sentences(evidence: list[dict]) -> list[_Sentence]:
     seen, section = set(), 0
     for source, (item, lines) in enumerate(zip(evidence, lines_of)):
         document, heading, intro = item.get("document_id"), "", ""
-        for line in lines:
+        for line, following in zip(lines, [*lines[1:], ""]):
             if _PAGE.search(fold(line)) and len(line.split()) < 14 or len(pages_with[document, fold(line)]) > 1:
                 continue
-            if _is_heading(line):
+            if _is_heading(line, following):
                 section += 1
                 if line.endswith(":"):
                     intro = line
@@ -197,31 +214,35 @@ def _sentences(evidence: list[dict]) -> list[_Sentence]:
 # ─── Kind of answer ──────────────────────────────────────────────────────────
 _UNIT = r"(?:ms|milliseconds?|seconds?|minutes?|hours?|days?|weeks?|months?|years?|secondes?|heures?|jours?|semaines?|mois|ans?|annees?)"
 _COUNT = rf"(?:\d[\d.,]*|{'|'.join(NUMBER_WORDS)})"
-_DURATION = re.compile(rf"\b{_COUNT}(?:\s+\(\d+\))?\s*(?:business |working |full |calendar )?{_UNIT}\b|\bone business day\b")
+_DURATION = re.compile(rf"\b{_COUNT}(?:\s+\(\d+\))?\s*(?:[a-z]+ )?{_UNIT}\b|\bone business day\b")
 _MONEY = re.compile(r"[$€£]\s?\d|\b\d[\d\s.,]*\s?(?:euros?|eur|dollars?|usd|pounds?|cents?|centimes?|pence|millions?|€|£)(?!\w)|\bfree\b|\bgratuit|\b(?:times|fois) (?:the|le|la)\b")
 _PERCENT = re.compile(r"\d\s?%|\bper ?cent\b|\bpour ?cent\b")
 _CLOCK = re.compile(r"\b\d{1,2}\s?:\s?\d{2}\b|\b\d{1,2}\s?h(?:\s?\d{2})?\b|\b\d{1,2}\s?[ap]\.?m\b|\b(?:midnight|noon|minuit|midi)\b")
 _DATE = re.compile(rf"\b(?:{'|'.join(MONTHS - {'may', 'mars'})})\b|\b(?:19|20)\d\d\b|\b(?:may|mars) \d|\d(?:er)? (?:may|mars)\b|a mars\b"
                    r"|\b\d{1,2}(?:st|nd|rd|th|er)\b|\b(?:first|last|end) of\b|\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b"
                    r"|\b(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)s?\b|\ble \d{1,2}\b")
+_OFTEN = re.compile(rf"\binterv(?:al|alle)s?\b|\b(?:once|twice|{_COUNT} (?:times|fois)|une fois) (?:a|an|per|each|every|par|chaque|tou)|\b(?:every|each|chaque|tou(?:s|tes) les) "
+                    r"|\b(?:daily|weekly|monthly|quarterly|yearly|annually|quotidien|hebdomadaire|mensuel|trimestriel|annuel)")
 _SIZE = re.compile(r"\d\s?(?:[kmgt]?b|bits?|bytes?|m2|m²|metres?|meters?|cm|km|kg|tonnes?|cubic|square|litres?)\b")
 _NAME = re.compile(r"(?<=[a-zà-ÿ,(] )[A-ZÀ-Ý][a-zà-ÿ]+|[A-ZÀ-Ý][a-zà-ÿ]+ [A-ZÀ-Ý][a-zà-ÿ]+")
 _FIGURE = re.compile(r"\d")
 
 _ASKS = (
     ("count", re.compile(r"\bhow many\b|\bcombien (?:de|d')(?! temps)|\bcombien y a")),
-    ("clock", re.compile(r"\bwhat time\b|\bquelle heure\b|\bopeninghours\b")),
+    ("clock", re.compile(r"\bwhat time\b|\bquelle heure\b|\bopeninghours\b|\bhoraires?\b|\bwhat (?:are|is) the .{0,30}\bhours\b")),
     ("speed", re.compile(r"\bhow fast\b|\bwhat speed\b|\bquelle vitesse\b")),
     ("duration", re.compile(r"\bhow long\b|\bhow (?:soon|quickly|far|early)\b|\bhow many (?:minutes|hours|days|weeks|months|years)\b.{0,20}\buntil\b|\bcombien de temps\b|\bquelle (?:est la )?duree\b"
                             r"|\bquel (?:est le )?delai\b")),
     ("date", re.compile(r"^(?:(?:and|until|till|by|since|from) )*when\b|^(?:et )?(?:a partir de |depuis |jusqu'a )?quand\b|\b(?:what|which) (?:date|day|month)\b|\bquel(?:le)? (?:date|jour|mois)\b"
-                        r"|\b(?:until|by|since) when\b|\ba partir de quand\b")),
+                        r"|\b(?:until|by|since) when\b|\b(?:what|quelles?) (?:is|are|est|sont) (?:the|la|les) (?:\w+ )?(?:dates?|deadline)\b|\bdate limite\b|\ba partir de quand\b")),
     ("percent", re.compile(r"\bpercentages?\b|\bpourcentage\b|\bquel taux\b")),
     ("money", re.compile(r"\bhow much (?:does|do|did|is|are|will|would) .{0,60}\b(?:cost|pay|charge|price|fee|rent|earn)|"
                          r"\b(?:price|prices|cost|costs|fees?|salary|salaries|wages?|rent|loyer|salaire|prix|tarif|frais|cout|coute|coutent|revenue|deposit)\b")),
     ("often", re.compile(r"\bhow often\b|\bhow frequently\b|\ba quelle frequence\b|\btous les combien\b")),
     ("size", re.compile(r"\bhow (?:big|large|tall|wide|heavy|high)\b|\bquelle (?:est la )?(?:taille|surface|superficie)\b")),
-    ("figure", re.compile(r"\bhow much\b|\bcombien\b|\bquel (?:est le )?montant\b|\bup to what\b")),
+    ("figure", re.compile(r"\bhow much\b|\bcombien\b|\bquel (?:est le )?montant\b|\bup to what\b"
+                          r"|\b(?:what|which|quels?|quelles?)\b.{0,24}\b(?:maximum|minimum|limit|height|weight|width|length|depth|capacity|speed|temperature|rate|number|"
+                          r"ages?|limite|hauteur|poids|largeur|longueur|capacite|vitesse|taux|nombre|numero)\b")),
     ("who", re.compile(r"\bwho\b|\bwhom\b|\bqui (?!est obligatoire)|\bwhose\b")),
 )
 _PRICED = re.compile(r"\b(?:price|prices|cost|costs|fees?|wages?|salary|salaries|loyer|rent|prix|tarif|frais|cout|coute|coutent|salaire)\b")
@@ -252,7 +273,7 @@ def _holds(kind: str | None, sentence: _Sentence, clause: str) -> bool:
     if kind == "speed":
         return bool(_DURATION.search(text) or _CLOCK.search(text) or re.search(r"\d.{0,20}\b(?:per|a|par) (?:second|hour|minute|seconde|heure)", text))
     if kind == "often":
-        return scoping.states_frequency(sentence.text) or re.search(r"\binterv(?:al|alle)s?\b", text) is not None
+        return scoping.states_frequency(sentence.text) or _OFTEN.search(text) is not None
     if kind == "size":
         return bool(_SIZE.search(text))
     if kind == "figure":
@@ -366,6 +387,13 @@ class _Reader:
             return True
         return False
 
+    def terms(self, clause: str) -> list[str]:
+        found = _content(clause)
+        if _kind(clause) and len(set(found) - {fold(name) for name in self.scope.names}) < 2:
+            # "How long does the contract with Tolmar last?": the document itself is the subject.
+            found += [word for word in _words(clause) if word in _ITSELF]
+        return found
+
     def weight(self, term: str) -> float:
         if term not in self._weight:
             self._weight[term] = self._find_weight(term)
@@ -443,22 +471,115 @@ def _together(terms: list[str], sentence: _Sentence) -> float:
     return close / len(pairs) if pairs else 0.0
 
 
-def _ranked(reader: _Reader, clause: str, terms: list[str], kind: str | None, topic: bool) -> list[tuple[float, _Sentence, set[str]]]:
+_CALENDAR = (_QUARTER, re.compile(rf"(?:{'|'.join(sorted(MONTHS))})$"), re.compile(r"(?:19|20)\d\d$"),
+             re.compile(r"(?:mon|tues|wednes|thurs|fri|satur|sun)day$|(?:lun|mar|mercre|jeu|vendre|same)di$|dimanche$"))
+
+
+def _other_time(terms: list[str], sentence: _Sentence) -> bool:
+    """Asked about Q2 or March, and the sentence is about Q4 or June."""
+    for kind in _CALENDAR:
+        asked = {term for term in terms if kind.match(term)}
+        given = {word for word in sentence.words if kind.match(word)}
+        if asked and given and not any(_likeness(term, word) for term in asked for word in given):
+            return True
+    return False
+
+
+SIGNS = ("share", "own", "soft", "soft_own", "worst", "second_worst", "gist", "holds", "fails", "no_kind", "together",
+         "missing", "nowhere", "terms", "subject", "figure", "heading", "bullet", "length", "ahead", "gist_ahead",
+         "holds_soft", "very_soft", "worst_known", "unmet_nouns", "literal", "subject_met")
+
+
+def signs(reader: _Reader, clause: str, terms: list[str], kind: str | None) -> np.ndarray:
+    """What can be observed about each sentence as an answer to this clause: one row per sentence."""
+    asked = vectors(terms)
+    plain = np.array([0.5 if term in GENERIC else 1.0 for term in terms])
+    implied = _IMPLIED.get(kind or "", frozenset())
+    rows, fits = [], []
+    for sentence in reader.sentences:
+        by_term = reader.weights(terms, sentence.document)
+        weights = np.array([by_term[term] for term in terms])
+        total = weights.sum() or 1.0
+        share, own, _ = reader.cover(terms, by_term, sentence, kind)
+        holds = _holds(kind, sentence, clause)
+        other = _other_time(terms, sentence)
+        inside = np.array([SAME_IDEA if holds and _ideas(term) & implied else 0.0 for term in terms])
+        inside = np.maximum(inside, [max((_likeness(term, word) for word in sentence.words), default=0.0) for term in terms])
+        around = np.array([max((_likeness(term, word) for word in sentence.context_words | sentence.intro_words), default=0.0) for term in terms])
+        heading = around.max()
+        said = vectors([word for word in sentence.words if word not in FILLER and len(word) > 1] or sentence.words[:1])
+        inside = np.maximum(inside, (asked @ said.T).max(axis=1))
+        above = [word for word in sorted(sentence.context_words | sentence.intro_words) if word not in FILLER]
+        if above:
+            around = np.maximum(around, (asked @ vectors(above).T).max(axis=1))
+        fit = np.maximum(inside, 0.8 * around)
+        fits.append(fit)
+        ordered = np.sort(fit)
+        # In "Who won?" the verb is what is asked.
+        other = other or kind == "who" and any(_is_verb(term) and value < 0.5 for term, value in zip(terms, fit))
+        subject = max((value for term, value in zip(terms, fit) if term not in GENERIC and not _ideas(term) & implied), default=1.0)
+        question, answer = (asked * plain[:, None]).sum(axis=0), said.sum(axis=0)
+        gist = float(question @ answer / ((np.linalg.norm(question) * np.linalg.norm(answer)) or 1))
+        soft = float(weights @ fit / total)
+        rows.append([
+            share, own, soft, float(weights @ inside / total), ordered[0], ordered[min(1, len(ordered) - 1)], gist,
+            float(kind is not None and holds), float(kind is not None and not holds), float(kind is None),
+            _together(terms, sentence), float(weights @ (1 - fit)), 0.0, math.log(len(terms)),
+            float(any(_likeness(term, word) for term in terms for word in sentence.words[:5])),
+            float(any(term[0].isdigit() and term in sentence.words for term in terms)), heading,
+            float(sentence.text[0] in "-•*"), math.log(len(sentence.words) + 1), 0.0, 0.0,
+            soft if kind is not None and holds else 0.0, max(0.0, soft - 0.6), max(0.0, ordered[0] - 0.5), 0.0,
+            float(any(_likeness(term, word) == 1 for term in terms if term not in GENERIC for word in sentence.words)), 0.0 if other else float(subject)])
+    table = np.array(rows)
+    if len(table):
+        # Words that no sentence comes near, and how far each sentence is ahead of the next best.
+        weights = np.array([reader.weight(term) for term in terms])
+        nearest = np.max(fits, axis=0)
+        table[:, SIGNS.index("nowhere")] = weights @ (1 - nearest)
+        table[:, SIGNS.index("unmet_nouns")] = sum(value < 0.5 and term not in GENERIC and not _is_verb(term) for term, value in zip(terms, nearest))
+        for document in {sentence.document for sentence in reader.sentences}:
+            mine = np.array([sentence.document == document for sentence in reader.sentences])
+            for sign, name in (("soft", "ahead"), ("gist", "gist_ahead")):
+                column = table[mine, SIGNS.index(sign)]
+                best = np.sort(column)[::-1]
+                table[mine, SIGNS.index(name)] = column - np.where(column == best[0], best[1] if len(best) > 1 else 0.0, best[0])
+    return table
+
+
+@lru_cache(maxsize=1)
+def _fitted() -> dict:
+    return json.loads(WEIGHTS.read_text())
+
+
+def chances(table: np.ndarray, fitted: dict) -> np.ndarray:
+    """How likely each sentence is to answer, by the practice questions. Zero without the kind of thing asked for,
+    or when nothing but the price word fits: "What does an iPhone cost?" is not answered by any other price."""
+    total = fitted["base"] + (table - np.array(fitted["mean"])) / np.array(fitted["spread"]) @ np.array(fitted["weight"])
+    possible = (table[:, SIGNS.index("fails")] == 0) & (table[:, SIGNS.index("subject_met")] >= MIN_SUBJECT)
+    found = np.where(possible, 1 / (1 + np.exp(-np.clip(total, -30, 30))), 0.0)
+    # Close in meaning, but no word in common and a word the files lack: worth offering, never quoted as the answer.
+    vague = (table[:, SIGNS.index("literal")] == 0) & (table[:, SIGNS.index("unmet_nouns")] > 0)
+    return np.where(vague, np.minimum(found, ANSWER - 0.01), found)
+
+
+def _on_topic(reader: _Reader, terms: list[str]) -> list[tuple[float, _Sentence, set[str]]]:
+    """"What does it say about payment?" is also answered under the heading "Payment"."""
     found = []
     for sentence in reader.sentences:
-        weights = reader.weights(terms, sentence.document, topic)
-        share, own, met = reader.cover(terms, weights, sentence, kind, topic)
-        subject_terms = {term for term in terms if not _ideas(term) & _IMPLIED.get(kind or "", frozenset())}
-        if subject_terms and not subject_terms & met:
-            continue  # "What does an iPhone cost?" is not answered by any other price.
-        if topic:
-            if share < MIN_TOPIC:
-                continue  # "What does it say about payment?" is also answered under the heading "Payment".
-        elif own < 0.25 or not _holds(kind, sentence, clause) or share < (MIN_COVERAGE_OF_KIND if kind else MIN_COVERAGE):
-            continue
-        subject = any(_likeness(term, word) for term in terms for word in sentence.words[:5])
-        score = share + 0.5 * own + 0.05 * subject - (0.04 if sentence.text[0] in "-•*" else 0) + 0.15 * _together(terms, sentence) - (0 if topic else 0.0002 * len(sentence.words))
-        found.append((score, sentence, met))
+        share, own, met = reader.cover(terms, reader.weights(terms, sentence.document, True), sentence, None, True)
+        if share >= MIN_TOPIC and met:
+            subject = any(_likeness(term, word) for term in terms for word in sentence.words[:5])
+            bullet = 0.04 if sentence.text[0] in "-•*" else 0
+            found.append((share + 0.5 * own + 0.05 * subject - bullet + 0.15 * _together(terms, sentence), sentence, met))
+    return sorted(found, key=lambda item: (-item[0], item[1].order))
+
+
+def _ranked(reader: _Reader, clause: str, terms: list[str], kind: str | None) -> list[tuple[float, _Sentence, set[str]]]:
+    """Every sentence with its chance of being the answer, the best first."""
+    found = []
+    for chance, sentence in zip(chances(signs(reader, clause, terms, kind), _fitted()), reader.sentences):
+        if chance >= CLOSEST:
+            found.append((float(chance), sentence, reader.cover(terms, reader.weights(terms, sentence.document), sentence, kind)[2]))
     return sorted(found, key=lambda item: (-item[0], item[1].order))
 
 
@@ -491,6 +612,7 @@ def select(question: str, evidence: list[dict], texts: Mapping | None = None) ->
         return Excerpts()
 
     chosen: list[_Sentence] = []
+    near: list[tuple[float, _Sentence]] = []
     unclear = False
     if _OVERVIEW.search(asked) and not _content(_OVERVIEW.sub(" ", asked)):
         chosen = _overview(reader)
@@ -503,15 +625,11 @@ def select(question: str, evidence: list[dict], texts: Mapping | None = None) ->
         before: list[str] = []
         missed = False
         for clause in clauses:
-            terms, kind = _content(clause), _kind(clause)
-            owners = {fold(name) for name in reader.scope.names}
-            if kind and not set(terms) - owners:
-                # "How long is the contract with Tolmar?": the document itself is the subject.
-                terms += [word for word in _words(clause) if word in _ITSELF]
+            terms, kind = reader.terms(clause), _kind(clause)
             if before and _POINTS_BACK.search(fold(clause)) and chosen:
                 # "...and what does it cover?" goes on about the sentence just found.
-                near = [s for s in reader.sentences if s.section == chosen[-1].section and s.document == chosen[-1].document]
-                follow = [s for s in near if s not in chosen and terms
+                section = [s for s in reader.sentences if s.section == chosen[-1].section and s.document == chosen[-1].document]
+                follow = [s for s in section if s not in chosen and terms
                           and reader.cover(terms, reader.weights(terms, s.document), s)[1] >= MIN_COVERAGE]
                 if follow:
                     chosen.append(follow[0])
@@ -520,7 +638,9 @@ def select(question: str, evidence: list[dict], texts: Mapping | None = None) ->
                 continue
             if missed and not _ASKING.search(_simplify(clause)):
                 continue  # "...between the euro and the dollar": the second half asks nothing by itself.
-            ranked = _ranked(reader, clause, terms, kind, about is not None)
+            offered = _on_topic(reader, terms) if about else _ranked(reader, clause, terms, kind)
+            ranked = offered if about else [item for item in offered if item[0] >= ANSWER]
+            near += [item[:2] for item in offered[:1]]
             before, missed = terms, not ranked
             if not ranked:
                 continue
@@ -528,7 +648,8 @@ def select(question: str, evidence: list[dict], texts: Mapping | None = None) ->
             unclear = unclear or ambiguous
             chosen += [sentence for sentence in picked if sentence not in chosen]
     if not chosen:
-        return Excerpts()
+        best = max(near, key=lambda item: item[0], default=None)
+        return Excerpts(closest=((best[1].source, best[1].text),) if best else ())
     first: dict[object, int] = {}
     for sentence in chosen:
         first.setdefault(sentence.document, sentence.source)
@@ -540,7 +661,7 @@ def _pick(ranked, terms, kind, topic) -> tuple[list[_Sentence], bool]:
     """The best sentence of every document that answers about as well as the best one overall."""
     best = ranked[0][0]
     picked, unclear = [], False
-    for document in dict.fromkeys(sentence.document for _, sentence, _ in ranked):
+    for document in dict.fromkeys(sentence.document for _, sentence, _ in sorted(ranked, key=lambda item: item[1].order)):
         own = [item for item in ranked if item[1].document == document]
         score, sentence, met = own[0]
         if score < best - 0.3:
