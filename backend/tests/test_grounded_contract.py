@@ -32,15 +32,21 @@ def abstain():
 class Scripted:
     """A provider that returns prepared replies and records its prompts."""
 
-    def __init__(self, *replies, context=None):
+    def __init__(self, *replies, context=None, same_subject=True, answers_question=True):
         self.replies = list(replies)
-        self.calls = []
+        self.calls = []  # prompts for an answer
+        self.checks = []  # prompts for the subject check
+        self.verdict = {"asked_about": "", "quoted_about": "", "same_subject": same_subject,
+                        "answers_question": answers_question}
         self.context = context
 
     async def resolve_model(self):
         return ModelInfo("stub-model", "generation", context_tokens=self.context)
 
     async def generate(self, messages, *, schema=None, max_tokens=None, model=None):
+        if schema == grounded.CHECK_SCHEMA:
+            self.checks.append(messages)
+            return Generation(json.dumps(self.verdict), "stub-model", 0, 0, False, 0, 0)
         self.calls.append({"messages": messages, "schema": schema, "max_tokens": max_tokens})
         value = self.replies.pop(0)
         if isinstance(value, Exception):
@@ -131,7 +137,8 @@ async def test_lowest_ranked_evidence_is_dropped_to_fit(monkeypatch):
     result = await ask(provider, evidence=evidence)
     prompt = provider.calls[0]["messages"][1]["content"]
     assert 1 <= result.used < len(evidence) and NOTICE in prompt
-    assert prompt.count("Filler") == result.used - 1
+    supplied = json.loads(prompt.split("\n", 1)[1].split("\n\nQUESTION")[0])["evidence"]
+    assert sum(item["text"].startswith("Filler") for item in supplied) == len(supplied) - 1 == result.used - 1
     with pytest.raises(ContextOverflow):
         await ask(Scripted(reply(), context=500), evidence=evidence)
 

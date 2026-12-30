@@ -2,7 +2,10 @@
 
     backend/.venv/bin/python eval/answers/compare.py --split dev --name current
     backend/.venv/bin/python eval/answers/compare.py --split dev --name original --revision 51fde80
+    backend/.venv/bin/python eval/answers/compare.py --split dev --name current-extractive --extractive
     python3 eval/answers/compare.py --split dev --report original current      # no model needed
+
+``--extractive`` measures the fallback alone, on every question, as if no model had answered.
 
 Same questions, same recorded search results, same model and settings. Only the pipeline differs.
 A revision before 2026-12-30 gets what the application gave it then: no file name when a question
@@ -25,7 +28,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
-from grade_v3 import MEASURES, grade, summarize  # noqa: E402
+from grade_v3 import MEASURES, grade, summarize
 
 DATASET = HERE / "datasets/v3/dataset.json"
 RESULTS = HERE / "results/v3"
@@ -43,7 +46,8 @@ def pipeline(revision):
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
-    return module, hashlib.sha256(path.read_bytes()).hexdigest()
+    parts = [path] if revision else [path, path.with_name("scope.py")]
+    return module, hashlib.sha256(b"".join(part.read_bytes() for part in parts)).hexdigest()
 
 
 async def run(options, cases, pages, titles, texts):
@@ -54,8 +58,11 @@ async def run(options, cases, pages, titles, texts):
 
     module, source = pipeline(options.revision)
     settings, provider = get_settings(), get_provider()
-    await provider.generate([{"role": "user", "content": "Reply with OK."}], max_tokens=5)
-    info = await provider.resolve_model()
+    model = {"identifier": "none, quoted sentences only"}
+    if not options.extractive:
+        await provider.generate([{"role": "user", "content": "Reply with OK."}], max_tokens=5)
+        info = await provider.resolve_model()
+        model = {"identifier": info.identifier, "quantization": info.quantization}
     rows, responses = [], []
     with MemoryWatch() as memory:
         for number, case in enumerate(cases, 1):
@@ -63,14 +70,15 @@ async def run(options, cases, pages, titles, texts):
             evidence = [{"content": pages[document, page], "page_number": page, "document_id": document,
                          **({"document_name": titles[document]} if named else {})} for document, page in case["supplied"]]
             extra = {}
-            if not options.revision and hasattr(module, "question_names"):
-                # The application asks its database which of these names occur in each selected document.
-                names = module.question_names(case["question"])
-                extra["mentions"] = {document: {name for name in names if module.mentions(texts[document], name)}
-                                     for document in case["documents"]}
+            if not options.revision:
+                # The application reads the full text of the selected documents from its database.
+                extra["documents"] = {document: texts[document] for document in case["documents"]}
             started = time.monotonic()
             try:
-                result = await module.answer_from_evidence(provider, case["question"], evidence, **extra)
+                if options.extractive:
+                    result = module.extract(case["question"], evidence, "extractive_provider", **extra)
+                else:
+                    result = await module.answer_from_evidence(provider, case["question"], evidence, **extra)
                 response = {"status": result.status, "answer": re.sub(r"\s*\[Source[^\]]*\]", "", result.answer),
                             "citations": [{"document": evidence[c.source - 1]["document_id"],
                                            "page": evidence[c.source - 1]["page_number"], "quote": c.quote}
@@ -86,7 +94,7 @@ async def run(options, cases, pages, titles, texts):
             if options.show and not rows[-1]["correct"]:
                 print("      Q:", case["question"], "\n      A:", (response.get("answer") or "")[:300].replace("\n", " "), flush=True)
     return {"name": options.name, "pipeline_sha256": source, "revision": options.revision or "working tree",
-            "model": {"identifier": info.identifier, "quantization": info.quantization}, "machine": machine(),
+            "model": model, "machine": machine(),
             "runtime": {"name": provider.label, "version": runtime_version(provider.name)},
             "generation": {"temperature": settings.LOCAL_LLM_TEMPERATURE, "context_tokens": settings.LOCAL_LLM_CONTEXT_TOKENS,
                            "max_output_tokens": settings.LOCAL_LLM_MAX_OUTPUT_TOKENS, "thinking": settings.LOCAL_LLM_THINKING},
@@ -101,8 +109,8 @@ def sign_test(better, worse):
 
 def report(split, names):
     data = [json.loads((RESULTS / split / f"{name}.json").read_text(encoding="utf-8")) for name in names]
-    lines = [f"# documind-answers v3, {split}", "", f"{data[0]['summary']['cases']} cases, dataset SHA-256 "
-             f"`{data[0]['dataset_sha256']}`. Labels are AI-drafted and **unreviewed**. Model `{data[0]['model']['identifier']}`.", "",
+    lines = [f"# documind-answers v3, {split}", "", (f"{data[0]['summary']['cases']} cases, dataset SHA-256 "
+             f"`{data[0]['dataset_sha256']}`. Labels are AI-drafted and **unreviewed**. Model `{data[0]['model']['identifier']}`."), "",
              "| Measure | " + " | ".join(names) + " |", "| --- |" + " ---: |" * len(names)]
 
     def line(label, get):
@@ -123,8 +131,8 @@ def report(split, names):
     for other in data[1:]:
         better = [g["id"] for g in other["grades"] if g["correct"] and not first[g["id"]]]
         worse = [g["id"] for g in other["grades"] if first[g["id"]] and not g["correct"]]
-        lines += ["", f"`{other['name']}` against `{names[0]}`: {len(better)} better, {len(worse)} worse, two-sided sign test "
-                  f"p = {sign_test(len(better), len(worse)):.4f}.", "", f"Worse: {', '.join(worse) or 'none'}."]
+        lines += ["", (f"`{other['name']}` against `{names[0]}`: {len(better)} better, {len(worse)} worse, two-sided sign test "
+                  f"p = {sign_test(len(better), len(worse)):.4f}."), "", f"Worse: {', '.join(worse) or 'none'}."]
     for d in data:
         lines += ["", f"## Misses: {d['name']}", ""]
         lines += [f"- `{g['id']}`: expected {g['expected']}, got {g['status'] or g['error']}"
@@ -141,6 +149,7 @@ def main():
     parser.add_argument("--name", default="current")
     parser.add_argument("--revision", help="git revision of backend/app/services/grounded.py")
     parser.add_argument("--model", default="qwen/qwen3.5-9b")
+    parser.add_argument("--extractive", action="store_true", help="quoted sentences only, without a model")
     parser.add_argument("--only", help="regular expression on case ids; nothing is saved")
     parser.add_argument("--show", action="store_true", help="print the misses")
     parser.add_argument("--report", nargs="+", metavar="NAME", help="write comparison.md from saved runs")
@@ -157,7 +166,7 @@ def main():
     raw = DATASET.read_bytes()
     data = json.loads(raw)
     pages = {(d["id"], p["page"]): p["text"] for d in data["documents"] for p in d["pages"]}
-    texts = {d["id"]: d["title"] + "\n" + "\n".join(p["text"] for p in d["pages"]) for d in data["documents"]}
+    texts = {d["id"]: "\n".join(p["text"] for p in d["pages"]) for d in data["documents"]}
     titles = {d["id"]: d["title"] for d in data["documents"]}
     cases = [c for c in data["cases"] if c["split"] == options.split and re.search(options.only or "", c["id"])]
     result = asyncio.run(run(options, cases, pages, titles, texts))

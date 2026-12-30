@@ -180,6 +180,35 @@
    ]
   },
   {
+   "id": "gardens",
+   "title": "handbook.pdf",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Fernleigh Trust · Gardens handbook · Page 1 of 5\n\nFERNLEIGH TRUST GARDENS HANDBOOK\n\nThis document covers Ashcombe, Dunley and Wrayford. Each section applies to one of them only."
+    },
+    {
+     "page": 2,
+     "text": "Fernleigh Trust · Gardens handbook · Page 2 of 5\n\nClosing time: Ashcombe\n\nThe gates are locked at 17:30.\n\nClosing time: Dunley\n\nThe gates are locked at 19:00.\n\nClosing time: Wrayford\n\nThe gates are locked at 18:15."
+    },
+    {
+     "page": 3,
+     "text": "Fernleigh Trust · Gardens handbook · Page 3 of 5\n\nGreenhouse: Ashcombe\n\nThe greenhouse is kept at 12 degrees at night.\n\nGreenhouse: Dunley\n\nThe greenhouse is kept at 15 degrees at night.\n\nGreenhouse: Wrayford\n\nThe greenhouse is kept at 9 degrees at night."
+    },
+    {
+     "page": 4,
+     "text": "Fernleigh Trust · Gardens handbook · Page 4 of 5\n\nDogs: Ashcombe\n\nDogs are allowed on a lead.\n\nDogs: Dunley\n\nDogs are not allowed.\n\nDogs: Wrayford\n\nDogs are allowed in the car park only."
+    },
+    {
+     "page": 5,
+     "text": "Fernleigh Trust · Gardens handbook · Page 5 of 5\n\nVolunteers: Ashcombe\n\nVolunteers meet every Monday in the potting shed.\n\nVolunteers: Dunley\n\nVolunteers meet every Thursday in the potting shed.\n\nVolunteers: Wrayford\n\nVolunteers meet every Saturday in the potting shed."
+    }
+   ]
+  },
+  {
    "id": "larkspur",
    "title": "Larkspur Marina policy.pdf",
    "split": "heldout",
@@ -349,6 +378,35 @@
     {
      "page": 2,
      "text": "Thornbury Institute · Page 2 of 2\n\nWaste and incidents\n\nBroken glass goes in the blue bin. Incidents are reported within 24 hours.\n\nVisitors are accompanied at all times. The institute washes laboratory coats every week."
+    }
+   ]
+  },
+  {
+   "id": "refuges",
+   "title": "guide_refuges.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Massif d'Orvel · Guide des refuges · Page 1 sur 5\n\nGUIDE DES REFUGES DU MASSIF D'ORVEL\n\nThis document covers Cressane, Montfaux and Valoure. Each section applies to one of them only."
+    },
+    {
+     "page": 2,
+     "text": "Massif d'Orvel · Guide des refuges · Page 2 sur 5\n\nCouchage: Cressane\n\nLe refuge compte 24 lits.\n\nCouchage: Montfaux\n\nLe refuge compte 38 lits.\n\nCouchage: Valoure\n\nLe refuge compte 16 lits."
+    },
+    {
+     "page": 3,
+     "text": "Massif d'Orvel · Guide des refuges · Page 3 sur 5\n\nRepas: Cressane\n\nLe dîner est servi à 18 h 30.\n\nRepas: Montfaux\n\nLe dîner est servi à 19 h 15.\n\nRepas: Valoure\n\nLe dîner est servi à 19 h 45."
+    },
+    {
+     "page": 4,
+     "text": "Massif d'Orvel · Guide des refuges · Page 4 sur 5\n\nEau: Cressane\n\nL'eau vient de la source voisine.\n\nEau: Montfaux\n\nL'eau est livrée par hélicoptère.\n\nEau: Valoure\n\nL'eau de pluie est filtrée sur place."
+    },
+    {
+     "page": 5,
+     "text": "Massif d'Orvel · Guide des refuges · Page 5 sur 5\n\nTarif: Cressane\n\nUne nuit coûte 31 euros par personne.\n\nTarif: Montfaux\n\nUne nuit coûte 27 euros par personne.\n\nTarif: Valoure\n\nUne nuit coûte 22 euros par personne."
     }
    ]
   }
@@ -1192,6 +1250,99 @@
      "quote": "First-class rail tickets are paid only for journeys of more than four hours."
     }
    ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d41-sections",
+   "split": "dev",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "When are the gates locked at Dunley?",
+   "document_ids": [
+    "gardens"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "gardens",
+     "page": 2,
+     "quote": "The gates are locked at 19:00."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d42-sections",
+   "split": "dev",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "What night temperature is the Wrayford greenhouse kept at?",
+   "document_ids": [
+    "gardens"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "gardens",
+     "page": 3,
+     "quote": "The greenhouse is kept at 9 degrees at night."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d43-sections",
+   "split": "dev",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "Quel jour les bénévoles se réunissent-ils à Ashcombe ?",
+   "document_ids": [
+    "gardens"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "gardens",
+     "page": 5,
+     "quote": "Volunteers meet every Monday in the potting shed."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d44-sections",
+   "split": "dev",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "How much is the entrance ticket at Dunley?",
+   "document_ids": [
+    "gardens"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d45-sections",
+   "split": "dev",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "When are the gates locked at Pellworth?",
+   "document_ids": [
+    "gardens"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
    "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
    "review_status": "unreviewed"
   },
@@ -2285,6 +2436,120 @@
      "quote": "The insurer may cancel if the premium is 28 days overdue."
     }
    ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h53-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien de lits compte le refuge de Montfaux ?",
+   "document_ids": [
+    "refuges"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "refuges",
+     "page": 2,
+     "quote": "Le refuge compte 38 lits."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h54-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "D'où vient l'eau au refuge de Valoure ?",
+   "document_ids": [
+    "refuges"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "refuges",
+     "page": 4,
+     "quote": "L'eau de pluie est filtrée sur place."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h55-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "What does a night at the Cressane refuge cost?",
+   "document_ids": [
+    "refuges"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "refuges",
+     "page": 5,
+     "quote": "Une nuit coûte 31 euros par personne."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h56-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "At what time is dinner served at Valoure?",
+   "document_ids": [
+    "refuges"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "refuges",
+     "page": 3,
+     "quote": "Le dîner est servi à 19 h 45."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h57-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "Qui est le gardien du refuge de Cressane ?",
+   "document_ids": [
+    "refuges"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h58-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien coûte une nuit au refuge de Bellecombe ?",
+   "document_ids": [
+    "refuges"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
    "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
    "review_status": "unreviewed"
   }

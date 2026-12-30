@@ -20,8 +20,8 @@ def grade(case, response, pages):
     wrong = presented and expected not in ("conflict", "clarify") and any(has_fact(f, answer) for f in case["wrong"])
     if answerable:
         correct = presented and all(facts) and not wrong
-        if status == "conflicting_evidence" and expected != "conflict":
-            correct = False  # Calling a replaced or unrelated value a conflict is a mistake.
+        if expected == "answered" and status in ("conflicting_evidence", "needs_clarification"):
+            correct = False  # Calling a replaced value a conflict, or asking what was already said, is a mistake.
     else:
         correct = not presented and not error
     quotes = [(c["document"], c["page"], fold(c["quote"])) for c in citations]

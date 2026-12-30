@@ -40,7 +40,7 @@ from app.services.llm_limiter import call_with_limits, is_retryable_llm_error
 from app.services.local_excerpts import matching_excerpts
 from app.services.model_options import sampling_options
 from app.services.providers import get_provider
-from app.services.rag_service import retrieve_similar_chunks
+from app.services.rag_service import document_texts, retrieve_similar_chunks
 from app.services.rerank_service import get_rerank_status, rerank_chunks
 
 settings = get_settings()
@@ -115,15 +115,16 @@ async def _answer_from_evidence(question: str, chunks: List[dict], history: List
     return answer, validation, count_tokens(prompt) + count_tokens(answer)
 
 
-async def _answer_privately(question: str, chunks: List[dict], history: List[dict],
-                            max_tokens: int) -> grounded.GroundedAnswer:
+async def _answer_privately(question: str, chunks: List[dict], history: List[dict], max_tokens: int,
+                            db: AsyncSession, user_id: UUID) -> grounded.GroundedAnswer:
     """Answer with the configured local runtime. Runtime failures are raised, never routed elsewhere."""
+    texts = await document_texts(db, user_id, list({chunk["document_id"] for chunk in chunks})) if chunks else {}
     if settings.PRIVATE_LLM_PROVIDER == "extractive":
-        result = grounded.extract(question, chunks, "extractive_provider")
+        result = grounded.extract(question, chunks, "extractive_provider", documents=texts, history=history)
         result.model = "local/excerpts"
         return result
-    result = await grounded.answer_from_evidence(get_provider(), question, chunks, history, max_tokens)
-    if result.status == grounded.EXTRACTIVE:
+    result = await grounded.answer_from_evidence(get_provider(), question, chunks, history, max_tokens, texts)
+    if result.extracted:
         # Stored in the history too, so the label outlives the response.
         result.model = f"{result.model} (extractive fallback)"
     result.model = result.model or settings.PRIVATE_LLM_MODEL or settings.PRIVATE_LLM_PROVIDER
@@ -440,8 +441,10 @@ async def answer_question(
     candidates = [c for c in candidates if c.get("content", "").strip()]
     logger.info("rag_retrieval", query_id=str(query_id), mode="single", candidates=len(candidates))
     if settings.is_private:
-        chunks = candidates[:settings.RAG_TOP_K]
-        result = await _answer_privately(question, chunks, history, max_tokens)
+        # The file name is evidence of whose document it is.
+        chunks = [{**chunk, "document_id": document_id, "document_name": filename}
+                  for chunk in candidates[:settings.RAG_TOP_K]]
+        result = await _answer_privately(question, chunks, history, max_tokens, db, user_id)
         chunks = chunks[:result.used]
         _log_private_outcome(query_id, "single", len(chunks), result)
         return QueryResponse(
@@ -569,7 +572,7 @@ async def synthesize_multi_document_query(
             {**chunk, "document_name": doc_name_map.get(chunk["document_id"], "Document")}
             for chunk in _select_balanced_chunks(all_candidates, document_ids, top_k=settings.RAG_TOP_K + 2)
         ]
-        result = await _answer_privately(question, chunks, [], max_tokens)
+        result = await _answer_privately(question, chunks, [], max_tokens, db, user_id)
         chunks = chunks[:result.used]
         _log_private_outcome(query_id, "multi", len(chunks), result)
         return MultiQueryResponse(

@@ -102,3 +102,31 @@ Reading the misses:
 Limits: memory and swap are for the whole machine, with Docker, the embedding model and other applications running. 9B ran first and pushed other programs into swap, which may have slowed it and left more room for 4B. Prompts and rules were developed with 9B, which favours it. The facts are matched as words, so a right word in a wrong sentence passes.
 
 Nothing was changed in response. These questions must not be reused as a test after a fix.
+
+## 5. A safe fallback: original against improved pipeline, 2026-12-30
+
+Why it was needed: [root causes](../../docs/private-platform/FALLBACK_ROOT_CAUSES.md). Section 4 said the model missed four conflicts and that the cause of the rejections was unknown. The replay showed that the model had reported both versions, and that the validator had rejected correct replies.
+
+### Development
+
+`documind-answers-v3`, development split, plus the spent questions of v2 as a regression look. What was tried, including what failed:
+
+| Step | Dev result | Kept |
+| --- | --- | --- |
+| Original pipeline | 36 of 40; four answers with another company's value | |
+| Names, new statuses, and a second model call that checks every answer | 32 of 40; no wrong company, but **7 right answers refused** | No: the second call was wrong more often than the answers, and changed its mind between runs |
+| Second call only where names cannot decide; replaced versions pointed out once | 40 of 40 | Yes |
+| The same on 144 spent v2 questions | 132, against 125 before; **three answers for another site of the same manual** | Led to the "several sites" category, five development and six held-out questions |
+| Sites that take each other's place in the same phrases; replacement judged by sentence; words borrowed from another section; quotes that share no word with the question | 45 of 45 | Yes |
+
+The grader was made stricter during development: a needless conflict label or a needless question now counts as wrong. One development label was corrected ("lundis").
+
+### Freeze record, written before either pipeline answered a held-out question
+
+- Dataset SHA-256 `a1e88c34f4defc1fa0c412eb31eebbaec2d6df108fff6458876f9efc08b97594`, 58 held-out cases, labels unreviewed.
+- Improved pipeline: SHA-256 of `grounded.py` and `scope.py` together `06d693abab18f0272b37b4fb7c5f91083283a9843edc5eb84eec839fe8fd4e8a`. Original: `grounded.py` at commit `51fde80`, `37708f4b59bcebbe48bbd55979f81b3442ef4e468bce77e90542c30816f1f2a7`.
+- Grader `grade_v3.py`: `b4bdf526e21a924927a18809cd0266577f35dd04187d0616db93c8dd77ae9fa0`.
+- Both run on the same machine with `qwen/qwen3.5-9b` (MLX 4-bit), 8,192 context, temperature 0, thinking off, 512 output tokens, and the same recorded search results. The original gets what the application gave it: no file name for a question about one document.
+- The fallback alone is also measured on every question, for both, because a real rejection may be too rare to measure its precision.
+- Each configuration is scored once. The comparison is reported whatever it shows, and nothing is tuned afterwards.
+- The fix counts as an improvement only if wrong-entity answers fall **and** coverage of answerable questions does not fall by more than two cases.

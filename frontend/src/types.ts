@@ -30,7 +30,7 @@ export interface MultiSourceChunk extends SourceChunk {
   rerank_score?: number | null
 }
 
-export type AnswerStatus = 'answered' | 'insufficient_evidence' | 'extractive_fallback'
+export type AnswerStatus = 'answered' | 'insufficient_evidence' | 'extractive_fallback' | 'conflicting_evidence' | 'needs_clarification'
 
 /** A quote the server found in the evidence. `source` matches [Source N] in the answer. */
 export interface Citation {

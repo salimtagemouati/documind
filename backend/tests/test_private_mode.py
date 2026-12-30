@@ -13,7 +13,7 @@ from app.core.config import get_settings
 from app.core.security import get_current_user
 from app.core.signing_key import generate_private_key
 from app.schemas.schemas import QueryResponse
-from app.services import ai_service, llm_limiter, local_analysis, providers, rerank_service
+from app.services import ai_service, grounded, llm_limiter, local_analysis, providers, rerank_service
 from app.services.providers.base import Generation, ModelInfo, ModelUnavailable, RuntimeUnavailable
 
 settings = get_settings()
@@ -31,7 +31,10 @@ class StubProvider:
             raise self.error
         return ModelInfo("stub-model", "generation", quantization="4bit", context_tokens=8192, loaded=True)
 
-    async def generate(self, messages, **_):
+    async def generate(self, messages, schema=None, **_):
+        if schema == grounded.CHECK_SCHEMA:
+            verdict = {"asked_about": "", "quoted_about": "", "same_subject": True, "answers_question": True}
+            return Generation(json.dumps(verdict), "stub-model", 0, 0, False, 0, 0)
         self.prompts.append(messages)
         reply = self.replies.pop(0)
         return Generation(reply if isinstance(reply, str) else json.dumps(reply), "stub-model", 50, 10, False, 0, 5)
@@ -58,7 +61,11 @@ def private(monkeypatch, mock_ai_and_gemini):
         async def retrieve(document_id, **_):
             return [dict(item) for item in chunks if item["document_id"] == document_id]
 
+        async def texts(_db, _user_id, document_ids):
+            return {key: "\n".join(item["content"] for item in chunks if item["document_id"] == key) for key in document_ids}
+
         monkeypatch.setattr(ai_service, "retrieve_similar_chunks", retrieve)
+        monkeypatch.setattr(ai_service, "document_texts", texts)
         monkeypatch.setattr(providers, "_provider", provider)
         return provider
 

@@ -44,6 +44,8 @@ export default function Answer({ result, file, isDemo = false, startClosed = fal
   const several = 'documents_queried' in result || new Set(result.sources.map(nameOf)).size > 1
   const quotedAnswer = result.model_used === 'local/excerpts'
   const fellBack = result.status === 'extractive_fallback' && !isDemo
+  const disagrees = result.status === 'conflicting_evidence'
+  const unclear = result.status === 'needs_clarification'
 
   const source = result.sources[active - 1]
   const original = useOriginal(source && idOf(source), source ? nameOf(source) : '', isDemo, open)
@@ -70,8 +72,9 @@ export default function Answer({ result, file, isDemo = false, startClosed = fal
   return <article className={`answer ${open && source ? 'has-proof' : ''}`}>
     <div className="answer-body">
       <h3>{result.question}</h3>
-      <p className={`answer-kind ${abstained || fellBack ? 'is-notable' : ''}`}>
-        {!source ? 'No matching evidence' : abstained ? 'Not enough evidence' : fellBack ? 'Quoted sentences, not a written answer'
+      <p className={`answer-kind ${abstained || fellBack || disagrees || unclear ? 'is-notable' : ''}`}>
+        {!source ? 'No matching evidence' : abstained ? 'Not enough evidence' : disagrees ? 'The sources disagree' : unclear ? 'Which one do you mean?'
+          : fellBack ? 'Quoted from the source, not a written answer'
           : quotedAnswer ? 'Quoted from the source' : 'Answer'}
       </p>
       {parseAnswer(result.answer).map((parts, i) => <p className="answer-text" key={i}>
@@ -80,7 +83,9 @@ export default function Answer({ result, file, isDemo = false, startClosed = fal
       {unplaced.length > 0 && <p className="answer-cites">{unplaced.map(cite)}</p>}
       {!source && <p className="answer-hint">DocuMind only answers from a passage it can show. Try words that appear in the {several ? 'files' : 'file'}.</p>}
       {source && abstained && <p className="answer-hint">The closest passages don’t settle this question, so DocuMind left it open. You can read them and judge for yourself.</p>}
-      {source && fellBack && <p className="answer-hint">The model didn’t give an answer that could be checked against the {several ? 'files' : 'file'}. These are the best matching sentences instead.</p>}
+      {source && fellBack && <p className="answer-hint">The model didn’t give an answer that could be checked against the {several ? 'files' : 'file'}. The text above is quoted word for word instead.</p>}
+      {source && disagrees && <p className="answer-hint">Nothing in the {several ? 'files' : 'file'} says which version applies, so DocuMind shows each one and doesn’t choose.</p>}
+      {source && unclear && <p className="answer-hint">The answer isn’t the same for each document. Ask again and name the company or document you mean.</p>}
       <p className="answer-meta">
         <span>{source ? 'Found' : 'Searched'} in {result.latency_ms} ms{result.from_cache && ', from cache'}
         {!quotedAnswer && result.tokens_used ? `, about ${result.tokens_used.toLocaleString()} tokens` : ''}</span>

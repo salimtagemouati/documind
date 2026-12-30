@@ -80,6 +80,7 @@ async def check_application(owner_url: str, passwords: dict) -> None:
     from app.models.models import DOCUMENT_PERMISSIONS, Document, DocumentChunk, User
     from app.services import audit, providers
     from app.services.authorization import accessible_document_ids
+    from app.services.rag_service import document_texts
     from sqlalchemy import func, select, text
     from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
     from tests.access_matrix import World
@@ -111,7 +112,7 @@ async def check_application(owner_url: str, passwords: dict) -> None:
             await gate["release"].wait()
             for fact in (WARRANTY, SALARY):
                 if fact in prompt and "Norvane" not in prompt:
-                    number = re.findall(r'"id": "E(\d+)"', prompt[:prompt.index(fact)])[-1]
+                    number = re.findall(r'"id": "E(\d+)"', prompt[:prompt.rindex(fact)])[-1]
                     reply = {"status": "answered", "answer": f"{fact} [E{number}]",
                              "citations": [{"evidence_id": f"E{number}", "quote": fact}]}
                     return json.dumps(reply), 1, 1, False
@@ -333,6 +334,15 @@ async def check_application(owner_url: str, passwords: dict) -> None:
     await ask(dario, shared, "What is the Quellmar salary budget and warranty?")
     check("the prompt holds the permitted document only",
           len(prompts) == 1 and WARRANTY in prompts[0] and SALARY not in prompts[0], len(prompts))
+    async with database.AsyncSessionLocal() as db:
+        await database.bind_user(db, dario)
+        seen = await document_texts(db, dario, [shared, secret, personal])
+        check("the text used to identify a document is limited to documents the user may query",
+              [str(key) for key in seen] == [str(shared)] and SALARY not in str(seen), list(seen))
+    declined = await ask(dario, shared, "What salary does Norvane pay?")
+    check("declining a question does not reveal that another document exists",
+          declined.json()["status"] == "insufficient_evidence" and FILENAME not in declined.json()["answer"]
+          and str(secret) not in declined.text and "Norvane" not in declined.json()["answer"], declined.text)
 
     # ── Revocation while the model is writing ───────────────────────────────
     async def stored():
@@ -379,9 +389,10 @@ async def check_application(owner_url: str, passwords: dict) -> None:
     server.should_exit = True
     await serving
 
+    abstained = len(await events("query.abstain"))
     response = await ask(chloe, personal, "Who directs the Norvane laboratory?")
     check("an abstention is recorded as such", response.json()["status"] == "insufficient_evidence"
-          and len(await events("query.abstain")) == 1, response.text)
+          and len(await events("query.abstain")) == abstained + 1, response.text)
 
     # ── Forgotten filters ───────────────────────────────────────────────────
     async with database.AsyncSessionLocal() as db:

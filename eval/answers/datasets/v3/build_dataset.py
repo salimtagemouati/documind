@@ -54,7 +54,7 @@ def build():
         for number, (category, language, question, selected, expected, facts, wrong, gold) in enumerate(CASES[split], 1):
             evidence = []
             for item in filter(None, gold.split(";")):
-                doc_id, words = item.split(":")
+                doc_id, words = item.split(":", 1)
                 page, quote = sentence(pages[doc_id], words)
                 evidence.append({"document": doc_id, "page": page, "quote": quote})
             cases.append({

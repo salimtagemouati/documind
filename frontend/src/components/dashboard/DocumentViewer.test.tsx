@@ -95,5 +95,17 @@ it('tells an open question and a quoted fallback apart from an answer', async ()
   expect(screen.getByLabelText('Evidence')).toBeVisible()
   cleanup()
   await askWith({ status: 'extractive_fallback', answer: 'The term is 24 months. [Source 1, Page 2]', model_used: 'local/excerpts' })
-  expect(await screen.findByText('Quoted sentences, not a written answer')).toBeVisible()
+  expect(await screen.findByText('Quoted from the source, not a written answer')).toBeVisible()
+})
+
+it('says when sources disagree and when the question fits several documents', async () => {
+  const answer = 'The lease says 24 months. The letter says 36. [Source 1, Page 2]'
+  await askWith({ status: 'conflicting_evidence', answer, citations: [] })
+  expect(await screen.findByText('The sources disagree')).toBeVisible()
+  expect(screen.getByText(/doesn’t choose/)).toBeVisible()
+  expect(screen.getByLabelText('Evidence')).toBeVisible()
+  cleanup()
+  await askWith({ status: 'needs_clarification', answer, citations: [] })
+  expect(await screen.findByText('Which one do you mean?')).toBeVisible()
+  expect(screen.getByText(/name the company or document/)).toBeVisible()
 })

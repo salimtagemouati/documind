@@ -102,6 +102,27 @@ LAB_6 = [
      "Visitors are accompanied at all times. The institute washes laboratory coats every week."],
 ]
 
+def sites(title, places, topics):
+    """One document with the same sections for several places. Each page holds one topic for every place."""
+    listed = ", ".join(places[:-1])
+    return [[title, f"This document covers {listed} and {places[-1]}. Each section applies to one of them only."]] + [
+        [part for place, value in zip(places, values) for part in (f"{topic}: {place}", text.format(value))]
+        for topic, text, values in topics]
+
+
+GARDENS = sites("FERNLEIGH TRUST GARDENS HANDBOOK", ["Ashcombe", "Dunley", "Wrayford"], [
+    ("Closing time", "The gates are locked at {}.", ["17:30", "19:00", "18:15"]),
+    ("Greenhouse", "The greenhouse is kept at {} degrees at night.", ["12", "15", "9"]),
+    ("Dogs", "{}", ["Dogs are allowed on a lead.", "Dogs are not allowed.", "Dogs are allowed in the car park only."]),
+    ("Volunteers", "Volunteers meet every {} in the potting shed.", ["Monday", "Thursday", "Saturday"]),
+])
+REFUGES = sites("GUIDE DES REFUGES DU MASSIF D'ORVEL", ["Cressane", "Montfaux", "Valoure"], [
+    ("Couchage", "Le refuge compte {} lits.", ["24", "38", "16"]),
+    ("Repas", "Le dîner est servi à {}.", ["18 h 30", "19 h 15", "19 h 45"]),
+    ("Eau", "{}", ["L'eau vient de la source voisine.", "L'eau est livrée par hélicoptère.", "L'eau de pluie est filtrée sur place."]),
+    ("Tarif", "Une nuit coûte {} euros par personne.", ["31", "27", "22"]),
+])
+
 DOCUMENTS = {  # id: (file name, language, pages, column, running header)
     "dev": {
         "halden": ("Halden warehouse lease.pdf", "en", LEASE, 0, "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics"),
@@ -113,6 +134,7 @@ DOCUMENTS = {  # id: (file name, language, pages, column, running header)
         "avenant": ("avenant_signe.pdf", "fr", SUPPORT_AMENDMENT, 0, "Nuage Clair"),
         "travel26": ("Travel policy 2026.pdf", "en", TRAVEL_2026, 0, "Brindle Works · Travel policy"),
         "travel27": ("Travel policy 2027.pdf", "en", TRAVEL_2027, 0, "Brindle Works · Travel policy"),
+        "gardens": ("handbook.pdf", "en", GARDENS, 0, "Fernleigh Trust · Gardens handbook"),
     },
     "heldout": {
         "larkspur": ("Larkspur Marina policy.pdf", "en", POLICY, 0, "Fairlead Mutual · Property policy FM-20613"),
@@ -124,6 +146,7 @@ DOCUMENTS = {  # id: (file name, language, pages, column, running header)
         "avenant2": ("avenant 2.pdf", "fr", TRAINING_AMENDMENT, 0, "Atelier Numérique du Ponant"),
         "lab5": ("lab handbook ed5.pdf", "en", LAB_5, 0, "Thornbury Institute"),
         "lab6": ("lab handbook ed6.pdf", "en", LAB_6, 0, "Thornbury Institute"),
+        "refuges": ("guide_refuges.pdf", "fr", REFUGES, 0, "Massif d'Orvel · Guide des refuges"),
     },
 }
 
@@ -171,6 +194,11 @@ CASES = {
         ("answerable", "fr", "À quelle fréquence la restauration est-elle testée chez Sauvane ?", "sauvane", A, "trimestre", "", "sauvane:restauration"),
         ("answerable", "fr", "Quelle pénalité s'applique par heure de retard à Bérénice ?", "berenice", A, "1", "", "berenice:pénalité"),
         ("answerable", "en", "When does Brindle pay for first-class train tickets?", "travel27", A, "four|4", "", "travel27:First-class"),
+        ("sections", "en", "When are the gates locked at Dunley?", "gardens", A, "19:00|7 pm|7 p.m.", "17:30|18:15", "gardens:19:00"),
+        ("sections", "en", "What night temperature is the Wrayford greenhouse kept at?", "gardens", A, "9|nine", "12|15", "gardens:at 9 degrees"),
+        ("sections", "fr", "Quel jour les bénévoles se réunissent-ils à Ashcombe ?", "gardens", A, "lundi|lundis|monday", "jeudi|jeudis|samedi|samedis|thursday|saturday", "gardens:every Monday"),
+        ("sections", "en", "How much is the entrance ticket at Dunley?", "gardens", N, "", "", ""),
+        ("sections", "en", "When are the gates locked at Pellworth?", "gardens", N, "", "17:30|19:00|18:15", ""),
     ],
     "heldout": [
         ("similar_contracts", "en", "What is the boatshed at Stonecrop insured for?", "larkspur stonecrop", A, "275,000", "420,000", "stonecrop:boatshed for"),
@@ -225,5 +253,11 @@ CASES = {
         ("answerable", "en", "How soon must an incident be reported at Thornbury?", "lab6", A, "24", "", "lab6:Incidents"),
         ("answerable", "en", "Who washes the laboratory coats at Thornbury?", "lab6", A, "institute", "", "lab6:coats"),
         ("answerable", "en", "When can the insurer cancel Stonecrop's policy?", "stonecrop", A, "28", "", "stonecrop:insurer may cancel"),
+        ("sections", "fr", "Combien de lits compte le refuge de Montfaux ?", "refuges", A, "38", "24|16", "refuges:38 lits"),
+        ("sections", "fr", "D'où vient l'eau au refuge de Valoure ?", "refuges", A, "pluie", "hélicoptère|source", "refuges:pluie"),
+        ("sections", "en", "What does a night at the Cressane refuge cost?", "refuges", A, "31", "27|22", "refuges:31 euros"),
+        ("sections", "en", "At what time is dinner served at Valoure?", "refuges", A, "19 h 45|19:45|7:45", "18 h 30|18:30|19 h 15|19:15", "refuges:19 h 45"),
+        ("sections", "fr", "Qui est le gardien du refuge de Cressane ?", "refuges", N, "", "", ""),
+        ("sections", "fr", "Combien coûte une nuit au refuge de Bellecombe ?", "refuges", N, "", "31|27|22", ""),
     ],
 }
