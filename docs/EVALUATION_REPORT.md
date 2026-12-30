@@ -51,6 +51,29 @@ New questions about similar contracts, missing answers, contradictions, replaced
 
 [Why the old fallback misled](private-platform/FALLBACK_ROOT_CAUSES.md) · [How it works now](private-platform/ARCHITECTURE.md#kinds-of-answer)
 
+### Does the public demo quote the right sentence?
+
+The public demo runs no language model. It quotes sentences, or says that the files do not cover the question. `documind-demo-v6`: 204 fictional questions, 63 about the four sample files, 69 about six other files, and 24 general questions put to three files each. Written after the code was frozen, and run once.
+
+| Unseen questions | Before | After |
+| --- | ---: | ---: |
+| Right overall | 122 of 204 | **169 of 204** |
+| Answerable questions answered correctly | 48 of 93 | **62 of 93** |
+| Not answered, but the closest passage shown holds the answer | none shown | 12 more |
+| Refused although the file answers | 23 of 93 | 28 of 93 |
+| Declined when the file holds no answer | 74 of 111 | **107 of 111** |
+| Unsupported answers | 59 of 204 | **7 of 204** |
+| Unsupported answers to general questions | 9 of 72 | **1 of 72** |
+| Value of another company or place | 0 | 0 |
+| Time per question, p50 / p95 | 0.4 / 0.7 ms | 5.2 / 18 ms |
+
+- **It refuses slightly more often**: 28 answerable questions instead of 23. In 12 of the 31 it did not answer correctly, it shows the right passage as the closest one.
+- **The target of no unsupported answer to a general question was missed once.** Asked about classical and jazz piano, it quoted "Key investment priorities" from the financial report.
+- The 30 guided and suggested questions are all answered right (22 before). They were used during development, so this is a regression check and not evidence of quality.
+- Casual wording is the weakest point: "Where will we go to court if we fight?" is declined.
+- It took six attempts. Three versions tuned by hand did well on practice questions and lost coverage on new ones. Every attempt is in the [experiments](../eval/demo/EXPERIMENTS.md).
+- The same author wrote the rules and the labels; a local model worded the questions. Labels are unreviewed.
+
 ## 2. Does search find the right page?
 
 ### Long documents

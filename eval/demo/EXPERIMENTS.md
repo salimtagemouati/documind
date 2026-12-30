@@ -167,3 +167,26 @@ Each file scored with weights fitted without it (899 practice questions): 346 of
 ## Sixth and last freeze, before the questions of `documind-demo-v6` existed
 
 Answer code: `126e0d23eeee47a8b7734dc534e4bc3c58c18bd470332a6332d2394033ae739b`. The last set is about the four sample files, asked in a recruiter's words, two 30-page manuals, four short files and new general questions. Whatever it shows is the result that is reported: no change to the answers follows it.
+
+## Final result (v6), scored once, code of commit `d22820b`
+
+`documind-demo-v6`, SHA-256 `05d7aa436a85f503f4cd9628f133b5691181cf9bdf74d6d80a87b65b73ece68f`, 204 questions: 63 about the four sample files, 69 about six other files, and 24 general questions put to three files each.
+
+| 204 questions | Original | Released |
+| --- | ---: | ---: |
+| Right overall | 122 | **169** |
+| Answerable questions answered correctly | 48 of 93 | **62 of 93** |
+| Not quoted, but the closest passage holds the answer | - | 12 more |
+| Refused although the file answers | 23 of 93 | 28 of 93 |
+| Declined when the file holds no answer | 74 of 111 | **107 of 111** |
+| Unsupported answers | 59 | **7** |
+| of which on general questions | 9 of 72 | **1 of 72** |
+| Another company or place | 0 | 0 |
+| Answers with a passage beside the point | 68 of 107 | 8 of 69 |
+| Time per question, median / 95th percentile | 0.4 / 0.7 ms | 5.2 / 18 ms |
+
+The target of zero unsupported answers on general questions was missed once: "What are the key differences between classical and jazz piano?" matched "Key investment priorities" in the financial report. It is not patched here, because a fix for a seen question proves nothing.
+
+One citation in each version is counted as invalid: the text of that file contains "[Source 77, Page 19]", which the grader reads as a citation. The citation the application added is right.
+
+The answers were not changed after this run.

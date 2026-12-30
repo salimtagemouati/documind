@@ -108,7 +108,7 @@ Each split also has four questions without gold pages, excluded from these means
 
 ## Security and limitations
 
-- The public demo has no model. It picks a sentence by its words, and that sentence can have nothing to do with the question. The new answer rules do not apply there yet.
+- The public demo has no model. It quotes a sentence or says the files do not cover the question. On 204 unseen questions it quoted 62 of 93 available answers and gave 7 unsupported ones ([details](docs/EVALUATION_REPORT.md)). The rules of private mode do not apply there.
 - DocuMind tells you when sources disagree or a question fits several documents, but only if search found both passages.
 - A valid quote proves the text exists, **not that the answer is right**. Check the page before relying on it.
 - Private mode is a tested prototype for one machine. It has not had an independent security review. It has no TLS, single sign-on or automatic backups, and registration is open to anyone who can reach it.

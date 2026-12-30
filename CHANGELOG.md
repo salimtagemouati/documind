@@ -31,6 +31,11 @@
 
 ### Workspace and demo
 
+- Choose the demo's quotes by meaning and by the kind of answer asked for, still without a language model. "Who won the 1998 World Cup?" no longer returns a sentence about world-wide access. Results are in `docs/EVALUATION_REPORT.md`.
+- Say "Not enough information" when the files do not answer, show the closest passage if there is one, and offer questions the files do cover.
+- State that the demo runs no language model, and link to the private setup guide.
+- Fix: the first guided question shows the PDF page again instead of its extracted text.
+- Allow 60 questions an hour in the demo without a model. With a model the limit stays at 10.
 - Redesign the landing page, demo, sign-in and workspace. Answers open beside the cited PDF page with the quoted sentence marked. Text files, and PDFs that are no longer in the browser session, show the extracted passage instead.
 - Quote whole sentences when a PDF wraps them across lines.
 - Replace the sample agreement with a typeset two-page contract. The warranty and setup fee facts are unchanged.

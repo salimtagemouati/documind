@@ -1,4 +1,4 @@
-"""Ask the public demo's own search and answer code the questions of documind-demo-v1.
+"""Ask the public demo's own search and answer code the questions of documind-demo.
 
     backend/.venv/bin/python eval/demo/run.py --split dev --name current
     backend/.venv/bin/python eval/demo/run.py --split dev --name original --revision 07a55a6
@@ -87,6 +87,7 @@ def main():
     parser.add_argument("--allow-heldout", action="store_true")
     parser.add_argument("--show", action="store_true", help="print the questions that were not answered right")
     parser.add_argument("--dry", action="store_true", help="do not write a result file")
+    parser.add_argument("--require-all", action="store_true", help="fail unless every question is answered right")
     options = parser.parse_args()
     if options.split == "heldout" and not options.allow_heldout:
         parser.error("the held-out split is scored once, with --allow-heldout")
@@ -130,6 +131,8 @@ def main():
             "responses": [{**response, "sources": [{k: v for k, v in source.items() if k != "content"}
                                                    for source in response["sources"]]} for response in responses],
         }, ensure_ascii=False, indent=1) + "\n")
+    if options.require_all and not all(item["correct"] for item in grades):
+        sys.exit("some questions were not answered right")
 
 
 if __name__ == "__main__":
