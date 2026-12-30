@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Answer from '../../evidence/Answer'
 import { SAMPLE_PDF as pdf } from '../../evidence/originals'
+import { suggestionsFor } from '../../evidence/suggestions'
 import { getApiErrorMessage, queryApi } from '../../services/api'
 import type { DocumentItem, MultiQueryAnswer, QueryAnswer } from '../../types'
 import AskForm from './AskForm'
@@ -57,7 +58,7 @@ export default function SampleLibrary({ documents }: { documents: DocumentItem[]
     {!example ? <>
       <header className="viewer-head">
         <h1>Pick a question. Check the page.</h1>
-        <p>These run live against {documents.length} fictional files. Each answer opens beside its source, with the sentence marked.</p>
+        <p>These run live against {documents.length} fictional files. Each answer opens beside its source, with the sentence marked. No language model runs here: the demo quotes the files, or says they don’t cover the question.</p>
       </header>
       {rows(examples)}
       <p className="files-note">Want to try your own? <Link className="link" to="/register">Create a temporary workspace</Link> and upload a file.</p>
@@ -71,7 +72,8 @@ export default function SampleLibrary({ documents }: { documents: DocumentItem[]
       <div className="answers" aria-live="polite">
         {error && <p className="notice is-bad" role="alert">{error}</p>}
         {busy && <p className="files-note" role="status">Searching the pages…</p>}
-        {answer && <Answer key={answer.id} result={answer.data} file={{ id: '', name: example.files[0] }} isDemo />}
+        {answer && <Answer key={answer.id} result={answer.data} file={{ id: '', name: example.files[0] }} isDemo busy={busy}
+          suggestions={suggestionsFor(example.files, answer.data.question).map(question => ({ label: question, question }))} onAsk={next => void ask(example, next)} />}
       </div>
       {answer && <section className="samples-next">
         <h2>Try another</h2>

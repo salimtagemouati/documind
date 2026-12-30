@@ -1,0 +1,1545 @@
+{
+ "dataset": "documind-demo-v2",
+ "dataset_sha256": "8ad60ec65724ae03d6d28b48c7704e405709562c37b2e5b4012f08ba71994364",
+ "split": "heldout",
+ "revision": "07a55a6",
+ "answer_code_sha256": "ed09a0b2d54a833741e6bdb9d9a29b151d4c557ecd66f36e8483233b10860c9c",
+ "summary": {
+  "right_overall": [
+   30,
+   61
+  ],
+  "answerable_answered": [
+   28,
+   38
+  ],
+  "answerable_correct": [
+   21,
+   38
+  ],
+  "false_abstention": [
+   10,
+   38
+  ],
+  "incomplete": [
+   1,
+   38
+  ],
+  "unanswerable_declined": [
+   8,
+   22
+  ],
+  "unsupported": [
+   18,
+   61
+  ],
+  "unsupported_unrelated": [
+   6,
+   12
+  ],
+  "wrong_entity": [
+   2,
+   61
+  ],
+  "answers_with_unrelated_extra": [
+   25,
+   42
+  ],
+  "citations_valid": [
+   42,
+   42
+  ],
+  "latency_ms": {
+   "p50": 0.5,
+   "p95": 0.6
+  }
+ },
+ "grades": [
+  {
+   "id": "h01-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h02-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h03-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h04-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h05-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h06-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h07-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h08-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h09-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h10-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h11-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h12-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h13-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h14-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h15-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h16-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h17-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h18-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h19-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h20-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h21-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h22-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h23-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h24-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h25-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h26-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h27-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h28-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h29-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h30-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h31-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h32-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h33-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h34-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h35-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h36-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h37-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h38-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h39-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h40-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h41-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h42-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h43-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h44-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h45-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h46-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h47-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h48-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h49-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h50-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h51-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h52-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h53-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h54-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h55-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h56-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h57-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h58-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": true,
+   "extra": false
+  },
+  {
+   "id": "h59-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h60-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h61-ambiguous",
+   "category": "ambiguous",
+   "expect": "either",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  }
+ ],
+ "responses": [
+  {
+   "id": "h01-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 1.5,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h02-natural",
+   "answer": "Willowmere Veterinary Clinic · Pet care plan [Source 1, Page 1]\n\nThe monthly fee is $24 for a dog and $17 for a cat. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 1
+    },
+    {
+     "document": "vet",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h03-natural",
+   "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 1
+    },
+    {
+     "document": "vet",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h04-natural",
+   "answer": "Imogen Tarrant leads the emergency team. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 2
+    },
+    {
+     "document": "vet",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h05-natural",
+   "answer": "Installation includes an on-site setup visit and calibration. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h06-natural",
+   "answer": "If Provider fails to meet 99.9% uptime, Customer is eligible for Service Credits calculated as follows: [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h07-natural",
+   "answer": "Provider shall defend, indemnify, and hold harmless Customer against any third-party claims, suits, or actions alleging that the CloudScale Platform infringes or misappropriates any copyright, patent, or trade secret, provided Customer gives prompt written notice and control of defense to Provider. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h08-natural",
+   "answer": "- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h09-natural",
+   "answer": "To prevent disk bloat from deleted keys: [Source 1]\n\nDuring leader failure, followers trigger election within 300ms, with zero data loss for acknowledged transactions. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h10-natural",
+   "answer": "ApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h11-natural",
+   "answer": "Net Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h12-paraphrase",
+   "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 1, Page 1]\n\nThe monthly fee is $24 for a dog and $17 for a cat. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h13-paraphrase",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 1
+    },
+    {
+     "document": "vet",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h14-paraphrase",
+   "answer": "Willowmere Veterinary Clinic · Pet care plan [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 1
+    },
+    {
+     "document": "vet",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h15-paraphrase",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h16-paraphrase",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h17-paraphrase",
+   "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h18-paraphrase",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h19-french",
+   "answer": "Le forfait annuel est de 1 860 euros. [Source 1, Page 2]\n\nLe technicien contrôle l'ascenseur toutes les six semaines. [Source 2, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "ascenseur",
+     "page": 2
+    },
+    {
+     "document": "ascenseur",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h20-french",
+   "answer": "Le contrat est signé pour trois ans. [Source 2, Page 2]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "ascenseur",
+     "page": 1
+    },
+    {
+     "document": "ascenseur",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h21-french",
+   "answer": "En cas de panne, l'intervention a lieu dans les quatre heures, de jour comme de nuit. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "ascenseur",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h22-french",
+   "answer": "Contrat d'entretien · Ascenseur de la résidence Les Tilleuls [Source 1, Page 2]\n\nLe remplacement des portes n'est pas compris. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "ascenseur",
+     "page": 2
+    },
+    {
+     "document": "ascenseur",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h23-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h24-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h25-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h26-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h27-figures",
+   "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 1
+    },
+    {
+     "document": "vet",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h28-figures",
+   "answer": "Dental cleaning is half price. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h29-figures",
+   "answer": "Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) of 4 hours. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h30-figures",
+   "answer": "Key-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h31-figures",
+   "answer": "Full fiscal year revenue reached $512.8 million, up 22.4% year-over-year. [Source 1]\n\n- Subscription Revenue: $128.2 million (90.0% of total revenue). [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h32-figures",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h33-figures",
+   "answer": "La facture est envoyée en janvier. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "ascenseur",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h34-missing",
+   "answer": "Willowmere Veterinary Clinic · Pet care plan [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 1
+    },
+    {
+     "document": "vet",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h35-missing",
+   "answer": "What you get [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.3,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h36-missing",
+   "answer": "Contrat d'entretien · Ascenseur de la résidence Les Tilleuls [Source 1, Page 1]\n\nLe technicien contrôle l'ascenseur toutes les six semaines. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "ascenseur",
+     "page": 1
+    },
+    {
+     "document": "ascenseur",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h37-missing",
+   "answer": "Linden Instruments Service agreement [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h38-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h39-missing",
+   "answer": "Author: Distributed Systems Core Team [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h40-missing",
+   "answer": "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h41-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h42-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h43-unrelated",
+   "answer": "Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) of 4 hours. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h44-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h45-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h46-unrelated",
+   "answer": "Le forfait annuel est de 1 860 euros. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "ascenseur",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h47-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h48-overlap",
+   "answer": "Surgery and overnight stays are not part of the plan. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 2
+    },
+    {
+     "document": "vet",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h49-overlap",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h50-overlap",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h51-overlap",
+   "answer": "The architecture combines Log-Structured Merge-trees (LSM-trees) on individual storage nodes with a multi-group Raft consensus layer for distributed state machine replication. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h52-overlap",
+   "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h53-overlap",
+   "answer": "Set up your stall before 8:30 on Saturday. [Source 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "maplefair",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h54-wrong_entity",
+   "answer": "A stall costs $75 for the weekend. [Source 1]\n\nIf it rains, the fair moves into the sports hall. [Source 1]\n\nA stall costs $95 for the weekend. [Source 2]",
+   "status": null,
+   "ms": 0.7,
+   "sources": [
+    {
+     "document": "maplefair",
+     "page": null
+    },
+    {
+     "document": "riverfair",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h55-wrong_entity",
+   "answer": "If it rains, the fair moves into the sports hall. [Source 1]\n\nIf it rains, the fair is cancelled and we refund your stall. [Source 2]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "maplefair",
+     "page": null
+    },
+    {
+     "document": "riverfair",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h56-wrong_entity",
+   "answer": "Terms for stall holders [Source 1]\n\nTerms for stall holders [Source 2]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "maplefair",
+     "page": null
+    },
+    {
+     "document": "riverfair",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h57-wrong_entity",
+   "answer": "Willowmere Veterinary Clinic · Pet care plan [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 1
+    },
+    {
+     "document": "vet",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h58-several",
+   "answer": "There is no electricity on the site. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "riverfair",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h59-several",
+   "answer": "Set up your stall before 8:30 on Saturday. [Source 1]\n\nSet up your stall before 7:45 on Saturday. [Source 2]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "maplefair",
+     "page": null
+    },
+    {
+     "document": "riverfair",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h60-several",
+   "answer": "The plan pays for two check-ups a year and all routine vaccinations. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "vet",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h61-ambiguous",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  }
+ ]
+}

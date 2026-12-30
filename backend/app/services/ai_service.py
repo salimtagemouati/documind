@@ -34,13 +34,12 @@ from app.schemas.schemas import (
     SentimentResult,
     SourceChunk,
 )
-from app.services import grounded, local_analysis
+from app.services import excerpt_answers, grounded, local_analysis
 from app.services.document_processor import count_tokens
 from app.services.llm_limiter import call_with_limits, is_retryable_llm_error
-from app.services.local_excerpts import matching_excerpts
 from app.services.model_options import sampling_options
 from app.services.providers import get_provider
-from app.services.rag_service import document_texts, retrieve_similar_chunks
+from app.services.rag_service import document_texts, opening_chunks, retrieve_similar_chunks
 from app.services.rerank_service import get_rerank_status, rerank_chunks
 
 settings = get_settings()
@@ -51,6 +50,7 @@ litellm.drop_params = True
 _last_model: ContextVar[str] = ContextVar("last_generation_model", default="")
 _last_fallback: ContextVar[bool] = ContextVar("generation_fallback", default=False)
 
+EXCERPT_CANDIDATES = 24  # Passages read when quoting without a model. Reading them costs nothing.
 ABSTENTION = "This information is not found in the provided document evidence."
 CITATION_ABSTENTION = "I couldn't verify the answer's source references. Please try again."
 _CITATION = re.compile(r"\[Source\s+(\d+)(?:\s*,\s*Page\s+(\d+))?\]", re.IGNORECASE)
@@ -104,15 +104,44 @@ def _rag_prompt(question: str, chunks: List[dict], history: List[dict], document
 
 async def _answer_from_evidence(question: str, chunks: List[dict], history: List[dict],
                                 documents: List[dict], max_tokens: int) -> tuple[str, str, int]:
-    if settings.local_excerpts:
-        _last_model.set(settings.LLM_MODEL)
-        _last_fallback.set(False)
-        answer = matching_excerpts(question, chunks, ABSTENTION)
-        return answer, "local_excerpt" if answer != ABSTENTION else "no_match", 0
     prompt = _rag_prompt(question, chunks, history, documents)
     raw_answer = await _generate_text(prompt, max_tokens=max_tokens, temperature=0.1)
     answer, validation = _validate_citations(raw_answer, chunks)
     return answer, validation, count_tokens(prompt) + count_tokens(answer)
+
+
+async def _answer_by_quoting(question: str, db: AsyncSession, user_id: UUID, names: dict[UUID, str], limit: int) -> dict:
+    """Without a model: quote the sentences that answer, or say that none does. Fields for both responses."""
+    query = excerpt_answers.expand(question)
+    ranked = []
+    for document_id, name in names.items():
+        found = await retrieve_similar_chunks(db=db, document_id=document_id, user_id=user_id, query=query,
+                                              top_k=EXCERPT_CANDIDATES // len(names))
+        ranked += [{**chunk, "document_id": document_id, "document_name": name} for chunk in found if chunk["content"].strip()]
+    ranked.sort(key=lambda chunk: chunk["similarity_score"], reverse=True)
+    # "What is this about?" is answered by the opening, which shares no word with the question.
+    known = {(chunk["document_id"], chunk["chunk_index"]) for chunk in ranked}
+    openings = [{**chunk, "document_name": names[chunk["document_id"]]} for chunk in await opening_chunks(db, user_id, list(names))
+                if (chunk["document_id"], chunk["chunk_index"]) not in known]
+    evidence = ranked + openings
+    result = excerpt_answers.select(question, evidence, await document_texts(db, user_id, list(names)))
+    # Show what is quoted, then the closest other passages.
+    shown = result.quotes or result.closest
+    quoted = {index for index, _ in shown}
+    others = [index for index in range(len(ranked)) if index not in quoted]
+    kept = sorted(quoted | set(others[:max(limit - len(quoted), 0)]))
+    place = {index: number for number, index in enumerate(kept)}
+    sources = [evidence[index] for index in kept]
+    quotes = tuple((place[index], text) for index, text in result.quotes)
+    # An unanswered question still points at the closest sentence. The status says that it is not an answer.
+    marked = [(place[index], text) for index, text in shown]
+    return {
+        "answer": excerpt_answers.render(excerpt_answers.Excerpts(quotes, result.status), sources, ABSTENTION),
+        "status": result.status,
+        "chunks": sources,
+        "citations": [AnswerCitation(source=index + 1, document_id=sources[index]["document_id"],
+                                     page_number=sources[index].get("page_number"), quote=text) for index, text in marked],
+    }
 
 
 async def _answer_privately(question: str, chunks: List[dict], history: List[dict], max_tokens: int,
@@ -418,13 +447,22 @@ async def answer_question(
     3. Grounded answer generation with strict citation adherence
     """
     start_ms = int(time.time() * 1000)
+    if settings.local_excerpts:
+        found = await _answer_by_quoting(question, db, user_id, {document_id: filename}, settings.RAG_TOP_K)
+        logger.info("rag_outcome", query_id=str(query_id), mode="single", status=found["status"], selected=len(found["chunks"]))
+        return QueryResponse(
+            question=question, answer=found["answer"], status=found["status"], citations=found["citations"],
+            sources=[SourceChunk(content=c["content"], chunk_index=c["chunk_index"], page_number=c.get("page_number"),
+                                 similarity_score=c["similarity_score"]) for c in found["chunks"]],
+            model_used=settings.LLM_MODEL, tokens_used=0, latency_ms=int(time.time() * 1000) - start_ms,
+            from_cache=False, query_id=query_id,
+        )
 
     history = (history or [])[-3:]
     retrieval_query = " ".join(turn["question"] for turn in history) + " " + question if history else question
 
     # Step 1: Initial candidate retrieval
-    rerank_enabled = (enable_rerank and settings.ENABLE_RERANKING and not settings.local_excerpts
-                      and not settings.is_private)
+    rerank_enabled = (enable_rerank and settings.ENABLE_RERANKING and not settings.is_private)
     initial_top_k = settings.RAG_INITIAL_TOP_K if rerank_enabled else settings.RAG_TOP_K
     try:
         candidates = await retrieve_similar_chunks(
@@ -491,7 +529,7 @@ async def answer_question(
     )
     logger.info("rag_outcome", query_id=str(query_id), reranking=rerank_status,
                 selected=len(similar_chunks), citation_validation=validation,
-                abstention=validation if validation not in {"references_valid", "local_excerpt"} else None,
+                abstention=validation if validation != "references_valid" else None,
                 generation_fallback=_last_fallback.get())
     latency_ms = int(time.time() * 1000) - start_ms
 
@@ -545,6 +583,18 @@ async def synthesize_multi_document_query(
     """
     start_ms = int(time.time() * 1000)
     doc_name_map = {d["id"]: d["name"] for d in documents_meta}
+    if settings.local_excerpts:
+        found = await _answer_by_quoting(question, db, user_id, {key: doc_name_map.get(key, "Document") for key in document_ids},
+                                         settings.RAG_TOP_K + 2)
+        logger.info("rag_outcome", query_id=str(query_id), mode="multi", status=found["status"], selected=len(found["chunks"]))
+        return MultiQueryResponse(
+            question=question, answer=found["answer"], status=found["status"], citations=found["citations"],
+            sources=[MultiSourceChunk(content=c["content"], chunk_index=c["chunk_index"], document_id=c["document_id"],
+                                      document_name=c["document_name"], page_number=c.get("page_number"),
+                                      similarity_score=c["similarity_score"]) for c in found["chunks"]],
+            documents_queried=documents_meta, model_used=settings.LLM_MODEL, tokens_used=0,
+            latency_ms=int(time.time() * 1000) - start_ms, query_id=query_id,
+        )
 
     # Retrieve candidates across all documents
     # Requesting more candidates to ensure representation across multiple files
@@ -604,8 +654,7 @@ async def synthesize_multi_document_query(
         )
 
     # Re-rank pooled candidates
-    rerank_enabled = (enable_rerank and settings.ENABLE_RERANKING and not settings.local_excerpts
-                      and not settings.is_private)
+    rerank_enabled = (enable_rerank and settings.ENABLE_RERANKING and not settings.is_private)
     if rerank_enabled and len(all_candidates) > settings.RAG_TOP_K:
         ranked_chunks = await rerank_chunks(
             query=question,
@@ -629,7 +678,7 @@ async def synthesize_multi_document_query(
     )
     logger.info("rag_outcome", query_id=str(query_id), reranking=rerank_status,
                 selected=len(final_chunks), citation_validation=validation,
-                abstention=validation if validation not in {"references_valid", "local_excerpt"} else None,
+                abstention=validation if validation != "references_valid" else None,
                 generation_fallback=_last_fallback.get())
     latency_ms = int(time.time() * 1000) - start_ms
 

@@ -1,0 +1,1692 @@
+{
+ "dataset": "documind-demo-v3",
+ "dataset_sha256": "5ecf506855803a4372a21301230ef123a5df434c50ee35fafe45621c25744da6",
+ "split": "heldout",
+ "revision": "07a55a6",
+ "answer_code_sha256": "ed09a0b2d54a833741e6bdb9d9a29b151d4c557ecd66f36e8483233b10860c9c",
+ "summary": {
+  "right_overall": [
+   35,
+   66
+  ],
+  "answerable_answered": [
+   33,
+   42
+  ],
+  "answerable_correct": [
+   23,
+   42
+  ],
+  "false_abstention": [
+   9,
+   42
+  ],
+  "incomplete": [
+   0,
+   42
+  ],
+  "unanswerable_declined": [
+   11,
+   22
+  ],
+  "unsupported": [
+   19,
+   66
+  ],
+  "unsupported_unrelated": [
+   6,
+   12
+  ],
+  "wrong_entity": [
+   4,
+   66
+  ],
+  "answers_with_unrelated_extra": [
+   23,
+   45
+  ],
+  "citations_valid": [
+   45,
+   45
+  ],
+  "latency_ms": {
+   "p50": 0.5,
+   "p95": 0.6
+  }
+ },
+ "grades": [
+  {
+   "id": "h01-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h02-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h03-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h04-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h05-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h06-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h07-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h08-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h09-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h10-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h11-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h12-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h13-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h14-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h15-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h16-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h17-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h18-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h19-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h20-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h21-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h22-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h23-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h24-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h25-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h26-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h27-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h28-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h29-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h30-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h31-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h32-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h33-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h34-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h35-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h36-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h37-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h38-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h39-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h40-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h41-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h42-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h43-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h44-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h45-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h46-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h47-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h48-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h49-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h50-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h51-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h52-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h53-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h54-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h55-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h56-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h57-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h58-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h59-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h60-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h61-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h62-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h63-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h64-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h65-ambiguous",
+   "category": "ambiguous",
+   "expect": "either",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h66-ambiguous",
+   "category": "ambiguous",
+   "expect": "either",
+   "correct": false,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  }
+ ],
+ "responses": [
+  {
+   "id": "h01-natural",
+   "answer": "Tidewater Museum · Volunteer guide [Source 1, Page 1]",
+   "status": null,
+   "ms": 1.5,
+   "sources": [
+    {
+     "document": "museum",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h02-natural",
+   "answer": "Tidewater Museum · Volunteer guide [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "museum",
+     "page": 1
+    },
+    {
+     "document": "museum",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h03-natural",
+   "answer": "A shift lasts three hours. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "museum",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h04-natural",
+   "answer": "Visitors may take photos without flash. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "museum",
+     "page": 2
+    },
+    {
+     "document": "museum",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h05-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h06-natural",
+   "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]\n\nDamage caused by unapproved modifications is not covered. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h07-natural",
+   "answer": "Installation includes an on-site setup visit and calibration. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h08-natural",
+   "answer": "Provider maintains SOC-2 Type II certification, encrypts all Customer data at rest using AES-256 and in transit using TLS 1.3. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h09-natural",
+   "answer": "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h10-natural",
+   "answer": "- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h11-natural",
+   "answer": "QuantumDB is a horizontally scalable, linearly scalable distributed storage engine engineered for mission-critical write-heavy workloads. [Source 1]\n\nDuring leader failure, followers trigger election within 300ms, with zero data loss for acknowledged transactions. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h12-natural",
+   "answer": "- Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h13-natural",
+   "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h14-paraphrase",
+   "answer": "Keep your receipts and give them to Marisol Quent in the finance office. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "museum",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h15-paraphrase",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h16-paraphrase",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h17-paraphrase",
+   "answer": "Linden schedules the visit within 10 business days of delivery. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h18-paraphrase",
+   "answer": "If Provider fails to meet 99.9% uptime, Customer is eligible for Service Credits calculated as follows: [Source 1]\n\nEXCEPT FOR WILLFUL MISCONDUCT, GROSS NEGLIGENCE, OR INDEMNIFICATION OBLIGATIONS UNDER SECTION 5, NEITHER PARTY SHALL BE LIABLE FOR INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF PROFITS, DATA, OR REVENUE. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h19-paraphrase",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h20-paraphrase",
+   "answer": "- Bloom Filters: Block-level Bloom filters with 10 bits per key reduce point lookup read amplification to under 1.2 I/O operations per query. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h21-french",
+   "answer": "Vous pouvez emprunter huit livres et trois films à la fois, pour une durée de quatre semaines. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "mediatheque",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h22-french",
+   "answer": "La médiathèque est fermée le lundi. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "mediatheque",
+     "page": 2
+    },
+    {
+     "document": "mediatheque",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h23-french",
+   "answer": "L'inscription est gratuite pour les moins de 18 ans. [Source 1, Page 1]\n\nLes adultes paient 14 euros par an. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "mediatheque",
+     "page": 1
+    },
+    {
+     "document": "mediatheque",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h24-french",
+   "answer": "Vous pouvez emprunter huit livres et trois films à la fois, pour une durée de quatre semaines. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "mediatheque",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h25-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h26-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h27-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h28-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h29-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h30-figures",
+   "answer": "Expenses [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "museum",
+     "page": 2
+    },
+    {
+     "document": "museum",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h31-figures",
+   "answer": "Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) of 4 hours. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h32-figures",
+   "answer": "- Bloom Filters: Block-level Bloom filters with 10 bits per key reduce point lookup read amplification to under 1.2 I/O operations per query. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h33-figures",
+   "answer": "- Subscription Revenue: $128.2 million (90.0% of total revenue). [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h34-figures",
+   "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h35-figures",
+   "answer": "The line reaches 500 megabits per second and costs $62 a month. [Source 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "fernlink",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h36-figures",
+   "answer": "Présentez une pièce d'identité et un justificatif de domicile. [Source 1, Page 1]\n\nLes impressions coûtent 10 centimes la page. [Source 2, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "mediatheque",
+     "page": 1
+    },
+    {
+     "document": "mediatheque",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h37-missing",
+   "answer": "Tidewater Museum · Volunteer guide [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "museum",
+     "page": 1
+    },
+    {
+     "document": "museum",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h38-missing",
+   "answer": "Please arrive 15 minutes before your shift and collect your badge at the staff entrance. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "museum",
+     "page": 1
+    },
+    {
+     "document": "museum",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h39-missing",
+   "answer": "L'inscription est gratuite pour les moins de 18 ans. [Source 1, Page 1]\n\nLa médiathèque est fermée le lundi. [Source 2, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "mediatheque",
+     "page": 1
+    },
+    {
+     "document": "mediatheque",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h40-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h41-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h42-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h43-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h44-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h45-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "museum",
+     "page": 1
+    },
+    {
+     "document": "museum",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h46-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h47-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h48-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h49-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h50-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.7,
+   "sources": [
+    {
+     "document": "fernlink",
+     "page": null
+    },
+    {
+     "document": "quayside",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h51-overlap",
+   "answer": "Visitors may take photos without flash. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "museum",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h52-overlap",
+   "answer": "MASTER SERVICES AGREEMENT (MSA) [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h53-overlap",
+   "answer": "FOURTH QUARTER & FULL YEAR EARNINGS REPORT [Source 1]\n\nApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h54-overlap",
+   "answer": "To prevent disk bloat from deleted keys: [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h55-overlap",
+   "answer": "Invoices are due within 30 days of issue. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h56-overlap",
+   "answer": "Vous pouvez emprunter huit livres et trois films à la fois, pour une durée de quatre semaines. [Source 1, Page 2]\n\nLa médiathèque est fermée le lundi. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "mediatheque",
+     "page": 2
+    },
+    {
+     "document": "mediatheque",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h57-wrong_entity",
+   "answer": "The line reaches 500 megabits per second and costs $62 a month. [Source 1]\n\nThe line reaches 300 megabits per second and costs $44 a month. [Source 2]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "fernlink",
+     "page": null
+    },
+    {
+     "document": "quayside",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h58-wrong_entity",
+   "answer": "The contract runs for 24 months. [Source 1]\n\nThere is no minimum contract. [Source 2]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "fernlink",
+     "page": null
+    },
+    {
+     "document": "quayside",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h59-wrong_entity",
+   "answer": "The line reaches 500 megabits per second and costs $62 a month. [Source 1]\n\nThe line reaches 300 megabits per second and costs $44 a month. [Source 2]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "fernlink",
+     "page": null
+    },
+    {
+     "document": "quayside",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h60-wrong_entity",
+   "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h61-several",
+   "answer": "Offer for small offices [Source 1]\n\nOffer for small offices [Source 2]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "fernlink",
+     "page": null
+    },
+    {
+     "document": "quayside",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h62-several",
+   "answer": "The line reaches 500 megabits per second and costs $62 a month. [Source 1]\n\nThe line reaches 300 megabits per second and costs $44 a month. [Source 2]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "fernlink",
+     "page": null
+    },
+    {
+     "document": "quayside",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h63-several",
+   "answer": "The router is included. [Source 1]\n\nThe router costs $90 once. [Source 2]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "fernlink",
+     "page": null
+    },
+    {
+     "document": "quayside",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h64-several",
+   "answer": "The warranty lasts 24 months from the installation date. [Source 2, Page 2]\n\nPrepaid service fees are refunded for the unused period. [Source 2, Page 2]",
+   "status": null,
+   "ms": 0.7,
+   "sources": [
+    {
+     "document": "museum",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "museum",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h65-ambiguous",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "h66-ambiguous",
+   "answer": "Food is only allowed in the garden. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "museum",
+     "page": 2
+    }
+   ]
+  }
+ ]
+}

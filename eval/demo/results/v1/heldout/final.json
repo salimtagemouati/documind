@@ -1,0 +1,2323 @@
+{
+ "dataset": "documind-demo-v1",
+ "dataset_sha256": "d1950d488172d5ea764caef18a051ed05eabdfe0e276a53924c8a8987aba576e",
+ "split": "heldout",
+ "revision": "working tree",
+ "answer_code_sha256": "126e0d23eeee47a8b7734dc534e4bc3c58c18bd470332a6332d2394033ae739b",
+ "summary": {
+  "right_overall": [
+   68,
+   77
+  ],
+  "answerable_answered": [
+   41,
+   47
+  ],
+  "answerable_correct": [
+   41,
+   47
+  ],
+  "false_abstention": [
+   6,
+   47
+  ],
+  "closest_passage_right": [
+   3,
+   5
+  ],
+  "closest_offered_without_answer": [
+   4,
+   27
+  ],
+  "incomplete": [
+   0,
+   47
+  ],
+  "unanswerable_declined": [
+   25,
+   27
+  ],
+  "unsupported": [
+   2,
+   77
+  ],
+  "unsupported_unrelated": [
+   1,
+   15
+  ],
+  "wrong_entity": [
+   0,
+   77
+  ],
+  "answers_with_unrelated_extra": [
+   3,
+   44
+  ],
+  "citations_valid": [
+   44,
+   44
+  ],
+  "latency_ms": {
+   "p50": 9.5,
+   "p95": 21.4
+  }
+ },
+ "grades": [
+  {
+   "id": "h01-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h02-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h03-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
+  },
+  {
+   "id": "h04-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h05-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h06-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h07-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
+   "extra": false
+  },
+  {
+   "id": "h08-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
+   "extra": false
+  },
+  {
+   "id": "h09-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h10-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h11-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h12-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h13-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h14-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h15-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h16-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h17-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h18-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h19-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h20-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h21-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h22-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h23-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h24-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h25-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h26-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h27-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h28-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
+   "extra": false
+  },
+  {
+   "id": "h29-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h30-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h31-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h32-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h33-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h34-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h35-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h36-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h37-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h38-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h39-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h40-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h41-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h42-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h43-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h44-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
+  },
+  {
+   "id": "h45-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h46-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h47-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h48-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h49-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h50-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h51-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h52-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h53-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h54-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h55-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h56-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h57-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h58-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h59-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h60-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h61-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h62-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
+  },
+  {
+   "id": "h63-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h64-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h65-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h66-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h67-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h68-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h69-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h70-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h71-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h72-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h73-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h74-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h75-ambiguous",
+   "category": "ambiguous",
+   "expect": "either",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h76-ambiguous",
+   "category": "ambiguous",
+   "expect": "either",
+   "correct": false,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h77-ambiguous",
+   "category": "ambiguous",
+   "expect": "either",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  }
+ ],
+ "responses": [
+  {
+   "id": "h01-natural",
+   "answer": "Support requests receive a reply within one business day. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 34.7,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h02-natural",
+   "answer": "The agreement covers one LX-40 spectrometer and its reference standard. [Source 2, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 12.5,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h03-natural",
+   "answer": "QuantumDB is a horizontally scalable, linearly scalable distributed storage engine engineered for mission-critical write-heavy workloads. [Source 1]\n\nThe architecture combines Log-Structured Merge-trees (LSM-trees) on individual storage nodes with a multi-group Raft consensus layer for distributed state machine replication. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.8,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h04-natural",
+   "answer": "Harbour Desk is a shared office with 64 desks on the old ferry quay. [Source 3, Page 1]\n\nMembers can come in between 7:00 and 22:00, every day of the week. [Source 3, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.9,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 2
+    },
+    {
+     "document": "harbour",
+     "page": 3
+    },
+    {
+     "document": "harbour",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h05-natural",
+   "answer": "Provider maintains SOC-2 Type II certification, encrypts all Customer data at rest using AES-256 and in transit using TLS 1.3. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 10.0,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h06-natural",
+   "answer": "Any dispute shall be resolved through binding arbitration in Wilmington, Delaware. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 11.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h07-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys."
+   ],
+   "ms": 18.0,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h08-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms."
+   ],
+   "ms": 14.3,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h09-natural",
+   "answer": "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 11.1,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h10-natural",
+   "answer": "Key investment priorities include global multi-region datacenter expansion and automated cross-document intelligence capabilities. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.4,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h11-natural",
+   "answer": "A fixed desk costs $290 a month and includes a locker. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.1,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 1
+    },
+    {
+     "document": "harbour",
+     "page": 2
+    },
+    {
+     "document": "harbour",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h12-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 9.5,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 2
+    },
+    {
+     "document": "harbour",
+     "page": 3
+    },
+    {
+     "document": "harbour",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h13-paraphrase",
+   "answer": "Prepaid service fees are refunded for the unused period. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.2,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h14-paraphrase",
+   "answer": "Replacement parts and labor are included. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.9,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h15-paraphrase",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Service Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments."
+   ],
+   "ms": 11.0,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h16-paraphrase",
+   "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 11.1,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h17-paraphrase",
+   "answer": "Key-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 14.0,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h18-paraphrase",
+   "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 14.7,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h19-paraphrase",
+   "answer": "Dogs are welcome on Fridays. [Source 2, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.5,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 2
+    },
+    {
+     "document": "harbour",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h20-paraphrase",
+   "answer": "You can end your membership at the end of any month if you tell us 14 days before. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.2,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 3
+    },
+    {
+     "document": "harbour",
+     "page": 2
+    },
+    {
+     "document": "harbour",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h21-paraphrase",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Lock laptops away at night."
+   ],
+   "ms": 6.1,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 3
+    },
+    {
+     "document": "harbour",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h22-french",
+   "answer": "Invoices are due within 30 days of issue. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.5,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h23-french",
+   "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.3,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h24-french",
+   "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 15.1,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h25-french",
+   "answer": "Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) of 4 hours. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 10.9,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h26-french",
+   "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 12.7,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h27-french",
+   "answer": "La cotisation annuelle est de 210 euros, ou de 135 euros pour les étudiants. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.7,
+   "sources": [
+    {
+     "document": "aviron",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h28-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Toute casse est signalée le jour même à Bastien Lormeau, responsable du matériel."
+   ],
+   "ms": 5.8,
+   "sources": [
+    {
+     "document": "aviron",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h29-french",
+   "answer": "Le club est ouvert à toute personne âgée d'au moins 12 ans sachant nager. [Source 1, Page 1]\n\nLa cotisation annuelle est de 210 euros, ou de 135 euros pour les étudiants. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 4.6,
+   "sources": [
+    {
+     "document": "aviron",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h30-french",
+   "answer": "La cotisation annuelle est de 210 euros, ou de 135 euros pour les étudiants. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.5,
+   "sources": [
+    {
+     "document": "aviron",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h31-figures",
+   "answer": "Late balances carry interest of 1.5% per month. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 11.7,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h32-figures",
+   "answer": "Linden schedules the visit within 10 business days of delivery. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 12.0,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h33-figures",
+   "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 11.9,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h34-figures",
+   "answer": "Service Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 10.7,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h35-figures",
+   "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.8,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h36-figures",
+   "answer": "- Adjusted EBITDA reached $31.6 million (22.2% EBITDA margin). [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 12.7,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h37-figures",
+   "answer": "- Professional Services & Support: $14.2 million (10.0% of total revenue). [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 13.6,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h38-figures",
+   "answer": "Each member can book meeting rooms for 6 hours a month at no extra charge. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.3,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 2
+    },
+    {
+     "document": "harbour",
+     "page": 3
+    },
+    {
+     "document": "harbour",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h39-figures",
+   "answer": "Aucune sortie n'a lieu lorsque le vent dépasse 35 km/h. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 5.5,
+   "sources": [
+    {
+     "document": "aviron",
+     "page": 2
+    },
+    {
+     "document": "aviron",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h40-figures",
+   "answer": "Le gilet de sauvetage est obligatoire de novembre à mars. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.9,
+   "sources": [
+    {
+     "document": "aviron",
+     "page": 2
+    },
+    {
+     "document": "aviron",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h41-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 10.2,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h42-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 10.8,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h43-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Parties: CloudScale Systems Inc. (\"Provider\") and Enterprise Customer (\"Customer\")"
+   ],
+   "ms": 15.0,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h44-missing",
+   "answer": "- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 10.6,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h45-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 18.1,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h46-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 9.1,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h47-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 10.9,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 1
+    },
+    {
+     "document": "harbour",
+     "page": 2
+    },
+    {
+     "document": "harbour",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h48-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.6,
+   "sources": [
+    {
+     "document": "aviron",
+     "page": 1
+    },
+    {
+     "document": "aviron",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h49-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.7,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h50-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.2,
+   "sources": []
+  },
+  {
+   "id": "h51-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 10.1,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h52-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.0,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h53-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.5,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 1
+    },
+    {
+     "document": "harbour",
+     "page": 2
+    },
+    {
+     "document": "harbour",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h54-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.8,
+   "sources": []
+  },
+  {
+   "id": "h55-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.8,
+   "sources": [
+    {
+     "document": "aviron",
+     "page": 1
+    },
+    {
+     "document": "aviron",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h56-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 14.1,
+   "sources": []
+  },
+  {
+   "id": "h57-overlap",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 12.8,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h58-overlap",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Either party may end this agreement with 60 days of written notice."
+   ],
+   "ms": 8.3,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h59-overlap",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 11.1,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h60-overlap",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 12.0,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h61-overlap",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.3,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h62-overlap",
+   "answer": "Phone calls belong in the booths, not at the desks. [Source 2, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.7,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 2
+    },
+    {
+     "document": "harbour",
+     "page": 3
+    },
+    {
+     "document": "harbour",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h63-overlap",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 4.9,
+   "sources": [
+    {
+     "document": "aviron",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h64-wrong_entity",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.9,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 1
+    },
+    {
+     "document": "harbour",
+     "page": 2
+    },
+    {
+     "document": "harbour",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h65-wrong_entity",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 9.8,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h66-wrong_entity",
+   "answer": "Two movers come with a 16 cubic metre van. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.3,
+   "sources": [
+    {
+     "document": "pellworth",
+     "page": null
+    },
+    {
+     "document": "northgate",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h67-wrong_entity",
+   "answer": "Your goods are insured up to $25,000. [Source 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.2,
+   "sources": [
+    {
+     "document": "northgate",
+     "page": null
+    },
+    {
+     "document": "pellworth",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h68-wrong_entity",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Harbour Desk is a shared office with 64 desks on the old ferry quay."
+   ],
+   "ms": 11.3,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 1
+    },
+    {
+     "document": "harbour",
+     "page": 3
+    },
+    {
+     "document": "harbour",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h69-wrong_entity",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Parties: CloudScale Systems Inc. (\"Provider\") and Enterprise Customer (\"Customer\")"
+   ],
+   "ms": 21.4,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    },
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h70-several",
+   "answer": "The move costs $1,340 and takes one day. [Source 1]\n\nThe move costs $1,190 and takes two days. [Source 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.4,
+   "sources": [
+    {
+     "document": "northgate",
+     "page": null
+    },
+    {
+     "document": "pellworth",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h71-several",
+   "answer": "Packing boxes are free. [Source 1]\n\nPacking boxes cost $3 each. [Source 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.0,
+   "sources": [
+    {
+     "document": "northgate",
+     "page": null
+    },
+    {
+     "document": "pellworth",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h72-several",
+   "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 22.7,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    },
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h73-several",
+   "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]\n\nInvoices are due within 30 days of issue. [Source 2, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 27.8,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    },
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h74-several",
+   "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]\n\nEither party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 14.2,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h75-ambiguous",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.1,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h76-ambiguous",
+   "answer": "Further hours cost $15 each. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.4,
+   "sources": [
+    {
+     "document": "harbour",
+     "page": 2
+    },
+    {
+     "document": "harbour",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h77-ambiguous",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.9,
+   "sources": [
+    {
+     "document": "northgate",
+     "page": null
+    },
+    {
+     "document": "pellworth",
+     "page": null
+    }
+   ]
+  }
+ ]
+}

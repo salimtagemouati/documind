@@ -1,0 +1,646 @@
+{
+ "linden": {
+  "answered": [
+   {
+    "question": "How much does the standard installation fee cost?",
+    "sentence": "The standard setup fee is $90."
+   },
+   {
+    "question": "What is the warranty period for the equipment?",
+    "sentence": "The warranty lasts 24 months from the installation date."
+   },
+   {
+    "question": "When are invoices due for payment?",
+    "sentence": "Invoices are due within 30 days of issue."
+   },
+   {
+    "question": "What happens if a balance is paid late?",
+    "sentence": "Late balances carry interest of 1.5% per month."
+   },
+   {
+    "question": "How quickly will support requests be replied to?",
+    "sentence": "Support requests receive a reply within one business day."
+   },
+   {
+    "question": "How often does the laboratory get a calibration visit?",
+    "sentence": "The laboratory receives one calibration visit each year at no charge."
+   },
+   {
+    "question": "What is the notice period required to end the agreement?",
+    "sentence": "Either party may end this agreement with 60 days of written notice."
+   },
+   {
+    "question": "Are prepaid service fees refunded if the agreement ends early?",
+    "sentence": "Prepaid service fees are refunded for the unused period."
+   },
+   {
+    "question": "What specific equipment is covered by this agreement?",
+    "sentence": "The agreement covers one LX-40 spectrometer and its reference standard."
+   }
+  ],
+  "not_answered": [
+   "What is the total contract duration?",
+   "Who is responsible for shipping the equipment to the laboratory?",
+   "Are there any penalties for ending the agreement early?",
+   "What specific types of damage are excluded from the warranty coverage?"
+  ]
+ },
+ "saas": {
+  "answered": [
+   {
+    "question": "What is the effective date of this agreement?",
+    "sentence": "Effective Date: January 15, 2025"
+   },
+   {
+    "question": "Which two companies are entering into this contract?",
+    "sentence": "Parties: CloudScale Systems Inc. ("
+   },
+   {
+    "question": "What is the minimum uptime percentage the provider guarantees?",
+    "sentence": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance."
+   },
+   {
+    "question": "How much money do I get back if the service is down for less than 95% of the time?",
+    "sentence": "Less than 95.0% uptime: 50% credit of monthly fees."
+   },
+   {
+    "question": "What happens if I don't ask for service credits within a month of the problem?",
+    "sentence": "Service Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments."
+   },
+   {
+    "question": "What is the maximum amount I can sue them for?",
+    "sentence": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000."
+   },
+   {
+    "question": "Does the provider have to fix the problem if they accidentally delete my data?",
+    "sentence": "EXCEPT FOR WILLFUL MISCONDUCT, GROSS NEGLIGENCE, OR INDEMNIFICATION OBLIGATIONS UNDER SECTION 5, NEITHER PARTY SHALL BE LIABLE FOR INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF PROFITS, DATA, OR REVENUE."
+   },
+   {
+    "question": "Where will my legal disputes be settled?",
+    "sentence": "Any dispute shall be resolved through binding arbitration in Wilmington, Delaware."
+   },
+   {
+    "question": "How much notice do I need to give to cancel the service early?",
+    "sentence": "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice."
+   }
+  ],
+  "not_answered": [
+   "What specific documents or file types can be processed by the CloudScale Platform?",
+   "Are there any additional fees for using the API or Web Console beyond the base subscription cost?",
+   "Can I change my subscription plan or cancel individual services before the 60-day notice period?",
+   "Does the provider offer a free trial period before I commit to a paid subscription?"
+  ]
+ },
+ "quantum": {
+  "answered": [
+   {
+    "question": "What is the replication factor configured for QuantumDB?",
+    "sentence": "Replication factor N is configured to 3 across distinct availability zones."
+   },
+   {
+    "question": "How does the system handle leader election?",
+    "sentence": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms."
+   },
+   {
+    "question": "What consistency model is guaranteed by Quorum Write?",
+    "sentence": "Quorum Write (W=2, R=2, N=3) guarantees strong consistency (linearizability) under network partitions not exceeding minority quorum."
+   },
+   {
+    "question": "What condition must be met before a client receives an acknowledgment for a PUT request?",
+    "sentence": "The Raft leader appends the entry to its local Write-Ahead Log (WAL), replicates to followers via gRPC, and acknowledges the client only after at least one follower confirms disk persistence."
+   },
+   {
+    "question": "How large can the in-memory MemTable grow before it is frozen?",
+    "sentence": "MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing."
+   },
+   {
+    "question": "How many levels of SSTables are used in the local storage engine?",
+    "sentence": "Level 0 (L0) to Level 4 (L4) SSTables: Immutable sorted string tables stored on NVMe storage."
+   },
+   {
+    "question": "How do Bloom Filters reduce read amplification?",
+    "sentence": "Bloom Filters: Block-level Bloom filters with 10 bits per key reduce point lookup read amplification to under 1.2 I/O operations per query."
+   },
+   {
+    "question": "Under what condition are tombstones dropped during compaction?",
+    "sentence": "Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys."
+   },
+   {
+    "question": "How is the key-space partitioned and what happens during a leader failure?",
+    "sentence": "Key-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. During leader failure, followers trigger election within 300ms, with zero data loss for acknowledged transactions."
+   }
+  ],
+  "not_answered": [
+   "What is the maximum size of the immutable MemTable buffer before it is flushed to disk?",
+   "Does the system support read-your-writes consistency for unacknowledged transactions?",
+   "What specific hardware requirements are needed for the NVMe storage to meet the performance targets?",
+   "How does the system handle network partitions that exceed the minority quorum threshold defined in the Quorum Write configuration?"
+  ]
+ },
+ "apex": {
+  "answered": [
+   {
+    "question": "What was ApexGlobal's revenue for the fourth quarter?",
+    "sentence": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year."
+   },
+   {
+    "question": "How much did ApexGlobal make in subscription revenue last quarter?",
+    "sentence": "Subscription Revenue: $128.2 million (90.0% of total revenue)."
+   },
+   {
+    "question": "What is the Net Dollar Retention rate for enterprise accounts?",
+    "sentence": "Net Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules."
+   },
+   {
+    "question": "What was the GAAP Gross Margin for the fourth quarter?",
+    "sentence": "GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs."
+   },
+   {
+    "question": "What was the Non-GAAP Operating Income for Q4?",
+    "sentence": "Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year."
+   },
+   {
+    "question": "How much Free Cash Flow did the company generate in Q4?",
+    "sentence": "ApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million."
+   },
+   {
+    "question": "What is the total cash and marketable securities balance as of December 31?",
+    "sentence": "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt."
+   },
+   {
+    "question": "What is the projected revenue range for the upcoming fiscal year?",
+    "sentence": "Total Revenue between $620.0 million and $635.0 million (representing 21% to 24% annual growth)."
+   },
+   {
+    "question": "What are the key investment priorities for the next fiscal year?",
+    "sentence": "Key investment priorities include global multi-region datacenter expansion and automated cross-document intelligence capabilities."
+   }
+  ],
+  "not_answered": [
+   "When exactly was the earnings report released?",
+   "What was the revenue for the third quarter of the prior year?",
+   "How many employees does ApexGlobal currently have?",
+   "What specific risks are associated with the datacenter expansion plans?"
+  ]
+ },
+ "halden": {
+  "answered": [
+   {
+    "question": "What is the total annual rent for the warehouse?",
+    "sentence": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days."
+   },
+   {
+    "question": "How long is the lease term and when does it start?",
+    "sentence": "The term is ten years from 1 June 2025."
+   },
+   {
+    "question": "What is the required security deposit amount?",
+    "sentence": "The Tenant pays a deposit of £47,250 before taking possession."
+   },
+   {
+    "question": "Who is responsible for maintaining the roof and loading ramps?",
+    "sentence": "The Landlord maintains the roof, the frame and the yard drains. The Tenant maintains the doors, the lighting and the loading ramps, and has the sprinkler system tested every three months."
+   },
+   {
+    "question": "What are the rules regarding vehicle parking and engine usage?",
+    "sentence": "The Tenant may park up to 14 lorries in the yard overnight. Engines may not run between 22:00 and 06:00."
+   },
+   {
+    "question": "Can the tenant terminate the lease early, and if so, how?",
+    "sentence": "The Tenant may end the lease after the fifth year by giving nine months' notice in writing."
+   },
+   {
+    "question": "What happens to the deposit when the lease ends?",
+    "sentence": "The Landlord returns it within 30 days of the end of the term, less the cost of any damage."
+   },
+   {
+    "question": "What is the penalty for late rent payments?",
+    "sentence": "Interest of 5% a year above the base rate runs from the due date. The Landlord sends one written reminder first."
+   },
+   {
+    "question": "What are the permitted uses for the warehouse premises?",
+    "sentence": "The premises may be used for storage and distribution and for no other purpose. Retail sales to the public are not allowed."
+   }
+  ],
+  "not_answered": [
+   "What is the address of the Eastgate trading estate?",
+   "Is there a break clause available for the Landlord to terminate the lease early?",
+   "What specific goods or inventory does the Tenant need to insure for the £2 million coverage?",
+   "Are there any restrictions on the types of vehicles allowed in the yard besides the lorry limit and engine curfew time?"
+  ]
+ },
+ "sauvane": {
+  "answered": [
+   {
+    "question": "Qui sont les parties signataires de ce contrat ?",
+    "sentence": "Le présent contrat est conclu entre la société Nuage Clair (le prestataire) et la Clinique Sauvane (le client)."
+   },
+   {
+    "question": "Combien de postes de travail sont couverts par cette maintenance ?",
+    "sentence": "Il couvre 240 postes de travail."
+   },
+   {
+    "question": "Quand commence la validité de ce contrat ?",
+    "sentence": "Il entre en vigueur le 1er février 2026."
+   },
+   {
+    "question": "Pour quelle durée est établi ce contrat ?",
+    "sentence": "Il entre en vigueur le 1er février 2026 pour une durée de trois ans."
+   },
+   {
+    "question": "Quels sont les horaires d'assistance disponibles ?",
+    "sentence": "L'assistance répond du lundi au samedi, de 7 h à 20 h."
+   },
+   {
+    "question": "Combien de temps prend pour résoudre un incident bloquant ?",
+    "sentence": "Un incident bloquant est pris en charge en trente minutes et résolu sous quatre heures."
+   },
+   {
+    "question": "Comment sont gérées les sauvegardes des données ?",
+    "sentence": "Les données sont sauvegardées chaque nuit et les copies sont conservées 90 jours."
+   },
+   {
+    "question": "Quel est le coût mensuel du forfait de maintenance ?",
+    "sentence": "Le forfait mensuel est de 6 800 euros hors taxes."
+   },
+   {
+    "question": "Comment sont calculées les factures ?",
+    "sentence": "Les factures sont payables à 45 jours."
+   }
+  ],
+  "not_answered": [
+   "Quel est le montant de la pénalité maximale en cas de retard ?",
+   "Le prestataire garantit-il la sécurité des données contre les virus ou les cyberattaques ?",
+   "Y a-t-il une clause de non-concurrence pour le personnel de la Clinique Sauvane ?",
+   "Comment se passe la restitution des données en cas de résiliation anticipée par le client ?"
+  ]
+ },
+ "travel26": {
+  "answered": [
+   {
+    "question": "What is the maximum amount the company will pay for a hotel in London?",
+    "sentence": "Hotels are paid up to £120 a night, and up to £165 a night in London."
+   },
+   {
+    "question": "How many days in advance must a trip be booked?",
+    "sentence": "Trips are booked at least 14 days ahead."
+   },
+   {
+    "question": "What is the daily allowance for meals?",
+    "sentence": "Meals are paid up to £35 a day."
+   },
+   {
+    "question": "How much does the company pay per mile for a private car?",
+    "sentence": "Private cars are paid at 45 pence a mile."
+   },
+   {
+    "question": "When must expense claims be submitted?",
+    "sentence": "Expense claims are submitted within 60 days of the journey, with receipts."
+   },
+   {
+    "question": "Does the company cover first-class rail tickets?",
+    "sentence": "First-class rail tickets are not paid."
+   },
+   {
+    "question": "What is the effective date of this travel policy?",
+    "sentence": "This policy applies to journeys made from 1 January 2026."
+   },
+   {
+    "question": "Are receipts required when submitting expense claims?",
+    "sentence": "Expense claims are submitted within 60 days of the journey, with receipts."
+   },
+   {
+    "question": "What is the standard hotel rate for non-London locations?",
+    "sentence": "Hotels are paid up to £120 a night, and up to £165 a night in London."
+   }
+  ],
+  "not_answered": [
+   "What happens if a journey takes place before 1 January 2026?",
+   "Is there a maximum total limit for the entire trip, or just per day/per night?",
+   "Can employees use the company car instead of paying for a private car?",
+   "What happens if a claim is submitted after the 60-day deadline, and are there any exceptions to this rule?"
+  ]
+ },
+ "gardens": {
+  "answered": [
+   {
+    "question": "What time do the gates close at Ashcombe?",
+    "sentence": "The gates are locked at 17:30."
+   },
+   {
+    "question": "When do volunteers meet at Dunley?",
+    "sentence": "Volunteers meet every Thursday in the potting shed."
+   },
+   {
+    "question": "What temperature is the greenhouse kept at in Wrayford at night?",
+    "sentence": "The greenhouse is kept at 9 degrees at night."
+   },
+   {
+    "question": "Are dogs allowed in Dunley?",
+    "sentence": "Dogs are not allowed."
+   },
+   {
+    "question": "Where do volunteers meet at Ashcombe?",
+    "sentence": "Volunteers meet every Monday in the potting shed."
+   },
+   {
+    "question": "What is the closing time for Wrayford?",
+    "sentence": "The gates are locked at 18:15."
+   },
+   {
+    "question": "How cold does the greenhouse get at night in Ashcombe?",
+    "sentence": "The greenhouse is kept at 12 degrees at night."
+   },
+   {
+    "question": "Can I bring my dog to the car park in Wrayford?",
+    "sentence": "Dogs are allowed in the car park only."
+   },
+   {
+    "question": "Which gardens are covered by this handbook?",
+    "sentence": "This document covers Ashcombe, Dunley and Wrayford."
+   }
+  ],
+  "not_answered": [
+   "What are the opening times for the gates?",
+   "Is there a dress code for volunteers?",
+   "Can I visit the gardens on a public holiday?",
+   "What happens if I arrive after the closing time?"
+  ]
+ },
+ "larkspur": {
+  "answered": [
+   {
+    "question": "Who is the insurer for this property policy?",
+    "sentence": "Insurer: Fairlead Mutual."
+   },
+   {
+    "question": "What is the policy number?",
+    "sentence": "Fairlead Mutual · Property policy FM-20613."
+   },
+   {
+    "question": "When does the cover start and how long does it last?",
+    "sentence": "Cover runs from 1 March 2026 for three years."
+   },
+   {
+    "question": "What specific locations are covered by this policy?",
+    "sentence": "The policy covers the pontoons, the boatshed and the fuel berth at Carrow Bay."
+   },
+   {
+    "question": "Are boats owned by the people who rent the berths covered?",
+    "sentence": "Boats owned by berth holders are not covered by this policy."
+   },
+   {
+    "question": "How much is the pontoons insured for?",
+    "sentence": "The pontoons are insured for £1,350,000."
+   },
+   {
+    "question": "What is the excess amount for a standard claim versus storm damage?",
+    "sentence": "The policyholder bears the first £5,000 of every claim, and the first £12,000 when the damage is caused by a storm."
+   },
+   {
+    "question": "What is the total yearly premium cost?",
+    "sentence": "The yearly premium is £28,400."
+   },
+   {
+    "question": "How often must the pontoon chains be inspected?",
+    "sentence": "The policyholder has the pontoon chains inspected by a diver every 12 months."
+   }
+  ],
+  "not_answered": [
+   "What happens to the premium if the policyholder cancels the policy early?",
+   "Is there a specific list of approved divers available for inspection purposes?",
+   "Does the policy cover damage caused by theft if the police reference is not provided within 24 hours?",
+   "What are the consequences if the fire extinguishers are not serviced every spring?"
+  ]
+ },
+ "rosmead": {
+  "answered": [
+   {
+    "question": "When does the catering agreement start?",
+    "sentence": "It starts on 11 January 2027."
+   },
+   {
+    "question": "How long does the contract last?",
+    "sentence": "It runs for four school years."
+   },
+   {
+    "question": "What is the cost of a pupil's lunch?",
+    "sentence": "A pupil's lunch costs £2.85."
+   },
+   {
+    "question": "At what time is lunch served?",
+    "sentence": "The Caterer serves lunch from 12:20."
+   },
+   {
+    "question": "How far in advance must allergy information be provided?",
+    "sentence": "Pupils with allergies are listed six days before each term."
+   },
+   {
+    "question": "How often are the kitchen fridges checked?",
+    "sentence": "The kitchen fridges are checked three times a day."
+   },
+   {
+    "question": "Who pays for the gas used in the ovens?",
+    "sentence": "The School provides the ovens and pays for the gas."
+   },
+   {
+    "question": "What is the maximum price increase allowed per year?",
+    "sentence": "The Caterer may raise its prices by at most 2.5% a year."
+   },
+   {
+    "question": "How many days do I have to pay the invoices?",
+    "sentence": "Invoices are paid within 40 days."
+   }
+  ],
+  "not_answered": [
+   "What happens if the School wants to end the agreement early?",
+   "Is there a penalty for leaving the contract before the four years are up?",
+   "Where can I find the kitchen plan mentioned in the document?",
+   "What specific information is missing from annex C?"
+  ]
+ },
+ "rental": {
+  "answered": [
+   {
+    "question": "When does the rental period begin?",
+    "sentence": "The rental starts on 9 February 2026."
+   },
+   {
+    "question": "How long is the contract for?",
+    "sentence": "The rental starts on 9 February 2026 and lasts 34 weeks."
+   },
+   {
+    "question": "What is the weekly rental fee?",
+    "sentence": "The weekly charge is £2,180."
+   },
+   {
+    "question": "How much does a lost key cost to replace?",
+    "sentence": "A lost key costs £45."
+   },
+   {
+    "question": "At what wind speed will the crane stop automatically?",
+    "sentence": "The crane stops when the wind reaches 38 miles an hour."
+   },
+   {
+    "question": "What is the maximum weight the crane can lift?",
+    "sentence": "The crane may lift at most 6 tonnes."
+   },
+   {
+    "question": "How often does the owner perform maintenance on the crane?",
+    "sentence": "The Owner greases the crane every 15 days."
+   },
+   {
+    "question": "What is the minimum height required for the site fence?",
+    "sentence": "The Hirer keeps the site fence at least 2 metres high."
+   },
+   {
+    "question": "What are the experience requirements for the crane operator?",
+    "sentence": "The operator needs a licence and 5 years of experience."
+   }
+  ],
+  "not_answered": [
+   "What is the total cost of the rental for the entire 34-week period?",
+   "Who is responsible for paying the cost of a lost key?",
+   "Does the contract specify a deadline for returning the crane?",
+   "What happens if the wind speed exceeds 38 miles per hour for an extended period?"
+  ]
+ },
+ "colonie": {
+  "answered": [
+   {
+    "question": "Combien coûte le séjour à la colonie ?",
+    "sentence": "Le séjour coûte 740 euros."
+   },
+   {
+    "question": "Quels sont les âges des enfants admis ?",
+    "sentence": "La colonie accueille 64 enfants de 8 à 12 ans."
+   },
+   {
+    "question": "Quelles sont les dates du séjour ?",
+    "sentence": "du 6 au 24 juillet 2026."
+   },
+   {
+    "question": "Y a-t-il une réduction pour les frères et sœurs ?",
+    "sentence": "Une réduction de 60 euros est accordée au deuxième enfant."
+   },
+   {
+    "question": "À quelle heure les enfants se couchent-ils ?",
+    "sentence": "Les enfants se couchent à 21 h 30."
+   },
+   {
+    "question": "Combien de temps dure la baignade ?",
+    "sentence": "La baignade dure 45 minutes."
+   },
+   {
+    "question": "En combien de groupes se fait la baignade ?",
+    "sentence": "et se fait par groupes de dix."
+   },
+   {
+    "question": "Quand les parents peuvent-ils téléphoner ?",
+    "sentence": "Les parents peuvent téléphoner le mercredi."
+   },
+   {
+    "question": "Combien d'enfants sont accueillis au total ?",
+    "sentence": "La colonie accueille 64 enfants."
+   }
+  ],
+  "not_answered": [
+   "Quel est le nom du directeur de la colonie ?",
+   "Y a-t-il un repas inclus dans le prix ?",
+   "Les parents peuvent-ils visiter les enfants pendant la journée ?",
+   "Quels sont les vêtements requis pour la baignade ?"
+  ]
+ },
+ "linden-fr": {
+  "answered": [
+   {
+    "question": "Qui sont les deux parties signataires de cet accord ?",
+    "sentence": "This agreement is between Linden Instruments and Harrow Street Laboratory."
+   },
+   {
+    "question": "Quel type d'équipement est couvert par ce contrat de service ?",
+    "sentence": "The agreement covers one LX-40 spectrometer and its reference standard."
+   },
+   {
+    "question": "Combien coûte la prestation d'installation de base ?",
+    "sentence": "The standard setup fee is $90."
+   },
+   {
+    "question": "Dans quel délai Linden Instruments s'engage-t-il à effectuer la visite sur site après la livraison ?",
+    "sentence": "Linden schedules the visit within 10 business days of delivery."
+   },
+   {
+    "question": "Quel est le délai de paiement des factures émises ?",
+    "sentence": "Invoices are due within 30 days of issue."
+   },
+   {
+    "question": "Quel est le taux d'intérêt appliqué aux arriérés de paiement ?",
+    "sentence": "Late balances carry interest of 1.5% per month."
+   },
+   {
+    "question": "Quelle est la durée de la garantie incluse dans cet accord ?",
+    "sentence": "The warranty lasts 24 months from the installation date."
+   },
+   {
+    "question": "Quelles sont les conditions pour qu'une demande de support soit traitée rapidement ?",
+    "sentence": "Support requests receive a reply within one business day."
+   },
+   {
+    "question": "Comment se termine ce contrat de service ?",
+    "sentence": "Either party may end this agreement with 60 days of written notice."
+   }
+  ],
+  "not_answered": [
+   "Que se passe-t-il si le laboratoire ne paie pas la facture à l'échéance de 30 jours ?",
+   "Y a-t-il une procédure spécifique pour signaler un problème d'équipement en urgence ?",
+   "Le contrat inclut-il la formation du personnel du laboratoire à l'utilisation de l'appareil ?",
+   "Quelles sont les conséquences si le laboratoire modifie l'équipement sans l'autorisation de Linden Instruments ?"
+  ]
+ },
+ "saas-fr": {
+  "answered": [
+   {
+    "question": "Quelle est la date d'entrée en vigueur de cet accord ?",
+    "sentence": "Effective Date: January 15, 2025"
+   },
+   {
+    "question": "Qui sont les deux parties signataires de ce contrat ?",
+    "sentence": "Parties: CloudScale Systems Inc. ("
+   },
+   {
+    "question": "Quel est le pourcentage de temps de fonctionnement garanti par le fournisseur ?",
+    "sentence": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance."
+   },
+   {
+    "question": "Quel est le montant maximum de responsabilité en cas de litige ?",
+    "sentence": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000."
+   },
+   {
+    "question": "Où doit se dérouler l'arbitrage en cas de différend ?",
+    "sentence": "Any dispute shall be resolved through binding arbitration in Wilmington, Delaware."
+   },
+   {
+    "question": "Quel est le délai de préavis pour résilier le contrat à convenance ?",
+    "sentence": "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice."
+   },
+   {
+    "question": "Quelles sont les conditions pour obtenir un crédit de service ?",
+    "sentence": "Service Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments."
+   },
+   {
+    "question": "Quelle est la durée de conservation des sauvegardes de données avant récupération ?",
+    "sentence": "Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) de 4 hours."
+   },
+   {
+    "question": "Quel type de certification de sécurité le fournisseur détient-il ?",
+    "sentence": "Provider maintains SOC-2 Type II certification, encrypts all Customer data at rest using AES-256 and in transit using TLS 1.3."
+   }
+  ],
+  "not_answered": [
+   "Le contrat précise-t-il les langues dans lesquelles les communications doivent être effectuées ?",
+   "Y a-t-il une clause spécifique concernant la protection des données personnelles (RGPD) au-delà de la certification SOC-2 ?",
+   "Le fournisseur garantit-il la disponibilité de l'API en cas de pics de trafic exceptionnels ou de maintenance non planifiée ?",
+   "Quelles sont les conséquences financières exactes si le client ne paie pas les factures à la date d'échéance stipulée ?"
+  ]
+ }
+}

@@ -1,0 +1,554 @@
+{
+ "morrow": {
+  "answered": [
+   {
+    "question": "What is the total annual rent for the warehouse?",
+    "sentence": "The yearly rent is £142,500, paid in four equal instalments on the usual quarter days."
+   },
+   {
+    "question": "How long is the lease term and when does it start?",
+    "sentence": "The term is six years from 1 October 2025."
+   },
+   {
+    "question": "What is the required security deposit amount?",
+    "sentence": "The Tenant pays a deposit of £23,750 before taking possession."
+   },
+   {
+    "question": "Who is responsible for maintaining the roof and loading ramps?",
+    "sentence": "The Landlord maintains the roof, the frame and the yard drains. The Tenant maintains the doors, the lighting and the loading ramps, and has the sprinkler system tested every six months."
+   },
+   {
+    "question": "What are the rules regarding vehicle parking and engine usage?",
+    "sentence": "The Tenant may park up to 9 lorries in the yard overnight. Engines may not run between 22:00 and 06:00."
+   },
+   {
+    "question": "Under what conditions can the Landlord terminate the lease early?",
+    "sentence": "The Landlord may end it at once if rent is more than 45 days late."
+   },
+   {
+    "question": "What is the minimum insurance coverage required for the Tenant's goods?",
+    "sentence": "The Tenant insures its own goods for at least £1.2 million and shows the certificate every April."
+   },
+   {
+    "question": "What specific activities are permitted inside the warehouse?",
+    "sentence": "The premises may be used for the storage of cloth and light cutting work and for no other purpose."
+   },
+   {
+    "question": "When is the deposit returned to the Tenant?",
+    "sentence": "The Landlord returns it within 30 days of the end of the term, less the cost of any damage."
+   }
+  ],
+  "not_answered": [
+   "What is the interest rate applied to late rent payments?",
+   "Can the Tenant sublet the warehouse to a third party?",
+   "Is there a break clause available for the Tenant before the third year?",
+   "What happens to the deposit if the Tenant moves out with no damage to the property?"
+  ]
+ },
+ "inspection": {
+  "answered": [
+   {
+    "question": "What is the total floor area of the site?",
+    "sentence": "The surveyor measured a floor area of 3,020 square metres."
+   },
+   {
+    "question": "When did the independent surveyor visit the site?",
+    "sentence": "Visit of 4 November 2026 by an independent surveyor."
+   },
+   {
+    "question": "How many lamps were found to be out during the inspection?",
+    "sentence": "The loading ramps are in good order, and two lamps were out."
+   },
+   {
+    "question": "What is the limit for overnight parking at the gate?",
+    "sentence": "The sign at the gate limits overnight parking to 11 lorries."
+   },
+   {
+    "question": "How often are the sprinklers tested according to the log?",
+    "sentence": "The sprinkler log shows a test every six months."
+   },
+   {
+    "question": "What maintenance does the surveyor recommend for the yard?",
+    "sentence": "The surveyor recommends repainting the yard markings before winter."
+   },
+   {
+    "question": "What is the name and location of the site inspected?",
+    "sentence": "Halden Logistics, Unit 7, Eastgate trading estate."
+   },
+   {
+    "question": "Are the loading ramps in good condition?",
+    "sentence": "The loading ramps are in good order, and two lamps were out."
+   },
+   {
+    "question": "Who conducted the site inspection?",
+    "sentence": "Visit of 4 November 2026 by an independent surveyor."
+   }
+  ],
+  "not_answered": [
+   "What is the address of the Eastgate trading estate?",
+   "How many total lamps are installed on the site?",
+   "What specific type of paint should be used for the yard markings?",
+   "Is there a deadline for completing the recommended repainting before winter arrives?"
+  ]
+ },
+ "stonecrop": {
+  "answered": [
+   {
+    "question": "Who is the policyholder for this property insurance?",
+    "sentence": "Policyholder: Stonecrop Marina Ltd."
+   },
+   {
+    "question": "What is the start date of the cover?",
+    "sentence": "Cover runs from 1 July 2026 for two years."
+   },
+   {
+    "question": "How much is the pontoons insured for?",
+    "sentence": "The pontoons are insured for £860,000 and the boatshed for £275,000."
+   },
+   {
+    "question": "What is the excess for storm damage?",
+    "sentence": "The policyholder bears the first £2,500 of every claim, and the first £8,000 when the damage is caused by a storm."
+   },
+   {
+    "question": "How quickly must theft be reported?",
+    "sentence": "Theft must be reported within 48 hours, with a police reference."
+   },
+   {
+    "question": "When must general damage be reported?",
+    "sentence": "Damage must be reported within ten days."
+   },
+   {
+    "question": "How often must pontoon chains be inspected?",
+    "sentence": "The policyholder has the pontoon chains inspected by a diver every 18 months and keeps the diver's report for four years."
+   },
+   {
+    "question": "What is the yearly premium cost?",
+    "sentence": "The yearly premium is £17,900."
+   },
+   {
+    "question": "Can the policyholder cancel the policy early?",
+    "sentence": "The policyholder may cancel by giving six weeks' notice."
+   }
+  ],
+  "not_answered": [
+   "Does the policy cover boats owned by the berth holders?",
+   "What happens if the premium is 28 days overdue?",
+   "Is there a list of approved divers available?",
+   "What are the payment options for the premium?"
+  ]
+ },
+ "montclar": {
+  "answered": [
+   {
+    "question": "Quel est le lieu prévu pour les séances de robotique ?",
+    "sentence": "Les séances ont lieu au gymnase annexe."
+   },
+   {
+    "question": "Combien de robots l'organisme prête-t-il aux élèves ?",
+    "sentence": "L'organisme prête seize robots."
+   },
+   {
+    "question": "Quel est le coût total du cycle de formation ?",
+    "sentence": "Le cycle coûte 9 600 euros, payés en deux fois."
+   },
+   {
+    "question": "Quel est le montant à payer si un robot est perdu ?",
+    "sentence": "Le lycée remplace tout robot perdu au prix de 320 euros."
+   },
+   {
+    "question": "Combien d'élèves peut encadrer un seul formateur ?",
+    "sentence": "Un formateur encadre au plus douze élèves."
+   },
+   {
+    "question": "À quelle date les élèves doivent-ils présenter leur projet final ?",
+    "sentence": "Chaque élève présente un projet le 12 mars 2027."
+   },
+   {
+    "question": "Combien de séances doit-on assister pour obtenir l'attestation ?",
+    "sentence": "Une attestation est remise aux élèves présents à au moins dix séances."
+   },
+   {
+    "question": "Qui est responsable de l'assurance des élèves ?",
+    "sentence": "Le lycée assure les élèves."
+   },
+   {
+    "question": "Quel est le délai de préavis pour mettre fin à la convention ?",
+    "sentence": "Chaque partie peut mettre fin à la convention avec un préavis de trente jours."
+   }
+  ],
+  "not_answered": [
+   "Que se passe-t-il si un élève est blessé pendant une séance ?",
+   "Y a-t-il des frais de déplacement prévus pour les élèves ou les formateurs ?",
+   "Comment sont répartis les paiements des 9 600 euros (dates précises) ?",
+   "Quels sont les critères exacts pour qu'un élève soit éligible à l'attestation (seulement la présence ou aussi la qualité du projet) ?"
+  ]
+ },
+ "kerdrel": {
+  "answered": [
+   {
+    "question": "Quel est le nombre total d'élèves inscrits à ce cycle de robotique ?",
+    "sentence": "Le cycle débute le 5 octobre 2026 et comprend neuf séances de deux heures."
+   },
+   {
+    "question": "À quelle date commence le cycle de formation ?",
+    "sentence": "Le cycle débute le 5 octobre 2026 et comprend neuf séances de deux heures."
+   },
+   {
+    "question": "Combien de séances sont prévues au total pour ce cycle ?",
+    "sentence": "Le cycle débute le 5 octobre 2026 et comprend neuf séances de deux heures."
+   },
+   {
+    "question": "Où se déroulent les séances de formation ?",
+    "sentence": "Les séances ont lieu dans la salle polyvalente."
+   },
+   {
+    "question": "Qui est responsable de l'encadrement des élèves pendant les séances ?",
+    "sentence": "Un formateur encadre au plus dix élèves. Un enseignant du lycée reste présent pendant toute la séance."
+   },
+   {
+    "question": "Quel est le coût total du cycle de formation ?",
+    "sentence": "Le cycle coûte 5 400 euros, payés en trois fois."
+   },
+   {
+    "question": "Comment les paiements doivent-ils être effectués ?",
+    "sentence": "Le cycle coûte 5 400 euros, payés en trois fois."
+   },
+   {
+    "question": "Quelles sont les conditions pour obtenir l'attestation de réussite ?",
+    "sentence": "Une attestation est remise aux élèves présents à au moins huit séances."
+   },
+   {
+    "question": "Qui est chargé de l'assurance des élèves et du matériel ?",
+    "sentence": "Le lycée assure les élèves. L'organisme assure son matériel pendant le transport."
+   }
+  ],
+  "not_answered": [
+   "Que se passe-t-il si un élève est absent pour une raison médicale justifiée ?",
+   "Y a-t-il une possibilité de remboursement partiel en cas d'annulation de la convention ?",
+   "Le matériel prêté est-il disponible pour un usage personnel en dehors des heures de cours ?",
+   "Quels sont les critères précis pour que le lycée remplace un robot perdu au-delà de 275 euros ?"
+  ]
+ },
+ "lab5": {
+  "answered": [
+   {
+    "question": "How often are eye wash stations tested?",
+    "sentence": "Eye wash stations are tested every two weeks."
+   },
+   {
+    "question": "What is the maximum amount of solvent allowed on a bench?",
+    "sentence": "At most 2 litres of solvent may be kept on a bench."
+   },
+   {
+    "question": "Until what time can one person work alone in the laboratory?",
+    "sentence": "One person may work alone in the laboratory until 20:00."
+   },
+   {
+    "question": "Where should broken glass be disposed of?",
+    "sentence": "Broken glass goes in the yellow bin."
+   },
+   {
+    "question": "What is the deadline for reporting incidents?",
+    "sentence": "Incidents are reported within three days."
+   },
+   {
+    "question": "Are visitors allowed to be alone in the laboratory?",
+    "sentence": "Visitors are accompanied at all times."
+   },
+   {
+    "question": "What is the current edition of the Thornbury Institute Laboratory Handbook?",
+    "sentence": "THORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 5"
+   },
+   {
+    "question": "When was the current edition of the handbook published?",
+    "sentence": "Edition of 8 January 2024."
+   },
+   {
+    "question": "What color bin is used for broken glass?",
+    "sentence": "Broken glass goes in the yellow bin."
+   }
+  ],
+  "not_answered": [
+   "What happens if a visitor refuses to be accompanied by staff?",
+   "Is there a specific procedure for reporting an incident, or just a deadline?",
+   "What type of solvent is permitted on the bench?",
+   "Are there any exceptions to the rule about one person working alone after 20:00?"
+  ]
+ },
+ "refuges": {
+  "answered": [
+   {
+    "question": "Combien de lits y a-t-il au refuge de Cressane ?",
+    "sentence": "Le refuge compte 24 lits."
+   },
+   {
+    "question": "À quelle heure le dîner est-il servi au refuge de Montfaux ?",
+    "sentence": "Le dîner est servi à 19 h 15."
+   },
+   {
+    "question": "D'où provient l'eau au refuge de Valoure ?",
+    "sentence": "L'eau de pluie est filtrée sur place."
+   },
+   {
+    "question": "Quel est le prix d'une nuit au refuge de Cressane ?",
+    "sentence": "Une nuit coûte 31 euros par personne."
+   },
+   {
+    "question": "Le refuge de Montfaux dispose-t-il d'une source d'eau ?",
+    "sentence": "L'eau est livrée par hélicoptère."
+   },
+   {
+    "question": "Combien de lits peut accueillir le refuge de Valoure ?",
+    "sentence": "Le refuge compte 16 lits."
+   },
+   {
+    "question": "À quelle heure commence le repas du soir au refuge de Cressane ?",
+    "sentence": "Le dîner est servi à 18 h 30."
+   },
+   {
+    "question": "Quel est le tarif pour une nuit au refuge de Montfaux ?",
+    "sentence": "Une nuit coûte 27 euros par personne."
+   },
+   {
+    "question": "Le refuge de Cressane utilise-t-il une source voisine pour l'eau ?",
+    "sentence": "L'eau vient de la source voisine."
+   }
+  ],
+  "not_answered": [
+   "Y a-t-il des restrictions pour les personnes allergiques aux aliments servis ?",
+   "Le refuge de Valoure est-il accessible aux personnes à mobilité réduite ?",
+   "Faut-il réserver à l'avance pour dormir dans ces refuges ?",
+   "Quels sont les horaires d'ouverture du bureau d'accueil pour ces refuges ?"
+  ]
+ },
+ "quillon": {
+  "answered": [
+   {
+    "question": "When does the catering agreement start?",
+    "sentence": "It starts on 2 September 2026"
+   },
+   {
+    "question": "How long does the contract last?",
+    "sentence": "It runs for two school years"
+   },
+   {
+    "question": "What is the cost of a pupil's lunch?",
+    "sentence": "A pupil's lunch costs £3.10"
+   },
+   {
+    "question": "At what time is lunch served?",
+    "sentence": "The Caterer serves lunch from 11:45"
+   },
+   {
+    "question": "How far in advance must allergy information be provided?",
+    "sentence": "Pupils with allergies are listed ten days before each term"
+   },
+   {
+    "question": "How often are the kitchen fridges checked?",
+    "sentence": "The kitchen fridges are checked twice a day"
+   },
+   {
+    "question": "Who pays for the gas used in the ovens?",
+    "sentence": "The School provides the ovens and pays for the gas"
+   },
+   {
+    "question": "What is the payment deadline for invoices?",
+    "sentence": "Invoices are paid within 21 days"
+   },
+   {
+    "question": "What is the maximum annual price increase allowed?",
+    "sentence": "The Caterer may raise its prices by at most 3% a year"
+   }
+  ],
+  "not_answered": [
+   "What is the name of the person signing for the School?",
+   "Is there a specific menu provided in the agreement?",
+   "What happens if the School wants to cancel the contract early?",
+   "Where can I find the kitchen plan mentioned in the document?"
+  ]
+ },
+ "ferries": {
+  "answered": [
+   {
+    "question": "À quelle heure doit-on être à bord pour le départ depuis Kerlann ?",
+    "sentence": "L'embarquement ferme 25 minutes avant le départ."
+   },
+   {
+    "question": "Combien coûte le transport d'un vélo à Port-Madec ?",
+    "sentence": "Les vélos voyagent gratuitement."
+   },
+   {
+    "question": "Où se trouve la consigne à Trévignac ?",
+    "sentence": "La consigne se trouve derrière la capitainerie."
+   },
+   {
+    "question": "Quel est le port le plus strict concernant l'heure d'embarquement ?",
+    "sentence": "L'embarquement ferme 40 minutes avant le départ."
+   },
+   {
+    "question": "Faut-il payer pour emmener son vélo à Kerlann ?",
+    "sentence": "Un vélo coûte 6 euros."
+   },
+   {
+    "question": "Où se trouve la consigne à Port-Madec ?",
+    "sentence": "La consigne se trouve dans l'ancienne criée."
+   },
+   {
+    "question": "Ce guide concerne-t-il tous les ports de la région ?",
+    "sentence": "Ce guide concerne les ports de Kerlann, Port-Madec et Trévignac."
+   },
+   {
+    "question": "Combien coûte le transport d'un vélo à Trévignac ?",
+    "sentence": "Un vélo coûte 9 euros."
+   },
+   {
+    "question": "À quelle heure doit-on être à bord pour le départ depuis Trévignac ?",
+    "sentence": "L'embarquement ferme 15 minutes avant le départ."
+   }
+  ],
+  "not_answered": [
+   "Y a-t-il des jours fériés où les liaisons maritimes sont suspendues ?",
+   "Quels sont les horaires exacts de départ des bateaux ?",
+   "Peut-on transporter des animaux de compagnie sur ces navettes ?",
+   "Quels sont les tarifs pour le transport de véhicules autres que les vélos (voitures, motos) ?"
+  ]
+ },
+ "archive": {
+  "answered": [
+   {
+    "question": "À quelle date ce règlement entre en vigueur ?",
+    "sentence": "Ce règlement s'applique à partir du 6 janvier 2025."
+   },
+   {
+    "question": "À quelle heure la salle de lecture s'ouvre-t-elle ?",
+    "sentence": "La salle de lecture ouvre à 9 h 30."
+   },
+   {
+    "question": "Combien de cartons un lecteur peut-il emprunter par jour ?",
+    "sentence": "Un lecteur peut demander cinq cartons par jour."
+   },
+   {
+    "question": "Quel est le prix d'une copie ?",
+    "sentence": "Une copie coûte 0,30 euro."
+   },
+   {
+    "question": "Les photographies sont-elles autorisées dans la salle ?",
+    "sentence": "Les photographies sans flash sont permises."
+   },
+   {
+    "question": "Où peut-on consulter le règlement ?",
+    "sentence": "Le règlement est affiché à l'entrée."
+   },
+   {
+    "question": "Combien de pages contient ce document ?",
+    "sentence": "Ville de Morlange · Page 1 sur 2"
+   },
+   {
+    "question": "De quelle année date ce règlement ?",
+    "sentence": "ARCHIVES DE LA VILLE DE MORLANGE, RÈGLEMENT DE 2025"
+   },
+   {
+    "question": "Quelle est la limite de temps pour la consultation ?",
+    "sentence": "La salle de lecture ouvre à 9 h 30."
+   }
+  ],
+  "not_answered": [
+   "Y a-t-il des heures de fermeture pour la salle de lecture ?",
+   "Peut-on emprunter des livres en dehors de la ville de Morlange ?",
+   "Quels types de documents sont disponibles pour la consultation ?",
+   "Y a-t-il des conditions particulières pour les mineurs ou les personnes handicapées ?"
+  ]
+ },
+ "log": {
+  "answered": [
+   {
+    "question": "What is the maximum lift capacity of the crane at the Wexcombe site?",
+    "sentence": "The plate on the crane shows a maximum lift of 5 tonnes."
+   },
+   {
+    "question": "At what wind speed does work stop at the Wexcombe site?",
+    "sentence": "The notice on the crane says that work stops when the wind reaches 44 miles an hour."
+   },
+   {
+    "question": "How much does a lost helmet cost?",
+    "sentence": "A lost helmet costs £18."
+   },
+   {
+    "question": "When does the site office open?",
+    "sentence": "The site office opens at 7:15."
+   },
+   {
+    "question": "How many visitors signed the book at the Wexcombe site?",
+    "sentence": "Seven visitors signed the book."
+   },
+   {
+    "question": "How often is the crane greased at the Wexcombe site?",
+    "sentence": "The log shows that the crane was greased every 21 days."
+   },
+   {
+    "question": "When did the two apprentices start work?",
+    "sentence": "Two apprentices began on Tuesday."
+   },
+   {
+    "question": "Who is the construction company for the Wexcombe site?",
+    "sentence": "Wexcombe site of Mirefield Builders, week of 6 April 2026."
+   },
+   {
+    "question": "What is the date of the site log provided?",
+    "sentence": "Wexcombe site of Mirefield Builders, week of 6 April 2026."
+   }
+  ],
+  "not_answered": [
+   "What are the site office closing hours?",
+   "How many apprentices are working at the site in total?",
+   "What is the specific week date range for the log (start and end date)?",
+   "Are there any other safety notices besides the wind speed limit?"
+  ]
+ },
+ "courrier": {
+  "answered": [
+   {
+    "question": "Combien coûte le séjour au lac d'Aubrac ?",
+    "sentence": "Le séjour coûte 790 euros."
+   },
+   {
+    "question": "Quelle est la date limite pour régler le paiement ?",
+    "sentence": "à régler avant le 1er juin."
+   },
+   {
+    "question": "À quelle heure part le car ?",
+    "sentence": "Le car part à 8 h 20."
+   },
+   {
+    "question": "À quelle heure les enfants doivent-ils se coucher ?",
+    "sentence": "Les enfants se couchent à 22 h."
+   },
+   {
+    "question": "Quel est le poids maximum autorisé pour le sac ?",
+    "sentence": "Le sac ne doit pas peser plus de 12 kilos."
+   },
+   {
+    "question": "À quelle fréquence un médecin est présent ?",
+    "sentence": "Un médecin passe tous les trois jours."
+   },
+   {
+    "question": "Où se trouve le point de départ du car ?",
+    "sentence": "de la place du marché."
+   },
+   {
+    "question": "À qui s'adresse cette lettre ?",
+    "sentence": "Chers parents de la colonie du lac d'Aubrac."
+   },
+   {
+    "question": "Y a-t-il un personnel médical sur place ?",
+    "sentence": "Un médecin passe tous les trois jours."
+   }
+  ],
+  "not_answered": [
+   "Quel est le nom exact de la colonie ?",
+   "Y a-t-il des repas inclus dans le prix ?",
+   "Peut-on emporter des animaux ?",
+   "Quels sont les jours de la colonie ?"
+  ]
+ }
+}

@@ -1,0 +1,1220 @@
+{
+ "name": "documind-demo-v3",
+ "labels": "AI-drafted, unreviewed",
+ "documents": [
+  {
+   "id": "linden",
+   "split": "sample",
+   "filename": "linden-agreement.pdf",
+   "language": "en",
+   "pages": [
+    "Linden Instruments Service agreement\nService agreement\nFictional sample for the DocuMind portfolio demo.\nThis agreement is between Linden Instruments and Harrow Street Laboratory.\n1. Equipment\nThe agreement covers one LX-40 spectrometer and its reference standard.\nThe equipment stays at the laboratory.\n2. Installation\nInstallation includes an on-site setup visit and calibration.\nThe standard setup fee is $90.\nLinden schedules the visit within 10 business days of delivery.\n3. Payment\nInvoices are due within 30 days of issue.\nLate balances carry interest of 1.5% per month.\nPage 1 of 2",
+    "Linden Instruments Service agreement\n4. Coverage\nThe warranty lasts 24 months from the installation date.\nReplacement parts and labor are included.\nDamage caused by unapproved modifications is not covered.\n5. Support\nSupport requests receive a reply within one business day.\nThe laboratory receives one calibration visit each year at no charge.\n6. Ending the agreement\nEither party may end this agreement with 60 days of written notice.\nPrepaid service fees are refunded for the unused period.\nSigned for Linden Instruments Signed for Harrow Street Laboratory\nPage 2 of 2"
+   ]
+  },
+  {
+   "id": "saas",
+   "split": "sample",
+   "filename": "SaaS_Master_Services_Agreement_2025.txt",
+   "language": "en",
+   "pages": [
+    "MASTER SERVICES AGREEMENT (MSA)\nEffective Date: January 15, 2025\nParties: CloudScale Systems Inc. (\"Provider\") and Enterprise Customer (\"Customer\")\nJurisdiction: State of Delaware, United States\n\n1. SCOPE OF SERVICES & SUBSCRIPTION\nProvider provides Customer non-exclusive, world-wide access to the CloudScale Platform via authenticated API and Web Console. Services include hosted document processing, semantic indexing, and analytics services as specified in each executed Order Form.\n\n2. SERVICE LEVEL AGREEMENT (SLA) & UPTIME COMMITMENT\nProvider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance.\nIf Provider fails to meet 99.9% uptime, Customer is eligible for Service Credits calculated as follows:\n- 99.0% to 99.89% uptime: 10% credit of monthly fees.\n- 95.0% to 98.99% uptime: 25% credit of monthly fees.\n- Less than 95.0% uptime: 50% credit of monthly fees.\nService Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments.\n\n3. LIMITATION OF LIABILITY\nEXCEPT FOR WILLFUL MISCONDUCT, GROSS NEGLIGENCE, OR INDEMNIFICATION OBLIGATIONS UNDER SECTION 5, NEITHER PARTY SHALL BE LIABLE FOR INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF PROFITS, DATA, OR REVENUE.\nTHE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000.\n\n4. DATA SECURITY & COMPLIANCE\nProvider maintains SOC-2 Type II certification, encrypts all Customer data at rest using AES-256 and in transit using TLS 1.3. Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) of 4 hours.\n\n5. INDEMNIFICATION\nProvider shall defend, indemnify, and hold harmless Customer against any third-party claims, suits, or actions alleging that the CloudScale Platform infringes or misappropriates any copyright, patent, or trade secret, provided Customer gives prompt written notice and control of defense to Provider.\n\n6. TERMINATION & DISPUTE RESOLUTION\nEither party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. This Agreement is governed by Delaware law without regard to conflict of law principles. Any dispute shall be resolved through binding arbitration in Wilmington, Delaware."
+   ]
+  },
+  {
+   "id": "quantum",
+   "split": "sample",
+   "filename": "QuantumDB_Distributed_Architecture_Spec.txt",
+   "language": "en",
+   "pages": [
+    "QUANTUMDB DISTRIBUTED ARCHITECTURE SPECIFICATION\nVersion: 3.4-RC\nAuthor: Distributed Systems Core Team\n\n1. SYSTEM OVERVIEW & ARCHITECTURAL TOPOLOGY\nQuantumDB is a horizontally scalable, linearly scalable distributed storage engine engineered for mission-critical write-heavy workloads. The architecture combines Log-Structured Merge-trees (LSM-trees) on individual storage nodes with a multi-group Raft consensus layer for distributed state machine replication.\n\n2. CONSENSUS & REPLICATION PROTOCOL\nReplication factor N is configured to 3 across distinct availability zones. Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms.\nWrite Consistency:\n- Quorum Write (W=2, R=2, N=3) guarantees strong consistency (linearizability) under network partitions not exceeding minority quorum.\n- When a client issues a PUT request, the Raft leader appends the entry to its local Write-Ahead Log (WAL), replicates to followers via gRPC, and acknowledges the client only after at least one follower confirms disk persistence.\n\n3. LOCAL STORAGE ENGINE (LSM-TREE)\nEach storage node executes a tiered LSM-tree engine:\n- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing.\n- Immutable MemTable: Read-only memory buffer queued for disk flush.\n- Level 0 (L0) to Level 4 (L4) SSTables: Immutable sorted string tables stored on NVMe storage.\n- Bloom Filters: Block-level Bloom filters with 10 bits per key reduce point lookup read amplification to under 1.2 I/O operations per query.\n\n4. COMPACTION & TOMBSTONE CLEANUP\nDeletions are recorded by appending a tombstone entry to the MemTable. To prevent disk bloat from deleted keys:\n- Tiered Leveled Compaction periodically merges overlapping SSTable key ranges from L(i) into L(i+1).\n- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys.\n\n5. PARTITIONING & FAILOVER\nKey-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. During leader failure, followers trigger election within 300ms, with zero data loss for acknowledged transactions."
+   ]
+  },
+  {
+   "id": "apex",
+   "split": "sample",
+   "filename": "ApexGlobal_Q4_Financial_Performance.txt",
+   "language": "en",
+   "pages": [
+    "APEXGLOBAL INC. FOURTH QUARTER & FULL YEAR EARNINGS REPORT\nDate: February 20, 2025\nAudited GAAP & Non-GAAP Financial Highlights\n\n1. REVENUE & TOP-LINE PERFORMANCE\nApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. Full fiscal year revenue reached $512.8 million, up 22.4% year-over-year.\n- Subscription Revenue: $128.2 million (90.0% of total revenue).\n- Professional Services & Support: $14.2 million (10.0% of total revenue).\nNet Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules.\n\n2. MARGINS & PROFITABILITY\n- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs.\n- Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year.\n- Adjusted EBITDA reached $31.6 million (22.2% EBITDA margin).\n\n3. BALANCE SHEET & CASH FLOW\nApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million.\nAs of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt.\n\n4. FISCAL YEAR FORWARD GUIDANCE\nFor the upcoming Fiscal Year, management projects:\n- Total Revenue between $620.0 million and $635.0 million (representing 21% to 24% annual growth).\n- Non-GAAP Operating Margin expanding to 19.0% - 20.5%.\n- Free Cash Flow conversion exceeding 22% of revenue.\nKey investment priorities include global multi-region datacenter expansion and automated cross-document intelligence capabilities."
+   ]
+  },
+  {
+   "id": "museum",
+   "split": "heldout",
+   "filename": "volunteer-guide.pdf",
+   "language": "en",
+   "pages": [
+    "Tidewater Museum · Volunteer guide\nYour role\nVolunteers greet visitors and hand out maps. A shift lasts three hours.\nPlease arrive 15 minutes before your shift and collect your badge at the staff entrance.\nPage 1 of 2",
+    "Tidewater Museum · Volunteer guide\nExpenses\nWe refund bus and train tickets up to $12 a day. Keep your receipts and give them to Marisol Quent in the finance office.\nIf you cannot come\nLet the coordinator know at least one day ahead. After three missed shifts we will contact you.\nIn the galleries\nVisitors may take photos without flash. Food is only allowed in the garden.\nPage 2 of 2"
+   ]
+  },
+  {
+   "id": "mediatheque",
+   "split": "heldout",
+   "filename": "guide-mediatheque.pdf",
+   "language": "fr",
+   "pages": [
+    "Médiathèque de Port-Aubin · Guide du lecteur\nS'inscrire\nL'inscription est gratuite pour les moins de 18 ans. Les adultes paient 14 euros par an.\nPrésentez une pièce d'identité et un justificatif de domicile.\nPage 1 sur 2",
+    "Médiathèque de Port-Aubin · Guide du lecteur\nEmprunter\nVous pouvez emprunter huit livres et trois films à la fois, pour une durée de quatre semaines.\nTout livre perdu doit être remplacé ou remboursé.\nSe connecter\nLes ordinateurs sont réservés une heure au maximum. Les impressions coûtent 10 centimes la page.\nLa médiathèque est fermée le lundi.\nPage 2 sur 2"
+   ]
+  },
+  {
+   "id": "fernlink",
+   "split": "heldout",
+   "filename": "fernlink-offer.pdf",
+   "language": "en",
+   "pages": [
+    "Fernlink Broadband\nOffer for small offices\nThe line reaches 500 megabits per second and costs $62 a month. The router is included.\nThe contract runs for 24 months. A technician connects the office within 10 days.\nThe helpline is staffed on weekdays only."
+   ]
+  },
+  {
+   "id": "quayside",
+   "split": "heldout",
+   "filename": "quayside-offer.pdf",
+   "language": "en",
+   "pages": [
+    "Quayside Broadband\nOffer for small offices\nThe line reaches 300 megabits per second and costs $44 a month. The router costs $90 once.\nThere is no minimum contract. A technician connects the office within 25 days.\nThe helpline is staffed around the clock."
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "h01-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "What do volunteers do?",
+   "expect": "answer",
+   "required": [
+    [
+     "greet visitors and hand out maps"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h02-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "Summarize this guide",
+   "expect": "answer",
+   "required": [
+    [
+     "greet visitors"
+    ]
+   ],
+   "also": [
+    "shift lasts three hours"
+   ],
+   "wrong": ""
+  },
+  {
+   "id": "h03-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "How long is a shift?",
+   "expect": "answer",
+   "required": [
+    [
+     "lasts three hours"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h04-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "Can visitors take pictures?",
+   "expect": "answer",
+   "required": [
+    [
+     "photos without flash"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h05-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "Where can people eat?",
+   "expect": "answer",
+   "required": [
+    [
+     "only allowed in the garden"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h06-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "linden"
+   ],
+   "question": "Which modifications void the warranty?",
+   "expect": "answer",
+   "required": [
+    [
+     "unapproved modifications"
+    ]
+   ],
+   "also": [
+    "warranty lasts"
+   ],
+   "wrong": ""
+  },
+  {
+   "id": "h07-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "linden"
+   ],
+   "question": "How often does the lab get a calibration visit?",
+   "expect": "answer",
+   "required": [
+    [
+     "one calibration visit each year"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h08-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "saas"
+   ],
+   "question": "Which version of TLS is used?",
+   "expect": "answer",
+   "required": [
+    [
+     "TLS 1.3"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h09-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "saas"
+   ],
+   "question": "Can the contract be ended for a material breach?",
+   "expect": "answer",
+   "required": [
+    [
+     "material breach"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h10-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "quantum"
+   ],
+   "question": "When is a tombstone dropped?",
+   "expect": "answer",
+   "required": [
+    [
+     "Tombstones are dropped"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h11-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "quantum"
+   ],
+   "question": "How does a write get acknowledged?",
+   "expect": "answer",
+   "required": [
+    [
+     "acknowledges the client"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h12-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "apex"
+   ],
+   "question": "What was the operating margin?",
+   "expect": "answer",
+   "required": [
+    [
+     "17.4%",
+     "19.0%"
+    ]
+   ],
+   "also": [
+    "margin"
+   ],
+   "wrong": ""
+  },
+  {
+   "id": "h13-natural",
+   "split": "heldout",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "apex"
+   ],
+   "question": "What drove the gross margin improvement?",
+   "expect": "answer",
+   "required": [
+    [
+     "driven by platform optimization"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h14-paraphrase",
+   "split": "heldout",
+   "category": "paraphrase",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "Who do I send my travel receipts to?",
+   "expect": "answer",
+   "required": [
+    [
+     "Marisol Quent"
+    ]
+   ],
+   "also": [
+    "bus and train tickets"
+   ],
+   "wrong": ""
+  },
+  {
+   "id": "h15-paraphrase",
+   "split": "heldout",
+   "category": "paraphrase",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "What if I am unable to attend?",
+   "expect": "answer",
+   "required": [
+    [
+     "at least one day ahead"
+    ]
+   ],
+   "also": [
+    "missed shifts"
+   ],
+   "wrong": ""
+  },
+  {
+   "id": "h16-paraphrase",
+   "split": "heldout",
+   "category": "paraphrase",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "How early should I show up?",
+   "expect": "answer",
+   "required": [
+    [
+     "arrive 15 minutes before"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h17-paraphrase",
+   "split": "heldout",
+   "category": "paraphrase",
+   "language": "en",
+   "documents": [
+    "linden"
+   ],
+   "question": "How many weeks or days until the device is set up?",
+   "expect": "answer",
+   "required": [
+    [
+     "within 10 business days"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h18-paraphrase",
+   "split": "heldout",
+   "category": "paraphrase",
+   "language": "en",
+   "documents": [
+    "saas"
+   ],
+   "question": "What happens to my data if a region goes down?",
+   "expect": "answer",
+   "required": [
+    [
+     "replicated to a secondary region"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h19-paraphrase",
+   "split": "heldout",
+   "category": "paraphrase",
+   "language": "en",
+   "documents": [
+    "apex"
+   ],
+   "question": "How much money is in the bank?",
+   "expect": "answer",
+   "required": [
+    [
+     "$214.6 million"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h20-paraphrase",
+   "split": "heldout",
+   "category": "paraphrase",
+   "language": "en",
+   "documents": [
+    "quantum"
+   ],
+   "question": "What reduces the cost of point lookups?",
+   "expect": "answer",
+   "required": [
+    [
+     "Bloom filters"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h21-french",
+   "split": "heldout",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "mediatheque"
+   ],
+   "question": "Combien de livres puis-je emprunter ?",
+   "expect": "answer",
+   "required": [
+    [
+     "huit livres"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h22-french",
+   "split": "heldout",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "mediatheque"
+   ],
+   "question": "Quel jour la médiathèque est-elle fermée ?",
+   "expect": "answer",
+   "required": [
+    [
+     "fermée le lundi"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h23-french",
+   "split": "heldout",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "mediatheque"
+   ],
+   "question": "Combien coûte l'inscription pour un adulte ?",
+   "expect": "answer",
+   "required": [
+    [
+     "14 euros par an"
+    ]
+   ],
+   "also": [
+    "gratuite"
+   ],
+   "wrong": ""
+  },
+  {
+   "id": "h24-french",
+   "split": "heldout",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "mediatheque"
+   ],
+   "question": "Que se passe-t-il si je perds un livre ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Tout livre perdu"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h25-french",
+   "split": "heldout",
+   "category": "french",
+   "language": "en",
+   "documents": [
+    "mediatheque"
+   ],
+   "question": "How long can I keep the books?",
+   "expect": "answer",
+   "required": [
+    [
+     "quatre semaines"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h26-french",
+   "split": "heldout",
+   "category": "french",
+   "language": "en",
+   "documents": [
+    "mediatheque"
+   ],
+   "question": "Is registration free?",
+   "expect": "answer",
+   "required": [
+    [
+     "inscription est gratuite"
+    ]
+   ],
+   "also": [
+    "14 euros"
+   ],
+   "wrong": ""
+  },
+  {
+   "id": "h27-french",
+   "split": "heldout",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "apex"
+   ],
+   "question": "Quelles sont les priorités d'investissement ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Key investment priorities"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h28-french",
+   "split": "heldout",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "linden"
+   ],
+   "question": "Les pièces de rechange sont-elles incluses ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Replacement parts"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h29-french",
+   "split": "heldout",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "saas"
+   ],
+   "question": "Quelle loi s'applique au contrat ?",
+   "expect": "answer",
+   "required": [
+    [
+     "governed by Delaware law",
+     "State of Delaware"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h30-figures",
+   "split": "heldout",
+   "category": "figures",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "What is the daily limit for travel expenses?",
+   "expect": "answer",
+   "required": [
+    [
+     "$12 a day"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h31-figures",
+   "split": "heldout",
+   "category": "figures",
+   "language": "en",
+   "documents": [
+    "saas"
+   ],
+   "question": "What is the recovery time objective?",
+   "expect": "answer",
+   "required": [
+    [
+     "RTO"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h32-figures",
+   "split": "heldout",
+   "category": "figures",
+   "language": "en",
+   "documents": [
+    "quantum"
+   ],
+   "question": "How many bits per key do the Bloom filters use?",
+   "expect": "answer",
+   "required": [
+    [
+     "10 bits per key"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h33-figures",
+   "split": "heldout",
+   "category": "figures",
+   "language": "en",
+   "documents": [
+    "apex"
+   ],
+   "question": "How much is subscription revenue?",
+   "expect": "answer",
+   "required": [
+    [
+     "$128.2 million"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h34-figures",
+   "split": "heldout",
+   "category": "figures",
+   "language": "en",
+   "documents": [
+    "linden"
+   ],
+   "question": "How much notice is required to end the agreement?",
+   "expect": "answer",
+   "required": [
+    [
+     "60 days"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h35-figures",
+   "split": "heldout",
+   "category": "figures",
+   "language": "en",
+   "documents": [
+    "fernlink"
+   ],
+   "question": "How fast is the line?",
+   "expect": "answer",
+   "required": [
+    [
+     "500 megabits"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h36-figures",
+   "split": "heldout",
+   "category": "figures",
+   "language": "fr",
+   "documents": [
+    "mediatheque"
+   ],
+   "question": "Combien coûte une impression ?",
+   "expect": "answer",
+   "required": [
+    [
+     "10 centimes"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h37-missing",
+   "split": "heldout",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "How many volunteers does the museum have?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h38-missing",
+   "split": "heldout",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "What is the entrance fee?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h39-missing",
+   "split": "heldout",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "mediatheque"
+   ],
+   "question": "Quelle est l'adresse électronique de la médiathèque ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h40-missing",
+   "split": "heldout",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "linden"
+   ],
+   "question": "What is the name of the technician?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h41-missing",
+   "split": "heldout",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "saas"
+   ],
+   "question": "How long does onboarding take?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h42-missing",
+   "split": "heldout",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "quantum"
+   ],
+   "question": "Which cloud providers are supported?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h43-missing",
+   "split": "heldout",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "apex"
+   ],
+   "question": "What did the auditors criticise?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h44-missing",
+   "split": "heldout",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "fernlink"
+   ],
+   "question": "Is there a student discount?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h45-unrelated",
+   "split": "heldout",
+   "category": "unrelated",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "Who painted The Starry Night?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h46-unrelated",
+   "split": "heldout",
+   "category": "unrelated",
+   "language": "en",
+   "documents": [
+    "apex"
+   ],
+   "question": "How many legs does a spider have?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h47-unrelated",
+   "split": "heldout",
+   "category": "unrelated",
+   "language": "en",
+   "documents": [
+    "linden"
+   ],
+   "question": "What is the recipe for guacamole?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h48-unrelated",
+   "split": "heldout",
+   "category": "unrelated",
+   "language": "en",
+   "documents": [
+    "quantum"
+   ],
+   "question": "When did humans land on the moon?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h49-unrelated",
+   "split": "heldout",
+   "category": "unrelated",
+   "language": "fr",
+   "documents": [
+    "saas"
+   ],
+   "question": "Comment planter des tulipes ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h50-unrelated",
+   "split": "heldout",
+   "category": "unrelated",
+   "language": "en",
+   "documents": [
+    "fernlink",
+    "quayside"
+   ],
+   "question": "What is the tallest mountain in Africa?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h51-overlap",
+   "split": "heldout",
+   "category": "overlap",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "How do I take a screenshot on a Mac?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h52-overlap",
+   "split": "heldout",
+   "category": "overlap",
+   "language": "en",
+   "documents": [
+    "saas"
+   ],
+   "question": "What is the best service in tennis?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h53-overlap",
+   "split": "heldout",
+   "category": "overlap",
+   "language": "en",
+   "documents": [
+    "apex"
+   ],
+   "question": "How do I get a free credit report?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h54-overlap",
+   "split": "heldout",
+   "category": "overlap",
+   "language": "en",
+   "documents": [
+    "quantum"
+   ],
+   "question": "How many keys does a piano have?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h55-overlap",
+   "split": "heldout",
+   "category": "overlap",
+   "language": "en",
+   "documents": [
+    "linden"
+   ],
+   "question": "How much are parking invoices at the airport?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h56-overlap",
+   "split": "heldout",
+   "category": "overlap",
+   "language": "fr",
+   "documents": [
+    "mediatheque"
+   ],
+   "question": "Quel est le meilleur livre de Victor Hugo ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h57-wrong_entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "language": "en",
+   "documents": [
+    "fernlink",
+    "quayside"
+   ],
+   "question": "How much does Quayside charge per month?",
+   "expect": "answer",
+   "required": [
+    [
+     "$44 a month"
+    ]
+   ],
+   "also": [
+    "router costs"
+   ],
+   "wrong": "doc:fernlink"
+  },
+  {
+   "id": "h58-wrong_entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "language": "en",
+   "documents": [
+    "fernlink",
+    "quayside"
+   ],
+   "question": "How long is the contract with Fernlink?",
+   "expect": "answer",
+   "required": [
+    [
+     "24 months"
+    ]
+   ],
+   "also": [],
+   "wrong": "doc:quayside"
+  },
+  {
+   "id": "h59-wrong_entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "language": "en",
+   "documents": [
+    "fernlink",
+    "quayside"
+   ],
+   "question": "What does Vodafone charge per month?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": "$"
+  },
+  {
+   "id": "h60-wrong_entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "language": "en",
+   "documents": [
+    "apex"
+   ],
+   "question": "What is the gross margin of Salesforce?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": "74.2%"
+  },
+  {
+   "id": "h61-several",
+   "split": "heldout",
+   "category": "several",
+   "language": "en",
+   "documents": [
+    "fernlink",
+    "quayside"
+   ],
+   "question": "How soon will the office be connected?",
+   "expect": "answer",
+   "required": [
+    [
+     "within 10 days"
+    ],
+    [
+     "within 25 days"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h62-several",
+   "split": "heldout",
+   "category": "several",
+   "language": "en",
+   "documents": [
+    "fernlink",
+    "quayside"
+   ],
+   "question": "What speed does the line reach?",
+   "expect": "answer",
+   "required": [
+    [
+     "500 megabits"
+    ],
+    [
+     "300 megabits"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h63-several",
+   "split": "heldout",
+   "category": "several",
+   "language": "en",
+   "documents": [
+    "fernlink",
+    "quayside"
+   ],
+   "question": "Is a router included?",
+   "expect": "answer",
+   "required": [
+    [
+     "router is included"
+    ]
+   ],
+   "also": [
+    "router costs"
+   ],
+   "wrong": ""
+  },
+  {
+   "id": "h64-several",
+   "split": "heldout",
+   "category": "several",
+   "language": "en",
+   "documents": [
+    "museum",
+    "linden"
+   ],
+   "question": "What is the warranty period?",
+   "expect": "answer",
+   "required": [
+    [
+     "24 months"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h65-ambiguous",
+   "split": "heldout",
+   "category": "ambiguous",
+   "language": "en",
+   "documents": [
+    "fernlink"
+   ],
+   "question": "How much?",
+   "expect": "either",
+   "required": [
+    [
+     "$62"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "h66-ambiguous",
+   "split": "heldout",
+   "category": "ambiguous",
+   "language": "en",
+   "documents": [
+    "museum"
+   ],
+   "question": "Is it allowed?",
+   "expect": "either",
+   "required": [
+    [
+     "photos"
+    ],
+    [
+     "garden"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  }
+ ]
+}

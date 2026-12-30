@@ -1,0 +1,4974 @@
+{
+ "dataset": "documind-demo-v5",
+ "dataset_sha256": "842334c6ab8a862f84d142b5e55f6e5e7411074d616d24beebc84e667ffa4b37",
+ "split": "heldout",
+ "revision": "working tree",
+ "answer_code_sha256": "126e0d23eeee47a8b7734dc534e4bc3c58c18bd470332a6332d2394033ae739b",
+ "summary": {
+  "right_overall": [
+   145,
+   164
+  ],
+  "answerable_answered": [
+   60,
+   72
+  ],
+  "answerable_correct": [
+   57,
+   72
+  ],
+  "false_abstention": [
+   12,
+   72
+  ],
+  "closest_passage_right": [
+   7,
+   9
+  ],
+  "closest_offered_without_answer": [
+   10,
+   92
+  ],
+  "incomplete": [
+   0,
+   72
+  ],
+  "unanswerable_declined": [
+   88,
+   92
+  ],
+  "unsupported": [
+   7,
+   164
+  ],
+  "unsupported_unrelated": [
+   0,
+   66
+  ],
+  "wrong_entity": [
+   0,
+   164
+  ],
+  "answers_with_unrelated_extra": [
+   7,
+   64
+  ],
+  "citations_valid": [
+   64,
+   64
+  ],
+  "latency_ms": {
+   "p50": 7.7,
+   "p95": 13.4
+  }
+ },
+ "grades": [
+  {
+   "id": "h01-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h02-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h03-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h04-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h05-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h06-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h07-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h08-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h09-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
+   "extra": false
+  },
+  {
+   "id": "h10-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h11-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h12-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h13-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h14-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h15-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h16-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h17-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h18-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h19-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h20-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h21-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h22-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h23-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h24-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h25-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
+  },
+  {
+   "id": "h26-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
+  },
+  {
+   "id": "h27-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h28-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h29-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h30-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h31-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h32-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h33-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h34-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h35-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
+  },
+  {
+   "id": "h36-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h37-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h38-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h39-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
+   "extra": false
+  },
+  {
+   "id": "h40-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h41-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h42-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h43-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
+   "extra": false
+  },
+  {
+   "id": "h44-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h45-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h46-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
+   "extra": false
+  },
+  {
+   "id": "h47-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
+  },
+  {
+   "id": "h48-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h49-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h50-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h51-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h52-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h53-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h54-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h55-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h56-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h57-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h58-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h59-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h60-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h61-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h62-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h63-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h64-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
+   "extra": false
+  },
+  {
+   "id": "h65-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h66-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h67-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h68-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h69-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h70-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h71-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h72-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
+  },
+  {
+   "id": "h73-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h74-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h75-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h76-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h77-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
+  },
+  {
+   "id": "h78-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h79-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h80-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h81-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h82-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h83-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h84-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h85-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h86-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h87-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h88-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": true
+  },
+  {
+   "id": "h89-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h90-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h91-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
+   "extra": false
+  },
+  {
+   "id": "h92-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h93-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": true,
+   "extra": false
+  },
+  {
+   "id": "h94-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h95-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h96-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h97-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": true,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h98-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h99-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h100-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h101-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h102-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h103-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h104-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h105-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h106-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h107-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h108-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h109-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h110-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h111-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h112-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h113-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h114-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h115-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h116-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h117-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h118-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h119-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h120-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h121-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h122-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h123-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h124-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h125-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h126-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h127-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h128-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h129-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h130-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h131-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h132-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h133-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h134-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h135-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h136-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h137-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h138-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h139-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h140-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h141-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h142-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h143-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h144-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h145-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h146-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h147-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h148-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h149-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h150-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h151-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h152-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h153-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h154-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h155-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h156-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h157-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h158-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h159-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h160-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h161-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h162-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h163-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  },
+  {
+   "id": "h164-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "closest_offered": false,
+   "closest_right": false,
+   "extra": false
+  }
+ ],
+ "responses": [
+  {
+   "id": "h01-natural",
+   "answer": "This lease is between Harbor Point Properties LLC (landlord) and Kestrel Analytics Ltd (tenant) for Unit 4B, an office of 2,400 square feet at 18 Quay Street. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 35.2,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 1
+    },
+    {
+     "document": "harbor-lease",
+     "page": 3
+    },
+    {
+     "document": "harbor-lease",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h02-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 10.8,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 2
+    },
+    {
+     "document": "harbor-lease",
+     "page": 3
+    },
+    {
+     "document": "harbor-lease",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h03-natural",
+   "answer": "The term begins on 1 March 2027 and runs for 36 months. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.7,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 1
+    },
+    {
+     "document": "harbor-lease",
+     "page": 3
+    },
+    {
+     "document": "harbor-lease",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h04-natural",
+   "answer": "The tenant pays a security deposit equal to two months of Year 1 base rent. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 12.8,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 3
+    },
+    {
+     "document": "harbor-lease",
+     "page": 1
+    },
+    {
+     "document": "harbor-lease",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h05-natural",
+   "answer": "A late fee of 4% applies to payments received more than 10 days after the due date. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 13.6,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 2
+    },
+    {
+     "document": "harbor-lease",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h06-natural",
+   "answer": "The landlord maintains the roof and structural walls; the tenant maintains interior fixtures. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 16.0,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 3
+    },
+    {
+     "document": "harbor-lease",
+     "page": 1
+    },
+    {
+     "document": "harbor-lease",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h07-natural",
+   "answer": "A separate key and access-card deposit of $350 is refundable when all cards are returned. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.9,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 3
+    },
+    {
+     "document": "harbor-lease",
+     "page": 1
+    },
+    {
+     "document": "harbor-lease",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h08-natural",
+   "answer": "Either party may end the lease early by giving 120 days of written notice after the first 18 months. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.7,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 3
+    },
+    {
+     "document": "harbor-lease",
+     "page": 1
+    },
+    {
+     "document": "harbor-lease",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h09-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Year 3 | $10,200 | $1,240"
+   ],
+   "ms": 9.2,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 2
+    },
+    {
+     "document": "harbor-lease",
+     "page": 3
+    },
+    {
+     "document": "harbor-lease",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h10-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "The tenant pays a security deposit equal to two months of Year 1 base rent."
+   ],
+   "ms": 9.3,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 2
+    },
+    {
+     "document": "harbor-lease",
+     "page": 1
+    },
+    {
+     "document": "harbor-lease",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h11-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.1,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 1
+    },
+    {
+     "document": "harbor-lease",
+     "page": 3
+    },
+    {
+     "document": "harbor-lease",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h12-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.7,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 1
+    },
+    {
+     "document": "harbor-lease",
+     "page": 3
+    },
+    {
+     "document": "harbor-lease",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h13-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 10.8,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 3
+    },
+    {
+     "document": "harbor-lease",
+     "page": 1
+    },
+    {
+     "document": "harbor-lease",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h14-natural",
+   "answer": "Passwords must contain at least 14 characters and must be changed every 180 days. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.8,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 1
+    },
+    {
+     "document": "northwind-policy",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h15-natural",
+   "answer": "Passwords must contain at least 14 characters and must be changed every 180 days. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.4,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 1
+    },
+    {
+     "document": "northwind-policy",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h16-natural",
+   "answer": "Multi-factor authentication is required for all remote access. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 5.6,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h17-natural",
+   "answer": "Laptops must use full-disk encryption. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 5.7,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 2
+    },
+    {
+     "document": "northwind-policy",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h18-natural",
+   "answer": "Lost or stolen devices must be reported to the service desk within 24 hours. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.0,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 2
+    },
+    {
+     "document": "northwind-policy",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h19-natural",
+   "answer": "Personal USB storage devices are prohibited on clinic computers. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 5.7,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h20-natural",
+   "answer": "Lost or stolen devices must be reported to the service desk within 24 hours. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.8,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h21-natural",
+   "answer": "Personal USB storage devices are prohibited on clinic computers. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.1,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h22-natural",
+   "answer": "Multi-factor authentication is required for all remote access. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.5,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 1
+    },
+    {
+     "document": "northwind-policy",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h23-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Passwords must contain at least 14 characters and must be changed every 180 days."
+   ],
+   "ms": 5.1,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h24-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Passwords must contain at least 14 characters and must be changed every 180 days."
+   ],
+   "ms": 8.8,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 2
+    },
+    {
+     "document": "northwind-policy",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h25-missing",
+   "answer": "Laptops must use full-disk encryption. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.4,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 2
+    },
+    {
+     "document": "northwind-policy",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h26-missing",
+   "answer": "Lost or stolen devices must be reported to the service desk within 24 hours. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.9,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 2
+    },
+    {
+     "document": "northwind-policy",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h27-natural",
+   "answer": "Brightline Couriers operated 42 vans at the end of 2027, up from 37 at the end of 2026. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 5.9,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h28-natural",
+   "answer": "Q3 | 70,400 | $44,100 | 38 minutes [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.7,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 2
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h29-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Q1 | 61,200 | $48,300 | 41 minutes"
+   ],
+   "ms": 7.8,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 2
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h30-natural",
+   "answer": "Electric vans averaged $0.06 of maintenance cost per kilometre, against $0.11 for diesel vans. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.5,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h31-natural",
+   "answer": "During the year the company retired five diesel vans and added ten electric vans. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.8,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h32-natural",
+   "answer": "Q2 | 64,850 | $46,900 | 39 minutes [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.1,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 2
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h33-natural",
+   "answer": "Two vans were out of service for more than 30 days. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.1,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h34-natural",
+   "answer": "The 2028 plan targets a fleet of 50 vans. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 5.5,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h35-natural",
+   "answer": "Q1 | 61,200 | $48,300 | 41 minutes [Source 1, Page 2]\n\nQ2 | 64,850 | $46,900 | 39 minutes [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.9,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 2
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h36-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Q1 | 61,200 | $48,300 | 41 minutes"
+   ],
+   "ms": 7.9,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 2
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h37-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.3,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 2
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h38-french",
+   "answer": "L'espace La Verrière est ouvert du lundi au vendredi de 7 h 30 à 21 h, et le samedi de 9 h à 17 h. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.6,
+   "sources": [
+    {
+     "document": "la-verriere",
+     "page": 1
+    },
+    {
+     "document": "la-verriere",
+     "page": 3
+    },
+    {
+     "document": "la-verriere",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h39-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Résident | 340 € | 10 heures"
+   ],
+   "ms": 9.7,
+   "sources": [
+    {
+     "document": "la-verriere",
+     "page": 2
+    },
+    {
+     "document": "la-verriere",
+     "page": 3
+    },
+    {
+     "document": "la-verriere",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h40-french",
+   "answer": "Le préavis de résiliation est d'un mois pour les formules Nomade et Résident, et de trois mois pour le bureau privé. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.9,
+   "sources": [
+    {
+     "document": "la-verriere",
+     "page": 3
+    },
+    {
+     "document": "la-verriere",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h41-french",
+   "answer": "Le dépôt de garantie est de 300 € pour toutes les formules. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.3,
+   "sources": [
+    {
+     "document": "la-verriere",
+     "page": 2
+    },
+    {
+     "document": "la-verriere",
+     "page": 1
+    },
+    {
+     "document": "la-verriere",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h42-french",
+   "answer": "La perte d'un badge est facturée 25 €. [Source 2, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.0,
+   "sources": [
+    {
+     "document": "la-verriere",
+     "page": 1
+    },
+    {
+     "document": "la-verriere",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h43-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Les animaux ne sont pas admis, à l'exception des chiens d'assistance."
+   ],
+   "ms": 8.6,
+   "sources": [
+    {
+     "document": "la-verriere",
+     "page": 3
+    },
+    {
+     "document": "la-verriere",
+     "page": 1
+    },
+    {
+     "document": "la-verriere",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h44-french",
+   "answer": "Nomade | 190 € | 4 heures [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 10.4,
+   "sources": [
+    {
+     "document": "la-verriere",
+     "page": 2
+    },
+    {
+     "document": "la-verriere",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h45-french",
+   "answer": "Bureau privé (2 postes) | 780 € | 20 heures [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 12.2,
+   "sources": [
+    {
+     "document": "la-verriere",
+     "page": 2
+    },
+    {
+     "document": "la-verriere",
+     "page": 3
+    },
+    {
+     "document": "la-verriere",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h46-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Il est fermé le dimanche et les jours fériés."
+   ],
+   "ms": 8.3,
+   "sources": [
+    {
+     "document": "la-verriere",
+     "page": 1
+    },
+    {
+     "document": "la-verriere",
+     "page": 2
+    },
+    {
+     "document": "la-verriere",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h47-missing",
+   "answer": "Résident | 340 € | 10 heures [Source 1, Page 2]\n\nBureau privé (2 postes) | 780 € | 20 heures [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.5,
+   "sources": [
+    {
+     "document": "la-verriere",
+     "page": 2
+    },
+    {
+     "document": "la-verriere",
+     "page": 3
+    },
+    {
+     "document": "la-verriere",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h48-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.8,
+   "sources": [
+    {
+     "document": "la-verriere",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h49-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.3,
+   "sources": [
+    {
+     "document": "la-verriere",
+     "page": 2
+    },
+    {
+     "document": "la-verriere",
+     "page": 1
+    },
+    {
+     "document": "la-verriere",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h50-natural",
+   "answer": "Coldvault reserves 640 pallet positions at its Meridian Park facility, kept between 0 °C and 4 °C. The agreement starts on 1 June 2027 and lasts 24 months. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 12.4,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 2
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h51-natural",
+   "answer": "Coldvault reserves 640 pallet positions at its Meridian Park facility, kept between 0 °C and 4 °C. The agreement starts on 1 June 2027 and lasts 24 months. [Source 2, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.8,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h52-natural",
+   "answer": "Storage per pallet per week | £2.10 | £2.25 [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.8,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 2
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h53-natural",
+   "answer": "Handling in per pallet | £4.50 | £4.80 [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 14.1,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 2
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h54-natural",
+   "answer": "Invoices are issued monthly and are due within 30 days. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 11.1,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 2
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h55-natural",
+   "answer": "Overdue amounts accrue interest at 1.5% per month. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.3,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h56-natural",
+   "answer": "Coldvault's liability for lost or damaged goods is capped at £250,000 per year. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.4,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h57-natural",
+   "answer": "The customer must insure the stored goods at full replacement value. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 10.9,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h58-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.2,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h59-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.8,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h60-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "After the first 12 months either party may terminate with 90 days of written notice."
+   ],
+   "ms": 8.1,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 2
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h61-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.5,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h62-natural",
+   "answer": "Adult members may borrow up to 10 items at a time. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 5.3,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    },
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h63-natural",
+   "answer": "Standard loans last 21 days and may be renewed twice unless another member has reserved the item. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 4.8,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h64-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Standard loans last 21 days and may be renewed twice unless another member has reserved the item."
+   ],
+   "ms": 6.3,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h65-natural",
+   "answer": "Standard loans last 21 days and may be renewed twice unless another member has reserved the item. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 4.9,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    },
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h66-natural",
+   "answer": "Reserved items are held at the counter for 5 days. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 5.9,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    },
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h67-natural",
+   "answer": "Lost items are charged at replacement cost plus a £3 processing fee. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 4.9,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    },
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h68-natural",
+   "answer": "Lost items are charged at replacement cost plus a £3 processing fee. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 5.7,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    },
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h69-natural",
+   "answer": "Staff must not waive charges above £20 without a supervisor. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.1,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    },
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h70-natural",
+   "answer": "Staff must not waive charges above £20 without a supervisor. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.0,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h71-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Adult members may borrow up to 10 items at a time."
+   ],
+   "ms": 5.4,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    },
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h72-missing",
+   "answer": "Reserved items are held at the counter for 5 days. [Source 2, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.7,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    },
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h73-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.2,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    },
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h74-natural",
+   "answer": "Membership grew from 1,040 to 1,180 households in 2027. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.8,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h75-natural",
+   "answer": "The cooperative owns three rooftop arrays with a combined capacity of 1.6 MW. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 6.1,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h76-natural",
+   "answer": "Members voted to pay a dividend of 3.2% on share capital. [Source 1, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.5,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h77-natural",
+   "answer": "The grid operator pays export income 45 days after each quarter ends. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.4,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h78-natural",
+   "answer": "The grid operator pays export income 45 days after each quarter ends. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.1,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h79-natural",
+   "answer": "Inverter faults caused 11 days of downtime at the school array. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.7,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h80-natural",
+   "answer": "Panel cleaning costs £1,900 per visit. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.7,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h81-natural",
+   "answer": "The board plans to add a battery store with 500 kWh of capacity in 2029. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 7.5,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h82-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "The grid operator pays export income 45 days after each quarter ends."
+   ],
+   "ms": 6.3,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h83-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Inverter faults caused 11 days of downtime at the school array."
+   ],
+   "ms": 8.1,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h84-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Inverter faults caused 11 days of downtime at the school array."
+   ],
+   "ms": 5.9,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h85-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.8,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h86-french",
+   "answer": "La médiathèque est ouverte le mardi, le jeudi et le vendredi de 10 h à 19 h, le mercredi et le samedi de 9 h 30 à 18 h. [Source 2, Page 1]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.5,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 3
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h87-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.6,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 1
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h88-french",
+   "answer": "Adulte hors commune | 28 € [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 8.0,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 2
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 3
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h89-french",
+   "answer": "Chaque inscrit peut emprunter jusqu'à 12 documents pour une durée de quatre semaines. [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.4,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 2
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 3
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h90-french",
+   "answer": "En cas de retard de plus de 15 jours, le prêt est suspendu jusqu'au retour des documents. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.7,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h91-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Un document perdu ou abîmé doit être remplacé ou remboursé à son prix d'achat."
+   ],
+   "ms": 8.2,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h92-french",
+   "answer": "Les boissons sont interdites dans les salles de lecture, sauf l'eau en bouteille fermée. [Source 1, Page 3]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 10.5,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 3
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h93-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "L'inscription donne accès aux postes informatiques."
+   ],
+   "ms": 9.4,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 1
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h94-french",
+   "answer": "Collectivité | 40 € [Source 1, Page 2]",
+   "status": "extractive",
+   "closest": [],
+   "ms": 9.6,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 2
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 1
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h95-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "Chaque inscrit peut emprunter jusqu'à 12 documents pour une durée de quatre semaines."
+   ],
+   "ms": 6.7,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 1
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h96-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.7,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 3
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h97-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [
+    "En cas de retard de plus de 15 jours, le prêt est suspendu jusqu'au retour des documents."
+   ],
+   "ms": 6.8,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 2
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h98-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.6,
+   "sources": [
+    {
+     "document": "tilleuls-charte",
+     "page": 1
+    },
+    {
+     "document": "tilleuls-charte",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h99-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.6,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 1
+    },
+    {
+     "document": "harbor-lease",
+     "page": 2
+    },
+    {
+     "document": "harbor-lease",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h100-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.9,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h101-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.2,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h102-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.5,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h103-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.8,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    },
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h104-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 12.1,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h105-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.5,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h106-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 9.1,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h107-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 11.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h108-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.6,
+   "sources": []
+  },
+  {
+   "id": "h109-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.0,
+   "sources": []
+  },
+  {
+   "id": "h110-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.4,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h111-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.3,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h112-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 11.0,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h113-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 10.7,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 3
+    },
+    {
+     "document": "harbor-lease",
+     "page": 2
+    },
+    {
+     "document": "harbor-lease",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h114-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.8,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 1
+    },
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h115-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 16.3,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h116-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.4,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h117-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.4,
+   "sources": []
+  },
+  {
+   "id": "h118-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 17.6,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h119-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.2,
+   "sources": []
+  },
+  {
+   "id": "h120-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.2,
+   "sources": []
+  },
+  {
+   "id": "h121-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 11.5,
+   "sources": []
+  },
+  {
+   "id": "h122-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.5,
+   "sources": []
+  },
+  {
+   "id": "h123-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 11.6,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h124-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 9.6,
+   "sources": [
+    {
+     "document": "harbor-lease",
+     "page": 1
+    },
+    {
+     "document": "harbor-lease",
+     "page": 2
+    },
+    {
+     "document": "harbor-lease",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h125-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.5,
+   "sources": [
+    {
+     "document": "meridian-agreement",
+     "page": 1
+    },
+    {
+     "document": "meridian-agreement",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h126-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 12.2,
+   "sources": []
+  },
+  {
+   "id": "h127-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.6,
+   "sources": []
+  },
+  {
+   "id": "h128-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.7,
+   "sources": []
+  },
+  {
+   "id": "h129-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 14.9,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h130-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.3,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h131-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.2,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h132-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.4,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h133-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.6,
+   "sources": []
+  },
+  {
+   "id": "h134-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 4.7,
+   "sources": []
+  },
+  {
+   "id": "h135-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.0,
+   "sources": []
+  },
+  {
+   "id": "h136-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.2,
+   "sources": []
+  },
+  {
+   "id": "h137-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.2,
+   "sources": []
+  },
+  {
+   "id": "h138-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.7,
+   "sources": []
+  },
+  {
+   "id": "h139-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.4,
+   "sources": [
+    {
+     "document": "ashford-handbook",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h140-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 10.8,
+   "sources": []
+  },
+  {
+   "id": "h141-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 4.7,
+   "sources": [
+    {
+     "document": "brightline-fleet",
+     "page": 1
+    },
+    {
+     "document": "brightline-fleet",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h142-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.5,
+   "sources": [
+    {
+     "document": "hillcrest-solar",
+     "page": 1
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 2
+    },
+    {
+     "document": "hillcrest-solar",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h143-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 8.0,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h144-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.0,
+   "sources": []
+  },
+  {
+   "id": "h145-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 4.2,
+   "sources": []
+  },
+  {
+   "id": "h146-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.6,
+   "sources": []
+  },
+  {
+   "id": "h147-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.1,
+   "sources": []
+  },
+  {
+   "id": "h148-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 7.6,
+   "sources": []
+  },
+  {
+   "id": "h149-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 4.8,
+   "sources": []
+  },
+  {
+   "id": "h150-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.6,
+   "sources": []
+  },
+  {
+   "id": "h151-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 15.4,
+   "sources": []
+  },
+  {
+   "id": "h152-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.0,
+   "sources": []
+  },
+  {
+   "id": "h153-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.6,
+   "sources": []
+  },
+  {
+   "id": "h154-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 10.4,
+   "sources": []
+  },
+  {
+   "id": "h155-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.2,
+   "sources": []
+  },
+  {
+   "id": "h156-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.9,
+   "sources": []
+  },
+  {
+   "id": "h157-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 9.2,
+   "sources": []
+  },
+  {
+   "id": "h158-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.7,
+   "sources": []
+  },
+  {
+   "id": "h159-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.2,
+   "sources": []
+  },
+  {
+   "id": "h160-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 5.7,
+   "sources": []
+  },
+  {
+   "id": "h161-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.2,
+   "sources": []
+  },
+  {
+   "id": "h162-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 13.4,
+   "sources": []
+  },
+  {
+   "id": "h163-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 6.6,
+   "sources": [
+    {
+     "document": "northwind-policy",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h164-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "closest": [],
+   "ms": 4.6,
+   "sources": []
+  }
+ ]
+}

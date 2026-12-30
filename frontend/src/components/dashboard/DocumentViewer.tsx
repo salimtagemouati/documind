@@ -6,6 +6,7 @@ import { showApiError } from '../../services/toasts'
 import type { DocumentAnalysis, DocumentItem, QueryAnswer, QueryHistoryItem } from '../../types'
 import { may } from '../../services/access'
 import { openOriginal } from '../../evidence/originals'
+import { suggestionsFor } from '../../evidence/suggestions'
 import type { ProgressEvent } from '../../hooks/useDocumentProgress'
 import RuntimeNotice from '../RuntimeNotice'
 import ShareDialog from '../ShareDialog'
@@ -69,6 +70,12 @@ export default function DocumentViewer({ doc, readOnly = false, progress, audien
     }
   }
 
+  // Known questions for a sample file. For an upload, the words it uses often.
+  const suggestions = (asked: string) => {
+    const known = suggestionsFor([name], asked).map(question => ({ label: question, question }))
+    return known.length ? known : (analysis?.keywords ?? []).slice(0, 3).map(word => ({ label: word, question: `What does it say about ${word}?` }))
+  }
+
   const facts = [
     doc.page_count ? `${doc.page_count} ${doc.page_count === 1 ? 'page' : 'pages'}` : '',
     doc.token_count ? `about ${doc.token_count.toLocaleString()} tokens` : '',
@@ -118,7 +125,8 @@ export default function DocumentViewer({ doc, readOnly = false, progress, audien
           {analysis.keywords.slice(0, 5).map(word => <button key={word} type="button" disabled={asking} onClick={() => void ask(`What does it say about ${word}?`)}>{word}</button>)}
         </div>}
         <div className="answers" aria-live="polite">
-          {answers.map((answer, i) => <Answer key={`${answer.query_id}-${answers.length - i}`} result={answer} file={{ id: doc.id, name }} isDemo={readOnly} startClosed={i > 0} />)}
+          {answers.map((answer, i) => <Answer key={`${answer.query_id}-${answers.length - i}`} result={answer} file={{ id: doc.id, name }} isDemo={readOnly} startClosed={i > 0}
+            suggestions={suggestions(answer.question)} onAsk={next => void ask(next)} busy={asking} />)}
         </div>
       </>}
       {tab === 'overview' && <Overview analysis={analysis} loading={analysisLoading} />}

@@ -17,6 +17,8 @@
 .steps li { display: flex; flex-direction: column; border-top: 1px solid #59636a; padding-top: 16px; }
 .steps h3 { font-size: 1.375rem; font-weight: 600; letter-spacing: -.02em; }
 .steps p { margin: 8px 0 18px; color: #c5ced3; max-width: 40ch; text-wrap: pretty; }
+.band-note { margin-top: clamp(32px, 4vw, 52px); max-width: 68ch; color: #c5ced3; font-size: .9375rem; text-wrap: pretty; }
+.band-note .link { color: #fff; text-decoration-color: #8b979e; }
 .steps .link { margin-top: auto; color: #fff; font-size: .875rem; text-decoration-color: #8b979e; align-self: flex-start; }
 
 .benchmark { display: grid; gap: 40px clamp(40px, 7vw, 112px); padding: clamp(56px, 8vw, 120px) var(--edge); max-width: 1480px; margin: auto; }

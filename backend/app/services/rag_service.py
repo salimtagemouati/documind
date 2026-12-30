@@ -290,6 +290,16 @@ async def _retrieve_private_chunks(
 
 
 # ─── Retrieval (Dense Vector + Sparse Keyword RRF) ───────────────────────────
+async def opening_chunks(db: AsyncSession, user_id: UUID, document_ids: Sequence[UUID]) -> list[dict]:
+    """The first passage of each document, with the same permission as the search."""
+    rows = await db.scalars(
+        select(DocumentChunk).join(Document, DocumentChunk.document_id == Document.id)
+        .where(Document.id.in_(document_ids), Document.id.in_(accessible_document_ids(user_id, "query")),
+               DocumentChunk.chunk_index == 0))
+    return [{"document_id": chunk.document_id, "content": chunk.content, "chunk_index": 0, "page_number": chunk.page_number,
+             "similarity_score": 0.0} for chunk in rows]
+
+
 async def document_texts(db: AsyncSession, user_id: UUID, document_ids: Sequence[UUID]) -> dict[UUID, str]:
     """Full text of the documents a question was asked about, to find out whose they are.
 

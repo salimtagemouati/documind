@@ -1,0 +1,2439 @@
+{
+ "name": "documind-demo-fit",
+ "labels": "AI-drafted, unreviewed",
+ "documents": [
+  {
+   "id": "linden",
+   "split": "sample",
+   "filename": "linden-agreement.pdf",
+   "language": "en",
+   "pages": [
+    "Linden Instruments Service agreement\nService agreement\nFictional sample for the DocuMind portfolio demo.\nThis agreement is between Linden Instruments and Harrow Street Laboratory.\n1. Equipment\nThe agreement covers one LX-40 spectrometer and its reference standard.\nThe equipment stays at the laboratory.\n2. Installation\nInstallation includes an on-site setup visit and calibration.\nThe standard setup fee is $90.\nLinden schedules the visit within 10 business days of delivery.\n3. Payment\nInvoices are due within 30 days of issue.\nLate balances carry interest of 1.5% per month.\nPage 1 of 2",
+    "Linden Instruments Service agreement\n4. Coverage\nThe warranty lasts 24 months from the installation date.\nReplacement parts and labor are included.\nDamage caused by unapproved modifications is not covered.\n5. Support\nSupport requests receive a reply within one business day.\nThe laboratory receives one calibration visit each year at no charge.\n6. Ending the agreement\nEither party may end this agreement with 60 days of written notice.\nPrepaid service fees are refunded for the unused period.\nSigned for Linden Instruments Signed for Harrow Street Laboratory\nPage 2 of 2"
+   ]
+  },
+  {
+   "id": "saas",
+   "split": "sample",
+   "filename": "SaaS_Master_Services_Agreement_2025.txt",
+   "language": "en",
+   "pages": [
+    "MASTER SERVICES AGREEMENT (MSA)\nEffective Date: January 15, 2025\nParties: CloudScale Systems Inc. (\"Provider\") and Enterprise Customer (\"Customer\")\nJurisdiction: State of Delaware, United States\n\n1. SCOPE OF SERVICES & SUBSCRIPTION\nProvider provides Customer non-exclusive, world-wide access to the CloudScale Platform via authenticated API and Web Console. Services include hosted document processing, semantic indexing, and analytics services as specified in each executed Order Form.\n\n2. SERVICE LEVEL AGREEMENT (SLA) & UPTIME COMMITMENT\nProvider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance.\nIf Provider fails to meet 99.9% uptime, Customer is eligible for Service Credits calculated as follows:\n- 99.0% to 99.89% uptime: 10% credit of monthly fees.\n- 95.0% to 98.99% uptime: 25% credit of monthly fees.\n- Less than 95.0% uptime: 50% credit of monthly fees.\nService Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments.\n\n3. LIMITATION OF LIABILITY\nEXCEPT FOR WILLFUL MISCONDUCT, GROSS NEGLIGENCE, OR INDEMNIFICATION OBLIGATIONS UNDER SECTION 5, NEITHER PARTY SHALL BE LIABLE FOR INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF PROFITS, DATA, OR REVENUE.\nTHE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000.\n\n4. DATA SECURITY & COMPLIANCE\nProvider maintains SOC-2 Type II certification, encrypts all Customer data at rest using AES-256 and in transit using TLS 1.3. Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) of 4 hours.\n\n5. INDEMNIFICATION\nProvider shall defend, indemnify, and hold harmless Customer against any third-party claims, suits, or actions alleging that the CloudScale Platform infringes or misappropriates any copyright, patent, or trade secret, provided Customer gives prompt written notice and control of defense to Provider.\n\n6. TERMINATION & DISPUTE RESOLUTION\nEither party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. This Agreement is governed by Delaware law without regard to conflict of law principles. Any dispute shall be resolved through binding arbitration in Wilmington, Delaware."
+   ]
+  },
+  {
+   "id": "quantum",
+   "split": "sample",
+   "filename": "QuantumDB_Distributed_Architecture_Spec.txt",
+   "language": "en",
+   "pages": [
+    "QUANTUMDB DISTRIBUTED ARCHITECTURE SPECIFICATION\nVersion: 3.4-RC\nAuthor: Distributed Systems Core Team\n\n1. SYSTEM OVERVIEW & ARCHITECTURAL TOPOLOGY\nQuantumDB is a horizontally scalable, linearly scalable distributed storage engine engineered for mission-critical write-heavy workloads. The architecture combines Log-Structured Merge-trees (LSM-trees) on individual storage nodes with a multi-group Raft consensus layer for distributed state machine replication.\n\n2. CONSENSUS & REPLICATION PROTOCOL\nReplication factor N is configured to 3 across distinct availability zones. Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms.\nWrite Consistency:\n- Quorum Write (W=2, R=2, N=3) guarantees strong consistency (linearizability) under network partitions not exceeding minority quorum.\n- When a client issues a PUT request, the Raft leader appends the entry to its local Write-Ahead Log (WAL), replicates to followers via gRPC, and acknowledges the client only after at least one follower confirms disk persistence.\n\n3. LOCAL STORAGE ENGINE (LSM-TREE)\nEach storage node executes a tiered LSM-tree engine:\n- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing.\n- Immutable MemTable: Read-only memory buffer queued for disk flush.\n- Level 0 (L0) to Level 4 (L4) SSTables: Immutable sorted string tables stored on NVMe storage.\n- Bloom Filters: Block-level Bloom filters with 10 bits per key reduce point lookup read amplification to under 1.2 I/O operations per query.\n\n4. COMPACTION & TOMBSTONE CLEANUP\nDeletions are recorded by appending a tombstone entry to the MemTable. To prevent disk bloat from deleted keys:\n- Tiered Leveled Compaction periodically merges overlapping SSTable key ranges from L(i) into L(i+1).\n- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys.\n\n5. PARTITIONING & FAILOVER\nKey-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. During leader failure, followers trigger election within 300ms, with zero data loss for acknowledged transactions."
+   ]
+  },
+  {
+   "id": "apex",
+   "split": "sample",
+   "filename": "ApexGlobal_Q4_Financial_Performance.txt",
+   "language": "en",
+   "pages": [
+    "APEXGLOBAL INC. FOURTH QUARTER & FULL YEAR EARNINGS REPORT\nDate: February 20, 2025\nAudited GAAP & Non-GAAP Financial Highlights\n\n1. REVENUE & TOP-LINE PERFORMANCE\nApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. Full fiscal year revenue reached $512.8 million, up 22.4% year-over-year.\n- Subscription Revenue: $128.2 million (90.0% of total revenue).\n- Professional Services & Support: $14.2 million (10.0% of total revenue).\nNet Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules.\n\n2. MARGINS & PROFITABILITY\n- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs.\n- Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year.\n- Adjusted EBITDA reached $31.6 million (22.2% EBITDA margin).\n\n3. BALANCE SHEET & CASH FLOW\nApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million.\nAs of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt.\n\n4. FISCAL YEAR FORWARD GUIDANCE\nFor the upcoming Fiscal Year, management projects:\n- Total Revenue between $620.0 million and $635.0 million (representing 21% to 24% annual growth).\n- Non-GAAP Operating Margin expanding to 19.0% - 20.5%.\n- Free Cash Flow conversion exceeding 22% of revenue.\nKey investment priorities include global multi-region datacenter expansion and automated cross-document intelligence capabilities."
+   ]
+  },
+  {
+   "id": "morrow",
+   "split": "dev",
+   "filename": "Morrow warehouse lease.pdf",
+   "language": "en",
+   "pages": [
+    "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 1 of 4\n\nWAREHOUSE LEASE\n\nThis lease is made between Eastgate Estates (the Landlord) and Morrow Textiles (the Tenant). The premises are Unit 9 of the Eastgate trading estate, with a floor area of 2,480 square metres. The term is six years from 1 October 2025.\n\nThe premises may be used for the storage of cloth and light cutting work and for no other purpose. Retail sales to the public are not allowed.",
+    "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 2 of 4\n\nRent and deposit\n\nThe yearly rent is £142,500, paid in four equal instalments on the usual quarter days. The Tenant pays a deposit of £23,750 before taking possession. The Landlord returns it within 30 days of the end of the term, less the cost of any damage.\n\nLate payment\n\nInterest of 3% a year above the base rate runs from the due date. The Landlord sends one written reminder first.",
+    "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 3 of 4\n\nRepairs\n\nThe Landlord maintains the roof, the frame and the yard drains. The Tenant maintains the doors, the lighting and the loading ramps, and has the sprinkler system tested every six months.\n\nVehicles\n\nThe Tenant may park up to 9 lorries in the yard overnight. Engines may not run between 22:00 and 06:00.",
+    "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 4 of 4\n\nEnding the lease\n\nThe Tenant may end the lease after the third year by giving twelve months' notice in writing. The Landlord may end it at once if rent is more than 45 days late.\n\nInsurance\n\nThe Landlord insures the building. The Tenant insures its own goods for at least £1.2 million and shows the certificate every April.\n\nDeposit account number: see schedule 3 (not attached)."
+   ]
+  },
+  {
+   "id": "inspection",
+   "split": "dev",
+   "filename": "inspection_nov.pdf",
+   "language": "en",
+   "pages": [
+    "Survey file 2026-118 · Page 1 of 2\n\nSITE INSPECTION REPORT\n\nHalden Logistics, Unit 7, Eastgate trading estate. Visit of 4 November 2026 by an independent surveyor.\n\nThe surveyor measured a floor area of 3,020 square metres. The loading ramps are in good order, and two lamps were out.",
+    "Survey file 2026-118 · Page 2 of 2\n\nYard and safety\n\nThe sign at the gate limits overnight parking to 11 lorries. The sprinkler log shows a test every six months.\n\nThe surveyor recommends repainting the yard markings before winter."
+   ]
+  },
+  {
+   "id": "stonecrop",
+   "split": "dev",
+   "filename": "policy schedule (2).pdf",
+   "language": "en",
+   "pages": [
+    "Fairlead Mutual · Property policy FM-20788 · Page 1 of 4\n\nPROPERTY INSURANCE POLICY\n\nInsurer: Fairlead Mutual. Policyholder: Stonecrop Marina Ltd. The policy covers the pontoons, the boatshed and the fuel berth at Tolsta Harbour. Cover runs from 1 July 2026 for two years.\n\nBoats owned by berth holders are not covered by this policy.",
+    "Fairlead Mutual · Property policy FM-20788 · Page 2 of 4\n\nSums insured\n\nThe pontoons are insured for £860,000 and the boatshed for £275,000. Stored fuel is insured for £18,000.\n\nExcess\n\nThe policyholder bears the first £2,500 of every claim, and the first £8,000 when the damage is caused by a storm.",
+    "Fairlead Mutual · Property policy FM-20788 · Page 3 of 4\n\nClaims\n\nDamage must be reported within ten days. Theft must be reported within 48 hours, with a police reference. An adjuster visits within eight working days.\n\nDuties\n\nThe policyholder has the pontoon chains inspected by a diver every 18 months and keeps the diver's report for four years. Fire extinguishers are serviced every spring.",
+    "Fairlead Mutual · Property policy FM-20788 · Page 4 of 4\n\nPremium\n\nThe yearly premium is £17,900. It may be paid in four instalments at no extra charge.\n\nCancellation\n\nThe policyholder may cancel by giving six weeks' notice. The insurer may cancel if the premium is 28 days overdue.\n\nAppendix B, the list of approved divers, is available on request."
+   ]
+  },
+  {
+   "id": "montclar",
+   "split": "dev",
+   "filename": "convention Montclar.pdf",
+   "language": "fr",
+   "pages": [
+    "Atelier Numérique du Ponant · Convention de formation · Page 1 sur 4\n\nCONVENTION DE FORMATION\n\nL'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde. Le cycle débute le 14 septembre 2026 et comprend douze séances de trois heures.",
+    "Atelier Numérique du Ponant · Convention de formation · Page 2 sur 4\n\nLieu et matériel\n\nLes séances ont lieu au gymnase annexe. L'organisme prête seize robots. Le lycée remplace tout robot perdu au prix de 320 euros.\n\nEncadrement\n\nUn formateur encadre au plus douze élèves. Un enseignant du lycée reste présent pendant toute la séance.",
+    "Atelier Numérique du Ponant · Convention de formation · Page 3 sur 4\n\nPrix\n\nLe cycle coûte 9 600 euros, payés en deux fois. Une séance annulée moins de dix jours avant sa date reste due.\n\nAssurance\n\nLe lycée assure les élèves. L'organisme assure son matériel pendant le transport.",
+    "Atelier Numérique du Ponant · Convention de formation · Page 4 sur 4\n\nÉvaluation\n\nChaque élève présente un projet le 12 mars 2027. Une attestation est remise aux élèves présents à au moins dix séances.\n\nImages\n\nAucune photo des élèves n'est prise sans l'autorisation écrite des parents.\n\nFin de la convention\n\nChaque partie peut mettre fin à la convention avec un préavis de trente jours."
+   ]
+  },
+  {
+   "id": "kerdrel",
+   "split": "dev",
+   "filename": "convention_2.pdf",
+   "language": "fr",
+   "pages": [
+    "Atelier Numérique du Ponant · Convention de formation · Page 1 sur 4\n\nCONVENTION DE FORMATION\n\nL'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première. Le cycle débute le 5 octobre 2026 et comprend neuf séances de deux heures.",
+    "Atelier Numérique du Ponant · Convention de formation · Page 2 sur 4\n\nLieu et matériel\n\nLes séances ont lieu dans la salle polyvalente. L'organisme prête dix robots. Le lycée remplace tout robot perdu au prix de 275 euros.\n\nEncadrement\n\nUn formateur encadre au plus dix élèves. Un enseignant du lycée reste présent pendant toute la séance.",
+    "Atelier Numérique du Ponant · Convention de formation · Page 3 sur 4\n\nPrix\n\nLe cycle coûte 5 400 euros, payés en trois fois. Une séance annulée moins de cinq jours avant sa date reste due.\n\nAssurance\n\nLe lycée assure les élèves. L'organisme assure son matériel pendant le transport.",
+    "Atelier Numérique du Ponant · Convention de formation · Page 4 sur 4\n\nÉvaluation\n\nChaque élève présente un projet le 9 avril 2027. Une attestation est remise aux élèves présents à au moins huit séances.\n\nImages\n\nAucune photo des élèves n'est prise sans l'autorisation écrite des parents.\n\nFin de la convention\n\nChaque partie peut mettre fin à la convention avec un préavis de quarante-cinq jours."
+   ]
+  },
+  {
+   "id": "lab5",
+   "split": "dev",
+   "filename": "lab handbook ed5.pdf",
+   "language": "en",
+   "pages": [
+    "Thornbury Institute · Page 1 of 2\n\nTHORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 5\n\nEdition of 8 January 2024.\n\nEye wash stations are tested every two weeks. At most 2 litres of solvent may be kept on a bench.\n\nOne person may work alone in the laboratory until 20:00.",
+    "Thornbury Institute · Page 2 of 2\n\nWaste and incidents\n\nBroken glass goes in the yellow bin. Incidents are reported within three days.\n\nVisitors are accompanied at all times."
+   ]
+  },
+  {
+   "id": "refuges",
+   "split": "dev",
+   "filename": "guide_refuges.pdf",
+   "language": "fr",
+   "pages": [
+    "Massif d'Orvel · Guide des refuges · Page 1 sur 5\n\nGUIDE DES REFUGES DU MASSIF D'ORVEL\n\nThis document covers Cressane, Montfaux and Valoure. Each section applies to one of them only.",
+    "Massif d'Orvel · Guide des refuges · Page 2 sur 5\n\nCouchage: Cressane\n\nLe refuge compte 24 lits.\n\nCouchage: Montfaux\n\nLe refuge compte 38 lits.\n\nCouchage: Valoure\n\nLe refuge compte 16 lits.",
+    "Massif d'Orvel · Guide des refuges · Page 3 sur 5\n\nRepas: Cressane\n\nLe dîner est servi à 18 h 30.\n\nRepas: Montfaux\n\nLe dîner est servi à 19 h 15.\n\nRepas: Valoure\n\nLe dîner est servi à 19 h 45.",
+    "Massif d'Orvel · Guide des refuges · Page 4 sur 5\n\nEau: Cressane\n\nL'eau vient de la source voisine.\n\nEau: Montfaux\n\nL'eau est livrée par hélicoptère.\n\nEau: Valoure\n\nL'eau de pluie est filtrée sur place.",
+    "Massif d'Orvel · Guide des refuges · Page 5 sur 5\n\nTarif: Cressane\n\nUne nuit coûte 31 euros par personne.\n\nTarif: Montfaux\n\nUne nuit coûte 27 euros par personne.\n\nTarif: Valoure\n\nUne nuit coûte 22 euros par personne."
+   ]
+  },
+  {
+   "id": "quillon",
+   "split": "dev",
+   "filename": "catering_signed.pdf",
+   "language": "en",
+   "pages": [
+    "Saffron Table · Catering agreement · Page 1 of 3\n\nCATERING AGREEMENT\n\nThis agreement is made between Saffron Table (the Caterer) and Quillon School (the School). It starts on 2 September 2026 and runs for two school years.",
+    "Saffron Table · Catering agreement · Page 2 of 3\n\nMeals\n\nA pupil's lunch costs £3.10. The Caterer serves lunch from 11:45. Pupils with allergies are listed ten days before each term.\n\nHygiene\n\nThe kitchen fridges are checked twice a day. The School provides the ovens and pays for the gas.",
+    "Saffron Table · Catering agreement · Page 3 of 3\n\nPayment\n\nInvoices are paid within 21 days. The Caterer may raise its prices by at most 3% a year.\n\nEnding the agreement\n\nEither party may leave with five months' notice. The kitchen plan in annex C is not attached."
+   ]
+  },
+  {
+   "id": "ferries",
+   "split": "dev",
+   "filename": "guide_golfe.pdf",
+   "language": "fr",
+   "pages": [
+    "Golfe · Guide des liaisons · Page 1 sur 4\n\nGUIDE DES LIAISONS MARITIMES DU GOLFE\n\nCe guide concerne les ports de Kerlann, Port-Madec et Trévignac. Chaque rubrique vaut pour un seul port.",
+    "Golfe · Guide des liaisons · Page 2 sur 4\n\nEmbarquement: Kerlann\n\nL'embarquement ferme 25 minutes avant le départ.\n\nEmbarquement: Port-Madec\n\nL'embarquement ferme 40 minutes avant le départ.\n\nEmbarquement: Trévignac\n\nL'embarquement ferme 15 minutes avant le départ.",
+    "Golfe · Guide des liaisons · Page 3 sur 4\n\nVélos: Kerlann\n\nUn vélo coûte 6 euros.\n\nVélos: Port-Madec\n\nLes vélos voyagent gratuitement.\n\nVélos: Trévignac\n\nUn vélo coûte 9 euros.",
+    "Golfe · Guide des liaisons · Page 4 sur 4\n\nConsigne: Kerlann\n\nLa consigne se trouve près du phare.\n\nConsigne: Port-Madec\n\nLa consigne se trouve dans l'ancienne criée.\n\nConsigne: Trévignac\n\nLa consigne se trouve derrière la capitainerie."
+   ]
+  },
+  {
+   "id": "archive",
+   "split": "dev",
+   "filename": "reglement_2025.pdf",
+   "language": "fr",
+   "pages": [
+    "Ville de Morlange · Page 1 sur 2\n\nARCHIVES DE LA VILLE DE MORLANGE, RÈGLEMENT DE 2025\n\nCe règlement s'applique à partir du 6 janvier 2025.\n\nLa salle de lecture ouvre à 9 h 30. Un lecteur peut demander cinq cartons par jour.",
+    "Ville de Morlange · Page 2 sur 2\n\nCopies\n\nUne copie coûte 0,30 euro. Les photographies sans flash sont permises.\n\nLe règlement est affiché à l'entrée."
+   ]
+  },
+  {
+   "id": "log",
+   "split": "dev",
+   "filename": "log week 15.pdf",
+   "language": "en",
+   "pages": [
+    "Wexcombe · Page 1 of 2\n\nSITE LOG\n\nWexcombe site of Mirefield Builders, week of 6 April 2026.\n\nThe notice on the crane says that work stops when the wind reaches 44 miles an hour. The plate on the crane shows a maximum lift of 5 tonnes.",
+    "Wexcombe · Page 2 of 2\n\nVisitors and stock\n\nSeven visitors signed the book. The log shows that the crane was greased every 21 days. A lost helmet costs £18.\n\nThe site office opens at 7:15. Two apprentices began on Tuesday."
+   ]
+  },
+  {
+   "id": "courrier",
+   "split": "dev",
+   "filename": "courrier.pdf",
+   "language": "fr",
+   "pages": [
+    "Lac d'Aubrac · Page 1 sur 2\n\nLettre aux familles\n\nChers parents de la colonie du lac d'Aubrac, voici les dernières informations.\n\nLe séjour coûte 790 euros, à régler avant le 1er juin. Le car part à 8 h 20 de la place du marché.",
+    "Lac d'Aubrac · Page 2 sur 2\n\nInformations pratiques\n\nLes enfants se couchent à 22 h. Le sac ne doit pas peser plus de 12 kilos.\n\nUn médecin passe tous les trois jours."
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "d01-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "morrow"
+   ],
+   "question": "What is the total annual rent for the warehouse?",
+   "expect": "answer",
+   "required": [
+    [
+     "The yearly rent is £142,500, paid in four equal instalments on the usual quarter days"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d02-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "morrow"
+   ],
+   "question": "How long is the lease term and when does it start?",
+   "expect": "answer",
+   "required": [
+    [
+     "The term is six years from 1 October 2025"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d03-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "morrow"
+   ],
+   "question": "What is the required security deposit amount?",
+   "expect": "answer",
+   "required": [
+    [
+     "The Tenant pays a deposit of £23,750 before taking possession"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d04-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "morrow"
+   ],
+   "question": "Who is responsible for maintaining the roof and loading ramps?",
+   "expect": "answer",
+   "required": [
+    [
+     "The Landlord maintains the roof, the frame and the yard drains. The Tenant maintains the doors, the lighting and the loading ramps, and has the sprinkler system tested every six months"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d05-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "morrow"
+   ],
+   "question": "What are the rules regarding vehicle parking and engine usage?",
+   "expect": "answer",
+   "required": [
+    [
+     "The Tenant may park up to 9 lorries in the yard overnight. Engines may not run between 22:00 and 06:00"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d06-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "morrow"
+   ],
+   "question": "Under what conditions can the Landlord terminate the lease early?",
+   "expect": "answer",
+   "required": [
+    [
+     "The Landlord may end it at once if rent is more than 45 days late"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d07-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "morrow"
+   ],
+   "question": "What is the minimum insurance coverage required for the Tenant's goods?",
+   "expect": "answer",
+   "required": [
+    [
+     "The Tenant insures its own goods for at least £1.2 million and shows the certificate every April"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d08-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "morrow"
+   ],
+   "question": "What specific activities are permitted inside the warehouse?",
+   "expect": "answer",
+   "required": [
+    [
+     "The premises may be used for the storage of cloth and light cutting work and for no other purpose"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d09-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "morrow"
+   ],
+   "question": "When is the deposit returned to the Tenant?",
+   "expect": "answer",
+   "required": [
+    [
+     "The Landlord returns it within 30 days of the end of the term, less the cost of any damage"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d10-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "morrow"
+   ],
+   "question": "Can the Tenant sublet the warehouse to a third party?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d11-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "inspection"
+   ],
+   "question": "What is the total floor area of the site?",
+   "expect": "answer",
+   "required": [
+    [
+     "The surveyor measured a floor area of 3,020 square metres"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d12-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "inspection"
+   ],
+   "question": "When did the independent surveyor visit the site?",
+   "expect": "answer",
+   "required": [
+    [
+     "Visit of 4 November 2026 by an independent surveyor"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d13-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "inspection"
+   ],
+   "question": "How many lamps were found to be out during the inspection?",
+   "expect": "answer",
+   "required": [
+    [
+     "The loading ramps are in good order, and two lamps were out"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d14-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "inspection"
+   ],
+   "question": "What is the limit for overnight parking at the gate?",
+   "expect": "answer",
+   "required": [
+    [
+     "The sign at the gate limits overnight parking to 11 lorries"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d15-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "inspection"
+   ],
+   "question": "How often are the sprinklers tested according to the log?",
+   "expect": "answer",
+   "required": [
+    [
+     "The sprinkler log shows a test every six months"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d16-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "inspection"
+   ],
+   "question": "What maintenance does the surveyor recommend for the yard?",
+   "expect": "answer",
+   "required": [
+    [
+     "The surveyor recommends repainting the yard markings before winter"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d17-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "inspection"
+   ],
+   "question": "What is the name and location of the site inspected?",
+   "expect": "answer",
+   "required": [
+    [
+     "Halden Logistics, Unit 7, Eastgate trading estate"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d18-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "inspection"
+   ],
+   "question": "Are the loading ramps in good condition?",
+   "expect": "answer",
+   "required": [
+    [
+     "The loading ramps are in good order, and two lamps were out"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d19-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "inspection"
+   ],
+   "question": "Who conducted the site inspection?",
+   "expect": "answer",
+   "required": [
+    [
+     "Visit of 4 November 2026 by an independent surveyor"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d20-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "inspection"
+   ],
+   "question": "How many total lamps are installed on the site?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d21-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "inspection"
+   ],
+   "question": "What specific type of paint should be used for the yard markings?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d22-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "stonecrop"
+   ],
+   "question": "Who is the policyholder for this property insurance?",
+   "expect": "answer",
+   "required": [
+    [
+     "Policyholder: Stonecrop Marina Ltd"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d23-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "stonecrop"
+   ],
+   "question": "What is the start date of the cover?",
+   "expect": "answer",
+   "required": [
+    [
+     "Cover runs from 1 July 2026 for two years"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d24-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "stonecrop"
+   ],
+   "question": "How much is the pontoons insured for?",
+   "expect": "answer",
+   "required": [
+    [
+     "The pontoons are insured for £860,000 and the boatshed for £275,000"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d25-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "stonecrop"
+   ],
+   "question": "What is the excess for storm damage?",
+   "expect": "answer",
+   "required": [
+    [
+     "The policyholder bears the first £2,500 of every claim, and the first £8,000 when the damage is caused by a storm"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d26-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "stonecrop"
+   ],
+   "question": "How quickly must theft be reported?",
+   "expect": "answer",
+   "required": [
+    [
+     "Theft must be reported within 48 hours, with a police reference"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d27-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "stonecrop"
+   ],
+   "question": "When must general damage be reported?",
+   "expect": "answer",
+   "required": [
+    [
+     "Damage must be reported within ten days"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d28-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "stonecrop"
+   ],
+   "question": "How often must pontoon chains be inspected?",
+   "expect": "answer",
+   "required": [
+    [
+     "The policyholder has the pontoon chains inspected by a diver every 18 months and keeps the diver's report for four years"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d29-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "stonecrop"
+   ],
+   "question": "What is the yearly premium cost?",
+   "expect": "answer",
+   "required": [
+    [
+     "The yearly premium is £17,900"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d30-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "stonecrop"
+   ],
+   "question": "Can the policyholder cancel the policy early?",
+   "expect": "answer",
+   "required": [
+    [
+     "The policyholder may cancel by giving six weeks' notice"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d31-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "montclar"
+   ],
+   "question": "Quel est le lieu prévu pour les séances de robotique ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Les séances ont lieu au gymnase annexe"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d32-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "montclar"
+   ],
+   "question": "Combien de robots l'organisme prête-t-il aux élèves ?",
+   "expect": "answer",
+   "required": [
+    [
+     "L'organisme prête seize robots"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d33-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "montclar"
+   ],
+   "question": "Quel est le coût total du cycle de formation ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le cycle coûte 9 600 euros, payés en deux fois"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d34-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "montclar"
+   ],
+   "question": "Quel est le montant à payer si un robot est perdu ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le lycée remplace tout robot perdu au prix de 320 euros"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d35-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "montclar"
+   ],
+   "question": "Combien d'élèves peut encadrer un seul formateur ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Un formateur encadre au plus douze élèves"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d36-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "montclar"
+   ],
+   "question": "À quelle date les élèves doivent-ils présenter leur projet final ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Chaque élève présente un projet le 12 mars 2027"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d37-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "montclar"
+   ],
+   "question": "Combien de séances doit-on assister pour obtenir l'attestation ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Une attestation est remise aux élèves présents à au moins dix séances"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d38-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "montclar"
+   ],
+   "question": "Qui est responsable de l'assurance des élèves ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le lycée assure les élèves"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d39-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "montclar"
+   ],
+   "question": "Quel est le délai de préavis pour mettre fin à la convention ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Chaque partie peut mettre fin à la convention avec un préavis de trente jours"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d40-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "montclar"
+   ],
+   "question": "Que se passe-t-il si un élève est blessé pendant une séance ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d41-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "montclar"
+   ],
+   "question": "Y a-t-il des frais de déplacement prévus pour les élèves ou les formateurs ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d42-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "kerdrel"
+   ],
+   "question": "À quelle date commence le cycle de formation ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le cycle débute le 5 octobre 2026 et comprend neuf séances de deux heures"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d43-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "kerdrel"
+   ],
+   "question": "Combien de séances sont prévues au total pour ce cycle ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le cycle débute le 5 octobre 2026 et comprend neuf séances de deux heures"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d44-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "kerdrel"
+   ],
+   "question": "Où se déroulent les séances de formation ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Les séances ont lieu dans la salle polyvalente"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d45-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "kerdrel"
+   ],
+   "question": "Qui est responsable de l'encadrement des élèves pendant les séances ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Un formateur encadre au plus dix élèves. Un enseignant du lycée reste présent pendant toute la séance"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d46-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "kerdrel"
+   ],
+   "question": "Quel est le coût total du cycle de formation ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le cycle coûte 5 400 euros, payés en trois fois"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d47-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "kerdrel"
+   ],
+   "question": "Comment les paiements doivent-ils être effectués ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le cycle coûte 5 400 euros, payés en trois fois"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d48-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "kerdrel"
+   ],
+   "question": "Quelles sont les conditions pour obtenir l'attestation de réussite ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Une attestation est remise aux élèves présents à au moins huit séances"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d49-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "kerdrel"
+   ],
+   "question": "Qui est chargé de l'assurance des élèves et du matériel ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le lycée assure les élèves. L'organisme assure son matériel pendant le transport"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d50-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "kerdrel"
+   ],
+   "question": "Que se passe-t-il si un élève est absent pour une raison médicale justifiée ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d51-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "kerdrel"
+   ],
+   "question": "Y a-t-il une possibilité de remboursement partiel en cas d'annulation de la convention ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d52-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "kerdrel"
+   ],
+   "question": "Le matériel prêté est-il disponible pour un usage personnel en dehors des heures de cours ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d53-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "lab5"
+   ],
+   "question": "How often are eye wash stations tested?",
+   "expect": "answer",
+   "required": [
+    [
+     "Eye wash stations are tested every two weeks"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d54-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "lab5"
+   ],
+   "question": "What is the maximum amount of solvent allowed on a bench?",
+   "expect": "answer",
+   "required": [
+    [
+     "At most 2 litres of solvent may be kept on a bench"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d55-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "lab5"
+   ],
+   "question": "Until what time can one person work alone in the laboratory?",
+   "expect": "answer",
+   "required": [
+    [
+     "One person may work alone in the laboratory until 20:00"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d56-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "lab5"
+   ],
+   "question": "Where should broken glass be disposed of?",
+   "expect": "answer",
+   "required": [
+    [
+     "Broken glass goes in the yellow bin"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d57-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "lab5"
+   ],
+   "question": "What is the deadline for reporting incidents?",
+   "expect": "answer",
+   "required": [
+    [
+     "Incidents are reported within three days"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d58-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "lab5"
+   ],
+   "question": "Are visitors allowed to be alone in the laboratory?",
+   "expect": "answer",
+   "required": [
+    [
+     "Visitors are accompanied at all times"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d59-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "lab5"
+   ],
+   "question": "What is the current edition of the Thornbury Institute Laboratory Handbook?",
+   "expect": "answer",
+   "required": [
+    [
+     "THORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 5"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d60-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "lab5"
+   ],
+   "question": "When was the current edition of the handbook published?",
+   "expect": "answer",
+   "required": [
+    [
+     "Edition of 8 January 2024"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d61-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "lab5"
+   ],
+   "question": "What color bin is used for broken glass?",
+   "expect": "answer",
+   "required": [
+    [
+     "Broken glass goes in the yellow bin"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d62-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "lab5"
+   ],
+   "question": "What happens if a visitor refuses to be accompanied by staff?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d63-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "lab5"
+   ],
+   "question": "What type of solvent is permitted on the bench?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d64-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "Combien de lits y a-t-il au refuge de Cressane ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le refuge compte 24 lits"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d65-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "À quelle heure le dîner est-il servi au refuge de Montfaux ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le dîner est servi à 19 h 15"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d66-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "D'où provient l'eau au refuge de Valoure ?",
+   "expect": "answer",
+   "required": [
+    [
+     "L'eau de pluie est filtrée sur place"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d67-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "Quel est le prix d'une nuit au refuge de Cressane ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Une nuit coûte 31 euros par personne"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d68-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "Le refuge de Montfaux dispose-t-il d'une source d'eau ?",
+   "expect": "answer",
+   "required": [
+    [
+     "L'eau est livrée par hélicoptère"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d69-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "Combien de lits peut accueillir le refuge de Valoure ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le refuge compte 16 lits"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d70-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "À quelle heure commence le repas du soir au refuge de Cressane ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le dîner est servi à 18 h 30"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d71-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "Quel est le tarif pour une nuit au refuge de Montfaux ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Une nuit coûte 27 euros par personne"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d72-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "Le refuge de Cressane utilise-t-il une source voisine pour l'eau ?",
+   "expect": "answer",
+   "required": [
+    [
+     "L'eau vient de la source voisine"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d73-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "Y a-t-il des restrictions pour les personnes allergiques aux aliments servis ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d74-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "Le refuge de Valoure est-il accessible aux personnes à mobilité réduite ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d75-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "Faut-il réserver à l'avance pour dormir dans ces refuges ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d76-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "refuges"
+   ],
+   "question": "Quels sont les horaires d'ouverture du bureau d'accueil pour ces refuges ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d77-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "quillon"
+   ],
+   "question": "When does the catering agreement start?",
+   "expect": "answer",
+   "required": [
+    [
+     "It starts on 2 September 2026"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d78-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "quillon"
+   ],
+   "question": "What is the cost of a pupil's lunch?",
+   "expect": "answer",
+   "required": [
+    [
+     "A pupil's lunch costs £3.10"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d79-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "quillon"
+   ],
+   "question": "At what time is lunch served?",
+   "expect": "answer",
+   "required": [
+    [
+     "The Caterer serves lunch from 11:45"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d80-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "quillon"
+   ],
+   "question": "How far in advance must allergy information be provided?",
+   "expect": "answer",
+   "required": [
+    [
+     "Pupils with allergies are listed ten days before each term"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d81-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "quillon"
+   ],
+   "question": "How often are the kitchen fridges checked?",
+   "expect": "answer",
+   "required": [
+    [
+     "The kitchen fridges are checked twice a day"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d82-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "quillon"
+   ],
+   "question": "Who pays for the gas used in the ovens?",
+   "expect": "answer",
+   "required": [
+    [
+     "The School provides the ovens and pays for the gas"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d83-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "quillon"
+   ],
+   "question": "What is the payment deadline for invoices?",
+   "expect": "answer",
+   "required": [
+    [
+     "Invoices are paid within 21 days"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d84-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "quillon"
+   ],
+   "question": "What is the maximum annual price increase allowed?",
+   "expect": "answer",
+   "required": [
+    [
+     "The Caterer may raise its prices by at most 3% a year"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d85-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "quillon"
+   ],
+   "question": "What is the name of the person signing for the School?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d86-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "quillon"
+   ],
+   "question": "Is there a specific menu provided in the agreement?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d87-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "ferries"
+   ],
+   "question": "À quelle heure doit-on être à bord pour le départ depuis Kerlann ?",
+   "expect": "answer",
+   "required": [
+    [
+     "L'embarquement ferme 25 minutes avant le départ"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d88-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "ferries"
+   ],
+   "question": "Combien coûte le transport d'un vélo à Port-Madec ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Les vélos voyagent gratuitement"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d89-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "ferries"
+   ],
+   "question": "Où se trouve la consigne à Trévignac ?",
+   "expect": "answer",
+   "required": [
+    [
+     "La consigne se trouve derrière la capitainerie"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d90-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "ferries"
+   ],
+   "question": "Faut-il payer pour emmener son vélo à Kerlann ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Un vélo coûte 6 euros"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d91-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "ferries"
+   ],
+   "question": "Où se trouve la consigne à Port-Madec ?",
+   "expect": "answer",
+   "required": [
+    [
+     "La consigne se trouve dans l'ancienne criée"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d92-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "ferries"
+   ],
+   "question": "Ce guide concerne-t-il tous les ports de la région ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Ce guide concerne les ports de Kerlann, Port-Madec et Trévignac"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d93-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "ferries"
+   ],
+   "question": "Combien coûte le transport d'un vélo à Trévignac ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Un vélo coûte 9 euros"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d94-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "ferries"
+   ],
+   "question": "À quelle heure doit-on être à bord pour le départ depuis Trévignac ?",
+   "expect": "answer",
+   "required": [
+    [
+     "L'embarquement ferme 15 minutes avant le départ"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d95-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "ferries"
+   ],
+   "question": "Y a-t-il des jours fériés où les liaisons maritimes sont suspendues ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d96-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "ferries"
+   ],
+   "question": "Quels sont les horaires exacts de départ des bateaux ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d97-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "ferries"
+   ],
+   "question": "Peut-on transporter des animaux de compagnie sur ces navettes ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d98-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "ferries"
+   ],
+   "question": "Quels sont les tarifs pour le transport de véhicules autres que les vélos (voitures, motos) ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d99-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "archive"
+   ],
+   "question": "À quelle date ce règlement entre en vigueur ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Ce règlement s'applique à partir du 6 janvier 2025"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d100-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "archive"
+   ],
+   "question": "À quelle heure la salle de lecture s'ouvre-t-elle ?",
+   "expect": "answer",
+   "required": [
+    [
+     "La salle de lecture ouvre à 9 h 30"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d101-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "archive"
+   ],
+   "question": "Combien de cartons un lecteur peut-il emprunter par jour ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Un lecteur peut demander cinq cartons par jour"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d102-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "archive"
+   ],
+   "question": "Quel est le prix d'une copie ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Une copie coûte 0,30 euro"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d103-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "archive"
+   ],
+   "question": "Les photographies sont-elles autorisées dans la salle ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Les photographies sans flash sont permises"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d104-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "archive"
+   ],
+   "question": "Où peut-on consulter le règlement ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le règlement est affiché à l'entrée"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d105-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "archive"
+   ],
+   "question": "De quelle année date ce règlement ?",
+   "expect": "answer",
+   "required": [
+    [
+     "ARCHIVES DE LA VILLE DE MORLANGE, RÈGLEMENT DE 2025"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d106-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "archive"
+   ],
+   "question": "Y a-t-il des heures de fermeture pour la salle de lecture ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d107-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "archive"
+   ],
+   "question": "Peut-on emprunter des livres en dehors de la ville de Morlange ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d108-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "archive"
+   ],
+   "question": "Quels types de documents sont disponibles pour la consultation ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d109-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "archive"
+   ],
+   "question": "Y a-t-il des conditions particulières pour les mineurs ou les personnes handicapées ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d110-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "log"
+   ],
+   "question": "What is the maximum lift capacity of the crane at the Wexcombe site?",
+   "expect": "answer",
+   "required": [
+    [
+     "The plate on the crane shows a maximum lift of 5 tonnes"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d111-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "log"
+   ],
+   "question": "At what wind speed does work stop at the Wexcombe site?",
+   "expect": "answer",
+   "required": [
+    [
+     "The notice on the crane says that work stops when the wind reaches 44 miles an hour"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d112-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "log"
+   ],
+   "question": "How much does a lost helmet cost?",
+   "expect": "answer",
+   "required": [
+    [
+     "A lost helmet costs £18"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d113-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "log"
+   ],
+   "question": "When does the site office open?",
+   "expect": "answer",
+   "required": [
+    [
+     "The site office opens at 7:15"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d114-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "log"
+   ],
+   "question": "How many visitors signed the book at the Wexcombe site?",
+   "expect": "answer",
+   "required": [
+    [
+     "Seven visitors signed the book"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d115-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "log"
+   ],
+   "question": "How often is the crane greased at the Wexcombe site?",
+   "expect": "answer",
+   "required": [
+    [
+     "The log shows that the crane was greased every 21 days"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d116-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "log"
+   ],
+   "question": "When did the two apprentices start work?",
+   "expect": "answer",
+   "required": [
+    [
+     "Two apprentices began on Tuesday"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d117-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "log"
+   ],
+   "question": "Who is the construction company for the Wexcombe site?",
+   "expect": "answer",
+   "required": [
+    [
+     "Wexcombe site of Mirefield Builders, week of 6 April 2026"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d118-natural",
+   "split": "dev",
+   "category": "natural",
+   "language": "en",
+   "documents": [
+    "log"
+   ],
+   "question": "What is the date of the site log provided?",
+   "expect": "answer",
+   "required": [
+    [
+     "Wexcombe site of Mirefield Builders, week of 6 April 2026"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d119-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "log"
+   ],
+   "question": "What are the site office closing hours?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d120-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "en",
+   "documents": [
+    "log"
+   ],
+   "question": "Are there any other safety notices besides the wind speed limit?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d121-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "courrier"
+   ],
+   "question": "Combien coûte le séjour au lac d'Aubrac ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le séjour coûte 790 euros"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d122-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "courrier"
+   ],
+   "question": "Quelle est la date limite pour régler le paiement ?",
+   "expect": "answer",
+   "required": [
+    [
+     "à régler avant le 1er juin"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d123-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "courrier"
+   ],
+   "question": "À quelle heure part le car ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le car part à 8 h 20"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d124-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "courrier"
+   ],
+   "question": "À quelle heure les enfants doivent-ils se coucher ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Les enfants se couchent à 22 h"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d125-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "courrier"
+   ],
+   "question": "Quel est le poids maximum autorisé pour le sac ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Le sac ne doit pas peser plus de 12 kilos"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d126-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "courrier"
+   ],
+   "question": "À quelle fréquence un médecin est présent ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Un médecin passe tous les trois jours"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d127-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "courrier"
+   ],
+   "question": "Où se trouve le point de départ du car ?",
+   "expect": "answer",
+   "required": [
+    [
+     "de la place du marché"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d128-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "courrier"
+   ],
+   "question": "À qui s'adresse cette lettre ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Chers parents de la colonie du lac d'Aubrac"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d129-french",
+   "split": "dev",
+   "category": "french",
+   "language": "fr",
+   "documents": [
+    "courrier"
+   ],
+   "question": "Y a-t-il un personnel médical sur place ?",
+   "expect": "answer",
+   "required": [
+    [
+     "Un médecin passe tous les trois jours"
+    ]
+   ],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d130-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "courrier"
+   ],
+   "question": "Y a-t-il des repas inclus dans le prix ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d131-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "courrier"
+   ],
+   "question": "Peut-on emporter des animaux ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  },
+  {
+   "id": "d132-missing",
+   "split": "dev",
+   "category": "missing",
+   "language": "fr",
+   "documents": [
+    "courrier"
+   ],
+   "question": "Quels sont les jours de la colonie ?",
+   "expect": "decline",
+   "required": [],
+   "also": [],
+   "wrong": ""
+  }
+ ]
+}

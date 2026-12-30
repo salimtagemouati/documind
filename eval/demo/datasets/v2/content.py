@@ -1,0 +1,82 @@
+"""Questions of documind-demo-v2: unseen questions for the code frozen after the v1 result. Same format as v1.
+
+Fictional, AI-drafted, unreviewed. Written after the freeze and run once.
+"""
+A, D, E = "answer", "decline", "either"
+
+DOCUMENTS = {"dev": {}, "heldout": {
+    "vet": ("willowmere-pet-plan.pdf", "en", [
+        "Willowmere Veterinary Clinic · Pet care plan\nWhat you get\nThe plan pays for two check-ups a year and all routine vaccinations. Dental cleaning is half price.\nThe monthly fee is $24 for a dog and $17 for a cat.\nPage 1 of 2",
+        "Willowmere Veterinary Clinic · Pet care plan\nLimits\nSurgery and overnight stays are not part of the plan. Animals older than 9 years cannot join.\nEmergencies\nOutside surgery hours, ring the night line on extension 4. Dr. Imogen Tarrant leads the emergency team.\nStopping the plan\nThe plan runs for 12 months and then renews by itself. To stop it, write to us before the renewal date.\nPage 2 of 2"]),
+    "ascenseur": ("contrat-ascenseur.pdf", "fr", [
+        "Contrat d'entretien · Ascenseur de la résidence Les Tilleuls\nVisites\nLe technicien contrôle l'ascenseur toutes les six semaines. Il nettoie la cabine et vérifie les câbles.\nPannes\nEn cas de panne, l'intervention a lieu dans les quatre heures, de jour comme de nuit.\nPage 1 sur 2",
+        "Contrat d'entretien · Ascenseur de la résidence Les Tilleuls\nPrix\nLe forfait annuel est de 1 860 euros. Le remplacement des portes n'est pas compris.\nLa facture est envoyée en janvier.\nReconduction\nLe contrat est signé pour trois ans. Il se renouvelle sauf courrier recommandé envoyé 90 jours avant son échéance.\nPage 2 sur 2"]),
+    "maplefair": ("maple-fair-stalls.pdf", "en", [
+        "Maple Fair\nTerms for stall holders\nA stall costs $75 for the weekend. Each stall has one table and two chairs.\nSet up your stall before 8:30 on Saturday. Power sockets are available near the stage.\nIf it rains, the fair moves into the sports hall."]),
+    "riverfair": ("river-fair-stalls.pdf", "en", [
+        "River Fair\nTerms for stall holders\nA stall costs $95 for the weekend. Bring your own table.\nSet up your stall before 7:45 on Saturday. There is no electricity on the site.\nIf it rains, the fair is cancelled and we refund your stall."]),
+}}
+GUIDED = []
+CASES = {"dev": [], "heldout": [
+    ("natural", "en", "vet", "What is this document about?", A, "two check-ups a year", "routine vaccinations|Dental cleaning", ""),
+    ("natural", "en", "vet", "How much is the plan for a cat?", A, "$17 for a cat", "", ""),
+    ("natural", "en", "vet", "Are vaccinations included?", A, "all routine vaccinations", "", ""),
+    ("natural", "en", "vet", "Who leads the emergency team?", A, "Imogen Tarrant", "", ""),
+    ("natural", "en", "linden", "What does the installation include?", A, "on-site setup visit", "", ""),
+    ("natural", "en", "saas", "What services does the provider deliver?", A, "hosted document processing|access to the CloudScale Platform", "", ""),
+    ("natural", "en", "saas", "Who handles claims about patents?", A, "patent", "", ""),
+    ("natural", "en", "quantum", "What is a MemTable?", A, "In-memory skiplist", "Immutable MemTable", ""),
+    ("natural", "en", "quantum", "How does it prevent data loss?", A, "zero data loss|Write-Ahead Log", "", ""),
+    ("natural", "en", "apex", "How much free cash flow was generated?", A, "$28.3 million", "", ""),
+    ("natural", "en", "apex", "What is the net dollar retention rate?", A, "122%", "", ""),
+    ("paraphrase", "en", "vet", "Is my 11-year-old dog eligible?", A, "older than 9 years", "", ""),
+    ("paraphrase", "en", "vet", "Will I have to pay for an operation?", A, "Surgery and overnight stays", "", ""),
+    ("paraphrase", "en", "vet", "How do I end the plan?", A, "write to us before the renewal date", "runs for 12 months", ""),
+    ("paraphrase", "en", "linden", "Does it cost anything to have the device recalibrated?", A, "at no charge", "", ""),
+    ("paraphrase", "en", "saas", "What compensation is there for poor availability?", A, "Service Credits|credit of monthly fees", "", ""),
+    ("paraphrase", "en", "quantum", "How soon is a new leader elected?", A, "within 300ms|between 150ms and 300ms", "", ""),
+    ("paraphrase", "en", "apex", "Is the business growing?", A, "18.2%|22.4%|21% to 24%", "", ""),
+    ("french", "fr", "ascenseur", "À quelle fréquence l'ascenseur est-il contrôlé ?", A, "toutes les six semaines", "", ""),
+    ("french", "fr", "ascenseur", "Combien coûte le contrat par an ?", A, "1 860 euros", "", ""),
+    ("french", "fr", "ascenseur", "En combien de temps intervient-on en cas de panne ?", A, "dans les quatre heures", "", ""),
+    ("french", "fr", "ascenseur", "Les portes sont-elles couvertes ?", A, "remplacement des portes", "", ""),
+    ("french", "en", "ascenseur", "How long does the contract run?", A, "signé pour trois ans", "", ""),
+    ("french", "fr", "linden", "Quels sont les intérêts en cas de retard de paiement ?", A, "1.5% per month", "", ""),
+    ("french", "fr", "saas", "Quel est le plafond de responsabilité ?", A, "NOT TO EXCEED $500,000", "NEITHER PARTY", ""),
+    ("french", "fr", "vet", "Quel est le prix mensuel pour un chien ?", A, "$24 for a dog", "", ""),
+    ("figures", "en", "vet", "How many check-ups are covered each year?", A, "two check-ups a year", "", ""),
+    ("figures", "en", "vet", "What discount applies to dental cleaning?", A, "half price", "", ""),
+    ("figures", "en", "saas", "What is the recovery point objective?", A, "RPO", "", ""),
+    ("figures", "en", "quantum", "How many virtual ranges is the key space divided into?", A, "256 virtual ranges", "", ""),
+    ("figures", "en", "apex", "What was total revenue for the full year?", A, "$512.8 million", "", ""),
+    ("figures", "en", "maplefair", "By what time must stalls be ready?", A, "before 8:30", "", ""),
+    ("figures", "fr", "ascenseur", "Quand la facture est-elle envoyée ?", A, "en janvier", "", ""),
+    ("missing", "en", "vet", "What is the address of the clinic?", D, "", "", ""),
+    ("missing", "en", "vet", "Do you treat rabbits?", D, "", "", ""),
+    ("missing", "fr", "ascenseur", "Combien de personnes l'ascenseur peut-il transporter ?", D, "", "", ""),
+    ("missing", "en", "linden", "How heavy is the instrument?", D, "", "", ""),
+    ("missing", "en", "saas", "Which programming languages have an SDK?", D, "", "", ""),
+    ("missing", "en", "quantum", "Who are the authors' employers?", D, "", "", ""),
+    ("missing", "en", "apex", "How many shares are outstanding?", D, "", "", ""),
+    ("missing", "en", "apex", "Which competitor grew fastest?", D, "", "", ""),
+    ("unrelated", "en", "vet", "Who sang Bohemian Rhapsody?", D, "", "", ""),
+    ("unrelated", "en", "saas", "What is the best time to visit Iceland?", D, "", "", ""),
+    ("unrelated", "en", "apex", "How do I fix a leaking tap?", D, "", "", ""),
+    ("unrelated", "en", "quantum", "Is chocolate bad for dogs?", D, "", "", ""),
+    ("unrelated", "fr", "ascenseur", "Quel est le plus long fleuve du monde ?", D, "", "", ""),
+    ("unrelated", "fr", "linden", "Qui a inventé le téléphone ?", D, "", "", ""),
+    ("overlap", "en", "vet", "What are the surgery opening times of my dentist?", D, "", "", ""),
+    ("overlap", "en", "apex", "How do I increase my credit score?", D, "", "", ""),
+    ("overlap", "en", "saas", "What is the best cloud for watching storms?", D, "", "", ""),
+    ("overlap", "en", "quantum", "What are the replication steps of a virus?", D, "", "", ""),
+    ("overlap", "en", "linden", "Where can I buy a used car with a warranty?", D, "", "", ""),
+    ("overlap", "en", "maplefair", "Which horse stall won the race on Saturday?", D, "", "", ""),
+    ("wrong_entity", "en", "maplefair riverfair", "What does a stall cost at River Fair?", A, "$95", "", "doc:maplefair"),
+    ("wrong_entity", "en", "maplefair riverfair", "What happens at Maple Fair if it rains?", A, "sports hall", "", "doc:riverfair"),
+    ("wrong_entity", "en", "maplefair riverfair", "How much is a stall at the Harvest Market?", D, "", "", "$"),
+    ("wrong_entity", "en", "vet", "How much does the Petlove plan cost?", D, "", "", "$24"),
+    ("several", "en", "maplefair riverfair", "Is there electricity?", A, "no electricity;Power sockets", "", ""),
+    ("several", "en", "maplefair riverfair", "When do I have to set up?", A, "before 8:30;before 7:45", "", ""),
+    ("several", "en", "vet linden", "Which document mentions vaccinations?", A, "routine vaccinations", "", ""),
+    ("ambiguous", "en", "vet", "How much is it?", E, "$24;half price", "", ""),
+]}

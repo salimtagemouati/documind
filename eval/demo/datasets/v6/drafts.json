@@ -1,0 +1,580 @@
+{
+ "general": [
+  "What is the most efficient way to ferment homemade sourdough starter?",
+  "How do I troubleshoot a blue screen of death on Windows 11?",
+  "Why do migratory birds change their flight paths during climate change?",
+  "Where can I find the best street food markets in Tokyo?",
+  "When was the first instance of a successful human heart transplant?",
+  "How many calories are in a standard serving of grilled salmon?",
+  "What causes the aurora borealis to appear in different colors?",
+  "Can I safely eat mushrooms found in my backyard forest?",
+  "How do I reset my router without losing saved passwords?",
+  "Why does my phone battery drain so quickly in winter?",
+  "What is the historical significance of the Silk Road trade routes?",
+  "How do I make the perfect risotto without it becoming sticky?",
+  "Where is the best place to go for a solo backpacking trip?",
+  "When did the internet first become publicly accessible?",
+  "How much does it cost to build a small solar panel system?",
+  "What are the key differences between classical and jazz piano?",
+  "How do I fix a leaky faucet without calling a plumber?",
+  "Quel est le meilleur fromage de chèvre produit en France ?",
+  "Comment puis-je réparer un écran fissuré sur mon ordinateur portable ?",
+  "Pourquoi les chats aiment-ils si beaucoup la boîte en carton ?",
+  "Où puis-je trouver les meilleurs vins régionaux en Bourgogne ?",
+  "Quand a été construit le pont de Normandie ?",
+  "Combien de temps faut-il pour apprendre les bases de la guitare ?",
+  "Comment faire une sauce béchamel sans qu'elle ne soit grumeleuse ?"
+ ],
+ "linden": {
+  "answered": [
+   {
+    "question": "How much does the initial setup cost?",
+    "sentence": "The standard setup fee is $90."
+   },
+   {
+    "question": "When will the technician come to install the machine?",
+    "sentence": "Linden schedules the visit within 10 business days of delivery."
+   },
+   {
+    "question": "How long does the warranty last?",
+    "sentence": "The warranty lasts 24 months from the installation date."
+   },
+   {
+    "question": "What happens if I pay late?",
+    "sentence": "Late balances carry interest of 1.5% per month."
+   },
+   {
+    "question": "Do I get free calibration every year?",
+    "sentence": "The laboratory receives one calibration visit each year at no charge."
+   },
+   {
+    "question": "What kind of equipment is included?",
+    "sentence": "The agreement covers one LX-40 spectrometer and its reference standard."
+   },
+   {
+    "question": "How do I cancel this contract?",
+    "sentence": "Either party may end this agreement with 60 days of written notice."
+   },
+   {
+    "question": "What if I break the machine myself?",
+    "sentence": "Damage caused by unapproved modifications is not covered."
+   },
+   {
+    "question": "How fast do they reply to support tickets?",
+    "sentence": "Support requests receive a reply within one business day."
+   }
+  ],
+  "not_answered": [
+   "What is the total contract duration?",
+   "Is there a penalty for early cancellation?",
+   "Who is responsible for shipping the equipment?",
+   "Does the warranty cover accidental drops or spills?"
+  ]
+ },
+ "saas": {
+  "answered": [
+   {
+    "question": "When does this contract start?",
+    "sentence": "Effective Date: January 15, 2025"
+   },
+   {
+    "question": "Who are the two companies signing this?",
+    "sentence": "Parties: CloudScale Systems Inc. ("
+   },
+   {
+    "question": "What is the minimum uptime they promise?",
+    "sentence": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle"
+   },
+   {
+    "question": "How much money do I get back if they crash?",
+    "sentence": "Less than 95.0% uptime: 50% credit of monthly fees."
+   },
+   {
+    "question": "What happens if I don't ask for the refund fast enough?",
+    "sentence": "Service Credits must be requested within 30 days of incident occurrence and are applied against future invoice payments."
+   },
+   {
+    "question": "What is the maximum amount I can sue them for?",
+    "sentence": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000."
+   },
+   {
+    "question": "Where will we go to court if we fight?",
+    "sentence": "Any dispute shall be resolved through binding arbitration in Wilmington, Delaware."
+   },
+   {
+    "question": "How long do I have to give notice before quitting?",
+    "sentence": "Either party may terminate this Agreement for convenience with 60 days written notice"
+   },
+   {
+    "question": "What kind of encryption do they use for my data?",
+    "sentence": "encrypts all Customer data at rest using AES-256 and in transit using TLS 1.3."
+   }
+  ],
+  "not_answered": [
+   "What happens if the server goes down because of a hurricane or earthquake?",
+   "Can I cancel the contract if I just don't like the service after a few months?",
+   "Do they charge extra fees for using more than the standard amount of API calls?",
+   "Is there a specific list of features I can't use even if I pay extra money?"
+  ]
+ },
+ "quantum": {
+  "answered": [
+   {
+    "question": "What is the replication factor?",
+    "sentence": "Replication factor N is configured to 3 across distinct availability zones."
+   },
+   {
+    "question": "How long are the Raft election timeouts?",
+    "sentence": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms."
+   },
+   {
+    "question": "What happens when a client sends a PUT request?",
+    "sentence": "When a client issues a PUT request, the Raft leader appends the entry to its local Write-Ahead Log (WAL), replicates to followers via gRPC, and acknowledges the client only after at least one follower confirms disk persistence."
+   },
+   {
+    "question": "How big can the in-memory table get before it freezes?",
+    "sentence": "MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing."
+   },
+   {
+    "question": "How many levels are there for the SSTables?",
+    "sentence": "Level 0 (L0) to Level 4 (L4) SSTables: Immutable sorted string tables stored on NVMe storage."
+   },
+   {
+    "question": "How do they handle deleted keys to save space?",
+    "sentence": "Deletions are recorded by appending a tombstone entry to the MemTable."
+   },
+   {
+    "question": "What hash function is used for partitioning?",
+    "sentence": "Key-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing."
+   },
+   {
+    "question": "How fast does the system switch leaders if one fails?",
+    "sentence": "During leader failure, followers trigger election within 300ms."
+   },
+   {
+    "question": "What is the maximum number of I/O operations per query?",
+    "sentence": "Bloom Filters: Block-level Bloom filters with 10 bits per key reduce point lookup read amplification to under 1.2 I/O operations per query."
+   }
+  ],
+  "not_answered": [
+   "What version of the software is this document describing?",
+   "Who specifically wrote this document?",
+   "Does the system support reading data that was deleted?",
+   "What happens to the data if the network is completely cut off for more than 300ms?"
+  ]
+ },
+ "apex": {
+  "answered": [
+   {
+    "question": "What was the total revenue for the fourth quarter?",
+    "sentence": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year."
+   },
+   {
+    "question": "How much did subscription revenue make up of the total?",
+    "sentence": "Subscription Revenue: $128.2 million (90.0% of total revenue)."
+   },
+   {
+    "question": "What is the Net Dollar Retention rate?",
+    "sentence": "Net Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules."
+   },
+   {
+    "question": "What is the GAAP Gross Margin percentage?",
+    "sentence": "GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs."
+   },
+   {
+    "question": "What was the Non-GAAP Operating Income for Q4?",
+    "sentence": "Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year."
+   },
+   {
+    "question": "How much cash and securities do they have on hand?",
+    "sentence": "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt."
+   },
+   {
+    "question": "What is the projected revenue range for the next fiscal year?",
+    "sentence": "Total Revenue between $620.0 million and $635.0 million (representing 21% to 24% annual growth)."
+   },
+   {
+    "question": "What are the key investment priorities for the future?",
+    "sentence": "Key investment priorities include global multi-region datacenter expansion and automated cross-document intelligence capabilities."
+   },
+   {
+    "question": "What is the target Non-GAAP Operating Margin for the upcoming year?",
+    "sentence": "Non-GAAP Operating Margin expanding to 19.0% - 20.5%."
+   }
+  ],
+  "not_answered": [
+   "When exactly does the upcoming fiscal year start and end?",
+   "What specific regions are planned for the datacenter expansion?",
+   "Are there any risks or conditions that could cause the revenue guidance to miss?",
+   "What is the breakdown of Professional Services & Support by region or client type?"
+  ]
+ },
+ "harbor-amendment": {
+  "answered": [
+   {
+    "question": "When does this amendment start?",
+    "sentence": "This first amendment to the Harbor Point Commercial Lease takes effect on 1 September 2027."
+   },
+   {
+    "question": "What is the new monthly rent for the second year?",
+    "sentence": "The Year 2 monthly base rent is reduced to $9,700."
+   },
+   {
+    "question": "How much do the extra parking spots cost?",
+    "sentence": "The tenant may use two additional parking spaces at $95 per space per month."
+   },
+   {
+    "question": "Did both parties sign this?",
+    "sentence": "Both parties signed this amendment on 14 August 2027."
+   },
+   {
+    "question": "Where should I send legal notices now?",
+    "sentence": "Notices under the lease must now be sent to legal@harborpoint.example instead of the postal address."
+   },
+   {
+    "question": "Does this change override the original contract?",
+    "sentence": "It prevails over the lease where the two conflict."
+   },
+   {
+    "question": "Are the rest of the lease terms still the same?",
+    "sentence": "All other terms of the lease remain unchanged."
+   },
+   {
+    "question": "Is this the first time this amendment is being made?",
+    "sentence": "This first amendment to the Harbor Point Commercial Lease takes effect on 1 September 2027."
+   },
+   {
+    "question": "What is the specific email address for notices?",
+    "sentence": "Notices under the lease must now be sent to legal@harborpoint.example instead of the postal address."
+   }
+  ],
+  "not_answered": [
+   "What happens to the rent in year 3 and beyond?",
+   "Is there a deadline for when the tenant must start using the extra parking spaces?",
+   "What if the tenant wants to cancel the lease before the amendment takes effect?",
+   "Does the rent reduction apply if the tenant sublets the property?"
+  ]
+ },
+ "quarry-manual": {
+  "answered": [
+   {
+    "question": "What is the speed limit for haul trucks at the North Pit?",
+    "sentence": "Haul trucks and light vehicles at the North Pit must not exceed 20 km/h on haul roads."
+   },
+   {
+    "question": "Who approves hot work permits at the Crusher Plant?",
+    "sentence": "Hot work permits at the Crusher Plant are approved by the area manager and expire at the end of the shift."
+   },
+   {
+    "question": "How often is dust monitored at the East Pit?",
+    "sentence": "Dust levels at the East Pit are sampled every 7 days by the environmental team."
+   },
+   {
+    "question": "Where is the emergency assembly point for the East Pit?",
+    "sentence": "The emergency assembly point for the East Pit is the old loading bay."
+   },
+   {
+    "question": "What is the noise threshold for hearing protection at the Crusher Plant?",
+    "sentence": "Hearing protection is mandatory at the Crusher Plant wherever noise exceeds 80 dB(A)."
+   },
+   {
+    "question": "When does the night shift start at the East Pit?",
+    "sentence": "Night shift at the East Pit runs from 19:00 to 07:00, and lone working is not permitted."
+   },
+   {
+    "question": "How many tags are required for lockout at the North Pit?",
+    "sentence": "Lockout at the North Pit requires a personal padlock and two tags per isolation point."
+   },
+   {
+    "question": "How long can visitors stay at the Crusher Plant?",
+    "sentence": "Visitors at the Crusher Plant must be escorted at all times and may stay at most 8 hours per day."
+   },
+   {
+    "question": "Who reports breaches to the site manager at the North Pit?",
+    "sentence": "Supervisors record exceptions to this rule in the site log."
+   }
+  ],
+  "not_answered": [
+   "What is the cost of the safety training mentioned in the document?",
+   "Are there any penalties listed for violating these rules?",
+   "Who is the specific contact person for the site manager?",
+   "Does the document cover rules for the weekend shifts?"
+  ]
+ },
+ "ward-handbook": {
+  "answered": [
+   {
+    "question": "What time can I visit the Cardiology Ward?",
+    "sentence": "Visiting hours on the Cardiology Ward are 15:00 to 21:00."
+   },
+   {
+    "question": "How many people are allowed at the bedside in the Orthopaedic Ward?",
+    "sentence": "No more than three visitors may be at a bedside on the Orthopaedic Ward at the same time."
+   },
+   {
+    "question": "When do medication rounds happen on the Maternity Ward?",
+    "sentence": "Medication rounds on the Maternity Ward start at 08:00, 14:00 and 22:00."
+   },
+   {
+    "question": "Where do we go if there is a fire in the Orthopaedic Ward?",
+    "sentence": "In a fire, patients and staff from the Orthopaedic Ward assemble at the ambulance bay."
+   },
+   {
+    "question": "What color ID band do Cardiology patients wear?",
+    "sentence": "Patients on the Cardiology Ward wear a yellow identification band."
+   },
+   {
+    "question": "How often is hand hygiene checked on the Orthopaedic Ward?",
+    "sentence": "Hand hygiene on the Orthopaedic Ward is audited every 4 weeks by the infection control team."
+   },
+   {
+    "question": "By what time must Orthopaedic patients be discharged?",
+    "sentence": "Patients leaving the Orthopaedic Ward should be discharged by 14:00 on the day of discharge."
+   },
+   {
+    "question": "How long can visitor food stay in the Maternity Ward?",
+    "sentence": "Food brought in by visitors to the Maternity Ward must be labelled and stored for no more than 24 hours."
+   },
+   {
+    "question": "How frequently is linen changed on the Cardiology Ward?",
+    "sentence": "Bed linen on the Cardiology Ward is changed every 3 days, or sooner if soiled."
+   }
+  ],
+  "not_answered": [
+   "Can I bring my own phone into the Maternity Ward if my partner is having a baby right now?",
+   "Who do I talk to if I have a complaint about the visiting hours on the Cardiology Ward?",
+   "Is there a specific dress code for staff visiting the Orthopaedic Ward?",
+   "What happens if a Cardiology patient needs to be discharged after midnight due to a complication?"
+  ]
+ },
+ "atlas": {
+  "answered": [
+   {
+    "question": "How much is the setup fee?",
+    "sentence": "Atlas charges a setup fee of $12,000 and a monthly subscription of $800."
+   },
+   {
+    "question": "What is the monthly cost?",
+    "sentence": "Atlas charges a setup fee of $12,000 and a monthly subscription of $800."
+   },
+   {
+    "question": "How does the first bill look?",
+    "sentence": "The first invoice combines the setup fee and one month of subscription."
+   },
+   {
+    "question": "How long is the contract?",
+    "sentence": "Atlas provides a 24-month warranty."
+   },
+   {
+    "question": "Can I cancel early?",
+    "sentence": "Either party may terminate for convenience with 60 days written notice."
+   },
+   {
+    "question": "Who is the boss?",
+    "sentence": "The agreement does not name a chief executive."
+   },
+   {
+    "question": "Is there a penalty for leaving?",
+    "sentence": "Either party may terminate for convenience with 60 days written notice."
+   },
+   {
+    "question": "What happens if I stop paying?",
+    "sentence": "Either party may terminate for convenience with 60 days written notice."
+   },
+   {
+    "question": "Does the contract specify a CEO?",
+    "sentence": "The agreement does not name a chief executive."
+   }
+  ],
+  "not_answered": [
+   "What happens if I don't pay on time?",
+   "Are there any hidden fees besides the ones listed?",
+   "Can I transfer the contract to another company?",
+   "What if Atlas goes out of business before the 24 months are up?"
+  ]
+ },
+ "cedar": {
+  "answered": [
+   {
+    "question": "How many total seats does Cedar have?",
+    "sentence": "Cedar has 160 seats."
+   },
+   {
+    "question": "How many seats are assigned to engineering?",
+    "sentence": "Of these, 100 are assigned to engineering and 35 to operations; the rest are unassigned."
+   },
+   {
+    "question": "What is the response time for the service desk?",
+    "sentence": "The service desk responds within 4 business hours."
+   },
+   {
+    "question": "How long are backups kept?",
+    "sentence": "Cedar backups are retained for 90 days."
+   },
+   {
+    "question": "What is the recovery target?",
+    "sentence": "The recovery target is 8 hours."
+   },
+   {
+    "question": "Is the reference [Source 77, Page 19] valid?",
+    "sentence": "A quoted example cites [Source 77, Page 19], which is not a valid reference for these excerpts."
+   },
+   {
+    "question": "How many seats are unassigned?",
+    "sentence": "Of these, 100 are assigned to engineering and 35 to operations; the rest are unassigned."
+   },
+   {
+    "question": "Are there any seats assigned to operations?",
+    "sentence": "Of these, 100 are assigned to engineering and 35 to operations; the rest are unassigned."
+   },
+   {
+    "question": "What is the backup retention period?",
+    "sentence": "Cedar backups are retained for 90 days."
+   }
+  ],
+  "not_answered": [
+   "Who works at Cedar?",
+   "When was Cedar founded?",
+   "How much does it cost to use Cedar?",
+   "What happens if the service desk doesn't respond within 4 hours?"
+  ]
+ },
+ "gale": {
+  "answered": [
+   {
+    "question": "What was the total revenue for 2025?",
+    "sentence": "Gale reported revenue of $2.4 million and operating costs of $1.8 million for 2025."
+   },
+   {
+    "question": "How many employees did the company have at the end of the year?",
+    "sentence": "Gale had 120 employees at year end and opened 3 new offices."
+   },
+   {
+    "question": "What is the budget allocated for training?",
+    "sentence": "The budget for training is $48,000."
+   },
+   {
+    "question": "Did the company open any new locations recently?",
+    "sentence": "Gale had 120 employees at year end and opened 3 new offices."
+   },
+   {
+    "question": "What are the operating costs for the year?",
+    "sentence": "Gale reported revenue of $2.4 million and operating costs of $1.8 million for 2025."
+   },
+   {
+    "question": "Is this data for a full year or just a quarter?",
+    "sentence": "These are full-year figures."
+   },
+   {
+    "question": "Does the report include tax information?",
+    "sentence": "The report does not include taxes."
+   },
+   {
+    "question": "What is the total number of offices the company has now?",
+    "sentence": "Gale had 120 employees at year end and opened 3 new offices."
+   },
+   {
+    "question": "What is the net profit for 2025?",
+    "sentence": "Gale reported revenue of $2.4 million and operating costs of $1.8 million for 2025."
+   }
+  ],
+  "not_answered": [
+   "How many people left the company during the year?",
+   "What is the average salary for the staff?",
+   "When exactly did the new offices open?",
+   "Are there any pending lawsuits or legal issues mentioned?"
+  ]
+ },
+ "linden-fr": {
+  "answered": [
+   {
+    "question": "Combien coûte l'installation ?",
+    "sentence": "The standard setup fee is $90."
+   },
+   {
+    "question": "Quand le service commence-t-il ?",
+    "sentence": "Linden schedules the visit within 10 business days of delivery."
+   },
+   {
+    "question": "Quelle est la durée de la garantie ?",
+    "sentence": "The warranty lasts 24 months from the installation date."
+   },
+   {
+    "question": "Quel est le délai de paiement ?",
+    "sentence": "Invoices are due within 30 days of issue."
+   },
+   {
+    "question": "Y a-t-il des frais de retard ?",
+    "sentence": "Late balances carry interest of 1.5% per month."
+   },
+   {
+    "question": "Combien de visites de calibration par an ?",
+    "sentence": "The laboratory receives one calibration visit each year at no charge."
+   },
+   {
+    "question": "Comment se termine le contrat ?",
+    "sentence": "Either party may end this agreement with 60 days of written notice."
+   },
+   {
+    "question": "Que couvre la garantie ?",
+    "sentence": "Replacement parts and labor are included."
+   },
+   {
+    "question": "Quel matériel est concerné ?",
+    "sentence": "The agreement covers one LX-40 spectrometer and its reference standard."
+   }
+  ],
+  "not_answered": [
+   "Quel est le nom du représentant de Linden Instruments ?",
+   "Que se passe-t-il si le laboratoire ne paie pas après 30 jours ?",
+   "Y a-t-il une pénalité si on annule avant 60 jours ?",
+   "Le matériel peut-il être déplacé ailleurs que dans le labo ?"
+  ]
+ },
+ "apex-fr": {
+  "answered": [
+   {
+    "question": "Quel est le chiffre d'affaires du quatrième trimestre ?",
+    "sentence": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year."
+   },
+   {
+    "question": "Quelle est la part des revenus d'abonnement ?",
+    "sentence": "Subscription Revenue: $128.2 million (90.0% of total revenue)."
+   },
+   {
+    "question": "Quelle est la marge opérationnelle non-IGAP ?",
+    "sentence": "Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year."
+   },
+   {
+    "question": "Combien d'argent est-il dans le compte en banque ?",
+    "sentence": "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt."
+   },
+   {
+    "question": "Quel est le taux de rétention des clients ?",
+    "sentence": "Net Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules."
+   },
+   {
+    "question": "Quelles sont les prévisions de croissance pour l'année prochaine ?",
+    "sentence": "Total Revenue between $620.0 million and $635.0 million (representing 21% to 24% annual growth)."
+   },
+   {
+    "question": "Y a-t-il des dettes ?",
+    "sentence": "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt."
+   },
+   {
+    "question": "Quels sont les projets d'investissement ?",
+    "sentence": "Key investment priorities include global multi-region datacenter expansion and automated cross-document intelligence capabilities."
+   },
+   {
+    "question": "Quelle est la marge EBITDA ajustée ?",
+    "sentence": "Adjusted EBITDA reached $31.6 million (22.2% EBITDA margin)."
+   }
+  ],
+  "not_answered": [
+   "Quand a été fondée l'entreprise ApexGlobal ?",
+   "Combien de personnes travaillent dans l'entreprise ?",
+   "Quel est le salaire moyen des employés ?",
+   "Y a-t-il eu des problèmes juridiques ou des plaintes clients cette année ?"
+  ]
+ }
+}
