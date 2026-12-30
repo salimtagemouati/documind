@@ -26,3 +26,18 @@ Tuned on the development questions, on `near_misses.txt` (53 questions close to 
 - Answer code: SHA-256 of `local_excerpts.py`, `excerpt_answers.py`, `excerpt_words.py`, `ai_service.py`, `rag_service.py`, `scope.py`, joined in this order: `a01d5887cf3c29adcdb754b441af022d812f7bce1f28f0e6d1b706c279a15bea`.
 - Both versions answer the 77 held-out questions once. The result is reported whatever it shows.
 - Known weakness of this test: the author of the rules also wrote the held-out questions, before the rules, and general vocabulary was chosen by the same person.
+
+## Held-out result, scored once, code of commit `141e7b8`
+
+| 77 questions | Original | New |
+| --- | ---: | ---: |
+| Right overall | 37 | **64** |
+| Answerable questions that got an answer | 34 of 47 | 36 of 47 |
+| Answerable questions answered correctly | 26 of 47 | **35 of 47** |
+| Declined when the files hold no answer | 11 of 27 | **26 of 27** |
+| Unsupported answers | 24 | **2** |
+| of these, on unrelated or merely similar questions | 8 of 15 | 0 of 15 |
+| Another company's value | 6 | 0 |
+| Answers with an extra passage beside the point | 28 of 53 | 3 of 38 |
+
+The two unsupported answers: "How much memory does a node need?" quoted the size of the MemTable, and "What is the maximum compensation?" quoted the wrong sentence about liability. Eleven answerable questions were declined, eight of them reworded or about several files.
