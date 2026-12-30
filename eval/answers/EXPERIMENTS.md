@@ -233,4 +233,5 @@ What the unseen results support: across the v3 and v4 held-out questions, before
 - The application does not know today's date for this purpose. An amendment that takes effect later may be given as the current value.
 - A contradiction is reported only if search returned both passages.
 - Without a model, the fallback declines most questions (33 of the 93 answerable v3 and v4 questions got an answer) and can still quote a true but useless sentence.
+- **The public demo without a model does not use these rules.** Its quote mode (`local_excerpts.py`) is separate and was left unchanged. Asked "Who won the 1998 World Cup?" about the sample services agreement, it quotes a sentence about "world-wide access". The code on `main` before this work does the same.
 - Reworded questions are declined although the passage was supplied: 9 of the 144 examined v2 questions.
