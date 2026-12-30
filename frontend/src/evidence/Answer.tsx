@@ -54,6 +54,7 @@ export default function Answer({ result, file, isDemo = false, startClosed = fal
   const files = several ? 'files' : 'file'
   // Without a model there is no written answer to show, so the page explains the empty result itself.
   const nothingQuoted = quotedAnswer && (abstained || !result.sources.length)
+  const closest = nothingQuoted ? result.citations?.find(item => exists(item.source)) : undefined
 
   const source = result.sources[active - 1]
   const original = useOriginal(source && idOf(source), source ? nameOf(source) : '', isDemo, open)
@@ -87,7 +88,10 @@ export default function Answer({ result, file, isDemo = false, startClosed = fal
       </p>
       {nothingQuoted ? <>
         <p className="answer-text">{several ? 'These files don’t' : 'This file doesn’t'} seem to say.</p>
-        <p className="answer-hint">No sentence in the {files} matched your question closely enough to quote, so the demo shows none. If you expected an answer, try the words the {files} would use.</p>
+        {closest ? <>
+          <p className="answer-hint">Nothing matched well enough to count as an answer. This is the closest sentence, and it may be about something else:</p>
+          <blockquote className="answer-closest">{closest.quote} {cite(closest.source)}</blockquote>
+        </> : <p className="answer-hint">Nothing in the {files} came close to your question, so the demo quotes nothing. If you expected an answer, try the words the {files} would use.</p>}
       </> : parseAnswer(result.answer).map((parts, i) => <p className="answer-text" key={i}>
         {parts.map((part, j) => <span key={j}>{part.text}{part.sources.map(cite)}</span>)}
       </p>)}
@@ -97,7 +101,7 @@ export default function Answer({ result, file, isDemo = false, startClosed = fal
           <button type="button" className="link" disabled={busy} onClick={() => onAsk(item.question)}>{item.label}</button>
         </li>)}</ul>
       </div>}
-      {unplaced.length > 0 && <p className="answer-cites">{unplaced.map(cite)}</p>}
+      {unplaced.length > 0 && !nothingQuoted && <p className="answer-cites">{unplaced.map(cite)}</p>}
       {!source && !nothingQuoted && <p className="answer-hint">DocuMind only answers from a passage it can show. Try words that appear in the {files}.</p>}
       {source && abstained && !nothingQuoted && <p className="answer-hint">The closest passages don’t settle this question, so DocuMind left it open. You can read them and judge for yourself.</p>}
       {source && fellBack && <p className="answer-hint">The model didn’t give an answer that could be checked against the {files}. The text above is quoted word for word instead.</p>}
@@ -108,7 +112,7 @@ export default function Answer({ result, file, isDemo = false, startClosed = fal
       <p className="answer-meta">
         <span>{source ? 'Found' : 'Searched'} in {result.latency_ms} ms{result.from_cache && ', from cache'}
         {!quotedAnswer && result.tokens_used ? `, about ${result.tokens_used.toLocaleString()} tokens` : ''}</span>
-        {source && !open && <button type="button" className="link" onClick={() => show(active)}>{abstained ? 'Show the closest passages' : 'Show the evidence'}</button>}
+        {source && !open && !nothingQuoted && <button type="button" className="link" onClick={() => show(active)}>{abstained ? 'Show the closest passages' : 'Show the evidence'}</button>}
       </p>
     </div>
 

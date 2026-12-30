@@ -30,13 +30,17 @@ describe('guided library', () => {
   it('explains an unanswered question and offers one the file does answer', async () => {
     vi.mocked(queryApi.ask, { partial: true }).mockResolvedValueOnce({ data: {
       question: 'What is the setup cost of a spaceship?', model_used: 'local/excerpts', status: 'insufficient_evidence',
-      answer: 'This information is not found in the provided document evidence.', sources: [],
+      answer: 'This information is not found in the provided document evidence.',
+      sources: [{ content: 'Setup takes one visit. The setup fee is $90.', page_number: 2 }], citations: [{ source: 1, quote: 'The setup fee is $90.' }],
     } }).mockResolvedValueOnce({ data: { model_used: 'local/excerpts', status: 'extractive', answer: 'It is $90. [Source 1, Page 2]',
       sources: [{ content: 'It is $90.', page_number: 2 }] } })
     render(<MemoryRouter><SampleLibrary documents={documents} /></MemoryRouter>)
     fireEvent.click(screen.getByRole('button', { name: /Try a missing fact/ }))
     expect(await screen.findByText('Not enough information')).toBeVisible()
     expect(screen.queryByText(/not found in the provided/)).toBeNull()
+    expect(screen.getByText('The setup fee is $90.', { selector: 'blockquote' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: /Show source 1/ }))
+    expect(await screen.findByText('The setup fee is $90.', { selector: 'mark' })).toBeVisible()
     expect(screen.getByRole('link', { name: 'The private version' })).toHaveAttribute('href', expect.stringContaining('/docs/PRIVATE_DEPLOYMENT.md'))
     // The closest question comes first.
     const offered = screen.getByText('This file does cover').nextElementSibling!
