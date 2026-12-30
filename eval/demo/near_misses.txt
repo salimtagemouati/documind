@@ -1,0 +1,53 @@
+linden|Who manufactures the reference standard?
+linden|What is the maximum weight of the spectrometer?
+linden|How much is the penalty for early termination?
+linden|What is the VAT rate on invoices?
+linden|Who is the lab director?
+linden|Is training included?
+linden|What colour is the equipment?
+linden|Which court settles disputes?
+linden|How many technicians visit the laboratory?
+linden|Who owns the equipment?
+saas|What is the monthly fee?
+saas|Who is the CEO of the provider?
+saas|How many API calls are allowed per month?
+saas|What is the email address for notices?
+saas|Where is the headquarters of the customer?
+saas|How many users can access the platform?
+saas|What is the uptime of Google Cloud?
+saas|Which payment methods are accepted?
+saas|When does the agreement expire?
+saas|What is the refund policy?
+quantum|Who created QuantumDB?
+quantum|How many nodes can a cluster have?
+quantum|What is the maximum write throughput?
+quantum|What license is it released under?
+quantum|Which companies use it?
+quantum|Does it support SQL?
+quantum|When was version 3.4 released?
+quantum|What port does it listen on?
+apex|How many employees does the company have?
+apex|What is the share price?
+apex|Who audited the results?
+apex|How much did the company spend on marketing?
+apex|Where is the headquarters?
+apex|What was the revenue in Europe?
+apex|How much tax was paid?
+apex|How many customers does it have?
+apex|What was Q3 revenue?
+bakery|How much is the hourly wage?
+bakery|What is the dress code?
+bakery|Who owns the bakery?
+bakery|How long is the notice period?
+bakery|Can I work from home?
+bail|Y a-t-il un parking ?
+bail|Quel est le montant de la taxe d'habitation ?
+bail|Combien de pièces y a-t-il ?
+bail|Puis-je sous-louer le studio ?
+brightwater|What is on the menu?
+brightwater|Is the food halal?
+brightwater|How much do drinks cost?
+oakfield|What is the phone number?
+brightwater oakfield|What does Greenfield Catering charge?
+linden saas|Which agreement covers parental leave?
+apex quantum|How much does QuantumDB cost?

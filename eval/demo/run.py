@@ -26,7 +26,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 from grade import grade, summary  # noqa: E402
 
-ANSWER_CODE = ("local_excerpts.py", "excerpt_words.py", "ai_service.py", "rag_service.py", "scope.py")
+ANSWER_CODE = ("local_excerpts.py", "excerpt_answers.py", "excerpt_words.py", "ai_service.py", "rag_service.py", "scope.py")
 
 
 async def ask_all(cases, documents):
