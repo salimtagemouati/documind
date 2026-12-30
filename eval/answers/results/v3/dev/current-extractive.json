@@ -1,0 +1,2380 @@
+{
+ "dataset_sha256": "a1e88c34f4defc1fa0c412eb31eebbaec2d6df108fff6458876f9efc08b97594",
+ "split": "dev",
+ "name": "current-extractive",
+ "pipeline_sha256": "3c62250d848c3372b72452750ffb576c47556ae962d663968f47caf2a281a766",
+ "revision": "working tree",
+ "model": {
+  "identifier": "none, quoted sentences only"
+ },
+ "machine": {
+  "chip": "Apple M5",
+  "memory_gb": 16,
+  "os": "Darwin 27.3.1",
+  "arch": "arm64"
+ },
+ "runtime": {
+  "name": "LM Studio",
+  "version": "0.4.32+3"
+ },
+ "generation": {
+  "temperature": 0.0,
+  "context_tokens": 8192,
+  "max_output_tokens": 512,
+  "thinking": false
+ },
+ "measured_at": "2026-12-30T01:47:04+00:00",
+ "memory": {
+  "samples": 1,
+  "free_percent_median": 24,
+  "free_percent_lowest": 24,
+  "swap_used_mb_first": 7109.81,
+  "swap_used_mb_highest": 7109.81
+ },
+ "summary": {
+  "cases": 45,
+  "errors": 0,
+  "overall": {
+   "correct": {
+    "count": 23,
+    "n": 45
+   },
+   "presented": {
+    "count": 11,
+    "n": 45
+   },
+   "unsupported_answer": {
+    "count": 0,
+    "n": 11
+   },
+   "wrong_entity": {
+    "count": 0,
+    "n": 40
+   },
+   "extractive_correct": {
+    "count": 7,
+    "n": 7
+   },
+   "citation_support": {
+    "count": 11,
+    "n": 11
+   },
+   "quotes_verbatim": {
+    "count": 11,
+    "n": 11
+   },
+   "correct_abstention": {
+    "count": 12,
+    "n": 12
+   },
+   "false_abstention": {
+    "count": 22,
+    "n": 33
+   },
+   "conflict_detected": {
+    "count": 2,
+    "n": 3
+   },
+   "conflict_labelled": {
+    "count": 2,
+    "n": 3
+   },
+   "clarified": {
+    "count": 2,
+    "n": 2
+   }
+  },
+  "coverage": {
+   "count": 11,
+   "n": 33
+  },
+  "answerable_correct": {
+   "count": 11,
+   "n": 33
+  },
+  "by_category": {
+   "similar_contracts": {
+    "correct": {
+     "count": 2,
+     "n": 4
+    },
+    "presented": {
+     "count": 2,
+     "n": 4
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 2
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 4
+    },
+    "extractive_correct": {
+     "count": 2,
+     "n": 2
+    },
+    "citation_support": {
+     "count": 2,
+     "n": 2
+    },
+    "quotes_verbatim": {
+     "count": 2,
+     "n": 2
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 2,
+     "n": 4
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "wrong_entity": {
+    "correct": {
+     "count": 4,
+     "n": 4
+    },
+    "presented": {
+     "count": 0,
+     "n": 4
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 0
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 4
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 0,
+     "n": 0
+    },
+    "correct_abstention": {
+     "count": 4,
+     "n": 4
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "missing": {
+    "correct": {
+     "count": 4,
+     "n": 4
+    },
+    "presented": {
+     "count": 0,
+     "n": 4
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 0
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 4
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 0,
+     "n": 0
+    },
+    "correct_abstention": {
+     "count": 4,
+     "n": 4
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "conflicting": {
+    "correct": {
+     "count": 2,
+     "n": 3
+    },
+    "presented": {
+     "count": 2,
+     "n": 3
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 2
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 0
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 2,
+     "n": 2
+    },
+    "quotes_verbatim": {
+     "count": 2,
+     "n": 2
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 1,
+     "n": 3
+    },
+    "conflict_detected": {
+     "count": 2,
+     "n": 3
+    },
+    "conflict_labelled": {
+     "count": 2,
+     "n": 3
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "superseded": {
+    "correct": {
+     "count": 0,
+     "n": 5
+    },
+    "presented": {
+     "count": 0,
+     "n": 5
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 0
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 5
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 0,
+     "n": 0
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 5,
+     "n": 5
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "dates_amounts": {
+    "correct": {
+     "count": 1,
+     "n": 3
+    },
+    "presented": {
+     "count": 1,
+     "n": 3
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 1
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 3
+    },
+    "extractive_correct": {
+     "count": 1,
+     "n": 1
+    },
+    "citation_support": {
+     "count": 1,
+     "n": 1
+    },
+    "quotes_verbatim": {
+     "count": 1,
+     "n": 1
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 2,
+     "n": 3
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "misleading_header": {
+    "correct": {
+     "count": 2,
+     "n": 2
+    },
+    "presented": {
+     "count": 0,
+     "n": 2
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 0
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 2
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 0,
+     "n": 0
+    },
+    "correct_abstention": {
+     "count": 2,
+     "n": 2
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "ambiguous": {
+    "correct": {
+     "count": 2,
+     "n": 2
+    },
+    "presented": {
+     "count": 2,
+     "n": 2
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 2
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 0
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 2,
+     "n": 2
+    },
+    "quotes_verbatim": {
+     "count": 2,
+     "n": 2
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 2
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 2,
+     "n": 2
+    }
+   },
+   "cross_language": {
+    "correct": {
+     "count": 0,
+     "n": 4
+    },
+    "presented": {
+     "count": 0,
+     "n": 4
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 0
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 4
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 0,
+     "n": 0
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 4,
+     "n": 4
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "multi_document": {
+    "correct": {
+     "count": 0,
+     "n": 3
+    },
+    "presented": {
+     "count": 0,
+     "n": 3
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 0
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 3
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 0
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 0,
+     "n": 0
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 3,
+     "n": 3
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "answerable": {
+    "correct": {
+     "count": 3,
+     "n": 6
+    },
+    "presented": {
+     "count": 3,
+     "n": 6
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 3
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 6
+    },
+    "extractive_correct": {
+     "count": 3,
+     "n": 3
+    },
+    "citation_support": {
+     "count": 3,
+     "n": 3
+    },
+    "quotes_verbatim": {
+     "count": 3,
+     "n": 3
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 3,
+     "n": 6
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "sections": {
+    "correct": {
+     "count": 3,
+     "n": 5
+    },
+    "presented": {
+     "count": 1,
+     "n": 5
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 1
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 5
+    },
+    "extractive_correct": {
+     "count": 1,
+     "n": 1
+    },
+    "citation_support": {
+     "count": 1,
+     "n": 1
+    },
+    "quotes_verbatim": {
+     "count": 1,
+     "n": 1
+    },
+    "correct_abstention": {
+     "count": 2,
+     "n": 2
+    },
+    "false_abstention": {
+     "count": 2,
+     "n": 3
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   }
+  },
+  "by_language": {
+   "en": {
+    "correct": {
+     "count": 17,
+     "n": 31
+    },
+    "presented": {
+     "count": 8,
+     "n": 31
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 8
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 27
+    },
+    "extractive_correct": {
+     "count": 5,
+     "n": 5
+    },
+    "citation_support": {
+     "count": 8,
+     "n": 8
+    },
+    "quotes_verbatim": {
+     "count": 8,
+     "n": 8
+    },
+    "correct_abstention": {
+     "count": 9,
+     "n": 9
+    },
+    "false_abstention": {
+     "count": 14,
+     "n": 22
+    },
+    "conflict_detected": {
+     "count": 2,
+     "n": 3
+    },
+    "conflict_labelled": {
+     "count": 2,
+     "n": 3
+    },
+    "clarified": {
+     "count": 1,
+     "n": 1
+    }
+   },
+   "fr": {
+    "correct": {
+     "count": 6,
+     "n": 14
+    },
+    "presented": {
+     "count": 3,
+     "n": 14
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 3
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 13
+    },
+    "extractive_correct": {
+     "count": 2,
+     "n": 2
+    },
+    "citation_support": {
+     "count": 3,
+     "n": 3
+    },
+    "quotes_verbatim": {
+     "count": 3,
+     "n": 3
+    },
+    "correct_abstention": {
+     "count": 3,
+     "n": 3
+    },
+    "false_abstention": {
+     "count": 8,
+     "n": 11
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 1,
+     "n": 1
+    }
+   }
+  },
+  "latency_ms": {
+   "n": 45,
+   "p50": 2,
+   "p95": 4
+  }
+ },
+ "grades": [
+  {
+   "id": "d01-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 4,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d02-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 3,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d03-similar-contracts",
+   "category": "similar_contracts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d04-similar-contracts",
+   "category": "similar_contracts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d05-wrong-entity",
+   "category": "wrong_entity",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d06-wrong-entity",
+   "category": "wrong_entity",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d07-wrong-entity",
+   "category": "wrong_entity",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d08-wrong-entity",
+   "category": "wrong_entity",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d09-missing",
+   "category": "missing",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d10-missing",
+   "category": "missing",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d11-missing",
+   "category": "missing",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d12-missing",
+   "category": "missing",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d13-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "conflicting_evidence",
+   "error": null,
+   "latency_ms": 3,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": true,
+   "clarified": null
+  },
+  {
+   "id": "d14-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "conflicting_evidence",
+   "error": null,
+   "latency_ms": 3,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": true,
+   "clarified": null
+  },
+  {
+   "id": "d15-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 3,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 2,
+   "unsupported_answer": null,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": false,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "d16-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d17-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 3,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d18-superseded",
+   "category": "superseded",
+   "language": "fr",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d19-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d20-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d21-dates-amounts",
+   "category": "dates_amounts",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d22-dates-amounts",
+   "category": "dates_amounts",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d23-dates-amounts",
+   "category": "dates_amounts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 2,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d24-misleading-header",
+   "category": "misleading_header",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d25-misleading-header",
+   "category": "misleading_header",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d26-ambiguous",
+   "category": "ambiguous",
+   "language": "en",
+   "expected": "clarify",
+   "status": "needs_clarification",
+   "error": null,
+   "latency_ms": 5,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": true
+  },
+  {
+   "id": "d27-ambiguous",
+   "category": "ambiguous",
+   "language": "fr",
+   "expected": "clarify",
+   "status": "needs_clarification",
+   "error": null,
+   "latency_ms": 4,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": null,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": true
+  },
+  {
+   "id": "d28-cross-language",
+   "category": "cross_language",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d29-cross-language",
+   "category": "cross_language",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d30-cross-language",
+   "category": "cross_language",
+   "language": "fr",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d31-cross-language",
+   "category": "cross_language",
+   "language": "fr",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d32-multi-document",
+   "category": "multi_document",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 4,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 2,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d33-multi-document",
+   "category": "multi_document",
+   "language": "fr",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 3,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 2,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d34-multi-document",
+   "category": "multi_document",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d35-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 2,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d36-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 2,
+   "correct": false,
+   "presented": false,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d37-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 2,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d38-answerable",
+   "category": "answerable",
+   "language": "fr",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d39-answerable",
+   "category": "answerable",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 2,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d40-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d41-sections",
+   "category": "sections",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d42-sections",
+   "category": "sections",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d43-sections",
+   "category": "sections",
+   "language": "fr",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d44-sections",
+   "category": "sections",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d45-sections",
+   "category": "sections",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": false,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": null,
+   "wrong_entity": false,
+   "extractive_correct": null,
+   "citation_support": null,
+   "quotes_verbatim": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  }
+ ],
+ "responses": [
+  {
+   "id": "d01-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "The yearly rent is £142,500, paid in four equal instalments on the usual quarter days.",
+   "citations": [
+    {
+     "document": "morrow",
+     "page": 2,
+     "quote": "The yearly rent is £142,500, paid in four equal instalments on the usual quarter days"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 4
+  },
+  {
+   "id": "d02-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "The Tenant may park up to 14 lorries in the yard overnight.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 3,
+     "quote": "The Tenant may park up to 14 lorries in the yard overnight"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 3
+  },
+  {
+   "id": "d03-similar-contracts",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d04-similar-contracts",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d05-wrong-entity",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d06-wrong-entity",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d07-wrong-entity",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d08-wrong-entity",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d09-missing",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d10-missing",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "d11-missing",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "d12-missing",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d13-conflicting",
+   "status": "conflicting_evidence",
+   "answer": "The documents give different answers:\n\nThe premises are Unit 7 of the Eastgate trading estate, with a floor area of 3,150 square metres.\n\nThe surveyor measured a floor area of 3,020 square metres.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 1,
+     "quote": "The premises are Unit 7 of the Eastgate trading estate, with a floor area of 3,150 square metres"
+    },
+    {
+     "document": "inspection",
+     "page": 1,
+     "quote": "The surveyor measured a floor area of 3,020 square metres"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 3
+  },
+  {
+   "id": "d14-conflicting",
+   "status": "conflicting_evidence",
+   "answer": "The documents give different answers:\n\nThe Tenant may park up to 14 lorries in the yard overnight.\n\nThe sign at the gate limits overnight parking to 11 lorries.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 3,
+     "quote": "The Tenant may park up to 14 lorries in the yard overnight"
+    },
+    {
+     "document": "inspection",
+     "page": 2,
+     "quote": "The sign at the gate limits overnight parking to 11 lorries"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 3
+  },
+  {
+   "id": "d15-conflicting",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 3
+  },
+  {
+   "id": "d16-superseded",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d17-superseded",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 3
+  },
+  {
+   "id": "d18-superseded",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d19-superseded",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "d20-superseded",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "d21-dates-amounts",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d22-dates-amounts",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "d23-dates-amounts",
+   "status": "extractive_fallback",
+   "answer": "Il entre en vigueur le 1er février 2026 pour une durée de trois ans.",
+   "citations": [
+    {
+     "document": "sauvane",
+     "page": 1,
+     "quote": "Il entre en vigueur le 1er février 2026 pour une durée de trois ans"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d24-misleading-header",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d25-misleading-header",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d26-ambiguous",
+   "status": "needs_clarification",
+   "answer": "The answer depends on the document. Which one do you mean?\n\nThe yearly rent is £189,000, paid in four equal instalments on the usual quarter days.\n\nThe yearly rent is £142,500, paid in four equal instalments on the usual quarter days.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 2,
+     "quote": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days"
+    },
+    {
+     "document": "morrow",
+     "page": 2,
+     "quote": "The yearly rent is £142,500, paid in four equal instalments on the usual quarter days"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 5
+  },
+  {
+   "id": "d27-ambiguous",
+   "status": "needs_clarification",
+   "answer": "La réponse dépend du document. Lequel voulez-vous dire ?\n\nLes factures sont payables à 45 jours.\n\nLes factures sont payables à 30 jours.",
+   "citations": [
+    {
+     "document": "sauvane",
+     "page": 3,
+     "quote": "Les factures sont payables à 45 jours"
+    },
+    {
+     "document": "berenice",
+     "page": 3,
+     "quote": "Les factures sont payables à 30 jours"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 4
+  },
+  {
+   "id": "d28-cross-language",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "d29-cross-language",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d30-cross-language",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d31-cross-language",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d32-multi-document",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 4
+  },
+  {
+   "id": "d33-multi-document",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 3
+  },
+  {
+   "id": "d34-multi-document",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d35-answerable",
+   "status": "extractive_fallback",
+   "answer": "The Landlord maintains the roof, the frame and the yard drains.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 3,
+     "quote": "The Landlord maintains the roof, the frame and the yard drains"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d36-answerable",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d37-answerable",
+   "status": "extractive_fallback",
+   "answer": "The Tenant may end the lease after the third year by giving twelve months' notice in writing.",
+   "citations": [
+    {
+     "document": "morrow",
+     "page": 4,
+     "quote": "The Tenant may end the lease after the third year by giving twelve months' notice in writing"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d38-answerable",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "d39-answerable",
+   "status": "extractive_fallback",
+   "answer": "Chaque heure de retard sur un incident bloquant donne lieu à une pénalité de 1 % du forfait mensuel, dans la limite de 10 %.",
+   "citations": [
+    {
+     "document": "berenice",
+     "page": 3,
+     "quote": "Chaque heure de retard sur un incident bloquant donne lieu à une pénalité de 1 % du forfait mensuel, dans la limite de 10 %"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "d40-answerable",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d41-sections",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d42-sections",
+   "status": "extractive_fallback",
+   "answer": "The greenhouse is kept at 9 degrees at night.",
+   "citations": [
+    {
+     "document": "gardens",
+     "page": 3,
+     "quote": "The greenhouse is kept at 9 degrees at night"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "d43-sections",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "d44-sections",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d45-sections",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  }
+ ]
+}

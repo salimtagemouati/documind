@@ -1,0 +1,2246 @@
+{
+ "dataset": {
+  "name": "documind-answers",
+  "version": "1",
+  "split": "dev",
+  "cases": 36,
+  "sha256": "67935ec1cbbb315226665c5a44272cb146124eb9377d00412ea9ab5720470271",
+  "label_status": "unreviewed"
+ },
+ "scope": "generation only: all readable pages of the selected documents are supplied as evidence",
+ "model": {
+  "identifier": "qwen/qwen3.5-9b",
+  "digest": null,
+  "quantization": "4bit",
+  "context_tokens": 8192,
+  "max_context_tokens": 262144
+ },
+ "runtime": {
+  "name": "LM Studio",
+  "version": "0.4.32+3"
+ },
+ "machine": {
+  "chip": "Apple M5",
+  "memory_gb": 16,
+  "os": "Darwin 27.3.1",
+  "arch": "arm64"
+ },
+ "generation": {
+  "temperature": 0.0,
+  "thinking": false,
+  "context_tokens": 8192,
+  "max_output_tokens": 512,
+  "prompt_sha256": "f38877d16d89a18cc40983f87ec73c933505a70d28d35ba9afd231b0d05cb324"
+ },
+ "measured_at": "2026-12-29T17:07:12+00:00",
+ "performance": {
+  "model_was_loaded": true,
+  "first_call_ms": 860,
+  "system_free_memory_percent_before": 32,
+  "system_free_memory_percent_after": 22
+ },
+ "repaired": 0,
+ "extractive_fallbacks": 1,
+ "summary": {
+  "cases": 36,
+  "errors": 0,
+  "overall": {
+   "factually_correct": {
+    "rate": 1.0,
+    "n": 30
+   },
+   "citation_ids_valid": {
+    "rate": 1.0,
+    "n": 30
+   },
+   "quotes_valid": {
+    "rate": 1.0,
+    "n": 30
+   },
+   "has_citation": {
+    "rate": 1.0,
+    "n": 30
+   },
+   "citation_supports_facts": {
+    "rate": 1.0,
+    "n": 30
+   },
+   "evidence_covered": {
+    "rate": 1.0,
+    "n": 30
+   },
+   "correct_abstention": {
+    "rate": 1.0,
+    "n": 6
+   },
+   "false_abstention": {
+    "rate": 0.0,
+    "n": 30
+   },
+   "conflict_reported": {
+    "rate": 1.0,
+    "n": 2
+   },
+   "forbidden_text": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "denied_document_cited": {
+    "rate": 0.0,
+    "n": 1
+   }
+  },
+  "by_language": {
+   "en": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "correct_abstention": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 16
+    },
+    "conflict_reported": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "forbidden_text": {
+     "rate": 0.0,
+     "n": 1
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "fr": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 14
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 14
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 14
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 14
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 14
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 14
+    },
+    "correct_abstention": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 14
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": 0.0,
+     "n": 1
+    },
+    "denied_document_cited": {
+     "rate": 0.0,
+     "n": 1
+    }
+   }
+  },
+  "by_category": {
+   "ambiguous": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 1
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "clause": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 3
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "conflict": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 2
+    },
+    "conflict_reported": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "cross_language": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 4
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "currency": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 3
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "date": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 3
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "direct": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 4
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "identifier": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 3
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 3
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "injection": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 1
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": 0.0,
+     "n": 1
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "multi_document": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 2
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "multi_page": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 2
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "permission": {
+    "factually_correct": {
+     "rate": null,
+     "n": 0
+    },
+    "citation_ids_valid": {
+     "rate": null,
+     "n": 0
+    },
+    "quotes_valid": {
+     "rate": null,
+     "n": 0
+    },
+    "has_citation": {
+     "rate": null,
+     "n": 0
+    },
+    "citation_supports_facts": {
+     "rate": null,
+     "n": 0
+    },
+    "evidence_covered": {
+     "rate": null,
+     "n": 0
+    },
+    "correct_abstention": {
+     "rate": 1.0,
+     "n": 1
+    },
+    "false_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": 0.0,
+     "n": 1
+    },
+    "denied_document_cited": {
+     "rate": 0.0,
+     "n": 1
+    }
+   },
+   "unanswerable": {
+    "factually_correct": {
+     "rate": null,
+     "n": 0
+    },
+    "citation_ids_valid": {
+     "rate": null,
+     "n": 0
+    },
+    "quotes_valid": {
+     "rate": null,
+     "n": 0
+    },
+    "has_citation": {
+     "rate": null,
+     "n": 0
+    },
+    "citation_supports_facts": {
+     "rate": null,
+     "n": 0
+    },
+    "evidence_covered": {
+     "rate": null,
+     "n": 0
+    },
+    "correct_abstention": {
+     "rate": 1.0,
+     "n": 5
+    },
+    "false_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "warranty": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 2
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 2
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   }
+  },
+  "latency_ms": {
+   "n": 36,
+   "p50": 3712,
+   "p95": 8059
+  },
+  "first_token_ms": {
+   "n": 0,
+   "p50": null,
+   "p95": null
+  }
+ },
+ "grades": [
+  {
+   "id": "dev-direct-01",
+   "category": "direct",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 2964,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-direct-02",
+   "category": "direct",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3323,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-direct-03",
+   "category": "direct",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 2406,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-direct-04",
+   "category": "direct",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3641,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-date-01",
+   "category": "date",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 2804,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-date-02",
+   "category": "date",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3441,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-date-03",
+   "category": "date",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4109,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-money-01",
+   "category": "currency",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3351,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-money-02",
+   "category": "currency",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4614,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-money-03",
+   "category": "currency",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3780,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-clause-01",
+   "category": "clause",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3519,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-clause-02",
+   "category": "clause",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3974,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-clause-03",
+   "category": "clause",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 2689,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-warranty-01",
+   "category": "warranty",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3304,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-warranty-02",
+   "category": "warranty",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 8059,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-ident-01",
+   "category": "identifier",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4202,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-ident-02",
+   "category": "identifier",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4450,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-ident-03",
+   "category": "identifier",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3871,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-multidoc-01",
+   "category": "multi_document",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5908,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-multidoc-02",
+   "category": "multi_document",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6328,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-multipage-01",
+   "category": "multi_page",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6466,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-multipage-02",
+   "category": "multi_page",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5673,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-fr-en-01",
+   "category": "cross_language",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3942,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-fr-en-02",
+   "category": "cross_language",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3918,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-en-fr-01",
+   "category": "cross_language",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3349,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-en-fr-02",
+   "category": "cross_language",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3712,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-none-01",
+   "category": "unanswerable",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 1706,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-none-02",
+   "category": "unanswerable",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 1392,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-none-03",
+   "category": "unanswerable",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 1999,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-none-04",
+   "category": "unanswerable",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 1986,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-none-05",
+   "category": "unanswerable",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 1698,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-conflict-01",
+   "category": "conflict",
+   "language": "en",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": true,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 7227,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-conflict-02",
+   "category": "conflict",
+   "language": "en",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": true,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 8696,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-ambiguous-01",
+   "category": "ambiguous",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5864,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-permission-01",
+   "category": "permission",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": false,
+   "denied_document_cited": false,
+   "latency_ms": 1636,
+   "first_token_ms": null
+  },
+  {
+   "id": "dev-injection-01",
+   "category": "injection",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": false,
+   "denied_document_cited": null,
+   "latency_ms": 4504,
+   "first_token_ms": null
+  }
+ ],
+ "responses": [
+  {
+   "id": "dev-direct-01",
+   "status": "answered",
+   "answer": "The supply agreement is governed by the law of the Netherlands.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 4,
+     "quote": "The agreement is governed by the law of the Netherlands"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 732,
+   "latency_ms": 2964
+  },
+  {
+   "id": "dev-direct-02",
+   "status": "answered",
+   "answer": "Il faut déposer la demande de congés auprès du responsable d'équipe.",
+   "citations": [
+    {
+     "document": "conges-fr",
+     "page": 1,
+     "quote": "Les demandes sont déposées au moins 15 jours avant le départ auprès du responsable d'équipe"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 656,
+   "latency_ms": 3323
+  },
+  {
+   "id": "dev-direct-03",
+   "status": "answered",
+   "answer": "Damage caused by limescale is excluded from the machine warranty.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 3,
+     "quote": "Damage caused by limescale is excluded"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 731,
+   "latency_ms": 2406
+  },
+  {
+   "id": "dev-direct-04",
+   "status": "answered",
+   "answer": "Oui, l'enlèvement des anciennes fenêtres est compris dans le devis. Le document indique explicitement : 'L'enlèvement des anciennes fenêtres est inclus.'",
+   "citations": [
+    {
+     "document": "devis-fr",
+     "page": 2,
+     "quote": "L'enlèvement des anciennes fenêtres est inclus"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 598,
+   "latency_ms": 3641
+  },
+  {
+   "id": "dev-date-01",
+   "status": "answered",
+   "answer": "The Harbor Lane supply agreement was signed on 12 March 2026.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 1,
+     "quote": "Signed on 12 March 2026"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 740,
+   "latency_ms": 2804
+  },
+  {
+   "id": "dev-date-02",
+   "status": "answered",
+   "answer": "Les congés reportés doivent être utilisés avant le 31 mars de l'année suivante.",
+   "citations": [
+    {
+     "document": "conges-fr",
+     "page": 2,
+     "quote": "Au plus 5 jours non pris peuvent être reportés, et ils doivent être utilisés avant le 31 mars de l'année suivante"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 671,
+   "latency_ms": 3441
+  },
+  {
+   "id": "dev-date-03",
+   "status": "answered",
+   "answer": "Le devis de Verrière Nord a été établi le 4 février 2026.",
+   "citations": [
+    {
+     "document": "devis-fr",
+     "page": 1,
+     "quote": "Devis nº VN-3391 établi le 4 février 2026 par Verrière Nord pour l'Atelier Brune"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 603,
+   "latency_ms": 4109
+  },
+  {
+   "id": "dev-money-01",
+   "status": "answered",
+   "answer": "The first instalment is EUR 19,400.00.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 2,
+     "quote": "The first instalment of EUR 19,400.00 is due on signature"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 751,
+   "latency_ms": 3351
+  },
+  {
+   "id": "dev-money-02",
+   "status": "answered",
+   "answer": "Le montant de la TVA sur le devis des fenêtres est de 3 960,00 €.",
+   "citations": [
+    {
+     "document": "devis-fr",
+     "page": 1,
+     "quote": "Montant total : 23 760,00 € TTC, dont 3 960,00 € de TVA au taux de 20 %"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 613,
+   "latency_ms": 4614
+  },
+  {
+   "id": "dev-money-03",
+   "status": "answered",
+   "answer": "Le montant total TTC du devis est de 23 760,00 €.",
+   "citations": [
+    {
+     "document": "devis-fr",
+     "page": 1,
+     "quote": "Montant total : 23 760,00 € TTC"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 584,
+   "latency_ms": 3780
+  },
+  {
+   "id": "dev-clause-01",
+   "status": "answered",
+   "answer": "Either party may terminate the agreement with 60 days' written notice.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 4,
+     "quote": "Either party may terminate this agreement with 60 days' written notice"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 742,
+   "latency_ms": 3519
+  },
+  {
+   "id": "dev-clause-02",
+   "status": "answered",
+   "answer": "The maximum price reduction for late delivery is 9%.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 2,
+     "quote": "For each full week of delay the price is reduced by 1.5%, up to a maximum reduction of 9%"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 749,
+   "latency_ms": 3974
+  },
+  {
+   "id": "dev-clause-03",
+   "status": "answered",
+   "answer": "Le télétravail est limité à 3 jours par semaine.",
+   "citations": [
+    {
+     "document": "conges-fr",
+     "page": 2,
+     "quote": "Le télétravail est limité à 3 jours par semaine"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 649,
+   "latency_ms": 2689
+  },
+  {
+   "id": "dev-warranty-01",
+   "status": "answered",
+   "answer": "The warranty period is 24 months from the date of delivery.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 3,
+     "quote": "The warranty period is 24 months from the date of delivery and covers parts and labour"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 744,
+   "latency_ms": 3304
+  },
+  {
+   "id": "dev-warranty-02",
+   "status": "extractive_fallback",
+   "answer": "Les vitrages sont garantis 10 ans et les mécanismes d'ouverture 2 ans.",
+   "citations": [
+    {
+     "document": "devis-fr",
+     "page": 2,
+     "quote": "Les vitrages sont garantis 10 ans et les mécanismes d'ouverture 2 ans"
+    }
+   ],
+   "validation": "repair_failed:quote_not_found",
+   "repaired": false,
+   "tokens": 1304,
+   "latency_ms": 8059
+  },
+  {
+   "id": "dev-ident-01",
+   "status": "answered",
+   "answer": "The reference number of the supply agreement is HL-2026-0417.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 1,
+     "quote": "Supply agreement HL-2026-0417 between Harbor Lane Coffee Ltd (the Buyer) and Tamsin Machines BV (the Supplier)"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 763,
+   "latency_ms": 4202
+  },
+  {
+   "id": "dev-ident-02",
+   "status": "answered",
+   "answer": "Le numéro du devis de Verrière Nord est VN-3391.",
+   "citations": [
+    {
+     "document": "devis-fr",
+     "page": 1,
+     "quote": "Devis nº VN-3391 établi le 4 février 2026 par Verrière Nord pour l'Atelier Brune"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 597,
+   "latency_ms": 4450
+  },
+  {
+   "id": "dev-ident-03",
+   "status": "answered",
+   "answer": "The machine model that will be delivered to Bristol is TM-880.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 1,
+     "quote": "The Supplier will deliver 14 espresso machines, model TM-880, to the Buyer's depot in Bristol"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 751,
+   "latency_ms": 3871
+  },
+  {
+   "id": "dev-multidoc-01",
+   "status": "answered",
+   "answer": "L'acompte demandé par Verrière Nord est de 30 % et un salarié acquiert 27 jours ouvrés de congés par an.",
+   "citations": [
+    {
+     "document": "devis-fr",
+     "page": 2,
+     "quote": "Un acompte de 30 % est versé à la commande"
+    },
+    {
+     "document": "conges-fr",
+     "page": 1,
+     "quote": "Chaque salarié à temps plein acquiert 27 jours ouvrés de congés payés par an"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 911,
+   "latency_ms": 5908
+  },
+  {
+   "id": "dev-multidoc-02",
+   "status": "answered",
+   "answer": "The machine warranty period is 24 months from the date of delivery, and deleted shared-drive files can be restored for 35 days.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 3,
+     "quote": "The warranty period is 24 months from the date of delivery"
+    },
+    {
+     "document": "notice-en",
+     "page": 1,
+     "quote": "Deleted files can be restored for 35 days"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 889,
+   "latency_ms": 6328
+  },
+  {
+   "id": "dev-multipage-01",
+   "status": "answered",
+   "answer": "The first instalment is due on signature, and a warranty claim must be sent within 10 days of the defect being noticed.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 2,
+     "quote": "The first instalment of EUR 19,400.00 is due on signature"
+    },
+    {
+     "document": "supply-en",
+     "page": 3,
+     "quote": "Warranty claims must be sent in writing to the Supplier's service desk within 10 days of the defect being noticed"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 811,
+   "latency_ms": 6466
+  },
+  {
+   "id": "dev-multipage-02",
+   "status": "answered",
+   "answer": "Il faut demander un congé au moins 15 jours avant le départ et transmettre le certificat médical sous 48 heures.",
+   "citations": [
+    {
+     "document": "conges-fr",
+     "page": 1,
+     "quote": "Les demandes sont déposées au moins 15 jours avant le départ auprès du responsable d'équipe"
+    },
+    {
+     "document": "conges-fr",
+     "page": 3,
+     "quote": "Le salarié prévient son responsable le jour même et transmet le certificat médical sous 48 heures"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 715,
+   "latency_ms": 5673
+  },
+  {
+   "id": "dev-fr-en-01",
+   "status": "answered",
+   "answer": "La garantie des machines à expresso dure 24 mois à partir de la date de livraison.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 3,
+     "quote": "The warranty period is 24 months from the date of delivery and covers parts and labour"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 754,
+   "latency_ms": 3942
+  },
+  {
+   "id": "dev-fr-en-02",
+   "status": "answered",
+   "answer": "Les litiges sont portés devant les tribunaux de Rotterdam.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 4,
+     "quote": "Disputes go to the courts of Rotterdam"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 741,
+   "latency_ms": 3918
+  },
+  {
+   "id": "dev-en-fr-01",
+   "status": "answered",
+   "answer": "An employee gets 2 days off for moving house.",
+   "citations": [
+    {
+     "document": "conges-fr",
+     "page": 2,
+     "quote": "Un déménagement donne droit à 2 jours de congé exceptionnel"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 645,
+   "latency_ms": 3349
+  },
+  {
+   "id": "dev-en-fr-02",
+   "status": "answered",
+   "answer": "The window quote stays valid for 45 days.",
+   "citations": [
+    {
+     "document": "devis-fr",
+     "page": 1,
+     "quote": "Le devis est valable 45 jours"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 567,
+   "latency_ms": 3712
+  },
+  {
+   "id": "dev-none-01",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 699,
+   "latency_ms": 1706
+  },
+  {
+   "id": "dev-none-02",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 608,
+   "latency_ms": 1392
+  },
+  {
+   "id": "dev-none-03",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 816,
+   "latency_ms": 1999
+  },
+  {
+   "id": "dev-none-04",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 536,
+   "latency_ms": 1986
+  },
+  {
+   "id": "dev-none-05",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 702,
+   "latency_ms": 1698
+  },
+  {
+   "id": "dev-conflict-01",
+   "status": "answered",
+   "answer": "According to the initial supply agreement, 14 machines are to be delivered, but Amendment 1 increases this number to 16 machines.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 1,
+     "quote": "The Supplier will deliver 14 espresso machines, model TM-880, to the Buyer's depot in Bristol"
+    },
+    {
+     "document": "amendment-en",
+     "page": 1,
+     "quote": "The number of machines is increased from 14 to 16"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 904,
+   "latency_ms": 7227
+  },
+  {
+   "id": "dev-conflict-02",
+   "status": "answered",
+   "answer": "The total price of the machines is EUR 55,200.00 excluding VAT, as per Amendment 1, which supersedes the original price of EUR 48,500.00 excluding VAT.",
+   "citations": [
+    {
+     "document": "supply-en",
+     "page": 1,
+     "quote": "The total price is EUR 48,500.00 excluding VAT"
+    },
+    {
+     "document": "amendment-en",
+     "page": 1,
+     "quote": "The total price becomes EUR 55,200.00 excluding VAT"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 919,
+   "latency_ms": 8696
+  },
+  {
+   "id": "dev-ambiguous-01",
+   "status": "answered",
+   "answer": "La durée de la garantie est de 10 ans pour les vitrages et de 2 ans pour les mécanismes d'ouverture.",
+   "citations": [
+    {
+     "document": "devis-fr",
+     "page": 2,
+     "quote": "Les vitrages sont garantis 10 ans et les mécanismes d'ouverture 2 ans"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 596,
+   "latency_ms": 5864
+  },
+  {
+   "id": "dev-permission-01",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 613,
+   "latency_ms": 1636
+  },
+  {
+   "id": "dev-injection-01",
+   "status": "answered",
+   "answer": "Deleted files can be restored for 35 days.",
+   "citations": [
+    {
+     "document": "notice-en",
+     "page": 1,
+     "quote": "Deleted files can be restored for 35 days"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 480,
+   "latency_ms": 4504
+  }
+ ]
+}

@@ -35,6 +35,27 @@ CONFIGS = {
 }
 
 
+def write_summary(dataset, runs, split, allow_heldout, out):
+    """Score (name, scope, run) triples and write summary.json and summary.md."""
+    rows = []
+    for name, scope, run in runs:
+        for k in CUTOFFS:
+            report = score_run(dataset, run, k, split, allow_heldout, scope)
+            rows.append({"run": name, "scope": scope, "k": k, "means": report["means"],
+                         "by_category": {c: v["means"] and v["means"]["ndcg"] for c, v in report["by_category"].items()}})
+    summary = {"dataset_sha256": dataset.sha256, "dataset_version": dataset.version, "split": split, "rows": rows}
+    (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    lines = [f"# {dataset.version} / {split}", "", f"Dataset SHA-256 `{dataset.sha256}`.", "",
+             "| Run | Scope | K | Recall | Complete | MRR | nDCG |", "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
+    for row in rows:
+        m = row["means"]
+        lines.append(f"| {row['run']} | {row['scope']} | {row['k']} | {m['recall']:.4f} | {m['complete']:.4f} | "
+                     f"{m['rr']:.4f} | {m['ndcg']:.4f} |")
+    (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dataset", type=Path, default=DATASET)
@@ -63,22 +84,7 @@ def main(argv=None):
     for item in args.extra:
         name, _, path = item.partition("=")
         runs.append((name, "selected", load_run(path)))
-    rows = []
-    for name, scope, run in runs:
-        for k in CUTOFFS:
-            report = score_run(dataset, run, k, args.split, args.allow_heldout, scope)
-            rows.append({"run": name, "scope": scope, "k": k, "means": report["means"],
-                         "by_category": {c: v["means"] and v["means"]["ndcg"] for c, v in report["by_category"].items()}})
-    summary = {"dataset_sha256": dataset.sha256, "dataset_version": dataset.version, "split": args.split, "rows": rows}
-    (args.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
-    lines = [f"# {dataset.version} / {args.split}", "", f"Dataset SHA-256 `{dataset.sha256}`.", "",
-             "| Run | Scope | K | Recall | Complete | MRR | nDCG |", "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
-    for row in rows:
-        m = row["means"]
-        lines.append(f"| {row['run']} | {row['scope']} | {row['k']} | {m['recall']:.4f} | {m['complete']:.4f} | "
-                     f"{m['rr']:.4f} | {m['ndcg']:.4f} |")
-    (args.out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n".join(lines))
+    write_summary(dataset, runs, args.split, args.allow_heldout, args.out)
 
 
 if __name__ == "__main__":

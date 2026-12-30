@@ -1,0 +1,1682 @@
+{
+  "dataset_sha256": "a38bf8ae9fa2fe4df225258305f27cb3ed61f442996e825f8073114a5b005de5",
+  "split": "dev",
+  "scope": "selected",
+  "run_metadata": {
+    "name": "documind-sqlite",
+    "retriever": "scripts/export_retrieval.py",
+    "pipeline": "application chunk_text(800, 100), SQLite lexical index, per-document retrieval with balancing, reranker disabled",
+    "unit": "chunk mapped to its page"
+  },
+  "rankings": {
+    "d01-similar-contracts": [
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "birch",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 4
+      },
+      {
+        "document_id": "alder",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 2
+      },
+      {
+        "document_id": "alder",
+        "page": 5
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 7
+      }
+    ],
+    "d02-similar-contracts": [
+      {
+        "document_id": "alder",
+        "page": 28
+      },
+      {
+        "document_id": "birch",
+        "page": 28
+      },
+      {
+        "document_id": "alder",
+        "page": 22
+      },
+      {
+        "document_id": "alder",
+        "page": 27
+      },
+      {
+        "document_id": "alder",
+        "page": 5
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 11
+      },
+      {
+        "document_id": "alder",
+        "page": 12
+      }
+    ],
+    "d03-similar-contracts": [
+      {
+        "document_id": "alder",
+        "page": 20
+      },
+      {
+        "document_id": "birch",
+        "page": 20
+      },
+      {
+        "document_id": "alder",
+        "page": 22
+      },
+      {
+        "document_id": "alder",
+        "page": 25
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 5
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 7
+      }
+    ],
+    "d04-similar-contracts": [
+      {
+        "document_id": "alder",
+        "page": 2
+      },
+      {
+        "document_id": "birch",
+        "page": 2
+      },
+      {
+        "document_id": "alder",
+        "page": 8
+      },
+      {
+        "document_id": "alder",
+        "page": 10
+      },
+      {
+        "document_id": "alder",
+        "page": 25
+      },
+      {
+        "document_id": "alder",
+        "page": 24
+      },
+      {
+        "document_id": "alder",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      }
+    ],
+    "d05-similar-contracts": [
+      {
+        "document_id": "alder",
+        "page": 26
+      },
+      {
+        "document_id": "birch",
+        "page": 26
+      },
+      {
+        "document_id": "alder",
+        "page": 17
+      },
+      {
+        "document_id": "alder",
+        "page": 2
+      },
+      {
+        "document_id": "alder",
+        "page": 8
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 11
+      },
+      {
+        "document_id": "alder",
+        "page": 29
+      }
+    ],
+    "d06-similar-contracts": [
+      {
+        "document_id": "alder",
+        "page": 11
+      },
+      {
+        "document_id": "birch",
+        "page": 11
+      },
+      {
+        "document_id": "alder",
+        "page": 2
+      },
+      {
+        "document_id": "alder",
+        "page": 7
+      },
+      {
+        "document_id": "alder",
+        "page": 17
+      },
+      {
+        "document_id": "alder",
+        "page": 22
+      },
+      {
+        "document_id": "alder",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      }
+    ],
+    "d07-similar-contracts": [
+      {
+        "document_id": "alder",
+        "page": 19
+      },
+      {
+        "document_id": "birch",
+        "page": 7
+      },
+      {
+        "document_id": "alder",
+        "page": 2
+      },
+      {
+        "document_id": "alder",
+        "page": 25
+      },
+      {
+        "document_id": "alder",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 7
+      },
+      {
+        "document_id": "alder",
+        "page": 17
+      },
+      {
+        "document_id": "alder",
+        "page": 20
+      }
+    ],
+    "d08-similar-contracts": [
+      {
+        "document_id": "alder",
+        "page": 2
+      },
+      {
+        "document_id": "birch",
+        "page": 2
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 7
+      },
+      {
+        "document_id": "alder",
+        "page": 10
+      },
+      {
+        "document_id": "alder",
+        "page": 12
+      },
+      {
+        "document_id": "alder",
+        "page": 15
+      },
+      {
+        "document_id": "alder",
+        "page": 16
+      }
+    ],
+    "d09-paraphrase": [
+      {
+        "document_id": "alder",
+        "page": 13
+      },
+      {
+        "document_id": "birch",
+        "page": 13
+      },
+      {
+        "document_id": "alder",
+        "page": 17
+      },
+      {
+        "document_id": "alder",
+        "page": 22
+      },
+      {
+        "document_id": "alder",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 2
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 4
+      }
+    ],
+    "d10-paraphrase": [
+      {
+        "document_id": "alder",
+        "page": 17
+      },
+      {
+        "document_id": "birch",
+        "page": 7
+      },
+      {
+        "document_id": "alder",
+        "page": 22
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 4
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 8
+      },
+      {
+        "document_id": "alder",
+        "page": 10
+      }
+    ],
+    "d11-paraphrase": [
+      {
+        "document_id": "alder",
+        "page": 18
+      },
+      {
+        "document_id": "birch",
+        "page": 18
+      },
+      {
+        "document_id": "alder",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 4
+      },
+      {
+        "document_id": "alder",
+        "page": 5
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 7
+      }
+    ],
+    "d12-paraphrase": [
+      {
+        "document_id": "alder",
+        "page": 17
+      },
+      {
+        "document_id": "birch",
+        "page": 17
+      },
+      {
+        "document_id": "alder",
+        "page": 22
+      },
+      {
+        "document_id": "birch",
+        "page": 22
+      },
+      {
+        "document_id": "birch",
+        "page": 1
+      },
+      {
+        "document_id": "birch",
+        "page": 2
+      },
+      {
+        "document_id": "birch",
+        "page": 3
+      },
+      {
+        "document_id": "birch",
+        "page": 4
+      }
+    ],
+    "d13-paraphrase": [
+      {
+        "document_id": "alder",
+        "page": 7
+      },
+      {
+        "document_id": "birch",
+        "page": 7
+      },
+      {
+        "document_id": "alder",
+        "page": 10
+      },
+      {
+        "document_id": "alder",
+        "page": 13
+      },
+      {
+        "document_id": "alder",
+        "page": 14
+      },
+      {
+        "document_id": "alder",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 4
+      }
+    ],
+    "d14-paraphrase": [
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "birch",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 4
+      },
+      {
+        "document_id": "alder",
+        "page": 5
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 7
+      },
+      {
+        "document_id": "alder",
+        "page": 8
+      },
+      {
+        "document_id": "alder",
+        "page": 9
+      }
+    ],
+    "d15-paraphrase": [
+      {
+        "document_id": "lys",
+        "page": 5
+      },
+      {
+        "document_id": "lys",
+        "page": 7
+      },
+      {
+        "document_id": "lys",
+        "page": 11
+      },
+      {
+        "document_id": "lys",
+        "page": 22
+      },
+      {
+        "document_id": "lys",
+        "page": 29
+      },
+      {
+        "document_id": "lys",
+        "page": 1
+      }
+    ],
+    "d16-paraphrase": [
+      {
+        "document_id": "lys",
+        "page": 5
+      },
+      {
+        "document_id": "lys",
+        "page": 6
+      },
+      {
+        "document_id": "lys",
+        "page": 8
+      },
+      {
+        "document_id": "lys",
+        "page": 12
+      },
+      {
+        "document_id": "lys",
+        "page": 14
+      },
+      {
+        "document_id": "lys",
+        "page": 15
+      }
+    ],
+    "d17-paraphrase": [
+      {
+        "document_id": "lys",
+        "page": 1
+      },
+      {
+        "document_id": "lys",
+        "page": 2
+      },
+      {
+        "document_id": "lys",
+        "page": 3
+      },
+      {
+        "document_id": "lys",
+        "page": 4
+      },
+      {
+        "document_id": "lys",
+        "page": 5
+      },
+      {
+        "document_id": "lys",
+        "page": 6
+      }
+    ],
+    "d18-paraphrase": [
+      {
+        "document_id": "cedres",
+        "page": 4
+      },
+      {
+        "document_id": "cedres",
+        "page": 8
+      },
+      {
+        "document_id": "cedres",
+        "page": 10
+      },
+      {
+        "document_id": "cedres",
+        "page": 12
+      },
+      {
+        "document_id": "cedres",
+        "page": 13
+      },
+      {
+        "document_id": "cedres",
+        "page": 18
+      }
+    ],
+    "d19-paraphrase": [
+      {
+        "document_id": "ops",
+        "page": 6
+      },
+      {
+        "document_id": "ops",
+        "page": 8
+      },
+      {
+        "document_id": "ops",
+        "page": 14
+      },
+      {
+        "document_id": "ops",
+        "page": 17
+      },
+      {
+        "document_id": "ops",
+        "page": 20
+      },
+      {
+        "document_id": "ops",
+        "page": 21
+      }
+    ],
+    "d20-paraphrase": [
+      {
+        "document_id": "ops",
+        "page": 24
+      },
+      {
+        "document_id": "ops",
+        "page": 25
+      },
+      {
+        "document_id": "ops",
+        "page": 48
+      },
+      {
+        "document_id": "ops",
+        "page": 49
+      },
+      {
+        "document_id": "ops",
+        "page": 50
+      },
+      {
+        "document_id": "ops",
+        "page": 1
+      }
+    ],
+    "d21-amended": [
+      {
+        "document_id": "alder",
+        "page": 8
+      },
+      {
+        "document_id": "memo",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 9
+      },
+      {
+        "document_id": "alder",
+        "page": 29
+      },
+      {
+        "document_id": "alder",
+        "page": 30
+      },
+      {
+        "document_id": "alder",
+        "page": 7
+      },
+      {
+        "document_id": "alder",
+        "page": 12
+      },
+      {
+        "document_id": "alder",
+        "page": 27
+      }
+    ],
+    "d22-amended": [
+      {
+        "document_id": "alder",
+        "page": 5
+      },
+      {
+        "document_id": "memo",
+        "page": 4
+      },
+      {
+        "document_id": "alder",
+        "page": 21
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 13
+      },
+      {
+        "document_id": "alder",
+        "page": 27
+      },
+      {
+        "document_id": "alder",
+        "page": 30
+      },
+      {
+        "document_id": "alder",
+        "page": 4
+      }
+    ],
+    "d23-amended": [
+      {
+        "document_id": "alder",
+        "page": 12
+      },
+      {
+        "document_id": "memo",
+        "page": 5
+      },
+      {
+        "document_id": "alder",
+        "page": 2
+      },
+      {
+        "document_id": "alder",
+        "page": 18
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 11
+      },
+      {
+        "document_id": "alder",
+        "page": 13
+      }
+    ],
+    "d24-amended": [
+      {
+        "document_id": "alder",
+        "page": 30
+      },
+      {
+        "document_id": "memo",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 2
+      },
+      {
+        "document_id": "alder",
+        "page": 9
+      },
+      {
+        "document_id": "alder",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 4
+      },
+      {
+        "document_id": "alder",
+        "page": 5
+      }
+    ],
+    "d25-conflicting": [
+      {
+        "document_id": "alder",
+        "page": 13
+      },
+      {
+        "document_id": "memo",
+        "page": 7
+      },
+      {
+        "document_id": "alder",
+        "page": 7
+      },
+      {
+        "document_id": "alder",
+        "page": 10
+      },
+      {
+        "document_id": "alder",
+        "page": 14
+      },
+      {
+        "document_id": "alder",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 4
+      }
+    ],
+    "d26-conflicting": [
+      {
+        "document_id": "alder",
+        "page": 16
+      },
+      {
+        "document_id": "memo",
+        "page": 8
+      },
+      {
+        "document_id": "alder",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 2
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 4
+      },
+      {
+        "document_id": "alder",
+        "page": 5
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      }
+    ],
+    "d27-conflicting": [
+      {
+        "document_id": "alder",
+        "page": 15
+      },
+      {
+        "document_id": "memo",
+        "page": 9
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 5
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 7
+      },
+      {
+        "document_id": "alder",
+        "page": 8
+      },
+      {
+        "document_id": "alder",
+        "page": 11
+      }
+    ],
+    "d28-conflicting": [
+      {
+        "document_id": "alder",
+        "page": 1
+      },
+      {
+        "document_id": "memo",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 2
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 4
+      },
+      {
+        "document_id": "alder",
+        "page": 5
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 7
+      }
+    ],
+    "d29-multi-page": [
+      {
+        "document_id": "alder",
+        "page": 19
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 7
+      },
+      {
+        "document_id": "alder",
+        "page": 8
+      },
+      {
+        "document_id": "alder",
+        "page": 13
+      }
+    ],
+    "d30-multi-page": [
+      {
+        "document_id": "birch",
+        "page": 9
+      },
+      {
+        "document_id": "birch",
+        "page": 1
+      },
+      {
+        "document_id": "birch",
+        "page": 4
+      },
+      {
+        "document_id": "birch",
+        "page": 7
+      },
+      {
+        "document_id": "birch",
+        "page": 8
+      },
+      {
+        "document_id": "birch",
+        "page": 10
+      }
+    ],
+    "d31-multi-page": [
+      {
+        "document_id": "birch",
+        "page": 5
+      },
+      {
+        "document_id": "birch",
+        "page": 1
+      },
+      {
+        "document_id": "birch",
+        "page": 7
+      },
+      {
+        "document_id": "birch",
+        "page": 15
+      },
+      {
+        "document_id": "birch",
+        "page": 16
+      },
+      {
+        "document_id": "birch",
+        "page": 17
+      }
+    ],
+    "d32-multi-page": [
+      {
+        "document_id": "alder",
+        "page": 24
+      },
+      {
+        "document_id": "birch",
+        "page": 17
+      },
+      {
+        "document_id": "alder",
+        "page": 5
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      },
+      {
+        "document_id": "alder",
+        "page": 8
+      },
+      {
+        "document_id": "alder",
+        "page": 10
+      },
+      {
+        "document_id": "alder",
+        "page": 11
+      },
+      {
+        "document_id": "alder",
+        "page": 12
+      }
+    ],
+    "d33-multi-page": [
+      {
+        "document_id": "cedres",
+        "page": 6
+      },
+      {
+        "document_id": "cedres",
+        "page": 10
+      },
+      {
+        "document_id": "cedres",
+        "page": 11
+      },
+      {
+        "document_id": "cedres",
+        "page": 16
+      },
+      {
+        "document_id": "cedres",
+        "page": 18
+      },
+      {
+        "document_id": "cedres",
+        "page": 1
+      }
+    ],
+    "d34-multi-page": [
+      {
+        "document_id": "lys",
+        "page": 9
+      },
+      {
+        "document_id": "lys",
+        "page": 10
+      },
+      {
+        "document_id": "lys",
+        "page": 20
+      },
+      {
+        "document_id": "lys",
+        "page": 1
+      },
+      {
+        "document_id": "lys",
+        "page": 2
+      },
+      {
+        "document_id": "lys",
+        "page": 3
+      }
+    ],
+    "d35-multi-page": [
+      {
+        "document_id": "cedres",
+        "page": 4
+      },
+      {
+        "document_id": "cedres",
+        "page": 6
+      },
+      {
+        "document_id": "cedres",
+        "page": 7
+      },
+      {
+        "document_id": "cedres",
+        "page": 8
+      },
+      {
+        "document_id": "cedres",
+        "page": 9
+      },
+      {
+        "document_id": "cedres",
+        "page": 11
+      }
+    ],
+    "d36-multi-page": [
+      {
+        "document_id": "ops",
+        "page": 47
+      },
+      {
+        "document_id": "ops",
+        "page": 15
+      },
+      {
+        "document_id": "ops",
+        "page": 44
+      },
+      {
+        "document_id": "ops",
+        "page": 45
+      },
+      {
+        "document_id": "ops",
+        "page": 46
+      },
+      {
+        "document_id": "ops",
+        "page": 49
+      }
+    ],
+    "d37-near-duplicate-pages": [
+      {
+        "document_id": "ops",
+        "page": 8
+      },
+      {
+        "document_id": "ops",
+        "page": 10
+      },
+      {
+        "document_id": "ops",
+        "page": 20
+      },
+      {
+        "document_id": "ops",
+        "page": 22
+      },
+      {
+        "document_id": "ops",
+        "page": 23
+      },
+      {
+        "document_id": "ops",
+        "page": 26
+      }
+    ],
+    "d38-near-duplicate-pages": [
+      {
+        "document_id": "ops",
+        "page": 12
+      },
+      {
+        "document_id": "ops",
+        "page": 13
+      },
+      {
+        "document_id": "ops",
+        "page": 15
+      },
+      {
+        "document_id": "ops",
+        "page": 24
+      },
+      {
+        "document_id": "ops",
+        "page": 25
+      },
+      {
+        "document_id": "ops",
+        "page": 76
+      }
+    ],
+    "d39-near-duplicate-pages": [
+      {
+        "document_id": "ops",
+        "page": 16
+      },
+      {
+        "document_id": "ops",
+        "page": 17
+      },
+      {
+        "document_id": "ops",
+        "page": 19
+      },
+      {
+        "document_id": "ops",
+        "page": 18
+      },
+      {
+        "document_id": "ops",
+        "page": 4
+      },
+      {
+        "document_id": "ops",
+        "page": 5
+      }
+    ],
+    "d40-near-duplicate-pages": [
+      {
+        "document_id": "ops",
+        "page": 32
+      },
+      {
+        "document_id": "ops",
+        "page": 33
+      },
+      {
+        "document_id": "ops",
+        "page": 34
+      },
+      {
+        "document_id": "ops",
+        "page": 35
+      },
+      {
+        "document_id": "ops",
+        "page": 2
+      },
+      {
+        "document_id": "ops",
+        "page": 18
+      }
+    ],
+    "d41-near-duplicate-pages": [
+      {
+        "document_id": "ops",
+        "page": 17
+      },
+      {
+        "document_id": "ops",
+        "page": 67
+      },
+      {
+        "document_id": "ops",
+        "page": 15
+      },
+      {
+        "document_id": "ops",
+        "page": 37
+      },
+      {
+        "document_id": "ops",
+        "page": 44
+      },
+      {
+        "document_id": "ops",
+        "page": 46
+      }
+    ],
+    "d42-near-duplicate-pages": [
+      {
+        "document_id": "ops",
+        "page": 36
+      },
+      {
+        "document_id": "ops",
+        "page": 37
+      },
+      {
+        "document_id": "ops",
+        "page": 38
+      },
+      {
+        "document_id": "ops",
+        "page": 39
+      },
+      {
+        "document_id": "ops",
+        "page": 32
+      },
+      {
+        "document_id": "ops",
+        "page": 1
+      }
+    ],
+    "d43-near-duplicate-pages": [
+      {
+        "document_id": "ops",
+        "page": 76
+      },
+      {
+        "document_id": "ops",
+        "page": 79
+      },
+      {
+        "document_id": "ops",
+        "page": 8
+      },
+      {
+        "document_id": "ops",
+        "page": 33
+      },
+      {
+        "document_id": "ops",
+        "page": 77
+      },
+      {
+        "document_id": "ops",
+        "page": 78
+      }
+    ],
+    "d44-near-duplicate-pages": [
+      {
+        "document_id": "ops",
+        "page": 53
+      },
+      {
+        "document_id": "ops",
+        "page": 52
+      },
+      {
+        "document_id": "ops",
+        "page": 54
+      },
+      {
+        "document_id": "ops",
+        "page": 55
+      },
+      {
+        "document_id": "ops",
+        "page": 3
+      },
+      {
+        "document_id": "ops",
+        "page": 11
+      }
+    ],
+    "d45-same-language-fr": [
+      {
+        "document_id": "lys",
+        "page": 6
+      },
+      {
+        "document_id": "lys",
+        "page": 2
+      },
+      {
+        "document_id": "lys",
+        "page": 5
+      },
+      {
+        "document_id": "lys",
+        "page": 8
+      },
+      {
+        "document_id": "lys",
+        "page": 18
+      },
+      {
+        "document_id": "lys",
+        "page": 3
+      }
+    ],
+    "d46-same-language-fr": [
+      {
+        "document_id": "cedres",
+        "page": 14
+      },
+      {
+        "document_id": "cedres",
+        "page": 20
+      },
+      {
+        "document_id": "cedres",
+        "page": 2
+      },
+      {
+        "document_id": "cedres",
+        "page": 4
+      },
+      {
+        "document_id": "cedres",
+        "page": 7
+      },
+      {
+        "document_id": "cedres",
+        "page": 8
+      }
+    ],
+    "d47-same-language-fr": [
+      {
+        "document_id": "lys",
+        "page": 23
+      },
+      {
+        "document_id": "lys",
+        "page": 1
+      },
+      {
+        "document_id": "lys",
+        "page": 2
+      },
+      {
+        "document_id": "lys",
+        "page": 3
+      },
+      {
+        "document_id": "lys",
+        "page": 4
+      },
+      {
+        "document_id": "lys",
+        "page": 5
+      }
+    ],
+    "d48-same-language-fr": [
+      {
+        "document_id": "cedres",
+        "page": 7
+      },
+      {
+        "document_id": "cedres",
+        "page": 2
+      },
+      {
+        "document_id": "cedres",
+        "page": 5
+      },
+      {
+        "document_id": "cedres",
+        "page": 1
+      },
+      {
+        "document_id": "cedres",
+        "page": 3
+      },
+      {
+        "document_id": "cedres",
+        "page": 8
+      }
+    ],
+    "d49-cross-lingual": [],
+    "d50-cross-lingual": [],
+    "d51-cross-lingual": [
+      {
+        "document_id": "cedres",
+        "page": 1
+      },
+      {
+        "document_id": "cedres",
+        "page": 2
+      },
+      {
+        "document_id": "cedres",
+        "page": 3
+      },
+      {
+        "document_id": "cedres",
+        "page": 4
+      },
+      {
+        "document_id": "cedres",
+        "page": 5
+      },
+      {
+        "document_id": "cedres",
+        "page": 6
+      }
+    ],
+    "d52-cross-lingual": [
+      {
+        "document_id": "cedres",
+        "page": 1
+      },
+      {
+        "document_id": "cedres",
+        "page": 2
+      },
+      {
+        "document_id": "cedres",
+        "page": 3
+      },
+      {
+        "document_id": "cedres",
+        "page": 4
+      },
+      {
+        "document_id": "cedres",
+        "page": 5
+      },
+      {
+        "document_id": "cedres",
+        "page": 6
+      }
+    ],
+    "d53-cross-lingual": [],
+    "d54-cross-lingual": [
+      {
+        "document_id": "ops",
+        "page": 1
+      },
+      {
+        "document_id": "ops",
+        "page": 2
+      },
+      {
+        "document_id": "ops",
+        "page": 3
+      },
+      {
+        "document_id": "ops",
+        "page": 4
+      },
+      {
+        "document_id": "ops",
+        "page": 8
+      },
+      {
+        "document_id": "ops",
+        "page": 12
+      }
+    ],
+    "d55-cross-lingual": [
+      {
+        "document_id": "ops",
+        "page": 1
+      },
+      {
+        "document_id": "ops",
+        "page": 2
+      },
+      {
+        "document_id": "ops",
+        "page": 3
+      },
+      {
+        "document_id": "ops",
+        "page": 6
+      },
+      {
+        "document_id": "ops",
+        "page": 7
+      },
+      {
+        "document_id": "ops",
+        "page": 8
+      }
+    ],
+    "d56-unanswerable": [
+      {
+        "document_id": "alder",
+        "page": 1
+      },
+      {
+        "document_id": "alder",
+        "page": 2
+      },
+      {
+        "document_id": "alder",
+        "page": 3
+      },
+      {
+        "document_id": "alder",
+        "page": 4
+      },
+      {
+        "document_id": "alder",
+        "page": 5
+      },
+      {
+        "document_id": "alder",
+        "page": 6
+      }
+    ],
+    "d57-unanswerable": [
+      {
+        "document_id": "ops",
+        "page": 8
+      },
+      {
+        "document_id": "ops",
+        "page": 9
+      },
+      {
+        "document_id": "ops",
+        "page": 10
+      },
+      {
+        "document_id": "ops",
+        "page": 11
+      },
+      {
+        "document_id": "ops",
+        "page": 16
+      },
+      {
+        "document_id": "ops",
+        "page": 20
+      }
+    ],
+    "d58-unanswerable": [
+      {
+        "document_id": "lys",
+        "page": 18
+      },
+      {
+        "document_id": "lys",
+        "page": 3
+      },
+      {
+        "document_id": "lys",
+        "page": 4
+      },
+      {
+        "document_id": "lys",
+        "page": 6
+      },
+      {
+        "document_id": "lys",
+        "page": 7
+      },
+      {
+        "document_id": "lys",
+        "page": 8
+      }
+    ],
+    "d59-unanswerable": [
+      {
+        "document_id": "cedres",
+        "page": 1
+      },
+      {
+        "document_id": "cedres",
+        "page": 3
+      },
+      {
+        "document_id": "cedres",
+        "page": 5
+      },
+      {
+        "document_id": "cedres",
+        "page": 7
+      },
+      {
+        "document_id": "cedres",
+        "page": 8
+      },
+      {
+        "document_id": "cedres",
+        "page": 9
+      }
+    ],
+    "d60-unanswerable": [
+      {
+        "document_id": "birch",
+        "page": 8
+      },
+      {
+        "document_id": "birch",
+        "page": 29
+      },
+      {
+        "document_id": "birch",
+        "page": 1
+      },
+      {
+        "document_id": "birch",
+        "page": 2
+      },
+      {
+        "document_id": "birch",
+        "page": 3
+      },
+      {
+        "document_id": "birch",
+        "page": 4
+      }
+    ]
+  }
+}

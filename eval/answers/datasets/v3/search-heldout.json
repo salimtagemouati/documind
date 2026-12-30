@@ -1,0 +1,1331 @@
+{
+ "dataset_sha256": "9bc5a5897f7b89ddb096381f8b26fef0878babc67d81f114e59aae95394db238",
+ "split": "heldout",
+ "scope": "selected",
+ "run_metadata": {
+  "name": "documind-private-hybrid",
+  "retriever": "scripts/check_private_retrieval.py --export-dev",
+  "pipeline": "application chunk_text, PostgreSQL bilingual BM25, dense index and RRF",
+  "unit": "chunk mapped to its page",
+  "model": "text-embedding-qwen3-embedding-0.6b",
+  "dimensions": 1024
+ },
+ "rankings": {
+  "h01-similar-contracts": [
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   }
+  ],
+  "h02-similar-contracts": [
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   }
+  ],
+  "h03-similar-contracts": [
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   }
+  ],
+  "h04-similar-contracts": [
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 1
+   },
+   {
+    "document_id": "montclar",
+    "page": 3
+   },
+   {
+    "document_id": "montclar",
+    "page": 2
+   },
+   {
+    "document_id": "montclar",
+    "page": 4
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 3
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 2
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 4
+   }
+  ],
+  "h05-similar-contracts": [
+   {
+    "document_id": "montclar",
+    "page": 2
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 2
+   },
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "montclar",
+    "page": 3
+   },
+   {
+    "document_id": "montclar",
+    "page": 4
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 3
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 1
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 4
+   }
+  ],
+  "h06-similar-contracts": [
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   }
+  ],
+  "h07-wrong-entity": [
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   }
+  ],
+  "h08-wrong-entity": [
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   }
+  ],
+  "h09-wrong-entity": [
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "broker",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   }
+  ],
+  "h10-wrong-entity": [
+   {
+    "document_id": "montclar",
+    "page": 2
+   },
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "montclar",
+    "page": 4
+   },
+   {
+    "document_id": "montclar",
+    "page": 3
+   }
+  ],
+  "h11-wrong-entity": [
+   {
+    "document_id": "kerdrel",
+    "page": 4
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 3
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 1
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 2
+   }
+  ],
+  "h12-wrong-entity": [
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   }
+  ],
+  "h13-missing": [
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   }
+  ],
+  "h14-missing": [
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "montclar",
+    "page": 3
+   },
+   {
+    "document_id": "montclar",
+    "page": 2
+   },
+   {
+    "document_id": "montclar",
+    "page": 4
+   }
+  ],
+  "h15-missing": [
+   {
+    "document_id": "kerdrel",
+    "page": 1
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 4
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 3
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 2
+   }
+  ],
+  "h16-missing": [
+   {
+    "document_id": "lab6",
+    "page": 1
+   },
+   {
+    "document_id": "lab6",
+    "page": 2
+   }
+  ],
+  "h17-missing": [
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   }
+  ],
+  "h18-conflicting": [
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "broker",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   }
+  ],
+  "h19-conflicting": [
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "broker",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   }
+  ],
+  "h20-conflicting": [
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "broker",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   }
+  ],
+  "h21-conflicting": [
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "broker",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   }
+  ],
+  "h22-superseded": [
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "endorsement",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   }
+  ],
+  "h23-superseded": [
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "endorsement",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   }
+  ],
+  "h24-superseded": [
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "avenant2",
+    "page": 1
+   },
+   {
+    "document_id": "montclar",
+    "page": 3
+   },
+   {
+    "document_id": "montclar",
+    "page": 2
+   },
+   {
+    "document_id": "montclar",
+    "page": 4
+   }
+  ],
+  "h25-superseded": [
+   {
+    "document_id": "lab5",
+    "page": 1
+   },
+   {
+    "document_id": "lab6",
+    "page": 1
+   },
+   {
+    "document_id": "lab5",
+    "page": 2
+   },
+   {
+    "document_id": "lab6",
+    "page": 2
+   }
+  ],
+  "h26-superseded": [
+   {
+    "document_id": "lab5",
+    "page": 1
+   },
+   {
+    "document_id": "lab6",
+    "page": 1
+   },
+   {
+    "document_id": "lab5",
+    "page": 2
+   },
+   {
+    "document_id": "lab6",
+    "page": 2
+   }
+  ],
+  "h27-dates-amounts": [
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "endorsement",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   }
+  ],
+  "h28-dates-amounts": [
+   {
+    "document_id": "lab5",
+    "page": 1
+   },
+   {
+    "document_id": "lab6",
+    "page": 1
+   },
+   {
+    "document_id": "lab5",
+    "page": 2
+   },
+   {
+    "document_id": "lab6",
+    "page": 2
+   }
+  ],
+  "h29-dates-amounts": [
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "avenant2",
+    "page": 1
+   },
+   {
+    "document_id": "montclar",
+    "page": 3
+   },
+   {
+    "document_id": "montclar",
+    "page": 2
+   },
+   {
+    "document_id": "montclar",
+    "page": 4
+   }
+  ],
+  "h30-dates-amounts": [
+   {
+    "document_id": "montclar",
+    "page": 2
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 2
+   },
+   {
+    "document_id": "montclar",
+    "page": 3
+   },
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "montclar",
+    "page": 4
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 1
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 3
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 4
+   }
+  ],
+  "h31-misleading-header": [
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   }
+  ],
+  "h32-misleading-header": [
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "endorsement",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   }
+  ],
+  "h33-misleading-header": [
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "avenant2",
+    "page": 1
+   },
+   {
+    "document_id": "montclar",
+    "page": 4
+   },
+   {
+    "document_id": "montclar",
+    "page": 3
+   },
+   {
+    "document_id": "montclar",
+    "page": 2
+   }
+  ],
+  "h34-ambiguous": [
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   }
+  ],
+  "h35-ambiguous": [
+   {
+    "document_id": "montclar",
+    "page": 3
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 3
+   },
+   {
+    "document_id": "montclar",
+    "page": 4
+   },
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "montclar",
+    "page": 2
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 4
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 1
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 2
+   }
+  ],
+  "h36-ambiguous": [
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   }
+  ],
+  "h37-cross-language": [
+   {
+    "document_id": "kerdrel",
+    "page": 1
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 2
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 3
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 4
+   }
+  ],
+  "h38-cross-language": [
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "montclar",
+    "page": 4
+   },
+   {
+    "document_id": "montclar",
+    "page": 3
+   },
+   {
+    "document_id": "montclar",
+    "page": 2
+   }
+  ],
+  "h39-cross-language": [
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   }
+  ],
+  "h40-cross-language": [
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   }
+  ],
+  "h41-cross-language": [
+   {
+    "document_id": "montclar",
+    "page": 4
+   },
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "montclar",
+    "page": 3
+   },
+   {
+    "document_id": "montclar",
+    "page": 2
+   }
+  ],
+  "h42-multi-document": [
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   }
+  ],
+  "h43-multi-document": [
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 4
+   },
+   {
+    "document_id": "montclar",
+    "page": 4
+   },
+   {
+    "document_id": "montclar",
+    "page": 3
+   },
+   {
+    "document_id": "montclar",
+    "page": 2
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 1
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 2
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 3
+   }
+  ],
+  "h44-multi-document": [
+   {
+    "document_id": "lab5",
+    "page": 2
+   },
+   {
+    "document_id": "lab6",
+    "page": 1
+   },
+   {
+    "document_id": "lab5",
+    "page": 1
+   },
+   {
+    "document_id": "lab6",
+    "page": 2
+   }
+  ],
+  "h45-multi-document": [
+   {
+    "document_id": "larkspur",
+    "page": 3
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   }
+  ],
+  "h46-answerable": [
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   }
+  ],
+  "h47-answerable": [
+   {
+    "document_id": "larkspur",
+    "page": 2
+   },
+   {
+    "document_id": "larkspur",
+    "page": 1
+   },
+   {
+    "document_id": "larkspur",
+    "page": 4
+   },
+   {
+    "document_id": "larkspur",
+    "page": 3
+   }
+  ],
+  "h48-answerable": [
+   {
+    "document_id": "montclar",
+    "page": 2
+   },
+   {
+    "document_id": "montclar",
+    "page": 4
+   },
+   {
+    "document_id": "montclar",
+    "page": 1
+   },
+   {
+    "document_id": "montclar",
+    "page": 3
+   }
+  ],
+  "h49-answerable": [
+   {
+    "document_id": "kerdrel",
+    "page": 1
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 4
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 3
+   },
+   {
+    "document_id": "kerdrel",
+    "page": 2
+   }
+  ],
+  "h50-answerable": [
+   {
+    "document_id": "lab6",
+    "page": 2
+   },
+   {
+    "document_id": "lab6",
+    "page": 1
+   }
+  ],
+  "h51-answerable": [
+   {
+    "document_id": "lab6",
+    "page": 2
+   },
+   {
+    "document_id": "lab6",
+    "page": 1
+   }
+  ],
+  "h52-answerable": [
+   {
+    "document_id": "stonecrop",
+    "page": 4
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 1
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 2
+   },
+   {
+    "document_id": "stonecrop",
+    "page": 3
+   }
+  ],
+  "h53-sections": [
+   {
+    "document_id": "refuges",
+    "page": 2
+   },
+   {
+    "document_id": "refuges",
+    "page": 1
+   },
+   {
+    "document_id": "refuges",
+    "page": 4
+   },
+   {
+    "document_id": "refuges",
+    "page": 3
+   },
+   {
+    "document_id": "refuges",
+    "page": 5
+   }
+  ],
+  "h54-sections": [
+   {
+    "document_id": "refuges",
+    "page": 4
+   },
+   {
+    "document_id": "refuges",
+    "page": 2
+   },
+   {
+    "document_id": "refuges",
+    "page": 1
+   },
+   {
+    "document_id": "refuges",
+    "page": 3
+   },
+   {
+    "document_id": "refuges",
+    "page": 5
+   }
+  ],
+  "h55-sections": [
+   {
+    "document_id": "refuges",
+    "page": 3
+   },
+   {
+    "document_id": "refuges",
+    "page": 2
+   },
+   {
+    "document_id": "refuges",
+    "page": 5
+   },
+   {
+    "document_id": "refuges",
+    "page": 1
+   },
+   {
+    "document_id": "refuges",
+    "page": 4
+   }
+  ],
+  "h56-sections": [
+   {
+    "document_id": "refuges",
+    "page": 1
+   },
+   {
+    "document_id": "refuges",
+    "page": 3
+   },
+   {
+    "document_id": "refuges",
+    "page": 5
+   },
+   {
+    "document_id": "refuges",
+    "page": 2
+   },
+   {
+    "document_id": "refuges",
+    "page": 4
+   }
+  ],
+  "h57-sections": [
+   {
+    "document_id": "refuges",
+    "page": 4
+   },
+   {
+    "document_id": "refuges",
+    "page": 1
+   },
+   {
+    "document_id": "refuges",
+    "page": 2
+   },
+   {
+    "document_id": "refuges",
+    "page": 3
+   },
+   {
+    "document_id": "refuges",
+    "page": 5
+   }
+  ],
+  "h58-sections": [
+   {
+    "document_id": "refuges",
+    "page": 5
+   },
+   {
+    "document_id": "refuges",
+    "page": 2
+   },
+   {
+    "document_id": "refuges",
+    "page": 4
+   },
+   {
+    "document_id": "refuges",
+    "page": 3
+   },
+   {
+    "document_id": "refuges",
+    "page": 1
+   }
+  ]
+ }
+}

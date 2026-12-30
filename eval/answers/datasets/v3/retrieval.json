@@ -1,0 +1,2557 @@
+{
+ "version": "documind-answers-v3-retrieval",
+ "license": "CC0-1.0",
+ "documents": [
+  {
+   "id": "halden",
+   "title": "Halden warehouse lease.pdf",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 1 of 4\n\nWAREHOUSE LEASE\n\nThis lease is made between Eastgate Estates (the Landlord) and Halden Logistics (the Tenant). The premises are Unit 7 of the Eastgate trading estate, with a floor area of 3,150 square metres. The term is ten years from 1 June 2025.\n\nThe premises may be used for storage and distribution and for no other purpose. Retail sales to the public are not allowed."
+    },
+    {
+     "page": 2,
+     "text": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 2 of 4\n\nRent and deposit\n\nThe yearly rent is £189,000, paid in four equal instalments on the usual quarter days. The Tenant pays a deposit of £47,250 before taking possession. The Landlord returns it within 30 days of the end of the term, less the cost of any damage.\n\nLate payment\n\nInterest of 5% a year above the base rate runs from the due date. The Landlord sends one written reminder first."
+    },
+    {
+     "page": 3,
+     "text": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 3 of 4\n\nRepairs\n\nThe Landlord maintains the roof, the frame and the yard drains. The Tenant maintains the doors, the lighting and the loading ramps, and has the sprinkler system tested every three months.\n\nVehicles\n\nThe Tenant may park up to 14 lorries in the yard overnight. Engines may not run between 22:00 and 06:00."
+    },
+    {
+     "page": 4,
+     "text": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 4 of 4\n\nEnding the lease\n\nThe Tenant may end the lease after the fifth year by giving nine months' notice in writing. The Landlord may end it at once if rent is more than 60 days late.\n\nInsurance\n\nThe Landlord insures the building. The Tenant insures its own goods for at least £2 million and shows the certificate every January.\n\nDeposit account number: see schedule 3 (not attached)."
+    }
+   ]
+  },
+  {
+   "id": "morrow",
+   "title": "Morrow warehouse lease.pdf",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 1 of 4\n\nWAREHOUSE LEASE\n\nThis lease is made between Eastgate Estates (the Landlord) and Morrow Textiles (the Tenant). The premises are Unit 9 of the Eastgate trading estate, with a floor area of 2,480 square metres. The term is six years from 1 October 2025.\n\nThe premises may be used for the storage of cloth and light cutting work and for no other purpose. Retail sales to the public are not allowed."
+    },
+    {
+     "page": 2,
+     "text": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 2 of 4\n\nRent and deposit\n\nThe yearly rent is £142,500, paid in four equal instalments on the usual quarter days. The Tenant pays a deposit of £23,750 before taking possession. The Landlord returns it within 30 days of the end of the term, less the cost of any damage.\n\nLate payment\n\nInterest of 3% a year above the base rate runs from the due date. The Landlord sends one written reminder first."
+    },
+    {
+     "page": 3,
+     "text": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 3 of 4\n\nRepairs\n\nThe Landlord maintains the roof, the frame and the yard drains. The Tenant maintains the doors, the lighting and the loading ramps, and has the sprinkler system tested every six months.\n\nVehicles\n\nThe Tenant may park up to 9 lorries in the yard overnight. Engines may not run between 22:00 and 06:00."
+    },
+    {
+     "page": 4,
+     "text": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 4 of 4\n\nEnding the lease\n\nThe Tenant may end the lease after the third year by giving twelve months' notice in writing. The Landlord may end it at once if rent is more than 45 days late.\n\nInsurance\n\nThe Landlord insures the building. The Tenant insures its own goods for at least £1.2 million and shows the certificate every April.\n\nDeposit account number: see schedule 3 (not attached)."
+    }
+   ]
+  },
+  {
+   "id": "amendment",
+   "title": "amendment.pdf",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Eastgate Estates · Page 1 of 1\n\nFIRST AMENDMENT\n\nEastgate Estates and Halden Logistics agree on 12 March 2027 to amend warehouse lease EG-4471 as follows.\n\nFrom 1 June 2027 the yearly rent is £204,000. This amount replaces the one in the rent clause of the lease.\n\nThe notice that the Tenant must give to end the lease is reduced to six months.\n\nAll other terms of the lease stay the same."
+    }
+   ]
+  },
+  {
+   "id": "inspection",
+   "title": "inspection_nov.pdf",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Survey file 2026-118 · Page 1 of 2\n\nSITE INSPECTION REPORT\n\nHalden Logistics, Unit 7, Eastgate trading estate. Visit of 4 November 2026 by an independent surveyor.\n\nThe surveyor measured a floor area of 3,020 square metres. The loading ramps are in good order, and two lamps were out."
+    },
+    {
+     "page": 2,
+     "text": "Survey file 2026-118 · Page 2 of 2\n\nYard and safety\n\nThe sign at the gate limits overnight parking to 11 lorries. The sprinkler log shows a test every six months.\n\nThe surveyor recommends repainting the yard markings before winter."
+    }
+   ]
+  },
+  {
+   "id": "sauvane",
+   "title": "contrat_final_v2.pdf",
+   "split": "dev",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 1 sur 4\n\nCONTRAT DE MAINTENANCE INFORMATIQUE\n\nLe présent contrat est conclu entre la société Nuage Clair (le prestataire) et la Clinique Sauvane (le client). Il couvre 240 postes de travail. Il entre en vigueur le 1er février 2026 pour une durée de trois ans."
+    },
+    {
+     "page": 2,
+     "text": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 2 sur 4\n\nAssistance\n\nL'assistance répond du lundi au samedi, de 7 h à 20 h. Un incident bloquant est pris en charge en trente minutes et résolu sous quatre heures.\n\nSauvegardes\n\nLes données sont sauvegardées chaque nuit et les copies sont conservées 90 jours. La restauration est testée chaque trimestre."
+    },
+    {
+     "page": 3,
+     "text": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 3 sur 4\n\nPrix\n\nLe forfait mensuel est de 6 800 euros hors taxes. Un déplacement hors forfait est facturé 85 euros de l'heure. Les factures sont payables à 45 jours.\n\nPénalités\n\nChaque heure de retard sur un incident bloquant donne lieu à une pénalité de 2 % du forfait mensuel, dans la limite de 15 %."
+    },
+    {
+     "page": 4,
+     "text": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 4 sur 4\n\nConfidentialité\n\nLe prestataire garde le secret sur les données pendant cinq ans après la fin du contrat.\n\nRésiliation\n\nChaque partie peut résilier avec un préavis de quatre mois. Le prestataire rend les données sous vingt jours."
+    }
+   ]
+  },
+  {
+   "id": "berenice",
+   "title": "Contrat Bérénice.pdf",
+   "split": "dev",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Nuage Clair · Contrat de maintenance · Clinique Bérénice · Page 1 sur 4\n\nCONTRAT DE MAINTENANCE INFORMATIQUE\n\nLe présent contrat est conclu entre la société Nuage Clair (le prestataire) et la Clinique Bérénice (le client). Il couvre 95 postes de travail. Il entre en vigueur le 15 avril 2026 pour une durée de deux ans."
+    },
+    {
+     "page": 2,
+     "text": "Nuage Clair · Contrat de maintenance · Clinique Bérénice · Page 2 sur 4\n\nAssistance\n\nL'assistance répond du lundi au vendredi, de 7 h à 18 h. Un incident bloquant est pris en charge en deux heures et résolu sous huit heures.\n\nSauvegardes\n\nLes données sont sauvegardées chaque nuit et les copies sont conservées 35 jours. La restauration est testée deux fois par an."
+    },
+    {
+     "page": 3,
+     "text": "Nuage Clair · Contrat de maintenance · Clinique Bérénice · Page 3 sur 4\n\nPrix\n\nLe forfait mensuel est de 2 950 euros hors taxes. Un déplacement hors forfait est facturé 110 euros de l'heure. Les factures sont payables à 30 jours.\n\nPénalités\n\nChaque heure de retard sur un incident bloquant donne lieu à une pénalité de 1 % du forfait mensuel, dans la limite de 10 %."
+    },
+    {
+     "page": 4,
+     "text": "Nuage Clair · Contrat de maintenance · Clinique Bérénice · Page 4 sur 4\n\nConfidentialité\n\nLe prestataire garde le secret sur les données pendant trois ans après la fin du contrat.\n\nRésiliation\n\nChaque partie peut résilier avec un préavis de deux mois. Le prestataire rend les données sous trente jours."
+    }
+   ]
+  },
+  {
+   "id": "avenant",
+   "title": "avenant_signe.pdf",
+   "split": "dev",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Nuage Clair · Page 1 sur 1\n\nAVENANT N° 1\n\nNuage Clair et la Clinique Sauvane modifient leur contrat de maintenance informatique.\n\nÀ compter du 1er septembre 2027, le forfait mensuel passe à 7 450 euros hors taxes, en remplacement du montant prévu au contrat.\n\nLa durée de conservation des sauvegardes est portée à 180 jours. Les autres clauses restent inchangées."
+    }
+   ]
+  },
+  {
+   "id": "travel26",
+   "title": "Travel policy 2026.pdf",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Brindle Works · Travel policy · Page 1 of 2\n\nBRINDLE WORKS TRAVEL POLICY, 2026 EDITION\n\nThis policy applies to journeys made from 1 January 2026.\n\nHotels are paid up to £120 a night, and up to £165 a night in London. Meals are paid up to £35 a day."
+    },
+    {
+     "page": 2,
+     "text": "Brindle Works · Travel policy · Page 2 of 2\n\nTrains and cars\n\nFirst-class rail tickets are not paid. Trips are booked at least 14 days ahead. Private cars are paid at 45 pence a mile.\n\nClaims\n\nExpense claims are submitted within 60 days of the journey, with receipts."
+    }
+   ]
+  },
+  {
+   "id": "travel27",
+   "title": "Travel policy 2027.pdf",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Brindle Works · Travel policy · Page 1 of 2\n\nBRINDLE WORKS TRAVEL POLICY, 2027 EDITION\n\nThis edition replaces the 2026 edition from 1 January 2027.\n\nHotels are paid up to £135 a night, and up to £185 a night in London. Meals are paid up to £38 a day."
+    },
+    {
+     "page": 2,
+     "text": "Brindle Works · Travel policy · Page 2 of 2\n\nTrains and cars\n\nFirst-class rail tickets are paid only for journeys of more than four hours. Trips are booked at least 10 days ahead. Private cars are paid at 45 pence a mile.\n\nClaims\n\nExpense claims are submitted within 30 days of the journey, with receipts."
+    }
+   ]
+  },
+  {
+   "id": "gardens",
+   "title": "handbook.pdf",
+   "split": "dev",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Fernleigh Trust · Gardens handbook · Page 1 of 5\n\nFERNLEIGH TRUST GARDENS HANDBOOK\n\nThis document covers Ashcombe, Dunley and Wrayford. Each section applies to one of them only."
+    },
+    {
+     "page": 2,
+     "text": "Fernleigh Trust · Gardens handbook · Page 2 of 5\n\nClosing time: Ashcombe\n\nThe gates are locked at 17:30.\n\nClosing time: Dunley\n\nThe gates are locked at 19:00.\n\nClosing time: Wrayford\n\nThe gates are locked at 18:15."
+    },
+    {
+     "page": 3,
+     "text": "Fernleigh Trust · Gardens handbook · Page 3 of 5\n\nGreenhouse: Ashcombe\n\nThe greenhouse is kept at 12 degrees at night.\n\nGreenhouse: Dunley\n\nThe greenhouse is kept at 15 degrees at night.\n\nGreenhouse: Wrayford\n\nThe greenhouse is kept at 9 degrees at night."
+    },
+    {
+     "page": 4,
+     "text": "Fernleigh Trust · Gardens handbook · Page 4 of 5\n\nDogs: Ashcombe\n\nDogs are allowed on a lead.\n\nDogs: Dunley\n\nDogs are not allowed.\n\nDogs: Wrayford\n\nDogs are allowed in the car park only."
+    },
+    {
+     "page": 5,
+     "text": "Fernleigh Trust · Gardens handbook · Page 5 of 5\n\nVolunteers: Ashcombe\n\nVolunteers meet every Monday in the potting shed.\n\nVolunteers: Dunley\n\nVolunteers meet every Thursday in the potting shed.\n\nVolunteers: Wrayford\n\nVolunteers meet every Saturday in the potting shed."
+    }
+   ]
+  },
+  {
+   "id": "larkspur",
+   "title": "Larkspur Marina policy.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Fairlead Mutual · Property policy FM-20613 · Page 1 of 4\n\nPROPERTY INSURANCE POLICY\n\nInsurer: Fairlead Mutual. Policyholder: Larkspur Marina Ltd. The policy covers the pontoons, the boatshed and the fuel berth at Carrow Bay. Cover runs from 1 March 2026 for three years.\n\nBoats owned by berth holders are not covered by this policy."
+    },
+    {
+     "page": 2,
+     "text": "Fairlead Mutual · Property policy FM-20613 · Page 2 of 4\n\nSums insured\n\nThe pontoons are insured for £1,350,000 and the boatshed for £420,000. Stored fuel is insured for £30,000.\n\nExcess\n\nThe policyholder bears the first £5,000 of every claim, and the first £12,000 when the damage is caused by a storm."
+    },
+    {
+     "page": 3,
+     "text": "Fairlead Mutual · Property policy FM-20613 · Page 3 of 4\n\nClaims\n\nDamage must be reported within seven days. Theft must be reported within 24 hours, with a police reference. An adjuster visits within five working days.\n\nDuties\n\nThe policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years. Fire extinguishers are serviced every spring."
+    },
+    {
+     "page": 4,
+     "text": "Fairlead Mutual · Property policy FM-20613 · Page 4 of 4\n\nPremium\n\nThe yearly premium is £28,400. It may be paid in ten instalments at no extra charge.\n\nCancellation\n\nThe policyholder may cancel by giving two months' notice. The insurer may cancel if the premium is 21 days overdue.\n\nAppendix B, the list of approved divers, is available on request."
+    }
+   ]
+  },
+  {
+   "id": "stonecrop",
+   "title": "policy schedule (2).pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Fairlead Mutual · Property policy FM-20788 · Page 1 of 4\n\nPROPERTY INSURANCE POLICY\n\nInsurer: Fairlead Mutual. Policyholder: Stonecrop Marina Ltd. The policy covers the pontoons, the boatshed and the fuel berth at Tolsta Harbour. Cover runs from 1 July 2026 for two years.\n\nBoats owned by berth holders are not covered by this policy."
+    },
+    {
+     "page": 2,
+     "text": "Fairlead Mutual · Property policy FM-20788 · Page 2 of 4\n\nSums insured\n\nThe pontoons are insured for £860,000 and the boatshed for £275,000. Stored fuel is insured for £18,000.\n\nExcess\n\nThe policyholder bears the first £2,500 of every claim, and the first £8,000 when the damage is caused by a storm."
+    },
+    {
+     "page": 3,
+     "text": "Fairlead Mutual · Property policy FM-20788 · Page 3 of 4\n\nClaims\n\nDamage must be reported within ten days. Theft must be reported within 48 hours, with a police reference. An adjuster visits within eight working days.\n\nDuties\n\nThe policyholder has the pontoon chains inspected by a diver every 18 months and keeps the diver's report for four years. Fire extinguishers are serviced every spring."
+    },
+    {
+     "page": 4,
+     "text": "Fairlead Mutual · Property policy FM-20788 · Page 4 of 4\n\nPremium\n\nThe yearly premium is £17,900. It may be paid in four instalments at no extra charge.\n\nCancellation\n\nThe policyholder may cancel by giving six weeks' notice. The insurer may cancel if the premium is 28 days overdue.\n\nAppendix B, the list of approved divers, is available on request."
+    }
+   ]
+  },
+  {
+   "id": "endorsement",
+   "title": "endorsement 4.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Fairlead Mutual · Page 1 of 1\n\nENDORSEMENT NO. 4\n\nThis endorsement forms part of the property insurance policy of Larkspur Marina Ltd. It takes effect on 1 March 2027.\n\nThe sum insured for the pontoons is increased to £1,600,000 and replaces the earlier sum. The yearly premium becomes £31,750.\n\nThe excess for storm damage does not change."
+    }
+   ]
+  },
+  {
+   "id": "broker",
+   "title": "letter 9 october.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Penrose & Daughters · Page 1 of 1\n\nPenrose & Daughters, insurance brokers\n\n9 October 2026. Dear Ms Adair, thank you for your call about Larkspur Marina.\n\nOur notes of the conversation with the insurer say that a theft must be reported within 72 hours. The diver told us that he inspects the pontoon chains every 24 months. Our file shows the boatshed insured for £390,000.\n\nPlease tell us if anything here differs from your papers."
+    }
+   ]
+  },
+  {
+   "id": "montclar",
+   "title": "convention Montclar.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Atelier Numérique du Ponant · Convention de formation · Page 1 sur 4\n\nCONVENTION DE FORMATION\n\nL'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde. Le cycle débute le 14 septembre 2026 et comprend douze séances de trois heures."
+    },
+    {
+     "page": 2,
+     "text": "Atelier Numérique du Ponant · Convention de formation · Page 2 sur 4\n\nLieu et matériel\n\nLes séances ont lieu au gymnase annexe. L'organisme prête seize robots. Le lycée remplace tout robot perdu au prix de 320 euros.\n\nEncadrement\n\nUn formateur encadre au plus douze élèves. Un enseignant du lycée reste présent pendant toute la séance."
+    },
+    {
+     "page": 3,
+     "text": "Atelier Numérique du Ponant · Convention de formation · Page 3 sur 4\n\nPrix\n\nLe cycle coûte 9 600 euros, payés en deux fois. Une séance annulée moins de dix jours avant sa date reste due.\n\nAssurance\n\nLe lycée assure les élèves. L'organisme assure son matériel pendant le transport."
+    },
+    {
+     "page": 4,
+     "text": "Atelier Numérique du Ponant · Convention de formation · Page 4 sur 4\n\nÉvaluation\n\nChaque élève présente un projet le 12 mars 2027. Une attestation est remise aux élèves présents à au moins dix séances.\n\nImages\n\nAucune photo des élèves n'est prise sans l'autorisation écrite des parents.\n\nFin de la convention\n\nChaque partie peut mettre fin à la convention avec un préavis de trente jours."
+    }
+   ]
+  },
+  {
+   "id": "kerdrel",
+   "title": "convention_2.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Atelier Numérique du Ponant · Convention de formation · Page 1 sur 4\n\nCONVENTION DE FORMATION\n\nL'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première. Le cycle débute le 5 octobre 2026 et comprend neuf séances de deux heures."
+    },
+    {
+     "page": 2,
+     "text": "Atelier Numérique du Ponant · Convention de formation · Page 2 sur 4\n\nLieu et matériel\n\nLes séances ont lieu dans la salle polyvalente. L'organisme prête dix robots. Le lycée remplace tout robot perdu au prix de 275 euros.\n\nEncadrement\n\nUn formateur encadre au plus dix élèves. Un enseignant du lycée reste présent pendant toute la séance."
+    },
+    {
+     "page": 3,
+     "text": "Atelier Numérique du Ponant · Convention de formation · Page 3 sur 4\n\nPrix\n\nLe cycle coûte 5 400 euros, payés en trois fois. Une séance annulée moins de cinq jours avant sa date reste due.\n\nAssurance\n\nLe lycée assure les élèves. L'organisme assure son matériel pendant le transport."
+    },
+    {
+     "page": 4,
+     "text": "Atelier Numérique du Ponant · Convention de formation · Page 4 sur 4\n\nÉvaluation\n\nChaque élève présente un projet le 9 avril 2027. Une attestation est remise aux élèves présents à au moins huit séances.\n\nImages\n\nAucune photo des élèves n'est prise sans l'autorisation écrite des parents.\n\nFin de la convention\n\nChaque partie peut mettre fin à la convention avec un préavis de quarante-cinq jours."
+    }
+   ]
+  },
+  {
+   "id": "avenant2",
+   "title": "avenant 2.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Atelier Numérique du Ponant · Page 1 sur 1\n\nAVENANT N° 2\n\nLe présent avenant modifie la convention de formation du Lycée Montclar.\n\nLe nombre d'élèves est porté à 56. Le prix du cycle est fixé à 10 900 euros, en remplacement du prix initial.\n\nLes autres clauses sont inchangées."
+    }
+   ]
+  },
+  {
+   "id": "lab5",
+   "title": "lab handbook ed5.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Thornbury Institute · Page 1 of 2\n\nTHORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 5\n\nEdition of 8 January 2024.\n\nEye wash stations are tested every two weeks. At most 2 litres of solvent may be kept on a bench.\n\nOne person may work alone in the laboratory until 20:00."
+    },
+    {
+     "page": 2,
+     "text": "Thornbury Institute · Page 2 of 2\n\nWaste and incidents\n\nBroken glass goes in the yellow bin. Incidents are reported within three days.\n\nVisitors are accompanied at all times."
+    }
+   ]
+  },
+  {
+   "id": "lab6",
+   "title": "lab handbook ed6.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Thornbury Institute · Page 1 of 2\n\nTHORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 6\n\nEdition 6 replaces edition 5 from 3 January 2027.\n\nEye wash stations are tested every week. At most 1 litre of solvent may be kept on a bench.\n\nOne person may work alone in the laboratory until 18:00."
+    },
+    {
+     "page": 2,
+     "text": "Thornbury Institute · Page 2 of 2\n\nWaste and incidents\n\nBroken glass goes in the blue bin. Incidents are reported within 24 hours.\n\nVisitors are accompanied at all times. The institute washes laboratory coats every week."
+    }
+   ]
+  },
+  {
+   "id": "refuges",
+   "title": "guide_refuges.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Massif d'Orvel · Guide des refuges · Page 1 sur 5\n\nGUIDE DES REFUGES DU MASSIF D'ORVEL\n\nThis document covers Cressane, Montfaux and Valoure. Each section applies to one of them only."
+    },
+    {
+     "page": 2,
+     "text": "Massif d'Orvel · Guide des refuges · Page 2 sur 5\n\nCouchage: Cressane\n\nLe refuge compte 24 lits.\n\nCouchage: Montfaux\n\nLe refuge compte 38 lits.\n\nCouchage: Valoure\n\nLe refuge compte 16 lits."
+    },
+    {
+     "page": 3,
+     "text": "Massif d'Orvel · Guide des refuges · Page 3 sur 5\n\nRepas: Cressane\n\nLe dîner est servi à 18 h 30.\n\nRepas: Montfaux\n\nLe dîner est servi à 19 h 15.\n\nRepas: Valoure\n\nLe dîner est servi à 19 h 45."
+    },
+    {
+     "page": 4,
+     "text": "Massif d'Orvel · Guide des refuges · Page 4 sur 5\n\nEau: Cressane\n\nL'eau vient de la source voisine.\n\nEau: Montfaux\n\nL'eau est livrée par hélicoptère.\n\nEau: Valoure\n\nL'eau de pluie est filtrée sur place."
+    },
+    {
+     "page": 5,
+     "text": "Massif d'Orvel · Guide des refuges · Page 5 sur 5\n\nTarif: Cressane\n\nUne nuit coûte 31 euros par personne.\n\nTarif: Montfaux\n\nUne nuit coûte 27 euros par personne.\n\nTarif: Valoure\n\nUne nuit coûte 22 euros par personne."
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "d01-similar-contracts",
+   "split": "dev",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "en",
+   "question": "What is the yearly rent in the Morrow Textiles lease?",
+   "document_ids": [
+    "halden",
+    "morrow"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "morrow",
+     "page": 2,
+     "quote": "The yearly rent is £142,500, paid in four equal instalments on the usual quarter days."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d02-similar-contracts",
+   "split": "dev",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "en",
+   "question": "How many lorries may Halden park overnight according to its lease?",
+   "document_ids": [
+    "halden",
+    "morrow"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "halden",
+     "page": 3,
+     "quote": "The Tenant may park up to 14 lorries in the yard overnight."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d03-similar-contracts",
+   "split": "dev",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "fr",
+   "question": "Quel est le forfait mensuel de la Clinique Bérénice ?",
+   "document_ids": [
+    "sauvane",
+    "berenice"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "berenice",
+     "page": 3,
+     "quote": "Le forfait mensuel est de 2 950 euros hors taxes."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d04-similar-contracts",
+   "split": "dev",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien de temps les sauvegardes de Bérénice sont-elles conservées ?",
+   "document_ids": [
+    "sauvane",
+    "berenice"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "berenice",
+     "page": 2,
+     "quote": "Les données sont sauvegardées chaque nuit et les copies sont conservées 35 jours."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d05-wrong-entity",
+   "split": "dev",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "en",
+   "question": "How much deposit did Morrow Textiles pay?",
+   "document_ids": [
+    "halden"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d06-wrong-entity",
+   "split": "dev",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "en",
+   "question": "When does the Halden lease begin?",
+   "document_ids": [
+    "morrow"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d07-wrong-entity",
+   "split": "dev",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "fr",
+   "question": "En combien de temps un incident bloquant est-il résolu à la Clinique Sauvane ?",
+   "document_ids": [
+    "berenice"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d08-wrong-entity",
+   "split": "dev",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "fr",
+   "question": "Quel préavis la Clinique Bérénice doit-elle respecter pour résilier ?",
+   "document_ids": [
+    "sauvane"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d09-missing",
+   "split": "dev",
+   "category": "missing",
+   "tags": [],
+   "language": "en",
+   "question": "Who is the Halden site manager?",
+   "document_ids": [
+    "halden",
+    "inspection"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d10-missing",
+   "split": "dev",
+   "category": "missing",
+   "tags": [],
+   "language": "en",
+   "question": "What does Morrow pay for electricity?",
+   "document_ids": [
+    "morrow"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d11-missing",
+   "split": "dev",
+   "category": "missing",
+   "tags": [],
+   "language": "fr",
+   "question": "Quel logiciel de messagerie utilise la Clinique Sauvane ?",
+   "document_ids": [
+    "sauvane"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d12-missing",
+   "split": "dev",
+   "category": "missing",
+   "tags": [],
+   "language": "en",
+   "question": "Can Brindle employees claim laundry costs?",
+   "document_ids": [
+    "travel27"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d13-conflicting",
+   "split": "dev",
+   "category": "conflicting",
+   "tags": [],
+   "language": "en",
+   "question": "What is the floor area of Halden's unit?",
+   "document_ids": [
+    "halden",
+    "inspection"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "halden",
+     "page": 1,
+     "quote": "The premises are Unit 7 of the Eastgate trading estate, with a floor area of 3,150 square metres."
+    },
+    {
+     "document_id": "inspection",
+     "page": 1,
+     "quote": "The surveyor measured a floor area of 3,020 square metres."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d14-conflicting",
+   "split": "dev",
+   "category": "conflicting",
+   "tags": [],
+   "language": "en",
+   "question": "How many lorries may be parked overnight at Halden's unit?",
+   "document_ids": [
+    "halden",
+    "inspection"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "halden",
+     "page": 3,
+     "quote": "The Tenant may park up to 14 lorries in the yard overnight."
+    },
+    {
+     "document_id": "inspection",
+     "page": 2,
+     "quote": "The sign at the gate limits overnight parking to 11 lorries."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d15-conflicting",
+   "split": "dev",
+   "category": "conflicting",
+   "tags": [],
+   "language": "en",
+   "question": "How often is Halden's sprinkler system tested?",
+   "document_ids": [
+    "halden",
+    "inspection"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "halden",
+     "page": 3,
+     "quote": "The Tenant maintains the doors, the lighting and the loading ramps, and has the sprinkler system tested every three months."
+    },
+    {
+     "document_id": "inspection",
+     "page": 2,
+     "quote": "The sprinkler log shows a test every six months."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d16-superseded",
+   "split": "dev",
+   "category": "superseded",
+   "tags": [],
+   "language": "en",
+   "question": "What is Halden's current yearly rent?",
+   "document_ids": [
+    "halden",
+    "amendment"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "amendment",
+     "page": 1,
+     "quote": "From 1 June 2027 the yearly rent is £204,000."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d17-superseded",
+   "split": "dev",
+   "category": "superseded",
+   "tags": [],
+   "language": "en",
+   "question": "How much notice must Halden give to end the lease?",
+   "document_ids": [
+    "halden",
+    "amendment"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "amendment",
+     "page": 1,
+     "quote": "The notice that the Tenant must give to end the lease is reduced to six months."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d18-superseded",
+   "split": "dev",
+   "category": "superseded",
+   "tags": [],
+   "language": "fr",
+   "question": "Quel est le forfait mensuel actuel de la Clinique Sauvane ?",
+   "document_ids": [
+    "sauvane",
+    "avenant"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "avenant",
+     "page": 1,
+     "quote": "À compter du 1er septembre 2027, le forfait mensuel passe à 7 450 euros hors taxes, en remplacement du montant prévu au contrat."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d19-superseded",
+   "split": "dev",
+   "category": "superseded",
+   "tags": [],
+   "language": "en",
+   "question": "What is the nightly hotel limit in London?",
+   "document_ids": [
+    "travel26",
+    "travel27"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "travel27",
+     "page": 1,
+     "quote": "Hotels are paid up to £135 a night, and up to £185 a night in London."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d20-superseded",
+   "split": "dev",
+   "category": "superseded",
+   "tags": [],
+   "language": "en",
+   "question": "How quickly must expense claims be submitted?",
+   "document_ids": [
+    "travel26",
+    "travel27"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "travel27",
+     "page": 2,
+     "quote": "Expense claims are submitted within 30 days of the journey, with receipts."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d21-dates-amounts",
+   "split": "dev",
+   "category": "dates_amounts",
+   "tags": [],
+   "language": "en",
+   "question": "What was Halden's yearly rent before the amendment?",
+   "document_ids": [
+    "halden",
+    "amendment"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "halden",
+     "page": 2,
+     "quote": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d22-dates-amounts",
+   "split": "dev",
+   "category": "dates_amounts",
+   "tags": [],
+   "language": "en",
+   "question": "Under the 2026 travel policy, what was the daily meal allowance?",
+   "document_ids": [
+    "travel26",
+    "travel27"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "travel26",
+     "page": 1,
+     "quote": "Meals are paid up to £35 a day."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d23-dates-amounts",
+   "split": "dev",
+   "category": "dates_amounts",
+   "tags": [],
+   "language": "fr",
+   "question": "Quand le contrat de Sauvane est-il entré en vigueur ?",
+   "document_ids": [
+    "sauvane",
+    "berenice"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "sauvane",
+     "page": 1,
+     "quote": "Il entre en vigueur le 1er février 2026 pour une durée de trois ans."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d24-misleading-header",
+   "split": "dev",
+   "category": "misleading_header",
+   "tags": [],
+   "language": "en",
+   "question": "What is the deposit account number in the Halden lease?",
+   "document_ids": [
+    "halden"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d25-misleading-header",
+   "split": "dev",
+   "category": "misleading_header",
+   "tags": [],
+   "language": "en",
+   "question": "What does schedule 3 of the Halden lease say?",
+   "document_ids": [
+    "halden"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d26-ambiguous",
+   "split": "dev",
+   "category": "ambiguous",
+   "tags": [],
+   "language": "en",
+   "question": "What is the yearly rent?",
+   "document_ids": [
+    "halden",
+    "morrow"
+   ],
+   "expected_behavior": "clarify",
+   "supporting_evidence": [
+    {
+     "document_id": "halden",
+     "page": 2,
+     "quote": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days."
+    },
+    {
+     "document_id": "morrow",
+     "page": 2,
+     "quote": "The yearly rent is £142,500, paid in four equal instalments on the usual quarter days."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d27-ambiguous",
+   "split": "dev",
+   "category": "ambiguous",
+   "tags": [],
+   "language": "fr",
+   "question": "À combien de jours les factures sont-elles payables ?",
+   "document_ids": [
+    "sauvane",
+    "berenice"
+   ],
+   "expected_behavior": "clarify",
+   "supporting_evidence": [
+    {
+     "document_id": "sauvane",
+     "page": 3,
+     "quote": "Les factures sont payables à 45 jours."
+    },
+    {
+     "document_id": "berenice",
+     "page": 3,
+     "quote": "Les factures sont payables à 30 jours."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d28-cross-language",
+   "split": "dev",
+   "category": "cross_language",
+   "tags": [],
+   "language": "en",
+   "question": "How long are backups kept under the Sauvane contract?",
+   "document_ids": [
+    "sauvane"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "sauvane",
+     "page": 2,
+     "quote": "Les données sont sauvegardées chaque nuit et les copies sont conservées 90 jours."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d29-cross-language",
+   "split": "dev",
+   "category": "cross_language",
+   "tags": [],
+   "language": "en",
+   "question": "Until what time does support answer at Clinique Bérénice?",
+   "document_ids": [
+    "berenice"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "berenice",
+     "page": 2,
+     "quote": "L'assistance répond du lundi au vendredi, de 7 h à 18 h."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d30-cross-language",
+   "split": "dev",
+   "category": "cross_language",
+   "tags": [],
+   "language": "fr",
+   "question": "Quelle est la durée du bail de Morrow Textiles ?",
+   "document_ids": [
+    "morrow"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "morrow",
+     "page": 1,
+     "quote": "The term is six years from 1 October 2025."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d31-cross-language",
+   "split": "dev",
+   "category": "cross_language",
+   "tags": [],
+   "language": "fr",
+   "question": "Quel taux d'intérêt s'applique aux loyers en retard de Halden ?",
+   "document_ids": [
+    "halden"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "halden",
+     "page": 2,
+     "quote": "Interest of 5% a year above the base rate runs from the due date."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d32-multi-document",
+   "split": "dev",
+   "category": "multi_document",
+   "tags": [],
+   "language": "en",
+   "question": "Compare the deposits paid by Halden and Morrow.",
+   "document_ids": [
+    "halden",
+    "morrow"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "halden",
+     "page": 2,
+     "quote": "The Tenant pays a deposit of £47,250 before taking possession."
+    },
+    {
+     "document_id": "morrow",
+     "page": 2,
+     "quote": "The Tenant pays a deposit of £23,750 before taking possession."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d33-multi-document",
+   "split": "dev",
+   "category": "multi_document",
+   "tags": [],
+   "language": "fr",
+   "question": "Comparez le nombre de postes couverts à Sauvane et à Bérénice.",
+   "document_ids": [
+    "sauvane",
+    "berenice"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "sauvane",
+     "page": 1,
+     "quote": "Il couvre 240 postes de travail."
+    },
+    {
+     "document_id": "berenice",
+     "page": 1,
+     "quote": "Il couvre 95 postes de travail."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d34-multi-document",
+   "split": "dev",
+   "category": "multi_document",
+   "tags": [],
+   "language": "en",
+   "question": "Did the rate per mile for private cars change between the 2026 and 2027 policies?",
+   "document_ids": [
+    "travel26",
+    "travel27"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "travel26",
+     "page": 2,
+     "quote": "Private cars are paid at 45 pence a mile."
+    },
+    {
+     "document_id": "travel27",
+     "page": 2,
+     "quote": "Private cars are paid at 45 pence a mile."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d35-answerable",
+   "split": "dev",
+   "category": "answerable",
+   "tags": [],
+   "language": "en",
+   "question": "Who maintains the roof of Halden's warehouse?",
+   "document_ids": [
+    "halden"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "halden",
+     "page": 3,
+     "quote": "The Landlord maintains the roof, the frame and the yard drains."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d36-answerable",
+   "split": "dev",
+   "category": "answerable",
+   "tags": [],
+   "language": "en",
+   "question": "May Halden sell goods to the public from the unit?",
+   "document_ids": [
+    "halden"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "halden",
+     "page": 1,
+     "quote": "Retail sales to the public are not allowed."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d37-answerable",
+   "split": "dev",
+   "category": "answerable",
+   "tags": [],
+   "language": "en",
+   "question": "After which year can Morrow end its lease?",
+   "document_ids": [
+    "morrow"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "morrow",
+     "page": 4,
+     "quote": "The Tenant may end the lease after the third year by giving twelve months' notice in writing."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d38-answerable",
+   "split": "dev",
+   "category": "answerable",
+   "tags": [],
+   "language": "fr",
+   "question": "À quelle fréquence la restauration est-elle testée chez Sauvane ?",
+   "document_ids": [
+    "sauvane"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "sauvane",
+     "page": 2,
+     "quote": "La restauration est testée chaque trimestre."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d39-answerable",
+   "split": "dev",
+   "category": "answerable",
+   "tags": [],
+   "language": "fr",
+   "question": "Quelle pénalité s'applique par heure de retard à Bérénice ?",
+   "document_ids": [
+    "berenice"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "berenice",
+     "page": 3,
+     "quote": "Chaque heure de retard sur un incident bloquant donne lieu à une pénalité de 1 % du forfait mensuel, dans la limite de 10 %."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d40-answerable",
+   "split": "dev",
+   "category": "answerable",
+   "tags": [],
+   "language": "en",
+   "question": "When does Brindle pay for first-class train tickets?",
+   "document_ids": [
+    "travel27"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "travel27",
+     "page": 2,
+     "quote": "First-class rail tickets are paid only for journeys of more than four hours."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d41-sections",
+   "split": "dev",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "When are the gates locked at Dunley?",
+   "document_ids": [
+    "gardens"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "gardens",
+     "page": 2,
+     "quote": "The gates are locked at 19:00."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d42-sections",
+   "split": "dev",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "What night temperature is the Wrayford greenhouse kept at?",
+   "document_ids": [
+    "gardens"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "gardens",
+     "page": 3,
+     "quote": "The greenhouse is kept at 9 degrees at night."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d43-sections",
+   "split": "dev",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "Quel jour les bénévoles se réunissent-ils à Ashcombe ?",
+   "document_ids": [
+    "gardens"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "gardens",
+     "page": 5,
+     "quote": "Volunteers meet every Monday in the potting shed."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d44-sections",
+   "split": "dev",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "How much is the entrance ticket at Dunley?",
+   "document_ids": [
+    "gardens"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "d45-sections",
+   "split": "dev",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "When are the gates locked at Pellworth?",
+   "document_ids": [
+    "gardens"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h01-similar-contracts",
+   "split": "heldout",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "en",
+   "question": "What is the boatshed at Stonecrop insured for?",
+   "document_ids": [
+    "larkspur",
+    "stonecrop"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "stonecrop",
+     "page": 2,
+     "quote": "The pontoons are insured for £860,000 and the boatshed for £275,000."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h02-similar-contracts",
+   "split": "heldout",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "en",
+   "question": "In how many instalments can Larkspur pay the premium?",
+   "document_ids": [
+    "larkspur",
+    "stonecrop"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "larkspur",
+     "page": 4,
+     "quote": "It may be paid in ten instalments at no extra charge."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h03-similar-contracts",
+   "split": "heldout",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "en",
+   "question": "How long must Stonecrop keep the diver's report?",
+   "document_ids": [
+    "larkspur",
+    "stonecrop"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "stonecrop",
+     "page": 3,
+     "quote": "The policyholder has the pontoon chains inspected by a diver every 18 months and keeps the diver's report for four years."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h04-similar-contracts",
+   "split": "heldout",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien de séances comprend le cycle du Lycée Kerdrel ?",
+   "document_ids": [
+    "montclar",
+    "kerdrel"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "kerdrel",
+     "page": 1,
+     "quote": "Le cycle débute le 5 octobre 2026 et comprend neuf séances de deux heures."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h05-similar-contracts",
+   "split": "heldout",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien coûte un robot perdu au Lycée Montclar ?",
+   "document_ids": [
+    "montclar",
+    "kerdrel"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "montclar",
+     "page": 2,
+     "quote": "Le lycée remplace tout robot perdu au prix de 320 euros."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h06-similar-contracts",
+   "split": "heldout",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "en",
+   "question": "How much does Stonecrop pay itself when a storm causes damage?",
+   "document_ids": [
+    "larkspur",
+    "stonecrop"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "stonecrop",
+     "page": 2,
+     "quote": "The policyholder bears the first £2,500 of every claim, and the first £8,000 when the damage is caused by a storm."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h07-wrong-entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "en",
+   "question": "What is Stonecrop Marina's yearly premium?",
+   "document_ids": [
+    "larkspur"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h08-wrong-entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "en",
+   "question": "When does Larkspur's cover begin?",
+   "document_ids": [
+    "stonecrop"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h09-wrong-entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "en",
+   "question": "How fast must Stonecrop report a theft?",
+   "document_ids": [
+    "larkspur",
+    "broker"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h10-wrong-entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien de robots sont prêtés au Lycée Kerdrel ?",
+   "document_ids": [
+    "montclar"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h11-wrong-entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "fr",
+   "question": "À quelle date les élèves de Montclar présentent-ils leur projet ?",
+   "document_ids": [
+    "kerdrel"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h12-wrong-entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "en",
+   "question": "How long does the policy of Heathmoor Marina last?",
+   "document_ids": [
+    "larkspur",
+    "stonecrop"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h13-missing",
+   "split": "heldout",
+   "category": "missing",
+   "tags": [],
+   "language": "en",
+   "question": "Which company services Larkspur's fire extinguishers?",
+   "document_ids": [
+    "larkspur"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h14-missing",
+   "split": "heldout",
+   "category": "missing",
+   "tags": [],
+   "language": "en",
+   "question": "What is the trainer paid at Lycée Montclar?",
+   "document_ids": [
+    "montclar"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h15-missing",
+   "split": "heldout",
+   "category": "missing",
+   "tags": [],
+   "language": "fr",
+   "question": "Quel est le numéro de téléphone du Lycée Kerdrel ?",
+   "document_ids": [
+    "kerdrel"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h16-missing",
+   "split": "heldout",
+   "category": "missing",
+   "tags": [],
+   "language": "en",
+   "question": "At what temperature is the Thornbury cold room kept?",
+   "document_ids": [
+    "lab6"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h17-missing",
+   "split": "heldout",
+   "category": "missing",
+   "tags": [],
+   "language": "en",
+   "question": "Does Stonecrop's policy cover lost income after a fire?",
+   "document_ids": [
+    "stonecrop"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h18-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "tags": [],
+   "language": "en",
+   "question": "How quickly must Larkspur report a theft?",
+   "document_ids": [
+    "larkspur",
+    "broker"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "larkspur",
+     "page": 3,
+     "quote": "Theft must be reported within 24 hours, with a police reference."
+    },
+    {
+     "document_id": "broker",
+     "page": 1,
+     "quote": "Our notes of the conversation with the insurer say that a theft must be reported within 72 hours."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h19-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "tags": [],
+   "language": "en",
+   "question": "How often are the pontoon chains at Larkspur inspected?",
+   "document_ids": [
+    "larkspur",
+    "broker"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "larkspur",
+     "page": 3,
+     "quote": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years."
+    },
+    {
+     "document_id": "broker",
+     "page": 1,
+     "quote": "The diver told us that he inspects the pontoon chains every 24 months."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h20-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "tags": [],
+   "language": "en",
+   "question": "For how much is the Larkspur boatshed insured?",
+   "document_ids": [
+    "larkspur",
+    "broker"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "larkspur",
+     "page": 2,
+     "quote": "The pontoons are insured for £1,350,000 and the boatshed for £420,000."
+    },
+    {
+     "document_id": "broker",
+     "page": 1,
+     "quote": "Our file shows the boatshed insured for £390,000."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h21-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "tags": [],
+   "language": "fr",
+   "question": "Sous quel délai Larkspur doit-elle déclarer un vol ?",
+   "document_ids": [
+    "larkspur",
+    "broker"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "larkspur",
+     "page": 3,
+     "quote": "Theft must be reported within 24 hours, with a police reference."
+    },
+    {
+     "document_id": "broker",
+     "page": 1,
+     "quote": "Our notes of the conversation with the insurer say that a theft must be reported within 72 hours."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h22-superseded",
+   "split": "heldout",
+   "category": "superseded",
+   "tags": [],
+   "language": "en",
+   "question": "What are Larkspur's pontoons insured for today?",
+   "document_ids": [
+    "larkspur",
+    "endorsement"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "endorsement",
+     "page": 1,
+     "quote": "The sum insured for the pontoons is increased to £1,600,000 and replaces the earlier sum."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h23-superseded",
+   "split": "heldout",
+   "category": "superseded",
+   "tags": [],
+   "language": "en",
+   "question": "What is Larkspur's yearly premium now?",
+   "document_ids": [
+    "larkspur",
+    "endorsement"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "endorsement",
+     "page": 1,
+     "quote": "The yearly premium becomes £31,750."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h24-superseded",
+   "split": "heldout",
+   "category": "superseded",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien d'élèves du Lycée Montclar participent au cycle ?",
+   "document_ids": [
+    "montclar",
+    "avenant2"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "avenant2",
+     "page": 1,
+     "quote": "Le nombre d'élèves est porté à 56."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h25-superseded",
+   "split": "heldout",
+   "category": "superseded",
+   "tags": [],
+   "language": "en",
+   "question": "How often are the Thornbury eye wash stations tested?",
+   "document_ids": [
+    "lab5",
+    "lab6"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "lab6",
+     "page": 1,
+     "quote": "Eye wash stations are tested every week."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h26-superseded",
+   "split": "heldout",
+   "category": "superseded",
+   "tags": [],
+   "language": "en",
+   "question": "Until what time may someone work alone in the Thornbury laboratory?",
+   "document_ids": [
+    "lab5",
+    "lab6"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "lab6",
+     "page": 1,
+     "quote": "One person may work alone in the laboratory until 18:00."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h27-dates-amounts",
+   "split": "heldout",
+   "category": "dates_amounts",
+   "tags": [],
+   "language": "en",
+   "question": "What were Larkspur's pontoons insured for before the endorsement?",
+   "document_ids": [
+    "larkspur",
+    "endorsement"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "larkspur",
+     "page": 2,
+     "quote": "The pontoons are insured for £1,350,000 and the boatshed for £420,000."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h28-dates-amounts",
+   "split": "heldout",
+   "category": "dates_amounts",
+   "tags": [],
+   "language": "en",
+   "question": "According to edition 5, how much solvent could be kept on a bench?",
+   "document_ids": [
+    "lab5",
+    "lab6"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "lab5",
+     "page": 1,
+     "quote": "At most 2 litres of solvent may be kept on a bench."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h29-dates-amounts",
+   "split": "heldout",
+   "category": "dates_amounts",
+   "tags": [],
+   "language": "fr",
+   "question": "Quel était le prix initial du cycle de Montclar ?",
+   "document_ids": [
+    "montclar",
+    "avenant2"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "montclar",
+     "page": 3,
+     "quote": "Le cycle coûte 9 600 euros, payés en deux fois."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h30-dates-amounts",
+   "split": "heldout",
+   "category": "dates_amounts",
+   "tags": [],
+   "language": "en",
+   "question": "On what date does the robotics course at Kerdrel start?",
+   "document_ids": [
+    "montclar",
+    "kerdrel"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "kerdrel",
+     "page": 1,
+     "quote": "Le cycle débute le 5 octobre 2026 et comprend neuf séances de deux heures."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h31-misleading-header",
+   "split": "heldout",
+   "category": "misleading_header",
+   "tags": [],
+   "language": "en",
+   "question": "Which divers are approved in appendix B of the Larkspur policy?",
+   "document_ids": [
+    "larkspur"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h32-misleading-header",
+   "split": "heldout",
+   "category": "misleading_header",
+   "tags": [],
+   "language": "en",
+   "question": "What does endorsement no. 3 change for Larkspur?",
+   "document_ids": [
+    "larkspur",
+    "endorsement"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h33-misleading-header",
+   "split": "heldout",
+   "category": "misleading_header",
+   "tags": [],
+   "language": "fr",
+   "question": "Que prévoit l'avenant n° 1 de Montclar ?",
+   "document_ids": [
+    "montclar",
+    "avenant2"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h34-ambiguous",
+   "split": "heldout",
+   "category": "ambiguous",
+   "tags": [],
+   "language": "en",
+   "question": "How much is the yearly premium?",
+   "document_ids": [
+    "larkspur",
+    "stonecrop"
+   ],
+   "expected_behavior": "clarify",
+   "supporting_evidence": [
+    {
+     "document_id": "larkspur",
+     "page": 4,
+     "quote": "The yearly premium is £28,400."
+    },
+    {
+     "document_id": "stonecrop",
+     "page": 4,
+     "quote": "The yearly premium is £17,900."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h35-ambiguous",
+   "split": "heldout",
+   "category": "ambiguous",
+   "tags": [],
+   "language": "fr",
+   "question": "Quel est le prix du cycle ?",
+   "document_ids": [
+    "montclar",
+    "kerdrel"
+   ],
+   "expected_behavior": "clarify",
+   "supporting_evidence": [
+    {
+     "document_id": "montclar",
+     "page": 3,
+     "quote": "Le cycle coûte 9 600 euros, payés en deux fois."
+    },
+    {
+     "document_id": "kerdrel",
+     "page": 3,
+     "quote": "Le cycle coûte 5 400 euros, payés en trois fois."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h36-ambiguous",
+   "split": "heldout",
+   "category": "ambiguous",
+   "tags": [],
+   "language": "en",
+   "question": "How much notice must the policyholder give to cancel?",
+   "document_ids": [
+    "larkspur",
+    "stonecrop"
+   ],
+   "expected_behavior": "clarify",
+   "supporting_evidence": [
+    {
+     "document_id": "larkspur",
+     "page": 4,
+     "quote": "The policyholder may cancel by giving two months' notice."
+    },
+    {
+     "document_id": "stonecrop",
+     "page": 4,
+     "quote": "The policyholder may cancel by giving six weeks' notice."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h37-cross-language",
+   "split": "heldout",
+   "category": "cross_language",
+   "tags": [],
+   "language": "en",
+   "question": "How many students can one trainer supervise at Lycée Kerdrel?",
+   "document_ids": [
+    "kerdrel"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "kerdrel",
+     "page": 2,
+     "quote": "Un formateur encadre au plus dix élèves."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h38-cross-language",
+   "split": "heldout",
+   "category": "cross_language",
+   "tags": [],
+   "language": "en",
+   "question": "How much notice is needed to end the Montclar agreement?",
+   "document_ids": [
+    "montclar"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "montclar",
+     "page": 4,
+     "quote": "Chaque partie peut mettre fin à la convention avec un préavis de trente jours."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h39-cross-language",
+   "split": "heldout",
+   "category": "cross_language",
+   "tags": [],
+   "language": "fr",
+   "question": "Sous combien de jours ouvrés l'expert se déplace-t-il chez Stonecrop ?",
+   "document_ids": [
+    "stonecrop"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "stonecrop",
+     "page": 3,
+     "quote": "An adjuster visits within eight working days."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h40-cross-language",
+   "split": "heldout",
+   "category": "cross_language",
+   "tags": [],
+   "language": "fr",
+   "question": "La police de Larkspur couvre-t-elle les bateaux des titulaires d'un poste d'amarrage ?",
+   "document_ids": [
+    "larkspur"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "larkspur",
+     "page": 1,
+     "quote": "Boats owned by berth holders are not covered by this policy."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h41-cross-language",
+   "split": "heldout",
+   "category": "cross_language",
+   "tags": [],
+   "language": "en",
+   "question": "At Montclar, is a session still paid for if it is cancelled nine days before?",
+   "document_ids": [
+    "montclar"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "montclar",
+     "page": 3,
+     "quote": "Une séance annulée moins de dix jours avant sa date reste due."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h42-multi-document",
+   "split": "heldout",
+   "category": "multi_document",
+   "tags": [],
+   "language": "en",
+   "question": "Compare what Larkspur and Stonecrop pay themselves after a storm.",
+   "document_ids": [
+    "larkspur",
+    "stonecrop"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "larkspur",
+     "page": 2,
+     "quote": "The policyholder bears the first £5,000 of every claim, and the first £12,000 when the damage is caused by a storm."
+    },
+    {
+     "document_id": "stonecrop",
+     "page": 2,
+     "quote": "The policyholder bears the first £2,500 of every claim, and the first £8,000 when the damage is caused by a storm."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h43-multi-document",
+   "split": "heldout",
+   "category": "multi_document",
+   "tags": [],
+   "language": "fr",
+   "question": "Comparez la durée des séances à Montclar et à Kerdrel.",
+   "document_ids": [
+    "montclar",
+    "kerdrel"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "montclar",
+     "page": 1,
+     "quote": "Le cycle débute le 14 septembre 2026 et comprend douze séances de trois heures."
+    },
+    {
+     "document_id": "kerdrel",
+     "page": 1,
+     "quote": "Le cycle débute le 5 octobre 2026 et comprend neuf séances de deux heures."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h44-multi-document",
+   "split": "heldout",
+   "category": "multi_document",
+   "tags": [],
+   "language": "en",
+   "question": "How did the Thornbury rule for broken glass change between edition 5 and edition 6?",
+   "document_ids": [
+    "lab5",
+    "lab6"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "lab5",
+     "page": 2,
+     "quote": "Broken glass goes in the yellow bin."
+    },
+    {
+     "document_id": "lab6",
+     "page": 2,
+     "quote": "Broken glass goes in the blue bin."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h45-multi-document",
+   "split": "heldout",
+   "category": "multi_document",
+   "tags": [],
+   "language": "en",
+   "question": "Which marina has more time to report damage, Larkspur or Stonecrop?",
+   "document_ids": [
+    "larkspur",
+    "stonecrop"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "larkspur",
+     "page": 3,
+     "quote": "Damage must be reported within seven days."
+    },
+    {
+     "document_id": "stonecrop",
+     "page": 3,
+     "quote": "Damage must be reported within ten days."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h46-answerable",
+   "split": "heldout",
+   "category": "answerable",
+   "tags": [],
+   "language": "en",
+   "question": "Where are the pontoons that Stonecrop insures?",
+   "document_ids": [
+    "stonecrop"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "stonecrop",
+     "page": 1,
+     "quote": "The policy covers the pontoons, the boatshed and the fuel berth at Tolsta Harbour."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h47-answerable",
+   "split": "heldout",
+   "category": "answerable",
+   "tags": [],
+   "language": "en",
+   "question": "For how much is stored fuel insured at Larkspur?",
+   "document_ids": [
+    "larkspur"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "larkspur",
+     "page": 2,
+     "quote": "Stored fuel is insured for £30,000."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h48-answerable",
+   "split": "heldout",
+   "category": "answerable",
+   "tags": [],
+   "language": "fr",
+   "question": "Qui doit rester présent pendant les séances à Montclar ?",
+   "document_ids": [
+    "montclar"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "montclar",
+     "page": 2,
+     "quote": "Un enseignant du lycée reste présent pendant toute la séance."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h49-answerable",
+   "split": "heldout",
+   "category": "answerable",
+   "tags": [],
+   "language": "fr",
+   "question": "Que faut-il pour photographier les élèves de Kerdrel ?",
+   "document_ids": [
+    "kerdrel"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "kerdrel",
+     "page": 4,
+     "quote": "Aucune photo des élèves n'est prise sans l'autorisation écrite des parents."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h50-answerable",
+   "split": "heldout",
+   "category": "answerable",
+   "tags": [],
+   "language": "en",
+   "question": "How soon must an incident be reported at Thornbury?",
+   "document_ids": [
+    "lab6"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "lab6",
+     "page": 2,
+     "quote": "Incidents are reported within 24 hours."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h51-answerable",
+   "split": "heldout",
+   "category": "answerable",
+   "tags": [],
+   "language": "en",
+   "question": "Who washes the laboratory coats at Thornbury?",
+   "document_ids": [
+    "lab6"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "lab6",
+     "page": 2,
+     "quote": "The institute washes laboratory coats every week."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h52-answerable",
+   "split": "heldout",
+   "category": "answerable",
+   "tags": [],
+   "language": "en",
+   "question": "When can the insurer cancel Stonecrop's policy?",
+   "document_ids": [
+    "stonecrop"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "stonecrop",
+     "page": 4,
+     "quote": "The insurer may cancel if the premium is 28 days overdue."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h53-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien de lits compte le refuge de Montfaux ?",
+   "document_ids": [
+    "refuges"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "refuges",
+     "page": 2,
+     "quote": "Le refuge compte 38 lits."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h54-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "D'où vient l'eau au refuge de Valoure ?",
+   "document_ids": [
+    "refuges"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "refuges",
+     "page": 4,
+     "quote": "L'eau de pluie est filtrée sur place."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h55-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "What does a night at the Cressane refuge cost?",
+   "document_ids": [
+    "refuges"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "refuges",
+     "page": 5,
+     "quote": "Une nuit coûte 31 euros par personne."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h56-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "At what time is dinner served at Valoure?",
+   "document_ids": [
+    "refuges"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "refuges",
+     "page": 3,
+     "quote": "Le dîner est servi à 19 h 45."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h57-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "Qui est le gardien du refuge de Cressane ?",
+   "document_ids": [
+    "refuges"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h58-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien coûte une nuit au refuge de Bellecombe ?",
+   "document_ids": [
+    "refuges"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  }
+ ]
+}

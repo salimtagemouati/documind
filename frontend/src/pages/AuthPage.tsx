@@ -37,6 +37,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
 
   const registering = mode === 'register'
   const temporary = import.meta.env.VITE_TEMPORARY_WORKSPACE === 'true'
+  const privateSite = import.meta.env.VITE_PRIVATE_SITE === 'true'
 
   return <div className="entry">
     <Brand />
@@ -66,9 +67,9 @@ export default function AuthPage({ mode }: { mode: Mode }) {
       </form>
       <div className="entry-other">
         <p>{registering ? <>Already have one? <Link className="link" to="/login">Sign in</Link></> : <>New here? <Link className="link" to="/register">Create a workspace</Link></>}</p>
-        <button type="button" className="link" disabled={loading} onClick={() => navigate(user?.is_demo ? '/dashboard' : '/demo')}>
+        {!privateSite && <button type="button" className="link" disabled={loading} onClick={() => navigate(user?.is_demo ? '/dashboard' : '/demo')}>
           {user?.is_demo ? 'Back to sample library' : 'Look around the demo first'}
-        </button>
+        </button>}
       </div>
     </main>
   </div>

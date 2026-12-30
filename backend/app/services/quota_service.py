@@ -1,4 +1,4 @@
-"""Per-account limits: retained documents and daily questions."""
+"""Per-account limits: retained documents and daily questions. A limit of 0 means unlimited."""
 
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
@@ -34,13 +34,18 @@ async def get_usage(user: User, db: AsyncSession) -> dict:
 
 
 async def check_document_limit(user_id: str, db: AsyncSession) -> None:
-    """Raise ValueError when the account has no free document slot."""
+    """Raise ValueError when the account has no free document slot.
+
+    Slots are used by the documents a person uploaded, not by documents shared with them.
+    """
+    if not settings.MAX_DOCUMENTS_PER_USER:
+        return
     # Serialize concurrent uploads per owner until the new pending document is
     # committed. Pending/failed documents also occupy storage slots.
-    user = await db.scalar(select(User).where(User.id == UUID(user_id)).with_for_update())
-    if not user:
+    owner_id = await db.scalar(select(User.id).where(User.id == UUID(user_id)).with_for_update())
+    if not owner_id:
         raise ValueError("User not found")
-    if await _document_count(user.id, db) >= settings.MAX_DOCUMENTS_PER_USER:
+    if await _document_count(owner_id, db) >= settings.MAX_DOCUMENTS_PER_USER:
         raise ValueError(
             f"Document limit reached: {settings.MAX_DOCUMENTS_PER_USER} documents. Delete a document to free a slot."
         )
@@ -53,9 +58,10 @@ async def query_slot(user_id: UUID, db: AsyncSession):
     start = now.replace(hour=0, minute=0, second=0, microsecond=0)
     today = and_(User.daily_queries_date >= start, User.daily_queries_date < start + timedelta(days=1))
     used = case((today, func.coalesce(User.daily_queries_count, 0)), else_=0)
+    has_slot = [used < settings.MAX_QUERIES_PER_DAY] if settings.MAX_QUERIES_PER_DAY else []
     result = await db.execute(
         update(User)
-        .where(User.id == user_id, used < settings.MAX_QUERIES_PER_DAY)
+        .where(User.id == user_id, *has_slot)
         .values(daily_queries_count=used + 1, daily_queries_date=now)
         .returning(User.id)
         .execution_options(synchronize_session=False)

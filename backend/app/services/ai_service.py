@@ -25,6 +25,7 @@ from tenacity import (
 from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.schemas.schemas import (
+    AnswerCitation,
     DocumentInsights,
     EntityExtractionResult,
     MultiQueryResponse,
@@ -33,11 +34,13 @@ from app.schemas.schemas import (
     SentimentResult,
     SourceChunk,
 )
+from app.services import grounded, local_analysis
 from app.services.document_processor import count_tokens
 from app.services.llm_limiter import call_with_limits, is_retryable_llm_error
 from app.services.local_excerpts import matching_excerpts
 from app.services.model_options import sampling_options
-from app.services.rag_service import retrieve_similar_chunks
+from app.services.providers import get_provider
+from app.services.rag_service import document_texts, retrieve_similar_chunks
 from app.services.rerank_service import get_rerank_status, rerank_chunks
 
 settings = get_settings()
@@ -112,6 +115,47 @@ async def _answer_from_evidence(question: str, chunks: List[dict], history: List
     return answer, validation, count_tokens(prompt) + count_tokens(answer)
 
 
+async def _answer_privately(question: str, chunks: List[dict], history: List[dict], max_tokens: int,
+                            db: AsyncSession, user_id: UUID) -> grounded.GroundedAnswer:
+    """Answer with the configured local runtime. Runtime failures are raised, never routed elsewhere."""
+    texts = await document_texts(db, user_id, list({chunk["document_id"] for chunk in chunks})) if chunks else {}
+    if settings.PRIVATE_LLM_PROVIDER == "extractive":
+        result = grounded.extract(question, chunks, "extractive_provider", documents=texts, history=history)
+        result.model = "local/excerpts"
+        return result
+    result = await grounded.answer_from_evidence(get_provider(), question, chunks, history, max_tokens, texts)
+    if result.extracted:
+        # Stored in the history too, so the label outlives the response.
+        result.model = f"{result.model} (extractive fallback)"
+    result.model = result.model or settings.PRIVATE_LLM_MODEL or settings.PRIVATE_LLM_PROVIDER
+    return result
+
+
+def _private_fields(result: grounded.GroundedAnswer, chunks: List[dict], document_id: UUID | None = None) -> dict:
+    return {
+        "answer": result.answer,
+        "model_used": result.model,
+        "tokens_used": result.tokens,
+        "status": result.status,
+        "citations": [
+            AnswerCitation(source=item.source, document_id=document_id or chunks[item.source - 1]["document_id"],
+                           page_number=chunks[item.source - 1].get("page_number"), quote=item.quote)
+            for item in result.citations
+        ],
+        # A multi-document answer is reported as lexical if any of its documents was searched that way.
+        **next(({"retrieval_mode": chunk["retrieval_mode"], "retrieval_reason": chunk.get("retrieval_reason")}
+                for chunk in sorted(chunks, key=lambda chunk: chunk.get("retrieval_mode") != "lexical")
+                if chunk.get("retrieval_mode")), {}),
+    }
+
+
+def _log_private_outcome(query_id: UUID, mode: str, selected: int, result: grounded.GroundedAnswer) -> None:
+    logger.info("rag_outcome", query_id=str(query_id), mode=mode, reranking="skipped", selected=selected,
+                offered=result.used, status=result.status, citation_validation=result.validation,
+                repaired=result.repaired, generation_fallback=False, queue_ms=result.queue_ms,
+                generation_ms=result.latency_ms)
+
+
 def _select_balanced_chunks(
     ranked_chunks: List[dict], document_ids: List[UUID], top_k: int
 ) -> List[dict]:
@@ -176,6 +220,8 @@ def _get_provider_kwargs(model: str | None = None) -> dict:
 
 async def _completion(kwargs: dict, temperature: float):
     """Use the opted-in Groq route; fallback once only for transient failures."""
+    if settings.is_private:
+        raise RuntimeError("Cloud providers cannot be called in private mode")
     model = settings.GROQ_GPT_OSS_MODEL if settings.ENABLE_GROQ_GPT_OSS else settings.LLM_MODEL
     _last_fallback.set(False)
     call_kwargs = {**kwargs, **_get_provider_kwargs(model), **sampling_options(model, temperature)}
@@ -201,6 +247,8 @@ async def _completion(kwargs: dict, temperature: float):
 
 async def _generate_text(prompt: str, max_tokens: int = 800, temperature: float = 0.2) -> str:
     """Generate freeform text using the configured LLM provider via LiteLLM."""
+    if settings.is_private:
+        return await local_analysis.generate_text(prompt, max_tokens)
     kwargs = {}
     kwargs.update({
         "messages": [
@@ -216,6 +264,8 @@ async def _generate_text(prompt: str, max_tokens: int = 800, temperature: float 
 
 async def _generate_json(prompt: str, max_tokens: int = 800, temperature: float = 0.1) -> dict:
     """Generate structured JSON with markdown strip and parsing fallback."""
+    if settings.is_private:
+        return await local_analysis.generate_json(prompt, max_tokens)
     kwargs = {}
     kwargs.update({
         "messages": [
@@ -373,7 +423,8 @@ async def answer_question(
     retrieval_query = " ".join(turn["question"] for turn in history) + " " + question if history else question
 
     # Step 1: Initial candidate retrieval
-    rerank_enabled = enable_rerank and settings.ENABLE_RERANKING and not settings.local_excerpts
+    rerank_enabled = (enable_rerank and settings.ENABLE_RERANKING and not settings.local_excerpts
+                      and not settings.is_private)
     initial_top_k = settings.RAG_INITIAL_TOP_K if rerank_enabled else settings.RAG_TOP_K
     try:
         candidates = await retrieve_similar_chunks(
@@ -389,6 +440,25 @@ async def answer_question(
 
     candidates = [c for c in candidates if c.get("content", "").strip()]
     logger.info("rag_retrieval", query_id=str(query_id), mode="single", candidates=len(candidates))
+    if settings.is_private:
+        # The file name is evidence of whose document it is.
+        chunks = [{**chunk, "document_id": document_id, "document_name": filename}
+                  for chunk in candidates[:settings.RAG_TOP_K]]
+        result = await _answer_privately(question, chunks, history, max_tokens, db, user_id)
+        chunks = chunks[:result.used]
+        _log_private_outcome(query_id, "single", len(chunks), result)
+        return QueryResponse(
+            question=question,
+            sources=[
+                SourceChunk(content=c["content"], chunk_index=c["chunk_index"], page_number=c.get("page_number"),
+                            similarity_score=c["similarity_score"])
+                for c in chunks
+            ],
+            latency_ms=int(time.time() * 1000) - start_ms,
+            from_cache=False,
+            query_id=query_id,
+            **_private_fields(result, chunks, document_id),
+        )
     if not candidates:
         logger.info("rag_outcome", query_id=str(query_id), reranking="skipped", abstention="no_evidence", generation_fallback=False)
         return QueryResponse(
@@ -497,6 +567,27 @@ async def synthesize_multi_document_query(
 
     all_candidates = [c for c in all_candidates if c.get("content", "").strip()]
     logger.info("rag_retrieval", query_id=str(query_id), mode="multi", candidates=len(all_candidates), documents=len(document_ids))
+    if settings.is_private:
+        chunks = [
+            {**chunk, "document_name": doc_name_map.get(chunk["document_id"], "Document")}
+            for chunk in _select_balanced_chunks(all_candidates, document_ids, top_k=settings.RAG_TOP_K + 2)
+        ]
+        result = await _answer_privately(question, chunks, [], max_tokens, db, user_id)
+        chunks = chunks[:result.used]
+        _log_private_outcome(query_id, "multi", len(chunks), result)
+        return MultiQueryResponse(
+            question=question,
+            sources=[
+                MultiSourceChunk(content=c["content"], chunk_index=c["chunk_index"], document_id=c["document_id"],
+                                 document_name=c["document_name"], page_number=c.get("page_number"),
+                                 similarity_score=c["similarity_score"])
+                for c in chunks
+            ],
+            documents_queried=documents_meta,
+            latency_ms=int(time.time() * 1000) - start_ms,
+            query_id=query_id,
+            **_private_fields(result, chunks),
+        )
     if not all_candidates:
         logger.info("rag_outcome", query_id=str(query_id), reranking="skipped", abstention="no_evidence", generation_fallback=False)
         return MultiQueryResponse(
@@ -513,7 +604,8 @@ async def synthesize_multi_document_query(
         )
 
     # Re-rank pooled candidates
-    rerank_enabled = enable_rerank and settings.ENABLE_RERANKING and not settings.local_excerpts
+    rerank_enabled = (enable_rerank and settings.ENABLE_RERANKING and not settings.local_excerpts
+                      and not settings.is_private)
     if rerank_enabled and len(all_candidates) > settings.RAG_TOP_K:
         ranked_chunks = await rerank_chunks(
             query=question,
@@ -603,6 +695,8 @@ async def analyze_document(chunks: List[dict], filename: str) -> DocumentInsight
     """
     if not chunks:
         raise ValueError("No document passages to analyze")
+    if settings.is_private:
+        return await local_analysis.analyze(chunks)
     sample_count = min(15, len(chunks))
     indices = sorted({round(i * (len(chunks) - 1) / max(sample_count - 1, 1)) for i in range(sample_count)})
     excerpts = "\n\n".join(f"Passage {index + 1}: {chunks[index]['content'][:900]}" for index in indices)

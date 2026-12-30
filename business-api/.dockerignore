@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/TestResults/
+tests/
+test.sh
+.gitignore
+.dockerignore
+Dockerfile

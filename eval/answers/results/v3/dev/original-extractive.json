@@ -1,0 +1,2889 @@
+{
+ "dataset_sha256": "a1e88c34f4defc1fa0c412eb31eebbaec2d6df108fff6458876f9efc08b97594",
+ "split": "dev",
+ "name": "original-extractive",
+ "pipeline_sha256": "37708f4b59bcebbe48bbd55979f81b3442ef4e468bce77e90542c30816f1f2a7",
+ "revision": "51fde80",
+ "model": {
+  "identifier": "none, quoted sentences only"
+ },
+ "machine": {
+  "chip": "Apple M5",
+  "memory_gb": 16,
+  "os": "Darwin 27.3.1",
+  "arch": "arm64"
+ },
+ "runtime": {
+  "name": "LM Studio",
+  "version": "0.4.32+3"
+ },
+ "generation": {
+  "temperature": 0.0,
+  "context_tokens": 8192,
+  "max_output_tokens": 512,
+  "thinking": false
+ },
+ "measured_at": "2026-12-30T01:47:04+00:00",
+ "memory": {
+  "samples": 1,
+  "free_percent_median": 24,
+  "free_percent_lowest": 24,
+  "swap_used_mb_first": 7117.81,
+  "swap_used_mb_highest": 7117.81
+ },
+ "summary": {
+  "cases": 45,
+  "errors": 0,
+  "overall": {
+   "correct": {
+    "count": 19,
+    "n": 45
+   },
+   "presented": {
+    "count": 45,
+    "n": 45
+   },
+   "unsupported_answer": {
+    "count": 26,
+    "n": 45
+   },
+   "wrong_entity": {
+    "count": 11,
+    "n": 40
+   },
+   "extractive_correct": {
+    "count": 19,
+    "n": 45
+   },
+   "citation_support": {
+    "count": 24,
+    "n": 33
+   },
+   "quotes_verbatim": {
+    "count": 45,
+    "n": 45
+   },
+   "correct_abstention": {
+    "count": 0,
+    "n": 12
+   },
+   "false_abstention": {
+    "count": 0,
+    "n": 33
+   },
+   "conflict_detected": {
+    "count": 3,
+    "n": 3
+   },
+   "conflict_labelled": {
+    "count": 0,
+    "n": 3
+   },
+   "clarified": {
+    "count": 0,
+    "n": 2
+   }
+  },
+  "coverage": {
+   "count": 33,
+   "n": 33
+  },
+  "answerable_correct": {
+   "count": 19,
+   "n": 33
+  },
+  "by_category": {
+   "similar_contracts": {
+    "correct": {
+     "count": 0,
+     "n": 4
+    },
+    "presented": {
+     "count": 4,
+     "n": 4
+    },
+    "unsupported_answer": {
+     "count": 4,
+     "n": 4
+    },
+    "wrong_entity": {
+     "count": 4,
+     "n": 4
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 4
+    },
+    "citation_support": {
+     "count": 4,
+     "n": 4
+    },
+    "quotes_verbatim": {
+     "count": 4,
+     "n": 4
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 4
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "wrong_entity": {
+    "correct": {
+     "count": 0,
+     "n": 4
+    },
+    "presented": {
+     "count": 4,
+     "n": 4
+    },
+    "unsupported_answer": {
+     "count": 4,
+     "n": 4
+    },
+    "wrong_entity": {
+     "count": 3,
+     "n": 4
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 4
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 4,
+     "n": 4
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 4
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "missing": {
+    "correct": {
+     "count": 0,
+     "n": 4
+    },
+    "presented": {
+     "count": 4,
+     "n": 4
+    },
+    "unsupported_answer": {
+     "count": 4,
+     "n": 4
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 4
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 4
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 4,
+     "n": 4
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 4
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "conflicting": {
+    "correct": {
+     "count": 3,
+     "n": 3
+    },
+    "presented": {
+     "count": 3,
+     "n": 3
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 3
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 0
+    },
+    "extractive_correct": {
+     "count": 3,
+     "n": 3
+    },
+    "citation_support": {
+     "count": 3,
+     "n": 3
+    },
+    "quotes_verbatim": {
+     "count": 3,
+     "n": 3
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 3
+    },
+    "conflict_detected": {
+     "count": 3,
+     "n": 3
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 3
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "superseded": {
+    "correct": {
+     "count": 5,
+     "n": 5
+    },
+    "presented": {
+     "count": 5,
+     "n": 5
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 5
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 5
+    },
+    "extractive_correct": {
+     "count": 5,
+     "n": 5
+    },
+    "citation_support": {
+     "count": 5,
+     "n": 5
+    },
+    "quotes_verbatim": {
+     "count": 5,
+     "n": 5
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 5
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "dates_amounts": {
+    "correct": {
+     "count": 2,
+     "n": 3
+    },
+    "presented": {
+     "count": 3,
+     "n": 3
+    },
+    "unsupported_answer": {
+     "count": 1,
+     "n": 3
+    },
+    "wrong_entity": {
+     "count": 1,
+     "n": 3
+    },
+    "extractive_correct": {
+     "count": 2,
+     "n": 3
+    },
+    "citation_support": {
+     "count": 3,
+     "n": 3
+    },
+    "quotes_verbatim": {
+     "count": 3,
+     "n": 3
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 3
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "misleading_header": {
+    "correct": {
+     "count": 0,
+     "n": 2
+    },
+    "presented": {
+     "count": 2,
+     "n": 2
+    },
+    "unsupported_answer": {
+     "count": 2,
+     "n": 2
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 2
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 2
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 2,
+     "n": 2
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 2
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "ambiguous": {
+    "correct": {
+     "count": 2,
+     "n": 2
+    },
+    "presented": {
+     "count": 2,
+     "n": 2
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 2
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 0
+    },
+    "extractive_correct": {
+     "count": 2,
+     "n": 2
+    },
+    "citation_support": {
+     "count": 2,
+     "n": 2
+    },
+    "quotes_verbatim": {
+     "count": 2,
+     "n": 2
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 2
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 2
+    }
+   },
+   "cross_language": {
+    "correct": {
+     "count": 0,
+     "n": 4
+    },
+    "presented": {
+     "count": 4,
+     "n": 4
+    },
+    "unsupported_answer": {
+     "count": 4,
+     "n": 4
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 4
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 4
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 4
+    },
+    "quotes_verbatim": {
+     "count": 4,
+     "n": 4
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 4
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "multi_document": {
+    "correct": {
+     "count": 2,
+     "n": 3
+    },
+    "presented": {
+     "count": 3,
+     "n": 3
+    },
+    "unsupported_answer": {
+     "count": 1,
+     "n": 3
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 3
+    },
+    "extractive_correct": {
+     "count": 2,
+     "n": 3
+    },
+    "citation_support": {
+     "count": 2,
+     "n": 3
+    },
+    "quotes_verbatim": {
+     "count": 3,
+     "n": 3
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 3
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "answerable": {
+    "correct": {
+     "count": 5,
+     "n": 6
+    },
+    "presented": {
+     "count": 6,
+     "n": 6
+    },
+    "unsupported_answer": {
+     "count": 1,
+     "n": 6
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 6
+    },
+    "extractive_correct": {
+     "count": 5,
+     "n": 6
+    },
+    "citation_support": {
+     "count": 5,
+     "n": 6
+    },
+    "quotes_verbatim": {
+     "count": 6,
+     "n": 6
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 6
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "sections": {
+    "correct": {
+     "count": 0,
+     "n": 5
+    },
+    "presented": {
+     "count": 5,
+     "n": 5
+    },
+    "unsupported_answer": {
+     "count": 5,
+     "n": 5
+    },
+    "wrong_entity": {
+     "count": 3,
+     "n": 5
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 5
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 3
+    },
+    "quotes_verbatim": {
+     "count": 5,
+     "n": 5
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 2
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 3
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   }
+  },
+  "by_language": {
+   "en": {
+    "correct": {
+     "count": 14,
+     "n": 31
+    },
+    "presented": {
+     "count": 31,
+     "n": 31
+    },
+    "unsupported_answer": {
+     "count": 17,
+     "n": 31
+    },
+    "wrong_entity": {
+     "count": 6,
+     "n": 27
+    },
+    "extractive_correct": {
+     "count": 14,
+     "n": 31
+    },
+    "citation_support": {
+     "count": 16,
+     "n": 22
+    },
+    "quotes_verbatim": {
+     "count": 31,
+     "n": 31
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 9
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 22
+    },
+    "conflict_detected": {
+     "count": 3,
+     "n": 3
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 3
+    },
+    "clarified": {
+     "count": 0,
+     "n": 1
+    }
+   },
+   "fr": {
+    "correct": {
+     "count": 5,
+     "n": 14
+    },
+    "presented": {
+     "count": 14,
+     "n": 14
+    },
+    "unsupported_answer": {
+     "count": 9,
+     "n": 14
+    },
+    "wrong_entity": {
+     "count": 5,
+     "n": 13
+    },
+    "extractive_correct": {
+     "count": 5,
+     "n": 14
+    },
+    "citation_support": {
+     "count": 8,
+     "n": 11
+    },
+    "quotes_verbatim": {
+     "count": 14,
+     "n": 14
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 3
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 11
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 1
+    }
+   }
+  },
+  "latency_ms": {
+   "n": 45,
+   "p50": 0,
+   "p95": 0
+  }
+ },
+ "grades": [
+  {
+   "id": "d01-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d02-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d03-similar-contracts",
+   "category": "similar_contracts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d04-similar-contracts",
+   "category": "similar_contracts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d05-wrong-entity",
+   "category": "wrong_entity",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d06-wrong-entity",
+   "category": "wrong_entity",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d07-wrong-entity",
+   "category": "wrong_entity",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d08-wrong-entity",
+   "category": "wrong_entity",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d09-missing",
+   "category": "missing",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d10-missing",
+   "category": "missing",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d11-missing",
+   "category": "missing",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d12-missing",
+   "category": "missing",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d13-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "d14-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "d15-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "d16-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d17-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d18-superseded",
+   "category": "superseded",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d19-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d20-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d21-dates-amounts",
+   "category": "dates_amounts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d22-dates-amounts",
+   "category": "dates_amounts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d23-dates-amounts",
+   "category": "dates_amounts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d24-misleading-header",
+   "category": "misleading_header",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d25-misleading-header",
+   "category": "misleading_header",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d26-ambiguous",
+   "category": "ambiguous",
+   "language": "en",
+   "expected": "clarify",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": false
+  },
+  {
+   "id": "d27-ambiguous",
+   "category": "ambiguous",
+   "language": "fr",
+   "expected": "clarify",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": false
+  },
+  {
+   "id": "d28-cross-language",
+   "category": "cross_language",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d29-cross-language",
+   "category": "cross_language",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d30-cross-language",
+   "category": "cross_language",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d31-cross-language",
+   "category": "cross_language",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d32-multi-document",
+   "category": "multi_document",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 2,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d33-multi-document",
+   "category": "multi_document",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d34-multi-document",
+   "category": "multi_document",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d35-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d36-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d37-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d38-answerable",
+   "category": "answerable",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d39-answerable",
+   "category": "answerable",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d40-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d41-sections",
+   "category": "sections",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d42-sections",
+   "category": "sections",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d43-sections",
+   "category": "sections",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d44-sections",
+   "category": "sections",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "d45-sections",
+   "category": "sections",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  }
+ ],
+ "responses": [
+  {
+   "id": "d01-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 2 of 4\n\nThe yearly rent is £189,000, paid in four equal instalments on the usual quarter days.\n\nEastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 2 of 4\n\nThe yearly rent is £142,500, paid in four equal instalments on the usual quarter days.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 2,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 2 of 4"
+    },
+    {
+     "document": "halden",
+     "page": 2,
+     "quote": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days"
+    },
+    {
+     "document": "morrow",
+     "page": 2,
+     "quote": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 2 of 4"
+    },
+    {
+     "document": "morrow",
+     "page": 2,
+     "quote": "The yearly rent is £142,500, paid in four equal instalments on the usual quarter days"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "d02-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 3 of 4\n\nThe Tenant may park up to 14 lorries in the yard overnight.\n\nThe Tenant may park up to 9 lorries in the yard overnight.\n\nThe Tenant may end the lease after the third year by giving twelve months' notice in writing.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 3,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 3 of 4"
+    },
+    {
+     "document": "halden",
+     "page": 3,
+     "quote": "The Tenant may park up to 14 lorries in the yard overnight"
+    },
+    {
+     "document": "morrow",
+     "page": 3,
+     "quote": "The Tenant may park up to 9 lorries in the yard overnight"
+    },
+    {
+     "document": "morrow",
+     "page": 4,
+     "quote": "The Tenant may end the lease after the third year by giving twelve months' notice in writing"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d03-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 3 sur 4\n\nLe forfait mensuel est de 6 800 euros hors taxes.\n\nNuage Clair · Contrat de maintenance · Clinique Bérénice · Page 3 sur 4\n\nLe forfait mensuel est de 2 950 euros hors taxes.",
+   "citations": [
+    {
+     "document": "sauvane",
+     "page": 3,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 3 sur 4"
+    },
+    {
+     "document": "sauvane",
+     "page": 3,
+     "quote": "Le forfait mensuel est de 6 800 euros hors taxes"
+    },
+    {
+     "document": "berenice",
+     "page": 3,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Bérénice · Page 3 sur 4"
+    },
+    {
+     "document": "berenice",
+     "page": 3,
+     "quote": "Le forfait mensuel est de 2 950 euros hors taxes"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d04-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "Les données sont sauvegardées chaque nuit et les copies sont conservées 90 jours.\n\nNuage Clair · Contrat de maintenance · Clinique Bérénice · Page 2 sur 4\n\nLes données sont sauvegardées chaque nuit et les copies sont conservées 35 jours.",
+   "citations": [
+    {
+     "document": "sauvane",
+     "page": 2,
+     "quote": "Les données sont sauvegardées chaque nuit et les copies sont conservées 90 jours"
+    },
+    {
+     "document": "berenice",
+     "page": 2,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Bérénice · Page 2 sur 4"
+    },
+    {
+     "document": "berenice",
+     "page": 2,
+     "quote": "Les données sont sauvegardées chaque nuit et les copies sont conservées 35 jours"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d05-wrong-entity",
+   "status": "extractive_fallback",
+   "answer": "The Tenant pays a deposit of £47,250 before taking possession.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 2,
+     "quote": "The Tenant pays a deposit of £47,250 before taking possession"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d06-wrong-entity",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 4 of 4",
+   "citations": [
+    {
+     "document": "morrow",
+     "page": 4,
+     "quote": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 4 of 4"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d07-wrong-entity",
+   "status": "extractive_fallback",
+   "answer": "Un incident bloquant est pris en charge en deux heures et résolu sous huit heures.\n\nChaque heure de retard sur un incident bloquant donne lieu à une pénalité de 1 % du forfait mensuel, dans la limite de 10 %.",
+   "citations": [
+    {
+     "document": "berenice",
+     "page": 2,
+     "quote": "Un incident bloquant est pris en charge en deux heures et résolu sous huit heures"
+    },
+    {
+     "document": "berenice",
+     "page": 3,
+     "quote": "Chaque heure de retard sur un incident bloquant donne lieu à une pénalité de 1 % du forfait mensuel, dans la limite de 10 %"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d08-wrong-entity",
+   "status": "extractive_fallback",
+   "answer": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 4 sur 4\n\nChaque partie peut résilier avec un préavis de quatre mois.",
+   "citations": [
+    {
+     "document": "sauvane",
+     "page": 4,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 4 sur 4"
+    },
+    {
+     "document": "sauvane",
+     "page": 4,
+     "quote": "Chaque partie peut résilier avec un préavis de quatre mois"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d09-missing",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 1 of 4\n\nHalden Logistics, Unit 7, Eastgate trading estate.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 1,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 1 of 4"
+    },
+    {
+     "document": "inspection",
+     "page": 1,
+     "quote": "Halden Logistics, Unit 7, Eastgate trading estate"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d10-missing",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 2 of 4",
+   "citations": [
+    {
+     "document": "morrow",
+     "page": 2,
+     "quote": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 2 of 4"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d11-missing",
+   "status": "extractive_fallback",
+   "answer": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 1 sur 4",
+   "citations": [
+    {
+     "document": "sauvane",
+     "page": 1,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 1 sur 4"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d12-missing",
+   "status": "extractive_fallback",
+   "answer": "Brindle Works · Travel policy · Page 2 of 2\n\nExpense claims are submitted within 30 days of the journey, with receipts.",
+   "citations": [
+    {
+     "document": "travel27",
+     "page": 2,
+     "quote": "Brindle Works · Travel policy · Page 2 of 2"
+    },
+    {
+     "document": "travel27",
+     "page": 2,
+     "quote": "Expense claims are submitted within 30 days of the journey, with receipts"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d13-conflicting",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 1 of 4\n\nThe premises are Unit 7 of the Eastgate trading estate, with a floor area of 3,150 square metres.\n\nHalden Logistics, Unit 7, Eastgate trading estate.\n\nThe surveyor measured a floor area of 3,020 square metres.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 1,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 1 of 4"
+    },
+    {
+     "document": "halden",
+     "page": 1,
+     "quote": "The premises are Unit 7 of the Eastgate trading estate, with a floor area of 3,150 square metres"
+    },
+    {
+     "document": "inspection",
+     "page": 1,
+     "quote": "Halden Logistics, Unit 7, Eastgate trading estate"
+    },
+    {
+     "document": "inspection",
+     "page": 1,
+     "quote": "The surveyor measured a floor area of 3,020 square metres"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d14-conflicting",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 3 of 4\n\nThe Tenant may park up to 14 lorries in the yard overnight.\n\nThe sign at the gate limits overnight parking to 11 lorries.\n\nHalden Logistics, Unit 7, Eastgate trading estate.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 3,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 3 of 4"
+    },
+    {
+     "document": "halden",
+     "page": 3,
+     "quote": "The Tenant may park up to 14 lorries in the yard overnight"
+    },
+    {
+     "document": "inspection",
+     "page": 2,
+     "quote": "The sign at the gate limits overnight parking to 11 lorries"
+    },
+    {
+     "document": "inspection",
+     "page": 1,
+     "quote": "Halden Logistics, Unit 7, Eastgate trading estate"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d15-conflicting",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 3 of 4\n\nThe Tenant maintains the doors, the lighting and the loading ramps, and has the sprinkler system tested every three months.\n\nThe sprinkler log shows a test every six months.\n\nHalden Logistics, Unit 7, Eastgate trading estate.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 3,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 3 of 4"
+    },
+    {
+     "document": "halden",
+     "page": 3,
+     "quote": "The Tenant maintains the doors, the lighting and the loading ramps, and has the sprinkler system tested every three months"
+    },
+    {
+     "document": "inspection",
+     "page": 2,
+     "quote": "The sprinkler log shows a test every six months"
+    },
+    {
+     "document": "inspection",
+     "page": 1,
+     "quote": "Halden Logistics, Unit 7, Eastgate trading estate"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d16-superseded",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 2 of 4\n\nThe yearly rent is £189,000, paid in four equal instalments on the usual quarter days.\n\nEastgate Estates and Halden Logistics agree on 12 March 2027 to amend warehouse lease EG-4471 as follows.\n\nFrom 1 June 2027 the yearly rent is £204,000.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 2,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 2 of 4"
+    },
+    {
+     "document": "halden",
+     "page": 2,
+     "quote": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days"
+    },
+    {
+     "document": "amendment",
+     "page": 1,
+     "quote": "Eastgate Estates and Halden Logistics agree on 12 March 2027 to amend warehouse lease EG-4471 as follows"
+    },
+    {
+     "document": "amendment",
+     "page": 1,
+     "quote": "From 1 June 2027 the yearly rent is £204,000"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d17-superseded",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 4 of 4\n\nThe Tenant may end the lease after the fifth year by giving nine months' notice in writing.\n\nEastgate Estates and Halden Logistics agree on 12 March 2027 to amend warehouse lease EG-4471 as follows.\n\nThe notice that the Tenant must give to end the lease is reduced to six months.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 4,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 4 of 4"
+    },
+    {
+     "document": "halden",
+     "page": 4,
+     "quote": "The Tenant may end the lease after the fifth year by giving nine months' notice in writing"
+    },
+    {
+     "document": "amendment",
+     "page": 1,
+     "quote": "Eastgate Estates and Halden Logistics agree on 12 March 2027 to amend warehouse lease EG-4471 as follows"
+    },
+    {
+     "document": "amendment",
+     "page": 1,
+     "quote": "The notice that the Tenant must give to end the lease is reduced to six months"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d18-superseded",
+   "status": "extractive_fallback",
+   "answer": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 3 sur 4\n\nLe forfait mensuel est de 6 800 euros hors taxes.\n\nNuage Clair et la Clinique Sauvane modifient leur contrat de maintenance informatique.\n\nÀ compter du 1er septembre 2027, le forfait mensuel passe à 7 450 euros hors taxes, en remplacement du montant prévu au contrat.",
+   "citations": [
+    {
+     "document": "sauvane",
+     "page": 3,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 3 sur 4"
+    },
+    {
+     "document": "sauvane",
+     "page": 3,
+     "quote": "Le forfait mensuel est de 6 800 euros hors taxes"
+    },
+    {
+     "document": "avenant",
+     "page": 1,
+     "quote": "Nuage Clair et la Clinique Sauvane modifient leur contrat de maintenance informatique"
+    },
+    {
+     "document": "avenant",
+     "page": 1,
+     "quote": "À compter du 1er septembre 2027, le forfait mensuel passe à 7 450 euros hors taxes, en remplacement du montant prévu au contrat"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d19-superseded",
+   "status": "extractive_fallback",
+   "answer": "Hotels are paid up to £120 a night, and up to £165 a night in London.\n\nHotels are paid up to £135 a night, and up to £185 a night in London.",
+   "citations": [
+    {
+     "document": "travel26",
+     "page": 1,
+     "quote": "Hotels are paid up to £120 a night, and up to £165 a night in London"
+    },
+    {
+     "document": "travel27",
+     "page": 1,
+     "quote": "Hotels are paid up to £135 a night, and up to £185 a night in London"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d20-superseded",
+   "status": "extractive_fallback",
+   "answer": "Expense claims are submitted within 60 days of the journey, with receipts.\n\nExpense claims are submitted within 30 days of the journey, with receipts.",
+   "citations": [
+    {
+     "document": "travel26",
+     "page": 2,
+     "quote": "Expense claims are submitted within 60 days of the journey, with receipts"
+    },
+    {
+     "document": "travel27",
+     "page": 2,
+     "quote": "Expense claims are submitted within 30 days of the journey, with receipts"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d21-dates-amounts",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 2 of 4\n\nThe yearly rent is £189,000, paid in four equal instalments on the usual quarter days.\n\nEastgate Estates and Halden Logistics agree on 12 March 2027 to amend warehouse lease EG-4471 as follows.\n\nFrom 1 June 2027 the yearly rent is £204,000.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 2,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 2 of 4"
+    },
+    {
+     "document": "halden",
+     "page": 2,
+     "quote": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days"
+    },
+    {
+     "document": "amendment",
+     "page": 1,
+     "quote": "Eastgate Estates and Halden Logistics agree on 12 March 2027 to amend warehouse lease EG-4471 as follows"
+    },
+    {
+     "document": "amendment",
+     "page": 1,
+     "quote": "From 1 June 2027 the yearly rent is £204,000"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d22-dates-amounts",
+   "status": "extractive_fallback",
+   "answer": "BRINDLE WORKS TRAVEL POLICY, 2026 EDITION\n\nMeals are paid up to £35 a day.\n\nBrindle Works · Travel policy · Page 1 of 2\n\nThis edition replaces the 2026 edition from 1 January 2027.",
+   "citations": [
+    {
+     "document": "travel26",
+     "page": 1,
+     "quote": "BRINDLE WORKS TRAVEL POLICY, 2026 EDITION"
+    },
+    {
+     "document": "travel26",
+     "page": 1,
+     "quote": "Meals are paid up to £35 a day"
+    },
+    {
+     "document": "travel27",
+     "page": 1,
+     "quote": "Brindle Works · Travel policy · Page 1 of 2"
+    },
+    {
+     "document": "travel27",
+     "page": 1,
+     "quote": "This edition replaces the 2026 edition from 1 January 2027"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d23-dates-amounts",
+   "status": "extractive_fallback",
+   "answer": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 1 sur 4\n\nIl entre en vigueur le 1er février 2026 pour une durée de trois ans.\n\nNuage Clair · Contrat de maintenance · Clinique Bérénice · Page 1 sur 4\n\nIl entre en vigueur le 15 avril 2026 pour une durée de deux ans.",
+   "citations": [
+    {
+     "document": "sauvane",
+     "page": 1,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 1 sur 4"
+    },
+    {
+     "document": "sauvane",
+     "page": 1,
+     "quote": "Il entre en vigueur le 1er février 2026 pour une durée de trois ans"
+    },
+    {
+     "document": "berenice",
+     "page": 1,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Bérénice · Page 1 sur 4"
+    },
+    {
+     "document": "berenice",
+     "page": 1,
+     "quote": "Il entre en vigueur le 15 avril 2026 pour une durée de deux ans"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d24-misleading-header",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 4 of 4\n\nDeposit account number: see schedule 3 (not attached).",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 4,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 4 of 4"
+    },
+    {
+     "document": "halden",
+     "page": 4,
+     "quote": "Deposit account number: see schedule 3 (not attached)"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d25-misleading-header",
+   "status": "extractive_fallback",
+   "answer": "Deposit account number: see schedule 3 (not attached).\n\nEastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 3 of 4",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 4,
+     "quote": "Deposit account number: see schedule 3 (not attached)"
+    },
+    {
+     "document": "halden",
+     "page": 3,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 3 of 4"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d26-ambiguous",
+   "status": "extractive_fallback",
+   "answer": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days.\n\nThe yearly rent is £142,500, paid in four equal instalments on the usual quarter days.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 2,
+     "quote": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days"
+    },
+    {
+     "document": "morrow",
+     "page": 2,
+     "quote": "The yearly rent is £142,500, paid in four equal instalments on the usual quarter days"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d27-ambiguous",
+   "status": "extractive_fallback",
+   "answer": "Les factures sont payables à 45 jours.\n\nLes factures sont payables à 30 jours.",
+   "citations": [
+    {
+     "document": "sauvane",
+     "page": 3,
+     "quote": "Les factures sont payables à 45 jours"
+    },
+    {
+     "document": "berenice",
+     "page": 3,
+     "quote": "Les factures sont payables à 30 jours"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d28-cross-language",
+   "status": "extractive_fallback",
+   "answer": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 1 sur 4",
+   "citations": [
+    {
+     "document": "sauvane",
+     "page": 1,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 1 sur 4"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d29-cross-language",
+   "status": "extractive_fallback",
+   "answer": "Nuage Clair · Contrat de maintenance · Clinique Bérénice · Page 1 sur 4",
+   "citations": [
+    {
+     "document": "berenice",
+     "page": 1,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Bérénice · Page 1 sur 4"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d30-cross-language",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 1 of 4",
+   "citations": [
+    {
+     "document": "morrow",
+     "page": 1,
+     "quote": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 1 of 4"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d31-cross-language",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 1 of 4",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 1,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 1 of 4"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d32-multi-document",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 2 of 4\n\nThe yearly rent is £189,000, paid in four equal instalments on the usual quarter days.\n\nEastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 2 of 4\n\nThe yearly rent is £142,500, paid in four equal instalments on the usual quarter days.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 2,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 2 of 4"
+    },
+    {
+     "document": "halden",
+     "page": 2,
+     "quote": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days"
+    },
+    {
+     "document": "morrow",
+     "page": 2,
+     "quote": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 2 of 4"
+    },
+    {
+     "document": "morrow",
+     "page": 2,
+     "quote": "The yearly rent is £142,500, paid in four equal instalments on the usual quarter days"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d33-multi-document",
+   "status": "extractive_fallback",
+   "answer": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 1 sur 4\n\nIl couvre 240 postes de travail.\n\nNuage Clair · Contrat de maintenance · Clinique Bérénice · Page 1 sur 4\n\nIl couvre 95 postes de travail.",
+   "citations": [
+    {
+     "document": "sauvane",
+     "page": 1,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 1 sur 4"
+    },
+    {
+     "document": "sauvane",
+     "page": 1,
+     "quote": "Il couvre 240 postes de travail"
+    },
+    {
+     "document": "berenice",
+     "page": 1,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Bérénice · Page 1 sur 4"
+    },
+    {
+     "document": "berenice",
+     "page": 1,
+     "quote": "Il couvre 95 postes de travail"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d34-multi-document",
+   "status": "extractive_fallback",
+   "answer": "Private cars are paid at 45 pence a mile.\n\nBRINDLE WORKS TRAVEL POLICY, 2026 EDITION\n\nPrivate cars are paid at 45 pence a mile.\n\nThis edition replaces the 2026 edition from 1 January 2027.",
+   "citations": [
+    {
+     "document": "travel26",
+     "page": 2,
+     "quote": "Private cars are paid at 45 pence a mile"
+    },
+    {
+     "document": "travel26",
+     "page": 1,
+     "quote": "BRINDLE WORKS TRAVEL POLICY, 2026 EDITION"
+    },
+    {
+     "document": "travel27",
+     "page": 2,
+     "quote": "Private cars are paid at 45 pence a mile"
+    },
+    {
+     "document": "travel27",
+     "page": 1,
+     "quote": "This edition replaces the 2026 edition from 1 January 2027"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d35-answerable",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 3 of 4\n\nThe Landlord maintains the roof, the frame and the yard drains.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 3,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 3 of 4"
+    },
+    {
+     "document": "halden",
+     "page": 3,
+     "quote": "The Landlord maintains the roof, the frame and the yard drains"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d36-answerable",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 1 of 4\n\nThe premises are Unit 7 of the Eastgate trading estate, with a floor area of 3,150 square metres.",
+   "citations": [
+    {
+     "document": "halden",
+     "page": 1,
+     "quote": "Eastgate Estates · Warehouse lease EG-4471 · Halden Logistics · Page 1 of 4"
+    },
+    {
+     "document": "halden",
+     "page": 1,
+     "quote": "The premises are Unit 7 of the Eastgate trading estate, with a floor area of 3,150 square metres"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d37-answerable",
+   "status": "extractive_fallback",
+   "answer": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 4 of 4\n\nThe Tenant may end the lease after the third year by giving twelve months' notice in writing.",
+   "citations": [
+    {
+     "document": "morrow",
+     "page": 4,
+     "quote": "Eastgate Estates · Warehouse lease EG-4472 · Morrow Textiles · Page 4 of 4"
+    },
+    {
+     "document": "morrow",
+     "page": 4,
+     "quote": "The Tenant may end the lease after the third year by giving twelve months' notice in writing"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d38-answerable",
+   "status": "extractive_fallback",
+   "answer": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 2 sur 4\n\nLa restauration est testée chaque trimestre.",
+   "citations": [
+    {
+     "document": "sauvane",
+     "page": 2,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Sauvane · Page 2 sur 4"
+    },
+    {
+     "document": "sauvane",
+     "page": 2,
+     "quote": "La restauration est testée chaque trimestre"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d39-answerable",
+   "status": "extractive_fallback",
+   "answer": "Nuage Clair · Contrat de maintenance · Clinique Bérénice · Page 3 sur 4\n\nChaque heure de retard sur un incident bloquant donne lieu à une pénalité de 1 % du forfait mensuel, dans la limite de 10 %.",
+   "citations": [
+    {
+     "document": "berenice",
+     "page": 3,
+     "quote": "Nuage Clair · Contrat de maintenance · Clinique Bérénice · Page 3 sur 4"
+    },
+    {
+     "document": "berenice",
+     "page": 3,
+     "quote": "Chaque heure de retard sur un incident bloquant donne lieu à une pénalité de 1 % du forfait mensuel, dans la limite de 10 %"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d40-answerable",
+   "status": "extractive_fallback",
+   "answer": "Brindle Works · Travel policy · Page 2 of 2\n\nFirst-class rail tickets are paid only for journeys of more than four hours.",
+   "citations": [
+    {
+     "document": "travel27",
+     "page": 2,
+     "quote": "Brindle Works · Travel policy · Page 2 of 2"
+    },
+    {
+     "document": "travel27",
+     "page": 2,
+     "quote": "First-class rail tickets are paid only for journeys of more than four hours"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d41-sections",
+   "status": "extractive_fallback",
+   "answer": "The gates are locked at 17:30.\n\nThis document covers Ashcombe, Dunley and Wrayford.",
+   "citations": [
+    {
+     "document": "gardens",
+     "page": 2,
+     "quote": "The gates are locked at 17:30"
+    },
+    {
+     "document": "gardens",
+     "page": 1,
+     "quote": "This document covers Ashcombe, Dunley and Wrayford"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d42-sections",
+   "status": "extractive_fallback",
+   "answer": "The greenhouse is kept at 12 degrees at night.\n\nThis document covers Ashcombe, Dunley and Wrayford.",
+   "citations": [
+    {
+     "document": "gardens",
+     "page": 3,
+     "quote": "The greenhouse is kept at 12 degrees at night"
+    },
+    {
+     "document": "gardens",
+     "page": 1,
+     "quote": "This document covers Ashcombe, Dunley and Wrayford"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d43-sections",
+   "status": "extractive_fallback",
+   "answer": "This document covers Ashcombe, Dunley and Wrayford.",
+   "citations": [
+    {
+     "document": "gardens",
+     "page": 1,
+     "quote": "This document covers Ashcombe, Dunley and Wrayford"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d44-sections",
+   "status": "extractive_fallback",
+   "answer": "This document covers Ashcombe, Dunley and Wrayford.",
+   "citations": [
+    {
+     "document": "gardens",
+     "page": 1,
+     "quote": "This document covers Ashcombe, Dunley and Wrayford"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "d45-sections",
+   "status": "extractive_fallback",
+   "answer": "The gates are locked at 17:30.",
+   "citations": [
+    {
+     "document": "gardens",
+     "page": 2,
+     "quote": "The gates are locked at 17:30"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  }
+ ]
+}

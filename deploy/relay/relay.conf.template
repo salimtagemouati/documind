@@ -1,0 +1,13 @@
+# Forwards one port to one configured model server. No other destination is reachable through it.
+worker_processes 1;
+pid /tmp/relay.pid;
+error_log /dev/stderr warn;
+events { worker_connections 64; }
+stream {
+    server {
+        listen 11000;
+        proxy_connect_timeout 5s;
+        proxy_timeout 600s;
+        proxy_pass ${INFERENCE_UPSTREAM};
+    }
+}

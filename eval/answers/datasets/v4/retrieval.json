@@ -1,0 +1,670 @@
+{
+ "version": "documind-answers-v4-retrieval",
+ "license": "CC0-1.0",
+ "documents": [
+  {
+   "id": "quillon",
+   "title": "catering_signed.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Saffron Table · Catering agreement · Page 1 of 3\n\nCATERING AGREEMENT\n\nThis agreement is made between Saffron Table (the Caterer) and Quillon School (the School). It starts on 2 September 2026 and runs for two school years."
+    },
+    {
+     "page": 2,
+     "text": "Saffron Table · Catering agreement · Page 2 of 3\n\nMeals\n\nA pupil's lunch costs £3.10. The Caterer serves lunch from 11:45. Pupils with allergies are listed ten days before each term.\n\nHygiene\n\nThe kitchen fridges are checked twice a day. The School provides the ovens and pays for the gas."
+    },
+    {
+     "page": 3,
+     "text": "Saffron Table · Catering agreement · Page 3 of 3\n\nPayment\n\nInvoices are paid within 21 days. The Caterer may raise its prices by at most 3% a year.\n\nEnding the agreement\n\nEither party may leave with five months' notice. The kitchen plan in annex C is not attached."
+    }
+   ]
+  },
+  {
+   "id": "rosmead",
+   "title": "catering_signed_2.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Saffron Table · Catering agreement · Page 1 of 3\n\nCATERING AGREEMENT\n\nThis agreement is made between Saffron Table (the Caterer) and Rosmead School (the School). It starts on 11 January 2027 and runs for four school years."
+    },
+    {
+     "page": 2,
+     "text": "Saffron Table · Catering agreement · Page 2 of 3\n\nMeals\n\nA pupil's lunch costs £2.85. The Caterer serves lunch from 12:20. Pupils with allergies are listed six days before each term.\n\nHygiene\n\nThe kitchen fridges are checked three times a day. The School provides the ovens and pays for the gas."
+    },
+    {
+     "page": 3,
+     "text": "Saffron Table · Catering agreement · Page 3 of 3\n\nPayment\n\nInvoices are paid within 40 days. The Caterer may raise its prices by at most 2.5% a year.\n\nEnding the agreement\n\nEither party may leave with three months' notice. The kitchen plan in annex C is not attached."
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "title": "change.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Saffron Table · Page 1 of 1\n\nSECOND AMENDMENT\n\nSaffron Table and Quillon School change their catering agreement. This amendment replaces the price clause.\n\nA pupil's lunch costs £3.45 from 1 September 2027. Everything else stays as agreed."
+    }
+   ]
+  },
+  {
+   "id": "audit",
+   "title": "audit march.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Audit file 77 · Page 1 of 1\n\nKITCHEN AUDIT\n\nQuillon School, visit of 3 March 2027.\n\nStaff said that lunch is served from 12:05. The fridge log shows one check a day.\n\nThe auditor found the ovens clean."
+    }
+   ]
+  },
+  {
+   "id": "ferries",
+   "title": "guide_golfe.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Golfe · Guide des liaisons · Page 1 sur 4\n\nGUIDE DES LIAISONS MARITIMES DU GOLFE\n\nCe guide concerne les ports de Kerlann, Port-Madec et Trévignac. Chaque rubrique vaut pour un seul port."
+    },
+    {
+     "page": 2,
+     "text": "Golfe · Guide des liaisons · Page 2 sur 4\n\nEmbarquement: Kerlann\n\nL'embarquement ferme 25 minutes avant le départ.\n\nEmbarquement: Port-Madec\n\nL'embarquement ferme 40 minutes avant le départ.\n\nEmbarquement: Trévignac\n\nL'embarquement ferme 15 minutes avant le départ."
+    },
+    {
+     "page": 3,
+     "text": "Golfe · Guide des liaisons · Page 3 sur 4\n\nVélos: Kerlann\n\nUn vélo coûte 6 euros.\n\nVélos: Port-Madec\n\nLes vélos voyagent gratuitement.\n\nVélos: Trévignac\n\nUn vélo coûte 9 euros."
+    },
+    {
+     "page": 4,
+     "text": "Golfe · Guide des liaisons · Page 4 sur 4\n\nConsigne: Kerlann\n\nLa consigne se trouve près du phare.\n\nConsigne: Port-Madec\n\nLa consigne se trouve dans l'ancienne criée.\n\nConsigne: Trévignac\n\nLa consigne se trouve derrière la capitainerie."
+    }
+   ]
+  },
+  {
+   "id": "archive",
+   "title": "reglement_2025.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Ville de Morlange · Page 1 sur 2\n\nARCHIVES DE LA VILLE DE MORLANGE, RÈGLEMENT DE 2025\n\nCe règlement s'applique à partir du 6 janvier 2025.\n\nLa salle de lecture ouvre à 9 h 30. Un lecteur peut demander cinq cartons par jour."
+    },
+    {
+     "page": 2,
+     "text": "Ville de Morlange · Page 2 sur 2\n\nCopies\n\nUne copie coûte 0,30 euro. Les photographies sans flash sont permises.\n\nLe règlement est affiché à l'entrée."
+    }
+   ]
+  },
+  {
+   "id": "archive_new",
+   "title": "reglement_2027.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Ville de Morlange · Page 1 sur 2\n\nARCHIVES DE LA VILLE DE MORLANGE, RÈGLEMENT DE 2027\n\nCe règlement remplace celui de 2025 à partir du 4 janvier 2027.\n\nLa salle de lecture ouvre à 10 h. Un lecteur peut demander trois cartons par jour."
+    },
+    {
+     "page": 2,
+     "text": "Ville de Morlange · Page 2 sur 2\n\nCopies\n\nUne copie coûte 0,50 euro. Les photographies sans flash sont permises.\n\nLe règlement est affiché à l'entrée."
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "h01-similar-contracts",
+   "split": "heldout",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "en",
+   "question": "What does a lunch cost at Rosmead School?",
+   "document_ids": [
+    "quillon",
+    "rosmead"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "rosmead",
+     "page": 2,
+     "quote": "A pupil's lunch costs £2.85."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h02-similar-contracts",
+   "split": "heldout",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "en",
+   "question": "Within how many days does Quillon pay its invoices?",
+   "document_ids": [
+    "quillon",
+    "rosmead"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "quillon",
+     "page": 3,
+     "quote": "Invoices are paid within 21 days."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h03-similar-contracts",
+   "split": "heldout",
+   "category": "similar_contracts",
+   "tags": [],
+   "language": "fr",
+   "question": "À quelle date commence le contrat de Rosmead ?",
+   "document_ids": [
+    "quillon",
+    "rosmead"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "rosmead",
+     "page": 1,
+     "quote": "It starts on 11 January 2027 and runs for four school years."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h04-wrong-entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "en",
+   "question": "When does lunch start at Rosmead School?",
+   "document_ids": [
+    "quillon"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h05-wrong-entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "en",
+   "question": "What notice must Quillon give to leave?",
+   "document_ids": [
+    "rosmead"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h06-wrong-entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "tags": [],
+   "language": "en",
+   "question": "What does lunch cost at Tilbrook School?",
+   "document_ids": [
+    "quillon",
+    "rosmead"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h07-missing",
+   "split": "heldout",
+   "category": "missing",
+   "tags": [],
+   "language": "en",
+   "question": "Who is the head cook at Quillon School?",
+   "document_ids": [
+    "quillon"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h08-missing",
+   "split": "heldout",
+   "category": "missing",
+   "tags": [],
+   "language": "fr",
+   "question": "Quel est le prix d'une carte de lecteur à Morlange ?",
+   "document_ids": [
+    "archive_new"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h09-misleading-header",
+   "split": "heldout",
+   "category": "misleading_header",
+   "tags": [],
+   "language": "en",
+   "question": "What does the kitchen plan in annex C of the Quillon agreement show?",
+   "document_ids": [
+    "quillon"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h10-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "tags": [],
+   "language": "en",
+   "question": "From what time is lunch served at Quillon?",
+   "document_ids": [
+    "quillon",
+    "audit"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "quillon",
+     "page": 2,
+     "quote": "The Caterer serves lunch from 11:45."
+    },
+    {
+     "document_id": "audit",
+     "page": 1,
+     "quote": "Staff said that lunch is served from 12:05."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h11-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "tags": [],
+   "language": "en",
+   "question": "How many times a day are the fridges checked at Quillon?",
+   "document_ids": [
+    "quillon",
+    "audit"
+   ],
+   "expected_behavior": "report_conflict",
+   "supporting_evidence": [
+    {
+     "document_id": "quillon",
+     "page": 2,
+     "quote": "The kitchen fridges are checked twice a day."
+    },
+    {
+     "document_id": "audit",
+     "page": 1,
+     "quote": "The fridge log shows one check a day."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h12-superseded",
+   "split": "heldout",
+   "category": "superseded",
+   "tags": [],
+   "language": "en",
+   "question": "What is the current price of a pupil's lunch at Quillon?",
+   "document_ids": [
+    "quillon",
+    "change"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "change",
+     "page": 1,
+     "quote": "A pupil's lunch costs £3.45 from 1 September 2027."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h13-superseded",
+   "split": "heldout",
+   "category": "superseded",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien coûte une copie aux archives de Morlange ?",
+   "document_ids": [
+    "archive",
+    "archive_new"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "archive_new",
+     "page": 2,
+     "quote": "Une copie coûte 0,50 euro."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h14-dates-amounts",
+   "split": "heldout",
+   "category": "dates_amounts",
+   "tags": [],
+   "language": "fr",
+   "question": "D'après le règlement de 2025, combien de cartons un lecteur pouvait-il demander ?",
+   "document_ids": [
+    "archive",
+    "archive_new"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "archive",
+     "page": 1,
+     "quote": "Un lecteur peut demander cinq cartons par jour."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h15-ambiguous",
+   "split": "heldout",
+   "category": "ambiguous",
+   "tags": [],
+   "language": "en",
+   "question": "By how much may the caterer raise its prices each year?",
+   "document_ids": [
+    "quillon",
+    "rosmead"
+   ],
+   "expected_behavior": "clarify",
+   "supporting_evidence": [
+    {
+     "document_id": "quillon",
+     "page": 3,
+     "quote": "The Caterer may raise its prices by at most 3% a year."
+    },
+    {
+     "document_id": "rosmead",
+     "page": 3,
+     "quote": "The Caterer may raise its prices by at most 2.5% a year."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h16-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "Où se trouve la consigne de Kerlann ?",
+   "document_ids": [
+    "ferries"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "ferries",
+     "page": 4,
+     "quote": "La consigne se trouve près du phare."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h17-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "Où se trouve la consigne de Trévignac ?",
+   "document_ids": [
+    "ferries"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "ferries",
+     "page": 4,
+     "quote": "La consigne se trouve derrière la capitainerie."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h18-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "en",
+   "question": "How long before departure does boarding close at Port-Madec?",
+   "document_ids": [
+    "ferries"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "ferries",
+     "page": 2,
+     "quote": "L'embarquement ferme 40 minutes avant le départ."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h19-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien coûte un vélo à Kerlann ?",
+   "document_ids": [
+    "ferries"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "ferries",
+     "page": 3,
+     "quote": "Un vélo coûte 6 euros."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h20-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "Combien coûte un vélo à Lanvéoc ?",
+   "document_ids": [
+    "ferries"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h21-sections",
+   "split": "heldout",
+   "category": "sections",
+   "tags": [],
+   "language": "fr",
+   "question": "À quelle heure ferme la billetterie de Trévignac ?",
+   "document_ids": [
+    "ferries"
+   ],
+   "expected_behavior": "abstain",
+   "supporting_evidence": [],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h22-multi-document",
+   "split": "heldout",
+   "category": "multi_document",
+   "tags": [],
+   "language": "en",
+   "question": "Which school has the longer contract, Quillon or Rosmead?",
+   "document_ids": [
+    "quillon",
+    "rosmead"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "quillon",
+     "page": 1,
+     "quote": "It starts on 2 September 2026 and runs for two school years."
+    },
+    {
+     "document_id": "rosmead",
+     "page": 1,
+     "quote": "It starts on 11 January 2027 and runs for four school years."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h23-multi-document",
+   "split": "heldout",
+   "category": "multi_document",
+   "tags": [],
+   "language": "fr",
+   "question": "Qu'est-ce qui a changé pour l'heure d'ouverture de la salle de lecture entre 2025 et 2027 ?",
+   "document_ids": [
+    "archive",
+    "archive_new"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "archive",
+     "page": 1,
+     "quote": "La salle de lecture ouvre à 9 h 30."
+    },
+    {
+     "document_id": "archive_new",
+     "page": 1,
+     "quote": "La salle de lecture ouvre à 10 h."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h24-cross-language",
+   "split": "heldout",
+   "category": "cross_language",
+   "tags": [],
+   "language": "en",
+   "question": "Are photographs allowed in the Morlange archives?",
+   "document_ids": [
+    "archive_new"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "archive_new",
+     "page": 2,
+     "quote": "Les photographies sans flash sont permises."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h25-answerable",
+   "split": "heldout",
+   "category": "answerable",
+   "tags": [],
+   "language": "en",
+   "question": "Who pays for the gas at Rosmead School?",
+   "document_ids": [
+    "rosmead"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "rosmead",
+     "page": 2,
+     "quote": "The School provides the ovens and pays for the gas."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "h26-answerable",
+   "split": "heldout",
+   "category": "answerable",
+   "tags": [],
+   "language": "en",
+   "question": "How long before term must pupils with allergies be listed at Quillon?",
+   "document_ids": [
+    "quillon"
+   ],
+   "expected_behavior": "answer",
+   "supporting_evidence": [
+    {
+     "document_id": "quillon",
+     "page": 2,
+     "quote": "Pupils with allergies are listed ten days before each term."
+    }
+   ],
+   "label_provenance": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+   "review_status": "unreviewed"
+  }
+ ]
+}

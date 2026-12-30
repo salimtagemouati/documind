@@ -84,6 +84,9 @@ class DocumentMeta(BaseModel):
     language: Optional[str]
     created_at: datetime
     processed_at: Optional[datetime]
+    organization_id: Optional[UUID] = None      # None is a personal document
+    owner_user_id: Optional[UUID] = Field(None, validation_alias="user_id")
+    permissions: List[str] = []                 # what the caller may do with it
 
     model_config = {"from_attributes": True}
 
@@ -155,6 +158,13 @@ class SourceChunk(BaseModel):
     similarity_score: float
 
 
+class AnswerCitation(BaseModel):
+    source: int  # position in `sources`, starting at 1
+    document_id: UUID
+    page_number: Optional[int] = None
+    quote: str
+
+
 class QueryResponse(BaseModel):
     question: str
     answer: str
@@ -165,6 +175,17 @@ class QueryResponse(BaseModel):
     from_cache: bool
     query_id: UUID
     reranked: bool = False
+    # Filled in private mode:
+    #   answered               written by the model, every figure and quote checked
+    #   extractive_fallback    a sentence quoted from the documents, not a written answer
+    #   conflicting_evidence   sources disagree; every version is cited and none is chosen
+    #   needs_clarification    the answer depends on which company or document is meant
+    #   insufficient_evidence  no supported answer
+    status: Optional[str] = None
+    citations: List[AnswerCitation] = []
+    # Private mode: "lexical" means embeddings were not used, for the reason given.
+    retrieval_mode: Optional[str] = None
+    retrieval_reason: Optional[str] = None
 
 
 # ─── Multi-Document RAG ──────────────────────────────────────────────────────
@@ -223,6 +244,48 @@ class MultiQueryResponse(BaseModel):
     reranked: bool = False
     from_cache: bool = False
     query_id: UUID
+    status: Optional[str] = None
+    citations: List[AnswerCitation] = []
+    # Private mode: "lexical" means embeddings were not used, for the reason given.
+    retrieval_mode: Optional[str] = None
+    retrieval_reason: Optional[str] = None
+
+
+# ─── System status ───────────────────────────────────────────────────────────
+class GenerationStatus(BaseModel):
+    provider: str
+    model: Optional[str] = None
+    available: bool
+    reason: Optional[str] = None  # runtime | missing | several | stale | other, when not available
+    detail: Optional[str] = None
+    digest: Optional[str] = None
+    quantization: Optional[str] = None
+    context_tokens: Optional[int] = None
+
+
+class EmbeddingStatus(BaseModel):
+    provider: str
+    model: Optional[str] = None
+    available: bool
+    reason: Optional[str] = None  # runtime | missing | several | stale | other, when not available
+    detail: Optional[str] = None
+    dimensions: Optional[int] = None
+    index_version: Optional[str] = None
+    stale_documents: Optional[int] = None
+
+    @field_validator("index_version", mode="before")
+    @classmethod
+    def version_as_text(cls, value):
+        return None if value is None else str(value)
+
+
+class SystemStatus(BaseModel):
+    mode: str
+    external_processing: bool
+    generation: GenerationStatus
+    embeddings: EmbeddingStatus
+    database: str
+    storage: str
 
 
 # ─── Evaluation / Benchmark ──────────────────────────────────────────────────
@@ -263,8 +326,17 @@ class QueryHistoryItem(BaseModel):
     latency_ms: Optional[int]
     from_cache: bool
     created_at: datetime
+    document_id: Optional[UUID] = None
+    sources: List[dict] = []
+    # True when the user can no longer question a document behind this answer; answer and sources are then empty.
+    access_revoked: bool = False
 
     model_config = {"from_attributes": True}
+
+    @field_validator("sources", mode="before")
+    @classmethod
+    def no_sources(cls, value):
+        return value or []
 
 
 # ─── Analytics ───────────────────────────────────────────────────────────────

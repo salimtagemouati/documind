@@ -1,5 +1,6 @@
 import { formatDistanceToNow } from 'date-fns'
 import type { ProgressEvent } from '../../hooks/useDocumentProgress'
+import { may } from '../../services/access'
 import type { DocumentItem } from '../../types'
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
   onDelete: (id: string) => void
   progressMap?: Record<string, ProgressEvent>
   readOnly?: boolean
+  /** Who can see each file, where organizations exist. */
+  audienceOf?: (doc: DocumentItem) => string
 }
 
 function fmtSize(bytes: number) {
@@ -21,7 +24,7 @@ function fmtSize(bytes: number) {
 }
 
 export default function DocumentList({
-  documents, total = documents.length, loading, selectedIds, onSelect, onToggleSelect, onDelete, progressMap = {}, readOnly = false,
+  documents, total = documents.length, loading, selectedIds, onSelect, onToggleSelect, onDelete, progressMap = {}, readOnly = false, audienceOf,
 }: Props) {
   if (loading) return <p className="files-note" role="status">Loading files…</p>
   if (!documents.length) return <p className="files-note">Your files will be listed here.</p>
@@ -47,11 +50,12 @@ export default function DocumentList({
               {doc.status === 'failed' ? 'Couldn’t be read' : working ? progress?.message ?? (doc.status === 'pending' ? 'Waiting to start' : 'Reading the file') :
                 `${doc.file_type.toUpperCase()}, ${fmtSize(doc.file_size_bytes)}${readOnly ? '' : `, ${formatDistanceToNow(new Date(doc.created_at), { addSuffix: true })}`}`}
             </small>
+            {audienceOf && <small className="audience">{audienceOf(doc)}</small>}
             {working && <span className={`file-progress ${progress ? '' : 'is-unknown'}`}>
               <i style={progress && { transform: `scaleX(${Math.min(100, Math.max(0, progress.progress)) / 100})` }} />
             </span>}
           </button>
-          {!readOnly && <button type="button" className="remove" aria-label={`Delete ${name}`} title="Delete" onClick={() => {
+          {!readOnly && may(doc, 'delete') && <button type="button" className="remove" aria-label={`Delete ${name}`} title="Delete" onClick={() => {
             if (window.confirm(`Delete “${name}” and its analysis and question history? This cannot be undone.`)) onDelete(doc.id)
           }}>×</button>}
         </li>

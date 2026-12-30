@@ -62,3 +62,7 @@ dist-demo/
 # Local AI-agent tooling
 .agents/
 skills-lock.json
+
+# Private stack secrets
+deploy/private.env
+deploy/private-demo.json

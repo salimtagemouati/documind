@@ -11,16 +11,16 @@ import asyncio
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
-import sentry_sdk
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
-from slowapi.middleware import SlowAPIMiddleware
+from slowapi.middleware import SlowAPIASGIMiddleware, SlowAPIMiddleware
 
-from app.api.routes import analytics, auth, documents, query, ws
+from app.api.routes import analytics, auth, documents, query, system, ws
 from app.core.config import get_settings
+from app.core.internal_auth import InternalAuthMiddleware
 from app.core.limiter import limiter
 from app.core.logging import configure_logging, get_logger
 from app.db.database import (
@@ -30,6 +30,7 @@ from app.db.database import (
     init_db,
     retry_database_connection,
 )
+from app.services import audit
 
 settings = get_settings()
 configure_logging()
@@ -37,7 +38,9 @@ logger = get_logger(__name__)
 
 
 # ─── Sentry (error tracking in production) ───────────────────────────────────
-if settings.SENTRY_DSN:
+if settings.SENTRY_DSN and not settings.is_private:
+    import sentry_sdk
+
     sentry_sdk.init(dsn=settings.SENTRY_DSN, traces_sample_rate=0.2)
 
 
@@ -47,8 +50,14 @@ async def lifespan(app: FastAPI):
     logger.info("startup", app=settings.APP_NAME, env=settings.ENVIRONMENT)
     retry_task: asyncio.Task | None = None
     database_connected = await init_db()
-    if not database_connected:
-        retry_task = asyncio.create_task(retry_database_connection())
+    if database_connected:
+        await audit.record_provider_change()
+    else:
+        async def reconnect():
+            await retry_database_connection()
+            await audit.record_provider_change()
+
+        retry_task = asyncio.create_task(reconnect())
 
     vector_engine = "sqlite-lexical" if settings.DATABASE_URL.startswith("sqlite") else "pgvector"
     logger.info("vector_store_active", engine=vector_engine, table="document_chunks")
@@ -81,7 +90,8 @@ app = FastAPI(
 # ─── Middleware ───────────────────────────────────────────────────────────────
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
-app.add_middleware(SlowAPIMiddleware)
+# The default middleware hides a closed connection from the route, so a local model would keep running.
+app.add_middleware(SlowAPIASGIMiddleware if settings.is_private else SlowAPIMiddleware)
 
 app.add_middleware(
     CORSMiddleware,
@@ -90,6 +100,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Added last, so it runs first. It does nothing outside private mode.
+app.add_middleware(InternalAuthMiddleware)
 
 
 # ─── Global error handlers ────────────────────────────────────────────────────
@@ -110,6 +123,7 @@ app.include_router(documents.router, prefix=API_PREFIX)
 app.include_router(query.router, prefix=API_PREFIX)
 app.include_router(analytics.router, prefix=API_PREFIX)
 app.include_router(ws.router, prefix=API_PREFIX)
+app.include_router(system.router, prefix=API_PREFIX)
 
 
 # ─── Health check ─────────────────────────────────────────────────────────────

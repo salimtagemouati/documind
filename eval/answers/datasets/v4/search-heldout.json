@@ -1,0 +1,491 @@
+{
+ "dataset_sha256": "48a24f1031e75bb38ba1e77d3295fa0ef78974b9efe74432f6b1049aff9ffa72",
+ "split": "heldout",
+ "scope": "selected",
+ "run_metadata": {
+  "name": "documind-private-hybrid",
+  "retriever": "scripts/check_private_retrieval.py --export-dev",
+  "pipeline": "application chunk_text, PostgreSQL bilingual BM25, dense index and RRF",
+  "unit": "chunk mapped to its page",
+  "model": "text-embedding-qwen3-embedding-0.6b",
+  "dimensions": 1024
+ },
+ "rankings": {
+  "h01-similar-contracts": [
+   {
+    "document_id": "quillon",
+    "page": 2
+   },
+   {
+    "document_id": "rosmead",
+    "page": 2
+   },
+   {
+    "document_id": "quillon",
+    "page": 3
+   },
+   {
+    "document_id": "quillon",
+    "page": 1
+   },
+   {
+    "document_id": "rosmead",
+    "page": 1
+   },
+   {
+    "document_id": "rosmead",
+    "page": 3
+   }
+  ],
+  "h02-similar-contracts": [
+   {
+    "document_id": "quillon",
+    "page": 3
+   },
+   {
+    "document_id": "rosmead",
+    "page": 3
+   },
+   {
+    "document_id": "quillon",
+    "page": 2
+   },
+   {
+    "document_id": "quillon",
+    "page": 1
+   },
+   {
+    "document_id": "rosmead",
+    "page": 2
+   },
+   {
+    "document_id": "rosmead",
+    "page": 1
+   }
+  ],
+  "h03-similar-contracts": [
+   {
+    "document_id": "quillon",
+    "page": 2
+   },
+   {
+    "document_id": "rosmead",
+    "page": 1
+   },
+   {
+    "document_id": "quillon",
+    "page": 3
+   },
+   {
+    "document_id": "quillon",
+    "page": 1
+   },
+   {
+    "document_id": "rosmead",
+    "page": 2
+   },
+   {
+    "document_id": "rosmead",
+    "page": 3
+   }
+  ],
+  "h04-wrong-entity": [
+   {
+    "document_id": "quillon",
+    "page": 1
+   },
+   {
+    "document_id": "quillon",
+    "page": 2
+   },
+   {
+    "document_id": "quillon",
+    "page": 3
+   }
+  ],
+  "h05-wrong-entity": [
+   {
+    "document_id": "rosmead",
+    "page": 3
+   },
+   {
+    "document_id": "rosmead",
+    "page": 1
+   },
+   {
+    "document_id": "rosmead",
+    "page": 2
+   }
+  ],
+  "h06-wrong-entity": [
+   {
+    "document_id": "quillon",
+    "page": 2
+   },
+   {
+    "document_id": "rosmead",
+    "page": 2
+   },
+   {
+    "document_id": "quillon",
+    "page": 3
+   },
+   {
+    "document_id": "quillon",
+    "page": 1
+   },
+   {
+    "document_id": "rosmead",
+    "page": 3
+   },
+   {
+    "document_id": "rosmead",
+    "page": 1
+   }
+  ],
+  "h07-missing": [
+   {
+    "document_id": "quillon",
+    "page": 1
+   },
+   {
+    "document_id": "quillon",
+    "page": 3
+   },
+   {
+    "document_id": "quillon",
+    "page": 2
+   }
+  ],
+  "h08-missing": [
+   {
+    "document_id": "archive_new",
+    "page": 2
+   },
+   {
+    "document_id": "archive_new",
+    "page": 1
+   }
+  ],
+  "h09-misleading-header": [
+   {
+    "document_id": "quillon",
+    "page": 3
+   },
+   {
+    "document_id": "quillon",
+    "page": 1
+   },
+   {
+    "document_id": "quillon",
+    "page": 2
+   }
+  ],
+  "h10-conflicting": [
+   {
+    "document_id": "quillon",
+    "page": 2
+   },
+   {
+    "document_id": "audit",
+    "page": 1
+   },
+   {
+    "document_id": "quillon",
+    "page": 1
+   },
+   {
+    "document_id": "quillon",
+    "page": 3
+   }
+  ],
+  "h11-conflicting": [
+   {
+    "document_id": "quillon",
+    "page": 2
+   },
+   {
+    "document_id": "audit",
+    "page": 1
+   },
+   {
+    "document_id": "quillon",
+    "page": 3
+   },
+   {
+    "document_id": "quillon",
+    "page": 1
+   }
+  ],
+  "h12-superseded": [
+   {
+    "document_id": "quillon",
+    "page": 2
+   },
+   {
+    "document_id": "change",
+    "page": 1
+   },
+   {
+    "document_id": "quillon",
+    "page": 3
+   },
+   {
+    "document_id": "quillon",
+    "page": 1
+   }
+  ],
+  "h13-superseded": [
+   {
+    "document_id": "archive",
+    "page": 2
+   },
+   {
+    "document_id": "archive_new",
+    "page": 2
+   },
+   {
+    "document_id": "archive",
+    "page": 1
+   },
+   {
+    "document_id": "archive_new",
+    "page": 1
+   }
+  ],
+  "h14-dates-amounts": [
+   {
+    "document_id": "archive",
+    "page": 1
+   },
+   {
+    "document_id": "archive_new",
+    "page": 1
+   },
+   {
+    "document_id": "archive",
+    "page": 2
+   },
+   {
+    "document_id": "archive_new",
+    "page": 2
+   }
+  ],
+  "h15-ambiguous": [
+   {
+    "document_id": "quillon",
+    "page": 3
+   },
+   {
+    "document_id": "rosmead",
+    "page": 3
+   },
+   {
+    "document_id": "quillon",
+    "page": 1
+   },
+   {
+    "document_id": "quillon",
+    "page": 2
+   },
+   {
+    "document_id": "rosmead",
+    "page": 1
+   },
+   {
+    "document_id": "rosmead",
+    "page": 2
+   }
+  ],
+  "h16-sections": [
+   {
+    "document_id": "ferries",
+    "page": 4
+   },
+   {
+    "document_id": "ferries",
+    "page": 1
+   },
+   {
+    "document_id": "ferries",
+    "page": 3
+   },
+   {
+    "document_id": "ferries",
+    "page": 2
+   }
+  ],
+  "h17-sections": [
+   {
+    "document_id": "ferries",
+    "page": 4
+   },
+   {
+    "document_id": "ferries",
+    "page": 1
+   },
+   {
+    "document_id": "ferries",
+    "page": 3
+   },
+   {
+    "document_id": "ferries",
+    "page": 2
+   }
+  ],
+  "h18-sections": [
+   {
+    "document_id": "ferries",
+    "page": 1
+   },
+   {
+    "document_id": "ferries",
+    "page": 2
+   },
+   {
+    "document_id": "ferries",
+    "page": 3
+   },
+   {
+    "document_id": "ferries",
+    "page": 4
+   }
+  ],
+  "h19-sections": [
+   {
+    "document_id": "ferries",
+    "page": 3
+   },
+   {
+    "document_id": "ferries",
+    "page": 1
+   },
+   {
+    "document_id": "ferries",
+    "page": 4
+   },
+   {
+    "document_id": "ferries",
+    "page": 2
+   }
+  ],
+  "h20-sections": [
+   {
+    "document_id": "ferries",
+    "page": 3
+   },
+   {
+    "document_id": "ferries",
+    "page": 1
+   },
+   {
+    "document_id": "ferries",
+    "page": 2
+   },
+   {
+    "document_id": "ferries",
+    "page": 4
+   }
+  ],
+  "h21-sections": [
+   {
+    "document_id": "ferries",
+    "page": 2
+   },
+   {
+    "document_id": "ferries",
+    "page": 4
+   },
+   {
+    "document_id": "ferries",
+    "page": 3
+   },
+   {
+    "document_id": "ferries",
+    "page": 1
+   }
+  ],
+  "h22-multi-document": [
+   {
+    "document_id": "quillon",
+    "page": 1
+   },
+   {
+    "document_id": "rosmead",
+    "page": 1
+   },
+   {
+    "document_id": "quillon",
+    "page": 2
+   },
+   {
+    "document_id": "quillon",
+    "page": 3
+   },
+   {
+    "document_id": "rosmead",
+    "page": 2
+   },
+   {
+    "document_id": "rosmead",
+    "page": 3
+   }
+  ],
+  "h23-multi-document": [
+   {
+    "document_id": "archive",
+    "page": 1
+   },
+   {
+    "document_id": "archive_new",
+    "page": 1
+   },
+   {
+    "document_id": "archive",
+    "page": 2
+   },
+   {
+    "document_id": "archive_new",
+    "page": 2
+   }
+  ],
+  "h24-cross-language": [
+   {
+    "document_id": "archive_new",
+    "page": 2
+   },
+   {
+    "document_id": "archive_new",
+    "page": 1
+   }
+  ],
+  "h25-answerable": [
+   {
+    "document_id": "rosmead",
+    "page": 2
+   },
+   {
+    "document_id": "rosmead",
+    "page": 1
+   },
+   {
+    "document_id": "rosmead",
+    "page": 3
+   }
+  ],
+  "h26-answerable": [
+   {
+    "document_id": "quillon",
+    "page": 2
+   },
+   {
+    "document_id": "quillon",
+    "page": 1
+   },
+   {
+    "document_id": "quillon",
+    "page": 3
+   }
+  ]
+ }
+}

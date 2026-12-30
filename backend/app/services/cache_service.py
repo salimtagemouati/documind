@@ -11,6 +11,10 @@ Cache invalidation strategy:
 - Explicit: when a document is deleted, sweep related cache keys
 
 For local development without Redis: set REDIS_URL="" to use an in-memory dict fallback.
+
+Private mode caches nothing. The model and index behind an answer are only known by asking the
+runtime, and access is revoked by another service that cannot invalidate this cache. Without it no
+answer outlives a revocation, and every answer is generated, recorded and audited the same way.
 """
 import copy
 import hashlib
@@ -87,6 +91,8 @@ def _normalize_question(q: str) -> str:
 
 
 async def get_cached_answer(document_id: str, question: str) -> Optional[dict]:
+    if settings.is_private:
+        return None
     key = _make_cache_key("qa", document_id, _normalize_question(question))
     try:
         r = await get_redis()
@@ -104,6 +110,8 @@ async def get_cached_answer(document_id: str, question: str) -> Optional[dict]:
 
 
 async def set_cached_answer(document_id: str, question: str, data: dict) -> None:
+    if settings.is_private:
+        return
     key = _make_cache_key("qa", document_id, _normalize_question(question))
     try:
         r = await get_redis()
@@ -118,6 +126,8 @@ async def set_cached_answer(document_id: str, question: str, data: dict) -> None
 
 async def get_cached_analysis(document_id: str, analysis_type: str) -> Optional[dict]:
     """Cache document analysis results (summary, entities, sentiment)."""
+    if settings.is_private:
+        return None
     key = _make_cache_key(analysis_type, document_id)
     try:
         r = await get_redis()
@@ -130,6 +140,8 @@ async def get_cached_analysis(document_id: str, analysis_type: str) -> Optional[
 
 
 async def set_cached_analysis(document_id: str, analysis_type: str, data: dict) -> None:
+    if settings.is_private:
+        return
     key = _make_cache_key(analysis_type, document_id)
     try:
         r = await get_redis()

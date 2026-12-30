@@ -1,0 +1,3 @@
+# Generated benchmark output: collapsed in diffs.
+eval/results/** linguist-generated
+eval/datasets/*/dataset.json linguist-generated

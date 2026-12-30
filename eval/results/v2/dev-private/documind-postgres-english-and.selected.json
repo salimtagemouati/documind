@@ -1,0 +1,103 @@
+{
+ "dataset_sha256": "dcfab1b8c451dd6eab0fcea4fadba220e526eb84117801a37e3f26dd6acf3ad6",
+ "split": "dev",
+ "scope": "selected",
+ "rankings": {
+  "d-single-01": [],
+  "d-single-02": [],
+  "d-single-03": [],
+  "d-single-04": [],
+  "d-single-05": [],
+  "d-table-01": [],
+  "d-table-02": [],
+  "d-table-03": [],
+  "d-table-04": [],
+  "d-num-01": [],
+  "d-num-02": [],
+  "d-num-03": [],
+  "d-num-04": [],
+  "d-cross-01": [],
+  "d-cross-02": [],
+  "d-cross-03": [],
+  "d-conflict-01": [],
+  "d-conflict-02": [],
+  "d-ambig-01": [
+   {
+    "document_id": "quarry-manual",
+    "page": 1
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 2
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 3
+   }
+  ],
+  "d-ambig-02": [
+   {
+    "document_id": "quarry-manual",
+    "page": 7
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 8
+   },
+   {
+    "document_id": "quarry-manual",
+    "page": 9
+   }
+  ],
+  "d-ambig-03": [],
+  "d-none-01": [],
+  "d-none-02": [],
+  "d-none-03": [],
+  "d-none-04": [],
+  "d-long-01": [
+   {
+    "document_id": "quarry-manual",
+    "page": 2
+   }
+  ],
+  "d-long-02": [
+   {
+    "document_id": "quarry-manual",
+    "page": 9
+   }
+  ],
+  "d-long-03": [
+   {
+    "document_id": "quarry-manual",
+    "page": 10
+   }
+  ],
+  "d-long-04": [],
+  "d-long-05": [],
+  "d-distract-01": [],
+  "d-distract-02": [],
+  "d-distract-03": [
+   {
+    "document_id": "quarry-manual",
+    "page": 30
+   }
+  ],
+  "d-distract-04": [],
+  "d-para-01": [],
+  "d-para-02": [],
+  "d-para-03": [],
+  "d-para-04": [],
+  "d-para-05": [],
+  "d-multi-01": [],
+  "d-multi-02": [],
+  "d-multi-03": [],
+  "d-multi-04": [],
+  "d-multi-05": []
+ },
+ "run_metadata": {
+  "name": "documind-postgres-english-and",
+  "retriever": "one-off copy of the full-text statement in rag_service.retrieve_similar_chunks",
+  "pipeline": "application chunk_text, to_tsvector('english') @@ plainto_tsquery('english'), ts_rank_cd; no embeddings",
+  "unit": "chunk mapped to its page"
+ }
+}

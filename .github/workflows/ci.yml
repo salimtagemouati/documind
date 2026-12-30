@@ -109,6 +109,12 @@ jobs:
       - name: PostgreSQL pgvector integration
         run: python ../scripts/check_pgvector.py
 
+      - name: Permissions, row-level security and audit on PostgreSQL
+        run: python ../scripts/check_access_control.py
+
+      - name: Versioned embedding indexes on PostgreSQL
+        run: python ../scripts/check_private_retrieval.py
+
   # ─── Evaluator: dependency-free pagegold package ────────────
   evaluator:
     name: Evaluator — Python ${{ matrix.python }}
@@ -124,9 +130,19 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Unit, property and CLI tests (standard library only)
         run: python -m unittest discover -s eval/tests -t eval/tests -v
+      - name: Answer grader and dataset (no model)
+        run: |
+          python -m unittest discover -s eval/answers/tests -t eval/answers
+          python eval/answers/datasets/v1/build_dataset.py
+          python eval/answers/datasets/v2/build_dataset.py
+          python eval/answers/datasets/v3/build_dataset.py
+          python eval/answers/datasets/v4/build_dataset.py
+          python eval/answers/datasets/v5/build_dataset.py
+          git diff --exit-code -- eval/answers/datasets
       - name: Benchmark dataset and development runs reproduce byte for byte
         run: |
           python eval/datasets/v2/build_dataset.py
+          python eval/datasets/v3/build_dataset.py
           python eval/retrievers/benchmark.py --split dev --out eval/results/v2/dev \
             --extra documind-sqlite=eval/results/v2/dev/documind-sqlite.selected.json
           git diff --exit-code -- eval/datasets eval/results
@@ -175,8 +191,16 @@ jobs:
         env:
           VITE_API_URL: https://api.example.invalid/api/v1
 
+      - name: Check that the application loads no remote assets
+        run: npm run check:bundle
+        env:
+          VITE_API_URL: https://api.example.invalid/api/v1
+
       - name: Build standalone document reader
         run: npm run build:reader
+
+      - name: Check that the reader loads no remote assets
+        run: node scripts/check-bundle.mjs dist-reader
 
       - name: Report bundle size
         run: |
@@ -200,9 +224,38 @@ jobs:
       - name: Verify image
         run: python scripts/check_container.py documind-api:ci
 
+  # ─── Private mode: ASP.NET Core service and full stack ──────
+  business-api:
+    name: Business API — Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Unit and PostgreSQL integration tests
+        run: business-api/test.sh
+
+  private-stack:
+    name: Private stack — End to end without a model
+    runs-on: ubuntu-latest
+    needs: [backend, business-api]
+    env:
+      PRIVATE_LLM_PROVIDER: extractive
+      PRIVATE_EMBEDDING_PROVIDER: none
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Start the stack
+        run: make private-up
+      - name: Check permissions, revocation, audit and isolation through the public entry point
+        run: python scripts/private_e2e.py --no-model
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose --env-file deploy/private.env -f deploy/compose.private.yml logs --tail=200
+      - name: Stop the stack
+        if: always()
+        run: make private-down
+
   release-candidate:
     if: github.event_name == 'workflow_dispatch'
-    needs: [backend, evaluator, frontend, docker]
+    needs: [backend, evaluator, frontend, docker, business-api, private-stack]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

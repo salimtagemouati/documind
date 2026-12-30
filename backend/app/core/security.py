@@ -6,14 +6,15 @@ from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 import bcrypt
-import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import InvalidTokenError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import tokens
 from app.core.config import get_settings
+from app.db import database
 from app.db.database import get_db
 from app.models.models import User
 
@@ -57,7 +58,7 @@ def create_access_token(
         "type": "access",
         **(extra or {}),
     }
-    return jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
+    return tokens.encode(payload)
 
 
 def create_refresh_token(
@@ -75,14 +76,12 @@ def create_refresh_token(
         "type": "refresh",
         **(extra or {}),
     }
-    return jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
+    return tokens.encode(payload)
 
 
 def decode_token(token: str) -> dict:
     try:
-        payload = jwt.decode(
-            token, settings.SECRET_KEY, algorithms=[settings.JWT_ALGORITHM]
-        )
+        payload = tokens.decode(token)
         UUID(payload["sub"])
         if not payload.get("exp"):
             raise ValueError("Missing expiration")
@@ -93,6 +92,13 @@ def decode_token(token: str) -> dict:
             detail="Token invalid or expired",
             headers={"WWW-Authenticate": "Bearer"},
         )
+
+
+async def load_identity(db: AsyncSession, user_id: UUID):
+    """The columns needed to authorize a request; the request role cannot read password hashes."""
+    return (await db.execute(
+        select(User.id, User.email, User.role, User.is_active).where(User.id == user_id)
+    )).one_or_none()
 
 
 # ─── FastAPI dependency — inject current user ────────────────────────────────
@@ -110,8 +116,10 @@ async def get_current_user(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Expected access token",
         )
-    user = (await db.execute(select(User).where(User.id == UUID(payload["sub"])))).scalar_one_or_none()
-    if user is None and payload.get("is_demo"):
+    user_id = UUID(payload["sub"])
+    await database.bind_user(db, user_id)
+    user = await load_identity(db, user_id)
+    if user is None and payload.get("is_demo") and not settings.is_private:
         from app.services.demo_service import DEMO_USER_ID, ensure_demo_user
 
         if UUID(payload["sub"]) == DEMO_USER_ID:

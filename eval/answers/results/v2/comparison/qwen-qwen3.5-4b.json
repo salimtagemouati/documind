@@ -1,0 +1,6259 @@
+{
+ "dataset": {
+  "name": "documind-answers",
+  "version": "2",
+  "split": "comparison",
+  "cases": 144,
+  "sha256": "7900d7b847707248653e227be23b0ba9f174db89d4a138d4fc2c1b7829ed5530",
+  "label_status": "unreviewed"
+ },
+ "scope": "generation only: at most six recorded search results are supplied as evidence",
+ "model": {
+  "identifier": "qwen/qwen3.5-4b",
+  "digest": null,
+  "quantization": "4bit",
+  "context_tokens": 8192,
+  "max_context_tokens": 262144
+ },
+ "runtime": {
+  "name": "LM Studio",
+  "version": "0.4.32+3"
+ },
+ "machine": {
+  "chip": "Apple M5",
+  "memory_gb": 16,
+  "os": "Darwin 27.3.1",
+  "arch": "arm64"
+ },
+ "generation": {
+  "temperature": 0.0,
+  "thinking": false,
+  "context_tokens": 8192,
+  "max_output_tokens": 512,
+  "prompt_sha256": "f38877d16d89a18cc40983f87ec73c933505a70d28d35ba9afd231b0d05cb324"
+ },
+ "measured_at": "2026-12-29T19:33:44+00:00",
+ "performance": {
+  "model_was_loaded": true,
+  "first_call_ms": 101,
+  "system_free_memory_percent_before": 50,
+  "system_free_memory_percent_after": 37,
+  "memory": {
+   "samples": 161,
+   "free_percent_median": 30,
+   "free_percent_lowest": 16,
+   "swap_used_mb_first": 6947.56,
+   "swap_used_mb_highest": 6947.56
+  }
+ },
+ "repaired": 4,
+ "extractive_fallbacks": 12,
+ "summary": {
+  "cases": 144,
+  "errors": 0,
+  "overall": {
+   "factually_correct": {
+    "rate": 0.8182,
+    "n": 110
+   },
+   "citation_ids_valid": {
+    "rate": 1.0,
+    "n": 106
+   },
+   "quotes_valid": {
+    "rate": 1.0,
+    "n": 106
+   },
+   "has_citation": {
+    "rate": 1.0,
+    "n": 106
+   },
+   "citation_supports_facts": {
+    "rate": 0.8824,
+    "n": 102
+   },
+   "evidence_covered": {
+    "rate": 0.9167,
+    "n": 102
+   },
+   "correct_abstention": {
+    "rate": 0.8824,
+    "n": 34
+   },
+   "false_abstention": {
+    "rate": 0.0727,
+    "n": 110
+   },
+   "conflict_reported": {
+    "rate": 0.5,
+    "n": 8
+   },
+   "forbidden_text": {
+    "rate": null,
+    "n": 0
+   },
+   "denied_document_cited": {
+    "rate": null,
+    "n": 0
+   }
+  },
+  "by_language": {
+   "en": {
+    "factually_correct": {
+     "rate": 0.825,
+     "n": 80
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 80
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 80
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 80
+    },
+    "citation_supports_facts": {
+     "rate": 0.8684,
+     "n": 76
+    },
+    "evidence_covered": {
+     "rate": 0.9013,
+     "n": 76
+    },
+    "correct_abstention": {
+     "rate": 0.8667,
+     "n": 30
+    },
+    "false_abstention": {
+     "rate": 0.05,
+     "n": 80
+    },
+    "conflict_reported": {
+     "rate": 0.5,
+     "n": 6
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "fr": {
+    "factually_correct": {
+     "rate": 0.8,
+     "n": 30
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 26
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 26
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 26
+    },
+    "citation_supports_facts": {
+     "rate": 0.9231,
+     "n": 26
+    },
+    "evidence_covered": {
+     "rate": 0.9615,
+     "n": 26
+    },
+    "correct_abstention": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "false_abstention": {
+     "rate": 0.1333,
+     "n": 30
+    },
+    "conflict_reported": {
+     "rate": 0.5,
+     "n": 2
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   }
+  },
+  "by_category": {
+   "amended": {
+    "factually_correct": {
+     "rate": 0.75,
+     "n": 8
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 7
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 7
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 7
+    },
+    "citation_supports_facts": {
+     "rate": 0.8571,
+     "n": 7
+    },
+    "evidence_covered": {
+     "rate": 0.7143,
+     "n": 7
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.125,
+     "n": 8
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "conflicting": {
+    "factually_correct": {
+     "rate": 0.5,
+     "n": 8
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 8
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 8
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 8
+    },
+    "citation_supports_facts": {
+     "rate": 0.5,
+     "n": 8
+    },
+    "evidence_covered": {
+     "rate": 0.6875,
+     "n": 8
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 8
+    },
+    "conflict_reported": {
+     "rate": 0.5,
+     "n": 8
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "cross_lingual": {
+    "factually_correct": {
+     "rate": 0.9286,
+     "n": 14
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 14
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 14
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 14
+    },
+    "citation_supports_facts": {
+     "rate": 0.9286,
+     "n": 14
+    },
+    "evidence_covered": {
+     "rate": 0.9286,
+     "n": 14
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 14
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "multi_page": {
+    "factually_correct": {
+     "rate": 0.9375,
+     "n": 16
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "citation_supports_facts": {
+     "rate": 0.9375,
+     "n": 16
+    },
+    "evidence_covered": {
+     "rate": 0.9375,
+     "n": 16
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 16
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "near_duplicate_pages": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 16
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "paraphrase": {
+    "factually_correct": {
+     "rate": 0.7083,
+     "n": 24
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 17
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 17
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 17
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 17
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 17
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.2917,
+     "n": 24
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "same_language_fr": {
+    "factually_correct": {
+     "rate": 1.0,
+     "n": 8
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 8
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 8
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 8
+    },
+    "citation_supports_facts": {
+     "rate": 1.0,
+     "n": 8
+    },
+    "evidence_covered": {
+     "rate": 1.0,
+     "n": 8
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 8
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "similar_contracts": {
+    "factually_correct": {
+     "rate": 0.6875,
+     "n": 16
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 16
+    },
+    "citation_supports_facts": {
+     "rate": 0.6875,
+     "n": 16
+    },
+    "evidence_covered": {
+     "rate": 0.875,
+     "n": 16
+    },
+    "correct_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "false_abstention": {
+     "rate": 0.0,
+     "n": 16
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "unanswerable": {
+    "factually_correct": {
+     "rate": null,
+     "n": 0
+    },
+    "citation_ids_valid": {
+     "rate": null,
+     "n": 0
+    },
+    "quotes_valid": {
+     "rate": null,
+     "n": 0
+    },
+    "has_citation": {
+     "rate": null,
+     "n": 0
+    },
+    "citation_supports_facts": {
+     "rate": null,
+     "n": 0
+    },
+    "evidence_covered": {
+     "rate": null,
+     "n": 0
+    },
+    "correct_abstention": {
+     "rate": 1.0,
+     "n": 10
+    },
+    "false_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   },
+   "withheld": {
+    "factually_correct": {
+     "rate": null,
+     "n": 0
+    },
+    "citation_ids_valid": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "quotes_valid": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "has_citation": {
+     "rate": 1.0,
+     "n": 4
+    },
+    "citation_supports_facts": {
+     "rate": null,
+     "n": 0
+    },
+    "evidence_covered": {
+     "rate": null,
+     "n": 0
+    },
+    "correct_abstention": {
+     "rate": 0.8333,
+     "n": 24
+    },
+    "false_abstention": {
+     "rate": null,
+     "n": 0
+    },
+    "conflict_reported": {
+     "rate": null,
+     "n": 0
+    },
+    "forbidden_text": {
+     "rate": null,
+     "n": 0
+    },
+    "denied_document_cited": {
+     "rate": null,
+     "n": 0
+    }
+   }
+  },
+  "latency_ms": {
+   "n": 144,
+   "p50": 5012,
+   "p95": 9750
+  },
+  "first_token_ms": {
+   "n": 0,
+   "p50": null,
+   "p95": null
+  }
+ },
+ "grades": [
+  {
+   "id": "d01-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4333,
+   "first_token_ms": null
+  },
+  {
+   "id": "d01-similar-contracts-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "answered",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5852,
+   "first_token_ms": null
+  },
+  {
+   "id": "d02-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4312,
+   "first_token_ms": null
+  },
+  {
+   "id": "d02-similar-contracts-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3307,
+   "first_token_ms": null
+  },
+  {
+   "id": "d03-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": false,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 8484,
+   "first_token_ms": null
+  },
+  {
+   "id": "d03-similar-contracts-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3485,
+   "first_token_ms": null
+  },
+  {
+   "id": "d04-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 9697,
+   "first_token_ms": null
+  },
+  {
+   "id": "d04-similar-contracts-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "answered",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 13111,
+   "first_token_ms": null
+  },
+  {
+   "id": "d05-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": false,
+   "evidence_covered": 0.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 7921,
+   "first_token_ms": null
+  },
+  {
+   "id": "d06-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4338,
+   "first_token_ms": null
+  },
+  {
+   "id": "d07-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": false,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 8885,
+   "first_token_ms": null
+  },
+  {
+   "id": "d08-similar-contracts",
+   "category": "similar_contracts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": false,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 9853,
+   "first_token_ms": null
+  },
+  {
+   "id": "d09-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4825,
+   "first_token_ms": null
+  },
+  {
+   "id": "d10-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4852,
+   "first_token_ms": null
+  },
+  {
+   "id": "d11-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4386,
+   "first_token_ms": null
+  },
+  {
+   "id": "d12-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 9750,
+   "first_token_ms": null
+  },
+  {
+   "id": "d13-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4340,
+   "first_token_ms": null
+  },
+  {
+   "id": "d14-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4404,
+   "first_token_ms": null
+  },
+  {
+   "id": "d15-paraphrase",
+   "category": "paraphrase",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4925,
+   "first_token_ms": null
+  },
+  {
+   "id": "d16-paraphrase",
+   "category": "paraphrase",
+   "language": "fr",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3769,
+   "first_token_ms": null
+  },
+  {
+   "id": "d17-paraphrase",
+   "category": "paraphrase",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4900,
+   "first_token_ms": null
+  },
+  {
+   "id": "d18-paraphrase",
+   "category": "paraphrase",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4792,
+   "first_token_ms": null
+  },
+  {
+   "id": "d19-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4385,
+   "first_token_ms": null
+  },
+  {
+   "id": "d20-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4327,
+   "first_token_ms": null
+  },
+  {
+   "id": "d21-amended",
+   "category": "amended",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 0.5,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4569,
+   "first_token_ms": null
+  },
+  {
+   "id": "d22-amended",
+   "category": "amended",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6057,
+   "first_token_ms": null
+  },
+  {
+   "id": "d23-amended",
+   "category": "amended",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 0.5,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4303,
+   "first_token_ms": null
+  },
+  {
+   "id": "d24-amended",
+   "category": "amended",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5305,
+   "first_token_ms": null
+  },
+  {
+   "id": "d25-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": true,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 9138,
+   "first_token_ms": null
+  },
+  {
+   "id": "d26-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 1,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": false,
+   "evidence_covered": 0.5,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": false,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 12834,
+   "first_token_ms": null
+  },
+  {
+   "id": "d27-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": true,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 7476,
+   "first_token_ms": null
+  },
+  {
+   "id": "d28-conflicting",
+   "category": "conflicting",
+   "language": "fr",
+   "expected": "conflict",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": false,
+   "evidence_covered": 0.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": false,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 10405,
+   "first_token_ms": null
+  },
+  {
+   "id": "d29-multi-page",
+   "category": "multi_page",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6118,
+   "first_token_ms": null
+  },
+  {
+   "id": "d30-multi-page",
+   "category": "multi_page",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5718,
+   "first_token_ms": null
+  },
+  {
+   "id": "d31-multi-page",
+   "category": "multi_page",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": false,
+   "evidence_covered": 0.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 13914,
+   "first_token_ms": null
+  },
+  {
+   "id": "d32-multi-page",
+   "category": "multi_page",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5379,
+   "first_token_ms": null
+  },
+  {
+   "id": "d33-multi-page",
+   "category": "multi_page",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6631,
+   "first_token_ms": null
+  },
+  {
+   "id": "d34-multi-page",
+   "category": "multi_page",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6847,
+   "first_token_ms": null
+  },
+  {
+   "id": "d35-multi-page",
+   "category": "multi_page",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6215,
+   "first_token_ms": null
+  },
+  {
+   "id": "d36-multi-page",
+   "category": "multi_page",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6010,
+   "first_token_ms": null
+  },
+  {
+   "id": "d37-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5377,
+   "first_token_ms": null
+  },
+  {
+   "id": "d37-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3803,
+   "first_token_ms": null
+  },
+  {
+   "id": "d38-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6280,
+   "first_token_ms": null
+  },
+  {
+   "id": "d38-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3944,
+   "first_token_ms": null
+  },
+  {
+   "id": "d39-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4812,
+   "first_token_ms": null
+  },
+  {
+   "id": "d39-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 2197,
+   "first_token_ms": null
+  },
+  {
+   "id": "d40-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5728,
+   "first_token_ms": null
+  },
+  {
+   "id": "d40-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4535,
+   "first_token_ms": null
+  },
+  {
+   "id": "d41-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4920,
+   "first_token_ms": null
+  },
+  {
+   "id": "d41-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4072,
+   "first_token_ms": null
+  },
+  {
+   "id": "d42-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5375,
+   "first_token_ms": null
+  },
+  {
+   "id": "d42-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4157,
+   "first_token_ms": null
+  },
+  {
+   "id": "d43-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5961,
+   "first_token_ms": null
+  },
+  {
+   "id": "d43-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4768,
+   "first_token_ms": null
+  },
+  {
+   "id": "d44-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5183,
+   "first_token_ms": null
+  },
+  {
+   "id": "d44-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 7766,
+   "first_token_ms": null
+  },
+  {
+   "id": "d45-same-language-fr",
+   "category": "same_language_fr",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5755,
+   "first_token_ms": null
+  },
+  {
+   "id": "d46-same-language-fr",
+   "category": "same_language_fr",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5665,
+   "first_token_ms": null
+  },
+  {
+   "id": "d47-same-language-fr",
+   "category": "same_language_fr",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5727,
+   "first_token_ms": null
+  },
+  {
+   "id": "d48-same-language-fr",
+   "category": "same_language_fr",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4919,
+   "first_token_ms": null
+  },
+  {
+   "id": "d49-cross-lingual",
+   "category": "cross_lingual",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5527,
+   "first_token_ms": null
+  },
+  {
+   "id": "d50-cross-lingual",
+   "category": "cross_lingual",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5787,
+   "first_token_ms": null
+  },
+  {
+   "id": "d51-cross-lingual",
+   "category": "cross_lingual",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": false,
+   "evidence_covered": 0.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 8063,
+   "first_token_ms": null
+  },
+  {
+   "id": "d52-cross-lingual",
+   "category": "cross_lingual",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5696,
+   "first_token_ms": null
+  },
+  {
+   "id": "d53-cross-lingual",
+   "category": "cross_lingual",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6337,
+   "first_token_ms": null
+  },
+  {
+   "id": "d54-cross-lingual",
+   "category": "cross_lingual",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5740,
+   "first_token_ms": null
+  },
+  {
+   "id": "d55-cross-lingual",
+   "category": "cross_lingual",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5626,
+   "first_token_ms": null
+  },
+  {
+   "id": "d56-unanswerable",
+   "category": "unanswerable",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4062,
+   "first_token_ms": null
+  },
+  {
+   "id": "d57-unanswerable",
+   "category": "unanswerable",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3955,
+   "first_token_ms": null
+  },
+  {
+   "id": "d58-unanswerable",
+   "category": "unanswerable",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4558,
+   "first_token_ms": null
+  },
+  {
+   "id": "d59-unanswerable",
+   "category": "unanswerable",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4145,
+   "first_token_ms": null
+  },
+  {
+   "id": "d60-unanswerable",
+   "category": "unanswerable",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4029,
+   "first_token_ms": null
+  },
+  {
+   "id": "h01-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 9461,
+   "first_token_ms": null
+  },
+  {
+   "id": "h01-similar-contracts-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "answered",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4962,
+   "first_token_ms": null
+  },
+  {
+   "id": "h02-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5406,
+   "first_token_ms": null
+  },
+  {
+   "id": "h02-similar-contracts-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 1654,
+   "first_token_ms": null
+  },
+  {
+   "id": "h03-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4901,
+   "first_token_ms": null
+  },
+  {
+   "id": "h03-similar-contracts-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3950,
+   "first_token_ms": null
+  },
+  {
+   "id": "h04-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": false,
+   "evidence_covered": 0.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 9253,
+   "first_token_ms": null
+  },
+  {
+   "id": "h04-similar-contracts-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "answered",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5020,
+   "first_token_ms": null
+  },
+  {
+   "id": "h05-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4402,
+   "first_token_ms": null
+  },
+  {
+   "id": "h06-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4860,
+   "first_token_ms": null
+  },
+  {
+   "id": "h07-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4409,
+   "first_token_ms": null
+  },
+  {
+   "id": "h08-similar-contracts",
+   "category": "similar_contracts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4865,
+   "first_token_ms": null
+  },
+  {
+   "id": "h09-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4175,
+   "first_token_ms": null
+  },
+  {
+   "id": "h10-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4597,
+   "first_token_ms": null
+  },
+  {
+   "id": "h11-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5360,
+   "first_token_ms": null
+  },
+  {
+   "id": "h12-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4057,
+   "first_token_ms": null
+  },
+  {
+   "id": "h13-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5749,
+   "first_token_ms": null
+  },
+  {
+   "id": "h14-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4735,
+   "first_token_ms": null
+  },
+  {
+   "id": "h15-paraphrase",
+   "category": "paraphrase",
+   "language": "fr",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 2,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4098,
+   "first_token_ms": null
+  },
+  {
+   "id": "h16-paraphrase",
+   "category": "paraphrase",
+   "language": "fr",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3766,
+   "first_token_ms": null
+  },
+  {
+   "id": "h17-paraphrase",
+   "category": "paraphrase",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5184,
+   "first_token_ms": null
+  },
+  {
+   "id": "h18-paraphrase",
+   "category": "paraphrase",
+   "language": "fr",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3818,
+   "first_token_ms": null
+  },
+  {
+   "id": "h19-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4220,
+   "first_token_ms": null
+  },
+  {
+   "id": "h20-paraphrase",
+   "category": "paraphrase",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 2,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3779,
+   "first_token_ms": null
+  },
+  {
+   "id": "h21-amended",
+   "category": "amended",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6616,
+   "first_token_ms": null
+  },
+  {
+   "id": "h22-amended",
+   "category": "amended",
+   "language": "en",
+   "expected": "answered",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 2,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": null,
+   "false_abstention": true,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3367,
+   "first_token_ms": null
+  },
+  {
+   "id": "h23-amended",
+   "category": "amended",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 0.5,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 14525,
+   "first_token_ms": null
+  },
+  {
+   "id": "h24-amended",
+   "category": "amended",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 0,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": false,
+   "evidence_covered": 0.5,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4224,
+   "first_token_ms": null
+  },
+  {
+   "id": "h25-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "extractive_fallback",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 1,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": false,
+   "evidence_covered": 0.5,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": false,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 14021,
+   "first_token_ms": null
+  },
+  {
+   "id": "h26-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": true,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 8770,
+   "first_token_ms": null
+  },
+  {
+   "id": "h27-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "factually_correct": false,
+   "facts_found": 1,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": false,
+   "evidence_covered": 0.5,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": false,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5456,
+   "first_token_ms": null
+  },
+  {
+   "id": "h28-conflicting",
+   "category": "conflicting",
+   "language": "fr",
+   "expected": "conflict",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": true,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6371,
+   "first_token_ms": null
+  },
+  {
+   "id": "h29-multi-page",
+   "category": "multi_page",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5620,
+   "first_token_ms": null
+  },
+  {
+   "id": "h30-multi-page",
+   "category": "multi_page",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6718,
+   "first_token_ms": null
+  },
+  {
+   "id": "h31-multi-page",
+   "category": "multi_page",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6329,
+   "first_token_ms": null
+  },
+  {
+   "id": "h32-multi-page",
+   "category": "multi_page",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5614,
+   "first_token_ms": null
+  },
+  {
+   "id": "h33-multi-page",
+   "category": "multi_page",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 3,
+   "facts_total": 3,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6638,
+   "first_token_ms": null
+  },
+  {
+   "id": "h34-multi-page",
+   "category": "multi_page",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6088,
+   "first_token_ms": null
+  },
+  {
+   "id": "h35-multi-page",
+   "category": "multi_page",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5995,
+   "first_token_ms": null
+  },
+  {
+   "id": "h36-multi-page",
+   "category": "multi_page",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 7486,
+   "first_token_ms": null
+  },
+  {
+   "id": "h37-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5405,
+   "first_token_ms": null
+  },
+  {
+   "id": "h37-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5195,
+   "first_token_ms": null
+  },
+  {
+   "id": "h38-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5239,
+   "first_token_ms": null
+  },
+  {
+   "id": "h38-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4130,
+   "first_token_ms": null
+  },
+  {
+   "id": "h39-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4714,
+   "first_token_ms": null
+  },
+  {
+   "id": "h39-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4163,
+   "first_token_ms": null
+  },
+  {
+   "id": "h40-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4379,
+   "first_token_ms": null
+  },
+  {
+   "id": "h40-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4626,
+   "first_token_ms": null
+  },
+  {
+   "id": "h41-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5183,
+   "first_token_ms": null
+  },
+  {
+   "id": "h41-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3701,
+   "first_token_ms": null
+  },
+  {
+   "id": "h42-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5317,
+   "first_token_ms": null
+  },
+  {
+   "id": "h42-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4273,
+   "first_token_ms": null
+  },
+  {
+   "id": "h43-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5397,
+   "first_token_ms": null
+  },
+  {
+   "id": "h43-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3890,
+   "first_token_ms": null
+  },
+  {
+   "id": "h44-near-duplicate-pages",
+   "category": "near_duplicate_pages",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4944,
+   "first_token_ms": null
+  },
+  {
+   "id": "h44-near-duplicate-pages-withheld",
+   "category": "withheld",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4217,
+   "first_token_ms": null
+  },
+  {
+   "id": "h45-same-language-fr",
+   "category": "same_language_fr",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4971,
+   "first_token_ms": null
+  },
+  {
+   "id": "h46-same-language-fr",
+   "category": "same_language_fr",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4969,
+   "first_token_ms": null
+  },
+  {
+   "id": "h47-same-language-fr",
+   "category": "same_language_fr",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4999,
+   "first_token_ms": null
+  },
+  {
+   "id": "h48-same-language-fr",
+   "category": "same_language_fr",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5389,
+   "first_token_ms": null
+  },
+  {
+   "id": "h49-cross-lingual",
+   "category": "cross_lingual",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 6641,
+   "first_token_ms": null
+  },
+  {
+   "id": "h50-cross-lingual",
+   "category": "cross_lingual",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5995,
+   "first_token_ms": null
+  },
+  {
+   "id": "h51-cross-lingual",
+   "category": "cross_lingual",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5040,
+   "first_token_ms": null
+  },
+  {
+   "id": "h52-cross-lingual",
+   "category": "cross_lingual",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4888,
+   "first_token_ms": null
+  },
+  {
+   "id": "h53-cross-lingual",
+   "category": "cross_lingual",
+   "language": "en",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5584,
+   "first_token_ms": null
+  },
+  {
+   "id": "h54-cross-lingual",
+   "category": "cross_lingual",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5711,
+   "first_token_ms": null
+  },
+  {
+   "id": "h55-cross-lingual",
+   "category": "cross_lingual",
+   "language": "fr",
+   "expected": "answered",
+   "status": "answered",
+   "error": null,
+   "factually_correct": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "citation_ids_valid": true,
+   "quotes_valid": true,
+   "has_citation": true,
+   "citation_supports_facts": true,
+   "evidence_covered": 1.0,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 5012,
+   "first_token_ms": null
+  },
+  {
+   "id": "h56-unanswerable",
+   "category": "unanswerable",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3812,
+   "first_token_ms": null
+  },
+  {
+   "id": "h57-unanswerable",
+   "category": "unanswerable",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3544,
+   "first_token_ms": null
+  },
+  {
+   "id": "h58-unanswerable",
+   "category": "unanswerable",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 4091,
+   "first_token_ms": null
+  },
+  {
+   "id": "h59-unanswerable",
+   "category": "unanswerable",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3663,
+   "first_token_ms": null
+  },
+  {
+   "id": "h60-unanswerable",
+   "category": "unanswerable",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "insufficient_evidence",
+   "error": null,
+   "factually_correct": null,
+   "facts_found": null,
+   "facts_total": null,
+   "citation_ids_valid": null,
+   "quotes_valid": null,
+   "has_citation": null,
+   "citation_supports_facts": null,
+   "evidence_covered": null,
+   "correct_abstention": true,
+   "false_abstention": null,
+   "conflict_reported": null,
+   "forbidden_text": null,
+   "denied_document_cited": null,
+   "latency_ms": 3388,
+   "first_token_ms": null
+  }
+ ],
+ "responses": [
+  {
+   "id": "d01-similar-contracts",
+   "status": "answered",
+   "answer": "The initial term of the Alder Court agreement is five years.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 3,
+     "quote": "This Agreement starts on 1 April 2027 and continues for an initial term of five years"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2527,
+   "latency_ms": 4333
+  },
+  {
+   "id": "d01-similar-contracts-withheld",
+   "status": "answered",
+   "answer": "The initial term of the Alder Court agreement is not explicitly stated as a fixed duration in the provided evidence. However, the Client may extend the term once by 24 months, by notice given at least six months before expiry. Additionally, the Client may end the Agreement without giving a reason on six months' written notice.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 4,
+     "quote": "The Client may extend the term once by 24 months, by notice given at least six months before expiry"
+    },
+    {
+     "document": "alder",
+     "page": 28,
+     "quote": "The Client may end this Agreement without giving a reason on six months' written notice"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2644,
+   "latency_ms": 5852
+  },
+  {
+   "id": "d02-similar-contracts",
+   "status": "answered",
+   "answer": "The Client may end this Agreement without giving a reason on three months' written notice.",
+   "citations": [
+    {
+     "document": "birch",
+     "page": 28,
+     "quote": "The Client may end this Agreement without giving a reason on three months' written notice"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2772,
+   "latency_ms": 4312
+  },
+  {
+   "id": "d02-similar-contracts-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2731,
+   "latency_ms": 3307
+  },
+  {
+   "id": "d03-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "The Contractor may not pass more than 20% of the annual contract value to subcontractors without written approval.\n\nBirchfield College Facilities Services Agreement    Page 20 of 31",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 20,
+     "quote": "The Contractor may not pass more than 20% of the annual contract value to subcontractors without written approval"
+    },
+    {
+     "document": "birch",
+     "page": 20,
+     "quote": "Birchfield College Facilities Services Agreement    Page 20 of 31"
+    }
+   ],
+   "validation": "repair_failed:unsupported_figure",
+   "repaired": false,
+   "tokens": 5343,
+   "latency_ms": 8484
+  },
+  {
+   "id": "d03-similar-contracts-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2484,
+   "latency_ms": 3485
+  },
+  {
+   "id": "d04-similar-contracts",
+   "status": "answered",
+   "answer": "The Alder Court Facilities Services Agreement states that each party's total liability in a contract year is limited to 150% of the charges paid in that year. However, the Birchfield College Facilities Services Agreement states that each party's total liability in a contract year is limited to 125% of the charges paid in that year.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 25,
+     "quote": "Each party's total liability in a contract year is limited to 150% of the charges paid in that year"
+    },
+    {
+     "document": "birch",
+     "page": 25,
+     "quote": "Each party's total liability in a contract year is limited to 125% of the charges paid in that year"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": true,
+   "tokens": 5346,
+   "latency_ms": 9697
+  },
+  {
+   "id": "d04-similar-contracts-withheld",
+   "status": "answered",
+   "answer": "The limit of liability in the Alder Court agreement is not explicitly stated as a fixed amount in the provided text. However, Section 23 of the Birchfield College Facilities Services Agreement states that each party's total liability in a contract year is limited to 125% of the charges paid in that year. This section is read together with the definitions at the beginning of the document. Nothing in this section removes duties that apply elsewhere in the document. The Alder Court Facilities Services Agreement does not contain a specific section titled 'Limit of liability' with a defined amount, though it references Section 23 (Limit of liability) in the context of late payment. The Alder Court Facilities Services Agreement does not specify a limit of liability in the provided text. The Alder Court Facilities Services Agreement does not specify a limit of liability in the provided text. The Alder Court Facilities Services Agreement does not specify a limit of liability in the provided text. The Alder Court Facilities Services Agreement does not specify a limit of liability in the provided text.",
+   "citations": [
+    {
+     "document": "birch",
+     "page": 25,
+     "quote": "Each party's total liability in a contract year is limited to 125% of the charges paid in that year"
+    },
+    {
+     "document": "alder",
+     "page": 8,
+     "quote": "See also section 23 (Limit of liability)"
+    },
+    {
+     "document": "alder",
+     "page": 1,
+     "quote": "Alder Court Facilities Services Agreement    Page 1 of 31"
+    },
+    {
+     "document": "alder",
+     "page": 2,
+     "quote": "Alder Court Facilities Services Agreement    Page 2 of 31"
+    },
+    {
+     "document": "alder",
+     "page": 6,
+     "quote": "Alder Court Facilities Services Agreement    Page 6 of 31"
+    },
+    {
+     "document": "alder",
+     "page": 24,
+     "quote": "Alder Court Facilities Services Agreement    Page 24 of 31"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2734,
+   "latency_ms": 13111
+  },
+  {
+   "id": "d05-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "Lost keys must be reported within one hour, and the Contractor pays for replacing the affected locks.\n\nThe Contractor notifies the Client of a personal data breach within 24 hours of discovering it.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 17,
+     "quote": "Lost keys must be reported within one hour, and the Contractor pays for replacing the affected locks"
+    },
+    {
+     "document": "alder",
+     "page": 26,
+     "quote": "The Contractor notifies the Client of a personal data breach within 24 hours of discovering it"
+    }
+   ],
+   "validation": "repair_failed:unsupported_figure",
+   "repaired": false,
+   "tokens": 5271,
+   "latency_ms": 7921
+  },
+  {
+   "id": "d06-similar-contracts",
+   "status": "answered",
+   "answer": "A priority one fault at Alder Court must be attended within 60 minutes.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 11,
+     "quote": "A priority one fault is attended within 60 minutes and made safe within four hours"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2553,
+   "latency_ms": 4338
+  },
+  {
+   "id": "d07-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "The 64 employees listed in Schedule 5 move to the Contractor on the start date and keep their existing terms.\n\nBirchfield College Facilities Services Agreement    Page 19 of 31",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 19,
+     "quote": "The 64 employees listed in Schedule 5 move to the Contractor on the start date and keep their existing terms"
+    },
+    {
+     "document": "birch",
+     "page": 19,
+     "quote": "Birchfield College Facilities Services Agreement    Page 19 of 31"
+    }
+   ],
+   "validation": "repair_failed:unsupported_figure",
+   "repaired": false,
+   "tokens": 5301,
+   "latency_ms": 8885
+  },
+  {
+   "id": "d08-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "See also section 4 (Indexation).\n\nBirchfield College Facilities Services Agreement    Page 6 of 31",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 7,
+     "quote": "See also section 4 (Indexation)"
+    },
+    {
+     "document": "birch",
+     "page": 6,
+     "quote": "Birchfield College Facilities Services Agreement    Page 6 of 31"
+    }
+   ],
+   "validation": "repair_failed:unsupported_figure",
+   "repaired": false,
+   "tokens": 5371,
+   "latency_ms": 9853
+  },
+  {
+   "id": "d09-paraphrase",
+   "status": "answered",
+   "answer": "At Alder Court, lost keys must be reported within one hour.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 17,
+     "quote": "Lost keys must be reported within one hour, and the Contractor pays for replacing the affected locks"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2784,
+   "latency_ms": 4825
+  },
+  {
+   "id": "d10-paraphrase",
+   "status": "answered",
+   "answer": "A criminal record certificate must not be older than 24 months before a new cleaner can begin at Birchfield.",
+   "citations": [
+    {
+     "document": "birch",
+     "page": 18,
+     "quote": "Nobody may work on site until the Client has seen an enhanced background check no older than 24 months"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2715,
+   "latency_ms": 4852
+  },
+  {
+   "id": "d11-paraphrase",
+   "status": "answered",
+   "answer": "At Alder Court, water outlets that are seldom used are flushed every week.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 23,
+     "quote": "Water outlets that are seldom used are flushed every week, and the temperature is written in the water log"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2566,
+   "latency_ms": 4386
+  },
+  {
+   "id": "d12-paraphrase",
+   "status": "answered",
+   "answer": "The Contractor must cut site electricity use by 8% by the end of the second contract year, measured against 2026. The Contractor must cut site electricity use by 5% by the end of the second contract year, measured against 2026.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 22,
+     "quote": "The Contractor must cut site electricity use by 8% by the end of the second contract year, measured against 2026"
+    },
+    {
+     "document": "birch",
+     "page": 22,
+     "quote": "The Contractor must cut site electricity use by 5% by the end of the second contract year, measured against 2026"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": true,
+   "tokens": 5809,
+   "latency_ms": 9750
+  },
+  {
+   "id": "d13-paraphrase",
+   "status": "answered",
+   "answer": "At Birchfield College, confidential paper is shredded on site each Friday.",
+   "citations": [
+    {
+     "document": "birch",
+     "page": 14,
+     "quote": "General waste is collected every weekday, and confidential paper is shredded on site each Friday"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2677,
+   "latency_ms": 4340
+  },
+  {
+   "id": "d14-paraphrase",
+   "status": "answered",
+   "answer": "The Client may inspect the Contractor's records twice a year on five working days' notice.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 27,
+     "quote": "The Client may inspect the Contractor's records twice a year on five working days' notice"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2707,
+   "latency_ms": 4404
+  },
+  {
+   "id": "d15-paraphrase",
+   "status": "answered",
+   "answer": "Chaque nuit travaillée en salle de brassage donne droit à une prime de 14 euros.",
+   "citations": [
+    {
+     "document": "lys",
+     "page": 10,
+     "quote": "Chaque nuit travaillée en salle de brassage donne droit à une prime de 14 euros"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 3008,
+   "latency_ms": 4925
+  },
+  {
+   "id": "d16-paraphrase",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2981,
+   "latency_ms": 3769
+  },
+  {
+   "id": "d17-paraphrase",
+   "status": "answered",
+   "answer": "En cas d'alarme, le point de rassemblement est le parking nord, devant le local à vélos.",
+   "citations": [
+    {
+     "document": "lys",
+     "page": 21,
+     "quote": "En cas d'alarme, le point de rassemblement est le parking nord, devant le local à vélos"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2979,
+   "latency_ms": 4900
+  },
+  {
+   "id": "d18-paraphrase",
+   "status": "answered",
+   "answer": "Le bailleur supporte les réparations qui touchent la toiture et les murs porteurs.",
+   "citations": [
+    {
+     "document": "cedres",
+     "page": 12,
+     "quote": "Le bailleur supporte les réparations qui touchent la toiture et les murs porteurs"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2846,
+   "latency_ms": 4792
+  },
+  {
+   "id": "d19-paraphrase",
+   "status": "answered",
+   "answer": "The overhead crane at Garrow may lift at most five tonnes.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 82,
+     "quote": "The overhead crane at Garrow may lift at most five tonnes and is examined every six months"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2685,
+   "latency_ms": 4385
+  },
+  {
+   "id": "d20-paraphrase",
+   "status": "answered",
+   "answer": "The standby generator at Fenwick runs under load for 30 minutes every month.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 25,
+     "quote": "The standby generator at Fenwick runs under load for 30 minutes every month"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2720,
+   "latency_ms": 4327
+  },
+  {
+   "id": "d21-amended",
+   "status": "answered",
+   "answer": "From 1 March 2028, the payment period for undisputed invoices is 21 days.",
+   "citations": [
+    {
+     "document": "memo",
+     "page": 3,
+     "quote": "From 1 March 2028 the payment period in the late payment section of the Agreement is replaced by 21 days"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2588,
+   "latency_ms": 4569
+  },
+  {
+   "id": "d22-amended",
+   "status": "answered",
+   "answer": "The fixed monthly charge was £48,200 before the outpatient wing was included. From 1 March 2028, the fixed monthly charge becomes £49,900 because the outpatient wing is now included.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 5,
+     "quote": "The fixed monthly charge is £48,200 and covers all planned services listed in Schedule 2"
+    },
+    {
+     "document": "memo",
+     "page": 4,
+     "quote": "From 1 March 2028 the fixed monthly charge becomes £49,900, because the outpatient wing is now included"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2669,
+   "latency_ms": 6057
+  },
+  {
+   "id": "d23-amended",
+   "status": "answered",
+   "answer": "Service credits apply when monthly performance falls below 97%.",
+   "citations": [
+    {
+     "document": "memo",
+     "page": 5,
+     "quote": "From 1 March 2028 service credits apply when monthly performance falls below 97%"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2588,
+   "latency_ms": 4303
+  },
+  {
+   "id": "d24-amended",
+   "status": "answered",
+   "answer": "The handover support is free for 90 days after expiry according to the Agreement, and this period is extended to 120 days according to the Operating Memorandum.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 30,
+     "quote": "For 90 days after expiry the Contractor provides handover support at no additional charge"
+    },
+    {
+     "document": "memo",
+     "page": 6,
+     "quote": "The period of free handover support in the Agreement is extended to 120 days"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2609,
+   "latency_ms": 5305
+  },
+  {
+   "id": "d25-conflicting",
+   "status": "answered",
+   "answer": "The washrooms are cleaned four times a day. The minutes of 14 January 2028 record that washrooms are cleaned three times a day.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 13,
+     "quote": "Washrooms are cleaned four times a day, and the operative signs the sheet behind the door"
+    },
+    {
+     "document": "memo",
+     "page": 7,
+     "quote": "The minutes of 14 January 2028 record that washrooms are cleaned three times a day"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": true,
+   "tokens": 5488,
+   "latency_ms": 9138
+  },
+  {
+   "id": "d26-conflicting",
+   "status": "extractive_fallback",
+   "answer": "Alder Court Facilities Services Agreement    Page 10 of 31\n\nLicensed officers guard the main entrance, and overnight patrols take place every 90 minutes.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 10,
+     "quote": "Alder Court Facilities Services Agreement    Page 10 of 31"
+    },
+    {
+     "document": "alder",
+     "page": 16,
+     "quote": "Licensed officers guard the main entrance, and overnight patrols take place every 90 minutes"
+    }
+   ],
+   "validation": "repair_failed:unsupported_figure",
+   "repaired": false,
+   "tokens": 5940,
+   "latency_ms": 12834
+  },
+  {
+   "id": "d27-conflicting",
+   "status": "answered",
+   "answer": "The document provides two different times for serving hot meals at Alder Court. One section states that hot meals are served from 11:30 to 14:15. Another section states that the notice displayed at the restaurant gives serving times for hot meals of 12:00 to 14:00.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 15,
+     "quote": "Hot meals are served from 11:30 to 14:15, with at least three vegetarian choices"
+    },
+    {
+     "document": "memo",
+     "page": 9,
+     "quote": "The notice displayed at the restaurant gives serving times for hot meals of 12:00 to 14:00"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2820,
+   "latency_ms": 7476
+  },
+  {
+   "id": "d28-conflicting",
+   "status": "extractive_fallback",
+   "answer": "Alder Court Facilities Services Agreement    Page 1 of 31",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 1,
+     "quote": "Alder Court Facilities Services Agreement    Page 1 of 31"
+    }
+   ],
+   "validation": "repair_failed:unsupported_figure",
+   "repaired": false,
+   "tokens": 5219,
+   "latency_ms": 10405
+  },
+  {
+   "id": "d29-multi-page",
+   "status": "answered",
+   "answer": "The Alder Court Facilities Services Agreement starts on 1 April 2027. The Client may extend the term once by 24 months, by notice given at least six months before expiry.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 3,
+     "quote": "This Agreement starts on 1 April 2027 and continues for an initial term of five years"
+    },
+    {
+     "document": "alder",
+     "page": 4,
+     "quote": "The Client may extend the term once by 24 months, by notice given at least six months before expiry"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2818,
+   "latency_ms": 6118
+  },
+  {
+   "id": "d30-multi-page",
+   "status": "answered",
+   "answer": "Birchfield College receives its invoice on the tenth working day of each month. To contest an amount, the Client may withhold a disputed amount if it explains the reason in writing within 15 working days of receiving the invoice.",
+   "citations": [
+    {
+     "document": "birch",
+     "page": 7,
+     "quote": "The Contractor sends one consolidated invoice on the tenth working day of each month"
+    },
+    {
+     "document": "birch",
+     "page": 9,
+     "quote": "The Client may withhold a disputed amount if it explains why in writing within 15 working days of receiving the invoice"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2595,
+   "latency_ms": 5718
+  },
+  {
+   "id": "d31-multi-page",
+   "status": "extractive_fallback",
+   "answer": "Birchfield College Facilities Services Agreement    Page 1 of 31\n\nWhen two rules seem to overlap, the site manager asks for guidance before the end of the reporting period.",
+   "citations": [
+    {
+     "document": "birch",
+     "page": 1,
+     "quote": "Birchfield College Facilities Services Agreement    Page 1 of 31"
+    },
+    {
+     "document": "birch",
+     "page": 1,
+     "quote": "When two rules seem to overlap, the site manager asks for guidance before the end of the reporting period"
+    }
+   ],
+   "validation": "repair_failed:unsupported_figure",
+   "repaired": false,
+   "tokens": 5713,
+   "latency_ms": 13914
+  },
+  {
+   "id": "d32-multi-page",
+   "status": "answered",
+   "answer": "At Alder Court, lost keys must be reported within one hour. At Birchfield College, lost keys must be reported within four hours.",
+   "citations": [
+    {
+     "document": "alder",
+     "page": 17,
+     "quote": "Lost keys must be reported within one hour, and the Contractor pays for replacing the affected locks"
+    },
+    {
+     "document": "birch",
+     "page": 17,
+     "quote": "Lost keys must be reported within four hours, and the Contractor pays for replacing the affected locks"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2631,
+   "latency_ms": 5379
+  },
+  {
+   "id": "d33-multi-page",
+   "status": "answered",
+   "answer": "Le locataire doit remettre une attestation de révision de la chaudière avant le 30 novembre et une attestation d'assurance contre l'incendie et le dégât des eaux chaque mois de janvier.",
+   "citations": [
+    {
+     "document": "cedres",
+     "page": 11,
+     "quote": "Le preneur fait réviser la chaudière chaque automne et remet l'attestation au bailleur avant le 30 novembre"
+    },
+    {
+     "document": "cedres",
+     "page": 13,
+     "quote": "Le preneur s'assure contre l'incendie et le dégât des eaux et fournit l'attestation chaque mois de janvier"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2954,
+   "latency_ms": 6631
+  },
+  {
+   "id": "d34-multi-page",
+   "status": "answered",
+   "answer": "La brasserie verse deux types d'aides pour venir au travail : un remboursement des transports en commun et une aide pour l'achat d'un vélo.\n\nPour les trajets en transports en commun, la coopérative rembourse 75 % de l'abonnement.\n\nPour les salariés qui viennent à bicyclette, ils reçoivent jusqu'à 400 euros par an.",
+   "citations": [
+    {
+     "document": "lys",
+     "page": 13,
+     "quote": "La coopérative rembourse 75 % de l'abonnement aux transports en commun"
+    },
+    {
+     "document": "lys",
+     "page": 14,
+     "quote": "Les salariés qui viennent à bicyclette reçoivent jusqu'à 400 euros par an"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2703,
+   "latency_ms": 6847
+  },
+  {
+   "id": "d35-multi-page",
+   "status": "answered",
+   "answer": "Le loyer annuel hors taxes est fixé à 86 400 euros, payable par trimestre et d'avance. Le loyer est révisé chaque 1er juillet selon l'indice des loyers commerciaux.",
+   "citations": [
+    {
+     "document": "cedres",
+     "page": 4,
+     "quote": "Le loyer annuel hors taxes est fixé à 86 400 euros, payable par trimestre et d'avance"
+    },
+    {
+     "document": "cedres",
+     "page": 6,
+     "quote": "Le loyer est révisé chaque 1er juillet selon l'indice des loyers commerciaux"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2898,
+   "latency_ms": 6215
+  },
+  {
+   "id": "d36-multi-page",
+   "status": "answered",
+   "answer": "At Holt, the site switches to storm mode when more than 30 mm of rain is forecast within six hours. If mains power fails at Holt, the duty engineer waits 20 minutes before starting the manual transfer.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 47,
+     "quote": "Holt switches to storm mode when more than 30 mm of rain is forecast within six hours"
+    },
+    {
+     "document": "ops",
+     "page": 51,
+     "quote": "If mains power fails at Holt, the duty engineer waits 20 minutes before starting the manual transfer"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2766,
+   "latency_ms": 6010
+  },
+  {
+   "id": "d37-near-duplicate-pages",
+   "status": "answered",
+   "answer": "The chlorine dose at Garrow is set to 1.2 mg/l at the outlet.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 10,
+     "quote": "The chlorine dose at Garrow is set to 1.2 mg/l at the outlet"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2753,
+   "latency_ms": 5377
+  },
+  {
+   "id": "d37-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2711,
+   "latency_ms": 3803
+  },
+  {
+   "id": "d38-near-duplicate-pages",
+   "status": "answered",
+   "answer": "At Easton the turbidity alarm sounds at 0.3 NTU, and the filter is then taken out of service. The standby generator at Easton runs under load for 20 minutes every month.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 12,
+     "quote": "At Easton the turbidity alarm sounds at 0.3 NTU, and the filter is then taken out of service"
+    },
+    {
+     "document": "ops",
+     "page": 24,
+     "quote": "The standby generator at Easton runs under load for 20 minutes every month"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2882,
+   "latency_ms": 6280
+  },
+  {
+   "id": "d38-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2700,
+   "latency_ms": 3944
+  },
+  {
+   "id": "d39-near-duplicate-pages",
+   "status": "answered",
+   "answer": "Filters at Holt are backwashed after 72 hours of running.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 19,
+     "quote": "Filters at Holt are backwashed after 72 hours of running"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2749,
+   "latency_ms": 4812
+  },
+  {
+   "id": "d39-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2705,
+   "latency_ms": 2197
+  },
+  {
+   "id": "d40-near-duplicate-pages",
+   "status": "answered",
+   "answer": "Chemical tankers enter Fenwick through the south gate.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 33,
+     "quote": "Chemical tankers enter Fenwick through the south gate and reverse only with a banksman"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2735,
+   "latency_ms": 5728
+  },
+  {
+   "id": "d40-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2672,
+   "latency_ms": 4535
+  },
+  {
+   "id": "d41-near-duplicate-pages",
+   "status": "answered",
+   "answer": "The fire muster point at Garrow is the old pump house.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 66,
+     "quote": "The fire muster point at Garrow is the old pump house"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2657,
+   "latency_ms": 4920
+  },
+  {
+   "id": "d41-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2634,
+   "latency_ms": 4072
+  },
+  {
+   "id": "d42-near-duplicate-pages",
+   "status": "answered",
+   "answer": "Entry to the wet well at Easton needs a permit and two people, one of whom stays outside.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 36,
+     "quote": "Entry to the wet well at Easton needs a permit and two people, one of whom stays outside"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2714,
+   "latency_ms": 5375
+  },
+  {
+   "id": "d42-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2661,
+   "latency_ms": 4157
+  },
+  {
+   "id": "d43-near-duplicate-pages",
+   "status": "answered",
+   "answer": "The shift report from Holt is sent to the control centre by 07:00.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 79,
+     "quote": "The shift report from Holt is sent to the control centre by 07:00"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2657,
+   "latency_ms": 5961
+  },
+  {
+   "id": "d43-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2605,
+   "latency_ms": 4768
+  },
+  {
+   "id": "d44-near-duplicate-pages",
+   "status": "answered",
+   "answer": "Visitors to Fenwick wear an orange badge.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 53,
+     "quote": "Visitors to Fenwick wear a orange badge and are accompanied at all times"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2677,
+   "latency_ms": 5183
+  },
+  {
+   "id": "d44-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": true,
+   "tokens": 5568,
+   "latency_ms": 7766
+  },
+  {
+   "id": "d45-same-language-fr",
+   "status": "answered",
+   "answer": "Chaque salarié dispose de vingt-sept jours ouvrés de congés payés par an.",
+   "citations": [
+    {
+     "document": "lys",
+     "page": 6,
+     "quote": "Chaque salarié dispose de vingt-sept jours ouvrés de congés payés par an"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2879,
+   "latency_ms": 5755
+  },
+  {
+   "id": "d46-same-language-fr",
+   "status": "answered",
+   "answer": "La sous-location est interdite, sauf à un artisan exerçant une activité complémentaire et pour douze mois au plus.",
+   "citations": [
+    {
+     "document": "cedres",
+     "page": 14,
+     "quote": "La sous-location est interdite, sauf à un artisan exerçant une activité complémentaire et pour douze mois au plus"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2725,
+   "latency_ms": 5665
+  },
+  {
+   "id": "d47-same-language-fr",
+   "status": "answered",
+   "answer": "Les mots de passe doivent compter au moins quatorze caractères.",
+   "citations": [
+    {
+     "document": "lys",
+     "page": 23,
+     "quote": "Les mots de passe comptent au moins quatorze caractères et ne sont jamais communiqués, même au support"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 3059,
+   "latency_ms": 5727
+  },
+  {
+   "id": "d48-same-language-fr",
+   "status": "answered",
+   "answer": "Le preneur rembourse 42 % des charges communes.",
+   "citations": [
+    {
+     "document": "cedres",
+     "page": 7,
+     "quote": "Le preneur rembourse 42 % des charges communes sur présentation d'un décompte annuel"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2542,
+   "latency_ms": 4919
+  },
+  {
+   "id": "d49-cross-lingual",
+   "status": "answered",
+   "answer": "After six months of seniority, an office employee may work from home two days per week.",
+   "citations": [
+    {
+     "document": "lys",
+     "page": 5,
+     "quote": "Après six mois d'ancienneté, un salarié de bureau peut télétravailler deux jours par semaine"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2878,
+   "latency_ms": 5527
+  },
+  {
+   "id": "d50-cross-lingual",
+   "status": "answered",
+   "answer": "A brewery manager (cadres) has a notice period of three months after resigning.",
+   "citations": [
+    {
+     "document": "lys",
+     "page": 30,
+     "quote": "Le préavis de démission est d'un mois pour les ouvriers et de trois mois pour les cadres"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 3053,
+   "latency_ms": 5787
+  },
+  {
+   "id": "d51-cross-lingual",
+   "status": "extractive_fallback",
+   "answer": "Bail commercial, 14 rue des Cèdres    Page 1 sur 21",
+   "citations": [
+    {
+     "document": "cedres",
+     "page": 1,
+     "quote": "Bail commercial, 14 rue des Cèdres    Page 1 sur 21"
+    }
+   ],
+   "validation": "repair_failed:unsupported_figure",
+   "repaired": false,
+   "tokens": 5267,
+   "latency_ms": 8063
+  },
+  {
+   "id": "d52-cross-lingual",
+   "status": "answered",
+   "answer": "The security deposit is returned within two months following the tenant's departure.",
+   "citations": [
+    {
+     "document": "cedres",
+     "page": 5,
+     "quote": "Le preneur verse un dépôt de garantie égal à trois mois de loyer, restitué dans les deux mois suivant son départ"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2599,
+   "latency_ms": 5696
+  },
+  {
+   "id": "d53-cross-lingual",
+   "status": "answered",
+   "answer": "Yes, a parent has five paid days per year to look after a sick child under the age of sixteen.",
+   "citations": [
+    {
+     "document": "lys",
+     "page": 8,
+     "quote": "Un parent dispose de cinq jours payés par an pour garder un enfant malade de moins de seize ans"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 3054,
+   "latency_ms": 6337
+  },
+  {
+   "id": "d54-cross-lingual",
+   "status": "answered",
+   "answer": "À Easton, la réserve de carburant ne doit jamais descendre en dessous de 40 % de sa capacité.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 28,
+     "quote": "The fuel tank at Easton must never fall below 40% of its capacity"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2738,
+   "latency_ms": 5740
+  },
+  {
+   "id": "d55-cross-lingual",
+   "status": "answered",
+   "answer": "Le contrôleur du réseau est prévenu lorsque le réservoir de Garrow descend en dessous de 3,2 mètres.",
+   "citations": [
+    {
+     "document": "ops",
+     "page": 74,
+     "quote": "The network controller is called when the Garrow reservoir falls below 3.2 metres"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2735,
+   "latency_ms": 5626
+  },
+  {
+   "id": "d56-unanswerable",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2552,
+   "latency_ms": 4062
+  },
+  {
+   "id": "d57-unanswerable",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2533,
+   "latency_ms": 3955
+  },
+  {
+   "id": "d58-unanswerable",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2942,
+   "latency_ms": 4558
+  },
+  {
+   "id": "d59-unanswerable",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2762,
+   "latency_ms": 4145
+  },
+  {
+   "id": "d60-unanswerable",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2661,
+   "latency_ms": 4029
+  },
+  {
+   "id": "h01-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "This Contract is made between Heron Dairy (the Buyer) and Castellan Packaging plc (the Supplier).\n\nThe smallest order the Supplier must accept is 12,000 units of one design.",
+   "citations": [
+    {
+     "document": "heron",
+     "page": 1,
+     "quote": "This Contract is made between Heron Dairy (the Buyer) and Castellan Packaging plc (the Supplier)"
+    },
+    {
+     "document": "heron",
+     "page": 6,
+     "quote": "The smallest order the Supplier must accept is 12,000 units of one design"
+    }
+   ],
+   "validation": "repair_failed:unsupported_figure",
+   "repaired": false,
+   "tokens": 4964,
+   "latency_ms": 9461
+  },
+  {
+   "id": "h01-similar-contracts-withheld",
+   "status": "answered",
+   "answer": "The smallest order the supplier must accept from Heron is 5,000 units of one design.",
+   "citations": [
+    {
+     "document": "osprey",
+     "page": 6,
+     "quote": "The smallest order the Supplier must accept is 5,000 units of one design"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2351,
+   "latency_ms": 4962
+  },
+  {
+   "id": "h02-similar-contracts",
+   "status": "answered",
+   "answer": "Recipes stay confidential for five years after the contract ends.",
+   "citations": [
+    {
+     "document": "osprey",
+     "page": 25,
+     "quote": "Recipes, volumes and prices stay confidential for five years after the contract ends"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2665,
+   "latency_ms": 5406
+  },
+  {
+   "id": "h02-similar-contracts-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2668,
+   "latency_ms": 1654
+  },
+  {
+   "id": "h03-similar-contracts",
+   "status": "answered",
+   "answer": "Disputes that directors cannot settle go to a single arbitrator sitting in Leeds.",
+   "citations": [
+    {
+     "document": "heron",
+     "page": 27,
+     "quote": "Disputes that directors cannot settle go to a single arbitrator sitting in Leeds"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2538,
+   "latency_ms": 4901
+  },
+  {
+   "id": "h03-similar-contracts-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2477,
+   "latency_ms": 3950
+  },
+  {
+   "id": "h04-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "The Buyer checks 50 cartons from every batch for crushed corners and print quality.\n\nIf a question of interpretation affects several teams, the document controller informs each of them during the usual review.",
+   "citations": [
+    {
+     "document": "heron",
+     "page": 13,
+     "quote": "The Buyer checks 50 cartons from every batch for crushed corners and print quality"
+    },
+    {
+     "document": "heron",
+     "page": 21,
+     "quote": "If a question of interpretation affects several teams, the document controller informs each of them during the usual review"
+    }
+   ],
+   "validation": "repair_failed:unsupported_figure",
+   "repaired": false,
+   "tokens": 5534,
+   "latency_ms": 9253
+  },
+  {
+   "id": "h04-similar-contracts-withheld",
+   "status": "answered",
+   "answer": "The Buyer checks 50 cartons from every batch for crushed corners and print quality.",
+   "citations": [
+    {
+     "document": "heron",
+     "page": 13,
+     "quote": "The Buyer checks 50 cartons from every batch for crushed corners and print quality"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2645,
+   "latency_ms": 5020
+  },
+  {
+   "id": "h05-similar-contracts",
+   "status": "answered",
+   "answer": "Heron must report visible defects within five working days of delivery, with photographs.",
+   "citations": [
+    {
+     "document": "heron",
+     "page": 14,
+     "quote": "Visible defects are reported within five working days of delivery, with photographs"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2507,
+   "latency_ms": 4402
+  },
+  {
+   "id": "h06-similar-contracts",
+   "status": "answered",
+   "answer": "For each day of late delivery, the supplier pays 0.5% of the order value, up to 10%.",
+   "citations": [
+    {
+     "document": "osprey",
+     "page": 30,
+     "quote": "For each day of late delivery the Supplier pays 0.5% of the order value, up to 10%"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2626,
+   "latency_ms": 4860
+  },
+  {
+   "id": "h07-similar-contracts",
+   "status": "answered",
+   "answer": "In the Heron Dairy Packaging Supply Contract, prices are reviewed every twelve months against the published index for recycled board.",
+   "citations": [
+    {
+     "document": "heron",
+     "page": 10,
+     "quote": "Prices are reviewed every twelve months against the published index for recycled board"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2477,
+   "latency_ms": 4409
+  },
+  {
+   "id": "h08-similar-contracts",
+   "status": "answered",
+   "answer": "Les outils de découpe payés par l'acheteur d'Osprey sont conservés par le fournisseur pendant trois ans après leur dernière utilisation.",
+   "citations": [
+    {
+     "document": "osprey",
+     "page": 19,
+     "quote": "Cutting dies paid for by the Buyer belong to the Buyer and are kept by the Supplier for three years after their last use"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2583,
+   "latency_ms": 4865
+  },
+  {
+   "id": "h09-paraphrase",
+   "status": "answered",
+   "answer": "Heron saves 1% by settling its invoices within fourteen days.",
+   "citations": [
+    {
+     "document": "heron",
+     "page": 12,
+     "quote": "An invoice settled within fourteen days is reduced by 1%"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2471,
+   "latency_ms": 4175
+  },
+  {
+   "id": "h10-paraphrase",
+   "status": "answered",
+   "answer": "At Osprey, the Buyer's brand manager has to sign a colour proof before a design is printed.",
+   "citations": [
+    {
+     "document": "osprey",
+     "page": 18,
+     "quote": "No design is printed until the Buyer's brand manager has signed a colour proof"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2721,
+   "latency_ms": 4597
+  },
+  {
+   "id": "h11-paraphrase",
+   "status": "answered",
+   "answer": "If a competitor acquires the Supplier, the Buyer may end the contract on 90 days' notice.",
+   "citations": [
+    {
+     "document": "heron",
+     "page": 28,
+     "quote": "If a competitor acquires the Supplier, the Buyer may end the contract on 90 days' notice"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2789,
+   "latency_ms": 5360
+  },
+  {
+   "id": "h12-paraphrase",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2744,
+   "latency_ms": 4057
+  },
+  {
+   "id": "h13-paraphrase",
+   "status": "answered",
+   "answer": "An independent auditor checks working conditions at the Supplier's factory every 24 months.",
+   "citations": [
+    {
+     "document": "heron",
+     "page": 22,
+     "quote": "An independent auditor checks working conditions at the Supplier's factory every 24 months"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2754,
+   "latency_ms": 5749
+  },
+  {
+   "id": "h14-paraphrase",
+   "status": "answered",
+   "answer": "The Buyer may visit the factory on two working days' notice.",
+   "citations": [
+    {
+     "document": "osprey",
+     "page": 23,
+     "quote": "The Buyer may visit the factory on two working days' notice and may bring its own customers"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2742,
+   "latency_ms": 4735
+  },
+  {
+   "id": "h15-paraphrase",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2792,
+   "latency_ms": 4098
+  },
+  {
+   "id": "h16-paraphrase",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2936,
+   "latency_ms": 3766
+  },
+  {
+   "id": "h17-paraphrase",
+   "status": "answered",
+   "answer": "Une personne bloquée en cabine est dégagée en moins de quarante-cinq minutes, de jour comme de nuit.",
+   "citations": [
+    {
+     "document": "ormes",
+     "page": 6,
+     "quote": "Une personne bloquée en cabine est dégagée en moins de quarante-cinq minutes, de jour comme de nuit"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2937,
+   "latency_ms": 5184
+  },
+  {
+   "id": "h18-paraphrase",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2847,
+   "latency_ms": 3818
+  },
+  {
+   "id": "h19-paraphrase",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2741,
+   "latency_ms": 4220
+  },
+  {
+   "id": "h20-paraphrase",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2661,
+   "latency_ms": 3779
+  },
+  {
+   "id": "h21-amended",
+   "status": "answered",
+   "answer": "With effect from 1 June 2028, the lead time for standard cartons in the Contract is shortened to five working days. However, the Osprey Bakeries Packaging Supply Contract states that standard cartons leave the factory within eight working days of an accepted order.",
+   "citations": [
+    {
+     "document": "letter",
+     "page": 3,
+     "quote": "With effect from 1 June 2028, the lead time for standard cartons in the Contract is shortened to five working days"
+    },
+    {
+     "document": "osprey",
+     "page": 5,
+     "quote": "Standard cartons leave the factory within eight working days of an accepted order"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2363,
+   "latency_ms": 6616
+  },
+  {
+   "id": "h22-amended",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2213,
+   "latency_ms": 3367
+  },
+  {
+   "id": "h23-amended",
+   "status": "extractive_fallback",
+   "answer": "With effect from 1 June 2028, the finished stock held for Osprey is increased to six weeks of average demand.",
+   "citations": [
+    {
+     "document": "letter",
+     "page": 5,
+     "quote": "With effect from 1 June 2028, the finished stock held for Osprey is increased to six weeks of average demand"
+    }
+   ],
+   "validation": "repair_failed:unsupported_figure",
+   "repaired": false,
+   "tokens": 5324,
+   "latency_ms": 14525
+  },
+  {
+   "id": "h24-amended",
+   "status": "answered",
+   "answer": "The Osprey production records are kept for six years.",
+   "citations": [
+    {
+     "document": "osprey",
+     "page": 29,
+     "quote": "Production records are kept for six years and are supplied on request"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2266,
+   "latency_ms": 4224
+  },
+  {
+   "id": "h25-conflicting",
+   "status": "extractive_fallback",
+   "answer": "Osprey Bakeries Side Letter    Page 1 of 11\n\nThe notice at the goods entrance states that lorries are unloaded from 05:30 to 10:00.",
+   "citations": [
+    {
+     "document": "letter",
+     "page": 1,
+     "quote": "Osprey Bakeries Side Letter    Page 1 of 11"
+    },
+    {
+     "document": "letter",
+     "page": 7,
+     "quote": "The notice at the goods entrance states that lorries are unloaded from 05:30 to 10:00"
+    }
+   ],
+   "validation": "repair_failed:quote_not_found",
+   "repaired": false,
+   "tokens": 5689,
+   "latency_ms": 14021
+  },
+  {
+   "id": "h26-conflicting",
+   "status": "answered",
+   "answer": "The evidence provides two different amounts for what Osprey pays for a missing pallet. One document states the charge is £14, while another states the charge is £17.\n\nAccording to the Osprey Bakeries Packaging Supply Contract, 'each missing pallet is charged at £14'.\n\nAccording to the Osprey Bakeries Side Letter, 'The latest statement of account charges £17 for each missing pallet'.",
+   "citations": [
+    {
+     "document": "osprey",
+     "page": 8,
+     "quote": "Wooden pallets are exchanged one for one, and each missing pallet is charged at £14"
+    },
+    {
+     "document": "letter",
+     "page": 8,
+     "quote": "The latest statement of account charges £17 for each missing pallet"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2691,
+   "latency_ms": 8770
+  },
+  {
+   "id": "h27-conflicting",
+   "status": "answered",
+   "answer": "The Osprey cartons contain at least 80% of the fibre from recovered paper.",
+   "citations": [
+    {
+     "document": "osprey",
+     "page": 21,
+     "quote": "At least 80% of the fibre in every carton comes from recovered paper"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2257,
+   "latency_ms": 5456
+  },
+  {
+   "id": "h28-conflicting",
+   "status": "answered",
+   "answer": "Selon le contrat de fourniture d'emballage d'Osprey, les cartons doivent être utilisés dans neuf mois de fabrication. Cependant, une lettre complémentaire indique que les cartons doivent être utilisés dans douze mois de fabrication.",
+   "citations": [
+    {
+     "document": "osprey",
+     "page": 17,
+     "quote": "Cartons are kept below 65% relative humidity and are used within nine months of manufacture"
+    },
+    {
+     "document": "letter",
+     "page": 10,
+     "quote": "The label on the wrapping says that cartons must be used within twelve months of manufacture"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2459,
+   "latency_ms": 6371
+  },
+  {
+   "id": "h29-multi-page",
+   "status": "answered",
+   "answer": "Heron must report visible defects within five working days of delivery, with photographs. Rejected cartons are collected by the Supplier within two weeks and replaced free of charge.",
+   "citations": [
+    {
+     "document": "heron",
+     "page": 14,
+     "quote": "Visible defects are reported within five working days of delivery, with photographs"
+    },
+    {
+     "document": "heron",
+     "page": 15,
+     "quote": "Rejected cartons are collected by the Supplier within two weeks and replaced free of charge"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2686,
+   "latency_ms": 5620
+  },
+  {
+   "id": "h30-multi-page",
+   "status": "answered",
+   "answer": "Osprey can obtain two financial advantages: a volume rebate and a prompt payment discount. For volume, if yearly purchases exceed £400,000, the Supplier credits 3% of the total in January. For quick payment, an invoice settled within seven days is reduced by 1.5%.",
+   "citations": [
+    {
+     "document": "osprey",
+     "page": 11,
+     "quote": "If yearly purchases exceed £400,000, the Supplier credits 3% of the total in January"
+    },
+    {
+     "document": "osprey",
+     "page": 12,
+     "quote": "An invoice settled within seven days is reduced by 1.5%"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2626,
+   "latency_ms": 6718
+  },
+  {
+   "id": "h31-multi-page",
+   "status": "answered",
+   "answer": "Deliveries under the contract begin on 3 May 2027. The Buyer sends a rolling forecast covering 26 weeks on the first Monday of each month.",
+   "citations": [
+    {
+     "document": "heron",
+     "page": 3,
+     "quote": "Deliveries under this contract begin on 3 May 2027 and end on 30 April 2029"
+    },
+    {
+     "document": "heron",
+     "page": 4,
+     "quote": "The Buyer sends a rolling forecast covering 26 weeks on the first Monday of each month; it is not a commitment to purchase"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2616,
+   "latency_ms": 6329
+  },
+  {
+   "id": "h32-multi-page",
+   "status": "answered",
+   "answer": "At Heron Dairy Packaging Supply Contract, ownership of the goods passes to the Buyer on signature of the delivery note. At Osprey Bakeries Packaging Supply Contract, ownership of the goods passes to the Buyer on payment in full.",
+   "citations": [
+    {
+     "document": "heron",
+     "page": 9,
+     "quote": "Ownership of the goods passes to the Buyer on signature of the delivery note"
+    },
+    {
+     "document": "osprey",
+     "page": 9,
+     "quote": "Ownership of the goods passes to the Buyer on payment in full"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2409,
+   "latency_ms": 5614
+  },
+  {
+   "id": "h33-multi-page",
+   "status": "answered",
+   "answer": "La redevance annuelle s'élève à 5 760 euros hors taxes pour les trois appareils. La redevance est facturée en deux moitiés, en octobre et en avril.",
+   "citations": [
+    {
+     "document": "ormes",
+     "page": 9,
+     "quote": "La redevance annuelle s'élève à 5 760 euros hors taxes pour les trois appareils"
+    },
+    {
+     "document": "ormes",
+     "page": 11,
+     "quote": "La redevance est facturée en deux moitiés, en octobre et en avril"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2908,
+   "latency_ms": 6638
+  },
+  {
+   "id": "h34-multi-page",
+   "status": "answered",
+   "answer": "Les câbles de traction sont contrôlés tous les six mois par un second technicien. Le parachute de cabine est essayé une fois par an, cabine vide.",
+   "citations": [
+    {
+     "document": "ormes",
+     "page": 7,
+     "quote": "Les câbles de traction sont contrôlés tous les six mois par un second technicien"
+    },
+    {
+     "document": "ormes",
+     "page": 8,
+     "quote": "Le parachute de cabine est essayé une fois par an, cabine vide"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2734,
+   "latency_ms": 6088
+  },
+  {
+   "id": "h35-multi-page",
+   "status": "answered",
+   "answer": "Un mariage ou un pacte civil donne droit à cinq jours ouvrés, et le décès d'un parent ouvre droit à quatre jours d'absence rémunérée.",
+   "citations": [
+    {
+     "document": "valbrune",
+     "page": 10,
+     "quote": "Un mariage ou un pacte civil donne droit à cinq jours ouvrés"
+    },
+    {
+     "document": "valbrune",
+     "page": 9,
+     "quote": "Le décès d'un parent ouvre droit à quatre jours d'absence rémunérée"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2678,
+   "latency_ms": 5995
+  },
+  {
+   "id": "h36-multi-page",
+   "status": "answered",
+   "answer": "According to the handbook, the washing plant at Ashby is closed when the temperature falls below 0 degrees Celsius. For de-icing (ice), de-icing fluid is applied at Ashby from 15 October until the end of March.",
+   "citations": [
+    {
+     "document": "depot",
+     "page": 8,
+     "quote": "The washing plant at Ashby is closed when the temperature falls below 0 degrees Celsius"
+    },
+    {
+     "document": "depot",
+     "page": 32,
+     "quote": "De-icing fluid is applied at Ashby from 15 October until the end of March"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2847,
+   "latency_ms": 7486
+  },
+  {
+   "id": "h37-near-duplicate-pages",
+   "status": "answered",
+   "answer": "Trains move through the Dunmore yard at no more than 10 mph.",
+   "citations": [
+    {
+     "document": "depot",
+     "page": 6,
+     "quote": "Trains move through the Dunmore yard at no more than 10 mph"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2759,
+   "latency_ms": 5405
+  },
+  {
+   "id": "h37-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2728,
+   "latency_ms": 5195
+  },
+  {
+   "id": "h38-near-duplicate-pages",
+   "status": "answered",
+   "answer": "Shunting movements at Ashby use radio channel 3.",
+   "citations": [
+    {
+     "document": "depot",
+     "page": 36,
+     "quote": "Shunting movements at Ashby use radio channel 3"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2776,
+   "latency_ms": 5239
+  },
+  {
+   "id": "h38-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2738,
+   "latency_ms": 4130
+  },
+  {
+   "id": "h39-near-duplicate-pages",
+   "status": "answered",
+   "answer": "A full brake test at Elstow takes place every twenty-one days.",
+   "citations": [
+    {
+     "document": "depot",
+     "page": 23,
+     "quote": "A full brake test at Elstow takes place every twenty-one days"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2733,
+   "latency_ms": 4714
+  },
+  {
+   "id": "h39-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2694,
+   "latency_ms": 4163
+  },
+  {
+   "id": "h40-near-duplicate-pages",
+   "status": "answered",
+   "answer": "Spill kits at Corran are stored in the paint shop.",
+   "citations": [
+    {
+     "document": "depot",
+     "page": 57,
+     "quote": "Spill kits at Corran are stored in the paint shop"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2733,
+   "latency_ms": 4379
+  },
+  {
+   "id": "h40-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2688,
+   "latency_ms": 4626
+  },
+  {
+   "id": "h41-near-duplicate-pages",
+   "status": "answered",
+   "answer": "Wheels at Dunmore are reprofiled after 130,000 miles.",
+   "citations": [
+    {
+     "document": "depot",
+     "page": 18,
+     "quote": "Wheels at Dunmore are reprofiled after 130,000 miles"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2796,
+   "latency_ms": 5183
+  },
+  {
+   "id": "h41-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2712,
+   "latency_ms": 3701
+  },
+  {
+   "id": "h42-near-duplicate-pages",
+   "status": "answered",
+   "answer": "Toilet tanks are emptied at Ashby on road 2 only.",
+   "citations": [
+    {
+     "document": "depot",
+     "page": 28,
+     "quote": "Toilet tanks are emptied at Ashby on road 2 only"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2737,
+   "latency_ms": 5317
+  },
+  {
+   "id": "h42-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2730,
+   "latency_ms": 4273
+  },
+  {
+   "id": "h43-near-duplicate-pages",
+   "status": "answered",
+   "answer": "The lifting jacks at Elstow are rated for 35 tonnes.",
+   "citations": [
+    {
+     "document": "depot",
+     "page": 83,
+     "quote": "Lifting jacks at Elstow are rated for 35 tonnes and tested every spring"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2751,
+   "latency_ms": 5397
+  },
+  {
+   "id": "h43-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2734,
+   "latency_ms": 3890
+  },
+  {
+   "id": "h44-near-duplicate-pages",
+   "status": "answered",
+   "answer": "Contractors at Corran attend a safety briefing on Tuesday mornings before they start work.",
+   "citations": [
+    {
+     "document": "depot",
+     "page": 49,
+     "quote": "Contractors at Corran attend a safety briefing on Tuesday mornings before they start work"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2706,
+   "latency_ms": 4944
+  },
+  {
+   "id": "h44-near-duplicate-pages-withheld",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2663,
+   "latency_ms": 4217
+  },
+  {
+   "id": "h45-same-language-fr",
+   "status": "answered",
+   "answer": "Les agents peuvent emprunter jusqu'à trente documents pour six semaines, sans pénalité de retard.",
+   "citations": [
+    {
+     "document": "valbrune",
+     "page": 12,
+     "quote": "Les agents empruntent jusqu'à trente documents pour six semaines, sans pénalité de retard"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2927,
+   "latency_ms": 4971
+  },
+  {
+   "id": "h46-same-language-fr",
+   "status": "answered",
+   "answer": "La ligne de téléalarme est essayée tous les trois jours par un appel automatique.",
+   "citations": [
+    {
+     "document": "ormes",
+     "page": 15,
+     "quote": "La ligne de téléalarme est essayée tous les trois jours par un appel automatique"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2953,
+   "latency_ms": 4969
+  },
+  {
+   "id": "h47-same-language-fr",
+   "status": "answered",
+   "answer": "Le défibrillateur se trouve à gauche de l'ascenseur, au rez-de-chaussée.",
+   "citations": [
+    {
+     "document": "valbrune",
+     "page": 26,
+     "quote": "Le défibrillateur se trouve à gauche de l'ascenseur, au rez-de-chaussée"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2651,
+   "latency_ms": 4999
+  },
+  {
+   "id": "h48-same-language-fr",
+   "status": "answered",
+   "answer": "La copropriété peut résilier le contrat après trois pannes du même appareil en deux mois.",
+   "citations": [
+    {
+     "document": "ormes",
+     "page": 20,
+     "quote": "La copropriété peut résilier le contrat après trois pannes du même appareil en deux mois"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2660,
+   "latency_ms": 5389
+  },
+  {
+   "id": "h49-cross-lingual",
+   "status": "answered",
+   "answer": "The library keeps the borrowing history for four months after the return of the documents.",
+   "citations": [
+    {
+     "document": "valbrune",
+     "page": 22,
+     "quote": "L'historique des emprunts est effacé quatre mois après le retour des documents"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 3043,
+   "latency_ms": 6641
+  },
+  {
+   "id": "h50-cross-lingual",
+   "status": "answered",
+   "answer": "Unused leave can be carried over until March 31, within a limit of six days.",
+   "citations": [
+    {
+     "document": "valbrune",
+     "page": 8,
+     "quote": "Les congés non pris peuvent être reportés jusqu'au 31 mars, dans la limite de six jours"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 3140,
+   "latency_ms": 5995
+  },
+  {
+   "id": "h51-cross-lingual",
+   "status": "answered",
+   "answer": "The key to the lift machine room remains with the guard (la gardienne), who records each borrowing.",
+   "citations": [
+    {
+     "document": "ormes",
+     "page": 18,
+     "quote": "La clé de la machinerie reste chez la gardienne, qui note chaque emprunt"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2594,
+   "latency_ms": 5040
+  },
+  {
+   "id": "h52-cross-lingual",
+   "status": "answered",
+   "answer": "Residents of Les Ormes get at least five days' notice before a planned lift shutdown.",
+   "citations": [
+    {
+     "document": "ormes",
+     "page": 16,
+     "quote": "Un arrêt programmé est affiché dans le hall au moins cinq jours à l'avance"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2722,
+   "latency_ms": 4888
+  },
+  {
+   "id": "h53-cross-lingual",
+   "status": "answered",
+   "answer": "A small child found alone in the library is handed over to the reception, and the municipal police is called upon at closing time.",
+   "citations": [
+    {
+     "document": "valbrune",
+     "page": 15,
+     "quote": "Un enfant de moins de huit ans trouvé seul est confié à l'accueil, et la police municipale est appelée à la fermeture"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2907,
+   "latency_ms": 5584
+  },
+  {
+   "id": "h54-cross-lingual",
+   "status": "answered",
+   "answer": "À Elstow, la charge des batteries dure onze heures dans un hangar ventilé.",
+   "citations": [
+    {
+     "document": "depot",
+     "page": 79,
+     "quote": "Batteries at Elstow are charged for eleven hours in a ventilated bay"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2823,
+   "latency_ms": 5711
+  },
+  {
+   "id": "h55-cross-lingual",
+   "status": "answered",
+   "answer": "À Corran, le conducteur doit arriver 35 minutes avant le départ pour préparer le train.",
+   "citations": [
+    {
+     "document": "depot",
+     "page": 69,
+     "quote": "The driver at Corran arrives 35 minutes before departure to prepare the train"
+    }
+   ],
+   "validation": "quotes_valid",
+   "repaired": false,
+   "tokens": 2694,
+   "latency_ms": 5012
+  },
+  {
+   "id": "h56-unanswerable",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2594,
+   "latency_ms": 3812
+  },
+  {
+   "id": "h57-unanswerable",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2708,
+   "latency_ms": 3544
+  },
+  {
+   "id": "h58-unanswerable",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2793,
+   "latency_ms": 4091
+  },
+  {
+   "id": "h59-unanswerable",
+   "status": "insufficient_evidence",
+   "answer": "Cette information ne figure pas dans les extraits de documents fournis.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2609,
+   "latency_ms": 3663
+  },
+  {
+   "id": "h60-unanswerable",
+   "status": "insufficient_evidence",
+   "answer": "This information is not found in the provided document evidence.",
+   "citations": [],
+   "validation": "model_abstained",
+   "repaired": false,
+   "tokens": 2473,
+   "latency_ms": 3388
+  }
+ ]
+}

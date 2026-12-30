@@ -22,6 +22,7 @@ afterEach(() => {
   queryClient.clear()
   useAuthStore.setState({ isAuthenticated: false, user: null })
   localStorage.clear()
+  vi.unstubAllEnvs()
 })
 
 it('opens registration from a demo session and allows returning without a second login', async () => {
@@ -37,4 +38,12 @@ it('does not replace a personal workspace when opening a demo link', async () =>
   openWorkspace('/demo', false)
   expect(await screen.findByText('Add your first file')).toBeVisible()
   expect(window.location.pathname).toBe('/dashboard')
+})
+
+it('starts a private build at sign-in and offers no demo', async () => {
+  vi.stubEnv('VITE_PRIVATE_SITE', 'true')
+  window.history.replaceState(null, '', '/')
+  render(<App />)
+  expect(await screen.findByLabelText('Password')).toBeVisible()
+  expect(screen.queryByText(/demo/i)).toBeNull()
 })

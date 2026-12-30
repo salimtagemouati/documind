@@ -1,6 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useInfiniteQuery, useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { Link } from 'react-router-dom'
 import { documentsApi, analyticsApi } from '../services/api'
 import { showApiError } from '../services/toasts'
 import { useAuthStore } from '../store/authStore'
@@ -11,17 +10,30 @@ import DocumentViewer from '../components/dashboard/DocumentViewer'
 import MultiDocViewer from '../components/dashboard/MultiDocViewer'
 import toast from 'react-hot-toast'
 import type { DocumentItem, UsageStats } from '../types'
-import Brand from '../components/Brand'
+import WorkspaceBar from '../components/WorkspaceBar'
+import UploadTarget from '../components/dashboard/UploadTarget'
+import { canUpload, useOrganization } from '../hooks/useOrganization'
+import { useSystemStatus } from '../hooks/useSystemStatus'
+import { audience } from '../services/access'
 import SampleLibrary from '../components/dashboard/SampleLibrary'
 import { rememberOriginal } from '../evidence/originals'
 import './workspace.css'
 
+/** A limit of 0 means there is none. */
+const ofLimit = (count: number, limit: number, noun: string) =>
+  limit ? `${count} of ${limit} ${noun}s` : `${count} ${noun}${count === 1 ? '' : 's'}`
+
 export default function Dashboard() {
-  const { user, logout } = useAuthStore()
+  const { user } = useAuthStore()
   const qc = useQueryClient()
   const isDemo = user?.is_demo ?? false
   const [selectedDocIds, setSelectedDocIds] = useState<string[]>([])
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const { isPrivate } = useSystemStatus()
+  const { organizations, organization } = useOrganization()
+  const [uploadTo, setUploadTo] = useState('')
+  // Switching organizations falls back to a personal upload instead of filing it with the previous one.
+  const uploadOrganization = organization && canUpload(organization) && uploadTo === organization.id ? organization.id : undefined
 
   const library = useInfiniteQuery({
     queryKey: ['documents'],
@@ -57,7 +69,7 @@ export default function Dashboard() {
 
   // Upload mutation
   const uploadMutation = useMutation({
-    mutationFn: (file: File) => documentsApi.upload(file),
+    mutationFn: (file: File) => documentsApi.upload(file, uploadOrganization),
     onSuccess: (res, file) => {
       qc.invalidateQueries({ queryKey: ['documents'] })
       qc.invalidateQueries({ queryKey: ['myStats'] })
@@ -101,22 +113,21 @@ export default function Dashboard() {
     setSelectedDocIds([])
   }
 
+  const upload = <>
+    {isPrivate && canUpload(organization) && organization && <UploadTarget organization={organization} value={uploadOrganization ?? ''} onChange={setUploadTo} />}
+    <UploadZone onDrop={file => uploadMutation.mutate(file)} loading={uploadMutation.isPending} />
+  </>
+
   return <div className="workspace">
-    <header className="workspace-bar">
-      <Brand />
-      <div>
-        <button type="button" className="link files-toggle" aria-expanded={sidebarOpen} aria-controls="files" onClick={() => setSidebarOpen(open => !open)}>
-          {sidebarOpen ? 'Close files' : 'Files'}
-        </button>
-        <span className="who">{isDemo ? 'Read-only demo' : user?.email}</span>
-        {isDemo && <Link className="link" to="/register">Create a workspace</Link>}
-        <button type="button" className="link" onClick={logout}>{isDemo ? 'Leave' : 'Sign out'}</button>
-      </div>
-    </header>
+    <WorkspaceBar>
+      <button type="button" className="link files-toggle" aria-expanded={sidebarOpen} aria-controls="files" onClick={() => setSidebarOpen(open => !open)}>
+        {sidebarOpen ? 'Close files' : 'Files'}
+      </button>
+    </WorkspaceBar>
 
     <div className="workspace-body">
       <aside id="files" className={sidebarOpen ? 'is-open' : ''} aria-label="Files">
-        {!isDemo && documents.length > 0 && <UploadZone onDrop={file => uploadMutation.mutate(file)} loading={uploadMutation.isPending} />}
+        {!isDemo && documents.length > 0 && upload}
         <DocumentList
           documents={documents}
           loading={library.isLoading}
@@ -127,13 +138,14 @@ export default function Dashboard() {
           onDelete={id => deleteMutation.mutate(id)}
           readOnly={isDemo}
           progressMap={progressMap}
+          audienceOf={isPrivate ? doc => audience(doc, organizations, user?.id).short : undefined}
         />
         {library.hasNextPage && <button type="button" className="link more" onClick={() => library.fetchNextPage()} disabled={library.isFetching}>
           {library.isFetchNextPageError ? 'Retry loading more' : library.isFetchingNextPage ? 'Loading…' : 'Load more documents'}
         </button>}
         {usage && <p className="usage">
-          {usage.documents_stored} of {usage.document_limit} files stored<br />
-          {usage.queries_today} of {usage.daily_query_limit} questions asked today
+          {ofLimit(usage.documents_stored, usage.document_limit, 'file')} stored<br />
+          {ofLimit(usage.queries_today, usage.daily_query_limit, 'question')} asked today
         </p>}
       </aside>
 
@@ -148,7 +160,8 @@ export default function Dashboard() {
             isDemo={isDemo}
           />
         ) : selectedDocs.length === 1 ? (
-          <DocumentViewer key={selectedDocs[0].id} doc={selectedDocs[0]} readOnly={isDemo} />
+          <DocumentViewer key={selectedDocs[0].id} doc={selectedDocs[0]} readOnly={isDemo} progress={progressMap[selectedDocs[0].id]}
+            audience={isPrivate ? audience(selectedDocs[0], organizations, user?.id).long : undefined} />
         ) : library.isLoadingError ? (
           <div className="notice is-bad" role="alert">
             <strong>Your files couldn’t be loaded</strong>
@@ -169,7 +182,7 @@ export default function Dashboard() {
               <h1>Add your first file</h1>
               <p>Once it’s read, ask a question and the answer opens at its page.</p>
             </div>
-            <UploadZone onDrop={file => uploadMutation.mutate(file)} loading={uploadMutation.isPending} />
+            {upload}
           </div>
         )}
       </main>
