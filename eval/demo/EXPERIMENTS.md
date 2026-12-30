@@ -41,3 +41,17 @@ Tuned on the development questions, on `near_misses.txt` (53 questions close to 
 | Answers with an extra passage beside the point | 28 of 53 | 3 of 38 |
 
 The two unsupported answers: "How much memory does a node need?" quoted the size of the MemTable, and "What is the maximum compensation?" quoted the wrong sentence about liability. Eleven answerable questions were declined, eight of them reworded or about several files.
+
+## Corrections after the held-out result
+
+The used held-out set is a regression check from here on.
+
+- "Send", "handled" and "respecter" counted as facts missing from the files. They are now ignored like "does".
+- "Restored" did not reach the entry "restore". Common endings are now removed before the lookup.
+- "What are the opening hours?" now accepts a sentence with two times of day.
+- Two items of the same list that fit equally well are quoted together.
+- Not corrected: rewordings that need two sentences or real understanding ("Is my computer covered against theft?").
+
+## Second freeze, written before the confirmation questions existed
+
+Answer code, same six files: `57324d7b9d5d305c1ad98005390f6228c64167f5416f71ee3de97a3f68db3de2`. The questions of `documind-demo-v2` are written after this record and run once.

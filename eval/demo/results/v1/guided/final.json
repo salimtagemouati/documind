@@ -1,0 +1,824 @@
+{
+ "dataset": "documind-demo-v1",
+ "dataset_sha256": "d1950d488172d5ea764caef18a051ed05eabdfe0e276a53924c8a8987aba576e",
+ "split": "guided",
+ "revision": "working tree",
+ "answer_code_sha256": "57324d7b9d5d305c1ad98005390f6228c64167f5416f71ee3de97a3f68db3de2",
+ "summary": {
+  "right_overall": [
+   30,
+   30
+  ],
+  "answerable_answered": [
+   27,
+   27
+  ],
+  "answerable_correct": [
+   27,
+   27
+  ],
+  "false_abstention": [
+   0,
+   27
+  ],
+  "incomplete": [
+   0,
+   27
+  ],
+  "unanswerable_declined": [
+   2,
+   2
+  ],
+  "unsupported": [
+   0,
+   30
+  ],
+  "unsupported_unrelated": [
+   0,
+   0
+  ],
+  "wrong_entity": [
+   0,
+   30
+  ],
+  "answers_with_unrelated_extra": [
+   1,
+   27
+  ],
+  "citations_valid": [
+   27,
+   27
+  ],
+  "latency_ms": {
+   "p50": 19.0,
+   "p95": 53.0
+  }
+ },
+ "grades": [
+  {
+   "id": "g01-example",
+   "category": "example",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g02-example",
+   "category": "example",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g03-example",
+   "category": "example",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g04-example",
+   "category": "example",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g05-example",
+   "category": "example",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g06-example",
+   "category": "example",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g07-suggestion",
+   "category": "suggestion",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g08-suggestion",
+   "category": "suggestion",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g09-suggestion",
+   "category": "suggestion",
+   "expect": "either",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g10-suggestion",
+   "category": "suggestion",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g11-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g12-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g13-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g14-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g15-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g16-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g17-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g18-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g19-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g20-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g21-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g22-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g23-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g24-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g25-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "g26-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g27-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g28-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g29-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "g30-starter",
+   "category": "starter",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  }
+ ],
+ "responses": [
+  {
+   "id": "g01-example",
+   "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 12.9,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "g02-example",
+   "answer": "The standard setup fee is $90. [Source 1, Page 1]\n\nProvider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 2]",
+   "status": "extractive",
+   "ms": 57.2,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "saas",
+     "page": null
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "g03-example",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 9.1,
+   "sources": []
+  },
+  {
+   "id": "g04-example",
+   "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
+   "status": "extractive",
+   "ms": 26.8,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g05-example",
+   "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
+   "status": "extractive",
+   "ms": 26.9,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g06-example",
+   "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]",
+   "status": "extractive",
+   "ms": 29.4,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g07-suggestion",
+   "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]\n\nEither party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 2]",
+   "status": "extractive",
+   "ms": 47.1,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "saas",
+     "page": null
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "g08-suggestion",
+   "answer": "The standard setup fee is $90. [Source 3, Page 1]\n\nTHE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 2]",
+   "status": "extractive",
+   "ms": 27.2,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "saas",
+     "page": null
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "g09-suggestion",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 37.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    },
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "g10-suggestion",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 53.0,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    },
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g11-starter",
+   "answer": "Installation includes an on-site setup visit and calibration. [Source 1, Page 1]\n\nThe warranty lasts 24 months from the installation date. [Source 2, Page 2]",
+   "status": "extractive",
+   "ms": 7.9,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "g12-starter",
+   "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 6.6,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "g13-starter",
+   "answer": "Installation includes an on-site setup visit and calibration. [Source 1, Page 1]\n\nThe laboratory receives one calibration visit each year at no charge. [Source 2, Page 2]",
+   "status": "extractive",
+   "ms": 8.0,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "g14-starter",
+   "answer": "Invoices are due within 30 days of issue. [Source 1, Page 1]\n\nLate balances carry interest of 1.5% per month. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 6.3,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "g15-starter",
+   "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 10.7,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "g16-starter",
+   "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]\n\n- 99.0% to 99.89% uptime: 10% credit of monthly fees. [Source 1]",
+   "status": "extractive",
+   "ms": 28.4,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g17-starter",
+   "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]",
+   "status": "extractive",
+   "ms": 30.8,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g18-starter",
+   "answer": "EXCEPT FOR WILLFUL MISCONDUCT, GROSS NEGLIGENCE, OR INDEMNIFICATION OBLIGATIONS UNDER SECTION 5, NEITHER PARTY SHALL BE LIABLE FOR INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF PROFITS, DATA, OR REVENUE. [Source 1]\n\nProvider shall defend, indemnify, and hold harmless Customer against any third-party claims, suits, or actions alleging that the CloudScale Platform infringes or misappropriates any copyright, patent, or trade secret, provided Customer gives prompt written notice and control of defense to Provider. [Source 1]",
+   "status": "extractive",
+   "ms": 16.8,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g19-starter",
+   "answer": "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 1]",
+   "status": "extractive",
+   "ms": 17.2,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g20-starter",
+   "answer": "This Agreement is governed by Delaware law without regard to conflict of law principles. [Source 1]",
+   "status": "extractive",
+   "ms": 23.9,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g21-starter",
+   "answer": "The architecture combines Log-Structured Merge-trees (LSM-trees) on individual storage nodes with a multi-group Raft consensus layer for distributed state machine replication. [Source 1]",
+   "status": "extractive",
+   "ms": 20.2,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g22-starter",
+   "answer": "- Quorum Write (W=2, R=2, N=3) guarantees strong consistency (linearizability) under network partitions not exceeding minority quorum. [Source 1]",
+   "status": "extractive",
+   "ms": 21.1,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g23-starter",
+   "answer": "The architecture combines Log-Structured Merge-trees (LSM-trees) on individual storage nodes with a multi-group Raft consensus layer for distributed state machine replication. [Source 1]",
+   "status": "extractive",
+   "ms": 19.6,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g24-starter",
+   "answer": "- Tiered Leveled Compaction periodically merges overlapping SSTable key ranges from L(i) into L(i+1). [Source 1]\n\n- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys. [Source 1]",
+   "status": "extractive",
+   "ms": 19.0,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g25-starter",
+   "answer": "Deletions are recorded by appending a tombstone entry to the MemTable. [Source 1]\n\n- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys. [Source 1]",
+   "status": "extractive",
+   "ms": 12.9,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g26-starter",
+   "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
+   "status": "extractive",
+   "ms": 12.7,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g27-starter",
+   "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]",
+   "status": "extractive",
+   "ms": 12.2,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g28-starter",
+   "answer": "ApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million. [Source 1]\n\n- Free Cash Flow conversion exceeding 22% of revenue. [Source 1]",
+   "status": "extractive",
+   "ms": 18.9,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g29-starter",
+   "answer": "Net Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules. [Source 1]",
+   "status": "extractive",
+   "ms": 12.1,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "g30-starter",
+   "answer": "- Adjusted EBITDA reached $31.6 million (22.2% EBITDA margin). [Source 1]",
+   "status": "extractive",
+   "ms": 10.6,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  }
+ ]
+}

@@ -28,7 +28,7 @@ PHRASES = {
 
 _GROUPS = """
 warranty guarantee garantie garantir garantit
-end terminate termination cancel cancellation ending resilier resiliation annuler annulation rompre rupture quitter partir
+end terminate termination cancel cancellation ending leave leaving resilier resiliation annuler annulation rompre rupture quitter partir
 notice preavis inadvance notify notification prevenir
 price cost fee charge tariff rate cout couter coute tarif prix frais montant
 pay payment payable paid payer paiement regler payable verser verse
@@ -47,7 +47,7 @@ debt dette dettes endettement
 cash tresorerie liquidites
 forecast guidance outlook projection project projects expect expected prevision previsions prevoir perspectives
 quarter quarterly trimestre trimestriel q1 q2 q3 q4
-subscription subscribe abonnement
+subscription subscribe abonnement membership adhesion
 membership member members adhesion adherent cotisation adherer
 support helpdesk assistance
 answer reply respond response repondre reponse
@@ -130,7 +130,7 @@ meal menu repas
 waiter waiters serveur serveurs
 burn burns brulure
 openinghours open closes close closed ferme ouvre ouvert
-free gratuit gratuite gratuitement
+free gratuit gratuite gratuitement included inclus
 size area surface superficie taille dimension
 published publication issued dated date publie publiee
 below under inferieur
@@ -161,7 +161,8 @@ use used uses using want wants need needs needed work works apply applies applie
 concern concerns regard regarding according concerning compare compared comparison difference differences versus vs
 document documents file files text page pages agreement agreements contract contracts report handbook policy
 company business firm organisation organization people person someone anyone everybody everyone employer myself yourself ourselves two both
-quick quickly brief thing things way ways example exactly number amount amounts figure figures value total time
+send sends sent handle handles handled deal dealt treat treated manage managed respect respecter envoyer envoie traiter traite
+quick quickly fast soon early brief thing things way ways example exactly number amount amounts figure figures value total time
 le la les un une des du de d l au aux en et ou mais donc si ce cet cette ces ca cela son sa ses leur leurs mon ma mes notre nos
 votre vos je j tu il elle on nous vous ils elles lui y se s me te m t ne n pas plus moins tres aussi deja encore
 est sont etait etaient etre ete a ont avait avoir ai as avons avez fait faire faut falloir peut peuvent peux pouvoir doit doivent

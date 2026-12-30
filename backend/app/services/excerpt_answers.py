@@ -69,7 +69,11 @@ def _stem(word: str) -> str:
 
 
 def _ideas(word: str) -> frozenset[int]:
-    return CONCEPTS.get(word) or CONCEPTS.get(_stem(word)) or frozenset()
+    for ending in ("", "s", "x", "es", "d", "ed", "ing", "ly"):  # restored, renewing
+        base = word[:len(word) - len(ending)]
+        if word.endswith(ending) and (not ending or len(base) > 3) and base in CONCEPTS:
+            return CONCEPTS[base]
+    return CONCEPTS.get(word[:-3] + "e", frozenset()) if word.endswith("ing") and len(word) > 6 else frozenset()
 
 
 def _trigrams(word: str) -> set[str]:
@@ -222,7 +226,7 @@ def _holds(kind: str | None, sentence: _Sentence, clause: str) -> bool:
         # A deposit may be a percentage. A price or a wage is not.
         return bool(_MONEY.search(text) or _PERCENT.search(text) and not _PRICED.search(_simplify(clause)))
     if kind == "often":
-        return scoping.states_frequency(sentence.text)
+        return scoping.states_frequency(sentence.text) or re.search(r"\binterv(?:al|alle)s?\b", text) is not None
     if kind == "size":
         return bool(_SIZE.search(text))
     if kind == "figure":
@@ -338,7 +342,9 @@ class _Reader:
         met = set()
         proper = {word for name in _NAME_RUN.findall(sentence.text) for word in _words(name)} - self.ordinary
         implied = _IMPLIED.get(kind or "", frozenset())
-        if implied and not _holds("money" if kind == "figure" else kind, sentence, ""):
+        if kind == "clock" and len(_CLOCK.findall(_simplify(sentence.text))) > 1:
+            implied = CONCEPTS["openinghours"]  # "Between 9:00 and 17:00"
+        elif implied and not _holds("money" if kind == "figure" else kind, sentence, ""):
             implied = frozenset()
         asked_names = {fold(name) for name in self.scope.names}
         halves = {part for word in re.findall(r"\w+-\w+", fold(sentence.text)) for part in word.split("-")
@@ -472,7 +478,9 @@ def _pick(ranked, terms, kind, topic) -> tuple[list[_Sentence], bool]:
             unclear = True
         else:
             rest = [item for item in own[1:] if item[2] - met]
-            picked += [item[1] for item in rest[:1]]
+            # Items of one list that fit equally well belong together: "To avoid this: - ... - ..."
+            siblings = [item for item in level if sentence.intro and item[1].intro == sentence.intro and kind is None]
+            picked += [item[1] for item in (rest or siblings)[:1]]
     return picked, unclear
 
 

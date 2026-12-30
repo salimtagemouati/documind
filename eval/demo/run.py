@@ -24,7 +24,7 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
-from grade import grade, summary  # noqa: E402
+from grade import grade, summary
 
 ANSWER_CODE = ("local_excerpts.py", "excerpt_answers.py", "excerpt_words.py", "ai_service.py", "rag_service.py", "scope.py")
 
@@ -79,6 +79,7 @@ async def ask_all(cases, documents):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--dataset", choices=("1", "2"), default="1")
     parser.add_argument("--split", choices=("guided", "dev", "heldout"), required=True)
     parser.add_argument("--name", required=True)
     parser.add_argument("--revision", help="run the application code of this git revision")
@@ -88,7 +89,7 @@ def main():
     options = parser.parse_args()
     if options.split == "heldout" and not options.allow_heldout:
         parser.error("the held-out split is scored once, with --allow-heldout")
-    raw = (HERE / "datasets/v1/dataset.json").read_bytes()
+    raw = (HERE / f"datasets/v{options.dataset}/dataset.json").read_bytes()
     dataset = json.loads(raw)
     documents = {item["id"]: item for item in dataset["documents"]}
     cases = [case for case in dataset["cases"] if case["split"] == options.split]
@@ -97,7 +98,8 @@ def main():
         app = ROOT / "backend"
         if options.revision:
             archive = subprocess.run(["git", "archive", options.revision, "backend/app"], cwd=ROOT, check=True, capture_output=True)
-            tarfile.open(fileobj=BytesIO(archive.stdout)).extractall(work, filter="data")
+            with tarfile.open(fileobj=BytesIO(archive.stdout)) as files:
+                files.extractall(work, filter="data")
             app = Path(work) / "backend"
         os.environ.update({
             "ENVIRONMENT": "test", "DATABASE_URL": f"sqlite+aiosqlite:///{work}/demo.db", "LLM_MODEL": "local/excerpts",
@@ -119,7 +121,7 @@ def main():
                       response["answer"][:230].replace("\n", " "))
     print(json.dumps(result))
     if not options.dry:
-        out = HERE / "results" / options.split
+        out = HERE / "results" / f"v{options.dataset}" / options.split
         out.mkdir(parents=True, exist_ok=True)
         (out / f"{options.name}.json").write_text(json.dumps({
             "dataset": dataset["name"], "dataset_sha256": hashlib.sha256(raw).hexdigest(), "split": options.split,
