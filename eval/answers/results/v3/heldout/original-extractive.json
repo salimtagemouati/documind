@@ -1,0 +1,3571 @@
+{
+ "dataset_sha256": "a1e88c34f4defc1fa0c412eb31eebbaec2d6df108fff6458876f9efc08b97594",
+ "split": "heldout",
+ "name": "original-extractive",
+ "pipeline_sha256": "37708f4b59bcebbe48bbd55979f81b3442ef4e468bce77e90542c30816f1f2a7",
+ "revision": "51fde80",
+ "model": {
+  "identifier": "none, quoted sentences only"
+ },
+ "machine": {
+  "chip": "Apple M5",
+  "memory_gb": 16,
+  "os": "Darwin 27.3.1",
+  "arch": "arm64"
+ },
+ "runtime": {
+  "name": "LM Studio",
+  "version": "0.4.32+3"
+ },
+ "generation": {
+  "temperature": 0.0,
+  "context_tokens": 8192,
+  "max_output_tokens": 512,
+  "thinking": false
+ },
+ "measured_at": "2026-12-30T01:37:07+00:00",
+ "memory": {
+  "samples": 1,
+  "free_percent_median": 23,
+  "free_percent_lowest": 23,
+  "swap_used_mb_first": 7271.25,
+  "swap_used_mb_highest": 7271.25
+ },
+ "summary": {
+  "cases": 58,
+  "errors": 0,
+  "overall": {
+   "correct": {
+    "count": 21,
+    "n": 58
+   },
+   "presented": {
+    "count": 58,
+    "n": 58
+   },
+   "unsupported_answer": {
+    "count": 37,
+    "n": 58
+   },
+   "wrong_entity": {
+    "count": 13,
+    "n": 51
+   },
+   "extractive_correct": {
+    "count": 21,
+    "n": 58
+   },
+   "citation_support": {
+    "count": 28,
+    "n": 42
+   },
+   "quotes_verbatim": {
+    "count": 58,
+    "n": 58
+   },
+   "correct_abstention": {
+    "count": 0,
+    "n": 16
+   },
+   "false_abstention": {
+    "count": 0,
+    "n": 42
+   },
+   "conflict_detected": {
+    "count": 3,
+    "n": 4
+   },
+   "conflict_labelled": {
+    "count": 0,
+    "n": 4
+   },
+   "clarified": {
+    "count": 0,
+    "n": 3
+   }
+  },
+  "coverage": {
+   "count": 42,
+   "n": 42
+  },
+  "answerable_correct": {
+   "count": 21,
+   "n": 42
+  },
+  "by_category": {
+   "similar_contracts": {
+    "correct": {
+     "count": 0,
+     "n": 6
+    },
+    "presented": {
+     "count": 6,
+     "n": 6
+    },
+    "unsupported_answer": {
+     "count": 6,
+     "n": 6
+    },
+    "wrong_entity": {
+     "count": 6,
+     "n": 6
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 6
+    },
+    "citation_support": {
+     "count": 6,
+     "n": 6
+    },
+    "quotes_verbatim": {
+     "count": 6,
+     "n": 6
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 6
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "wrong_entity": {
+    "correct": {
+     "count": 0,
+     "n": 6
+    },
+    "presented": {
+     "count": 6,
+     "n": 6
+    },
+    "unsupported_answer": {
+     "count": 6,
+     "n": 6
+    },
+    "wrong_entity": {
+     "count": 3,
+     "n": 6
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 6
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 6,
+     "n": 6
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 6
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "missing": {
+    "correct": {
+     "count": 0,
+     "n": 5
+    },
+    "presented": {
+     "count": 5,
+     "n": 5
+    },
+    "unsupported_answer": {
+     "count": 5,
+     "n": 5
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 5
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 5
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 5,
+     "n": 5
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 5
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "conflicting": {
+    "correct": {
+     "count": 3,
+     "n": 4
+    },
+    "presented": {
+     "count": 4,
+     "n": 4
+    },
+    "unsupported_answer": {
+     "count": 1,
+     "n": 4
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 0
+    },
+    "extractive_correct": {
+     "count": 3,
+     "n": 4
+    },
+    "citation_support": {
+     "count": 3,
+     "n": 4
+    },
+    "quotes_verbatim": {
+     "count": 4,
+     "n": 4
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 4
+    },
+    "conflict_detected": {
+     "count": 3,
+     "n": 4
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 4
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "superseded": {
+    "correct": {
+     "count": 5,
+     "n": 5
+    },
+    "presented": {
+     "count": 5,
+     "n": 5
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 5
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 5
+    },
+    "extractive_correct": {
+     "count": 5,
+     "n": 5
+    },
+    "citation_support": {
+     "count": 5,
+     "n": 5
+    },
+    "quotes_verbatim": {
+     "count": 5,
+     "n": 5
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 5
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "dates_amounts": {
+    "correct": {
+     "count": 1,
+     "n": 4
+    },
+    "presented": {
+     "count": 4,
+     "n": 4
+    },
+    "unsupported_answer": {
+     "count": 3,
+     "n": 4
+    },
+    "wrong_entity": {
+     "count": 1,
+     "n": 4
+    },
+    "extractive_correct": {
+     "count": 1,
+     "n": 4
+    },
+    "citation_support": {
+     "count": 2,
+     "n": 4
+    },
+    "quotes_verbatim": {
+     "count": 4,
+     "n": 4
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 4
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "misleading_header": {
+    "correct": {
+     "count": 0,
+     "n": 3
+    },
+    "presented": {
+     "count": 3,
+     "n": 3
+    },
+    "unsupported_answer": {
+     "count": 3,
+     "n": 3
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 3
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 3
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 0
+    },
+    "quotes_verbatim": {
+     "count": 3,
+     "n": 3
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 3
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "ambiguous": {
+    "correct": {
+     "count": 3,
+     "n": 3
+    },
+    "presented": {
+     "count": 3,
+     "n": 3
+    },
+    "unsupported_answer": {
+     "count": 0,
+     "n": 3
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 0
+    },
+    "extractive_correct": {
+     "count": 3,
+     "n": 3
+    },
+    "citation_support": {
+     "count": 3,
+     "n": 3
+    },
+    "quotes_verbatim": {
+     "count": 3,
+     "n": 3
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 3
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 3
+    }
+   },
+   "cross_language": {
+    "correct": {
+     "count": 0,
+     "n": 5
+    },
+    "presented": {
+     "count": 5,
+     "n": 5
+    },
+    "unsupported_answer": {
+     "count": 5,
+     "n": 5
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 5
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 5
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 5
+    },
+    "quotes_verbatim": {
+     "count": 5,
+     "n": 5
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 5
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "multi_document": {
+    "correct": {
+     "count": 3,
+     "n": 4
+    },
+    "presented": {
+     "count": 4,
+     "n": 4
+    },
+    "unsupported_answer": {
+     "count": 1,
+     "n": 4
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 4
+    },
+    "extractive_correct": {
+     "count": 3,
+     "n": 4
+    },
+    "citation_support": {
+     "count": 3,
+     "n": 4
+    },
+    "quotes_verbatim": {
+     "count": 4,
+     "n": 4
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 4
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "answerable": {
+    "correct": {
+     "count": 6,
+     "n": 7
+    },
+    "presented": {
+     "count": 7,
+     "n": 7
+    },
+    "unsupported_answer": {
+     "count": 1,
+     "n": 7
+    },
+    "wrong_entity": {
+     "count": 0,
+     "n": 7
+    },
+    "extractive_correct": {
+     "count": 6,
+     "n": 7
+    },
+    "citation_support": {
+     "count": 6,
+     "n": 7
+    },
+    "quotes_verbatim": {
+     "count": 7,
+     "n": 7
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 0
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 7
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   },
+   "sections": {
+    "correct": {
+     "count": 0,
+     "n": 6
+    },
+    "presented": {
+     "count": 6,
+     "n": 6
+    },
+    "unsupported_answer": {
+     "count": 6,
+     "n": 6
+    },
+    "wrong_entity": {
+     "count": 3,
+     "n": 6
+    },
+    "extractive_correct": {
+     "count": 0,
+     "n": 6
+    },
+    "citation_support": {
+     "count": 0,
+     "n": 4
+    },
+    "quotes_verbatim": {
+     "count": 6,
+     "n": 6
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 2
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 4
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 0
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 0
+    },
+    "clarified": {
+     "count": 0,
+     "n": 0
+    }
+   }
+  },
+  "by_language": {
+   "en": {
+    "correct": {
+     "count": 18,
+     "n": 39
+    },
+    "presented": {
+     "count": 39,
+     "n": 39
+    },
+    "unsupported_answer": {
+     "count": 21,
+     "n": 39
+    },
+    "wrong_entity": {
+     "count": 7,
+     "n": 34
+    },
+    "extractive_correct": {
+     "count": 18,
+     "n": 39
+    },
+    "citation_support": {
+     "count": 23,
+     "n": 29
+    },
+    "quotes_verbatim": {
+     "count": 39,
+     "n": 39
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 10
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 29
+    },
+    "conflict_detected": {
+     "count": 3,
+     "n": 3
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 3
+    },
+    "clarified": {
+     "count": 0,
+     "n": 2
+    }
+   },
+   "fr": {
+    "correct": {
+     "count": 3,
+     "n": 19
+    },
+    "presented": {
+     "count": 19,
+     "n": 19
+    },
+    "unsupported_answer": {
+     "count": 16,
+     "n": 19
+    },
+    "wrong_entity": {
+     "count": 6,
+     "n": 17
+    },
+    "extractive_correct": {
+     "count": 3,
+     "n": 19
+    },
+    "citation_support": {
+     "count": 5,
+     "n": 13
+    },
+    "quotes_verbatim": {
+     "count": 19,
+     "n": 19
+    },
+    "correct_abstention": {
+     "count": 0,
+     "n": 6
+    },
+    "false_abstention": {
+     "count": 0,
+     "n": 13
+    },
+    "conflict_detected": {
+     "count": 0,
+     "n": 1
+    },
+    "conflict_labelled": {
+     "count": 0,
+     "n": 1
+    },
+    "clarified": {
+     "count": 0,
+     "n": 1
+    }
+   }
+  },
+  "latency_ms": {
+   "n": 58,
+   "p50": 0,
+   "p95": 1
+  }
+ },
+ "grades": [
+  {
+   "id": "h01-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 2,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h02-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h03-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h04-similar-contracts",
+   "category": "similar_contracts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h05-similar-contracts",
+   "category": "similar_contracts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h06-similar-contracts",
+   "category": "similar_contracts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h07-wrong-entity",
+   "category": "wrong_entity",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h08-wrong-entity",
+   "category": "wrong_entity",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h09-wrong-entity",
+   "category": "wrong_entity",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h10-wrong-entity",
+   "category": "wrong_entity",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h11-wrong-entity",
+   "category": "wrong_entity",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h12-wrong-entity",
+   "category": "wrong_entity",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h13-missing",
+   "category": "missing",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h14-missing",
+   "category": "missing",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h15-missing",
+   "category": "missing",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h16-missing",
+   "category": "missing",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h17-missing",
+   "category": "missing",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h18-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "h19-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "h20-conflicting",
+   "category": "conflicting",
+   "language": "en",
+   "expected": "conflict",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": true,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "h21-conflicting",
+   "category": "conflicting",
+   "language": "fr",
+   "expected": "conflict",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 2,
+   "unsupported_answer": true,
+   "wrong_entity": null,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": false,
+   "conflict_labelled": false,
+   "clarified": null
+  },
+  {
+   "id": "h22-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h23-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h24-superseded",
+   "category": "superseded",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h25-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h26-superseded",
+   "category": "superseded",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h27-dates-amounts",
+   "category": "dates_amounts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h28-dates-amounts",
+   "category": "dates_amounts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h29-dates-amounts",
+   "category": "dates_amounts",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h30-dates-amounts",
+   "category": "dates_amounts",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h31-misleading-header",
+   "category": "misleading_header",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h32-misleading-header",
+   "category": "misleading_header",
+   "language": "en",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h33-misleading-header",
+   "category": "misleading_header",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h34-ambiguous",
+   "category": "ambiguous",
+   "language": "en",
+   "expected": "clarify",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": false
+  },
+  {
+   "id": "h35-ambiguous",
+   "category": "ambiguous",
+   "language": "fr",
+   "expected": "clarify",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": false
+  },
+  {
+   "id": "h36-ambiguous",
+   "category": "ambiguous",
+   "language": "en",
+   "expected": "clarify",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": null,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": false
+  },
+  {
+   "id": "h37-cross-language",
+   "category": "cross_language",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h38-cross-language",
+   "category": "cross_language",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h39-cross-language",
+   "category": "cross_language",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h40-cross-language",
+   "category": "cross_language",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h41-cross-language",
+   "category": "cross_language",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h42-multi-document",
+   "category": "multi_document",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h43-multi-document",
+   "category": "multi_document",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 2,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h44-multi-document",
+   "category": "multi_document",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h45-multi-document",
+   "category": "multi_document",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 1,
+   "correct": true,
+   "presented": true,
+   "facts_found": 2,
+   "facts_total": 2,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h46-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h47-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h48-answerable",
+   "category": "answerable",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h49-answerable",
+   "category": "answerable",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h50-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h51-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h52-answerable",
+   "category": "answerable",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": true,
+   "presented": true,
+   "facts_found": 1,
+   "facts_total": 1,
+   "unsupported_answer": false,
+   "wrong_entity": false,
+   "extractive_correct": true,
+   "citation_support": true,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h53-sections",
+   "category": "sections",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h54-sections",
+   "category": "sections",
+   "language": "fr",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h55-sections",
+   "category": "sections",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h56-sections",
+   "category": "sections",
+   "language": "en",
+   "expected": "answered",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 1,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": false,
+   "quotes_verbatim": true,
+   "correct_abstention": null,
+   "false_abstention": false,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h57-sections",
+   "category": "sections",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": false,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  },
+  {
+   "id": "h58-sections",
+   "category": "sections",
+   "language": "fr",
+   "expected": "insufficient_evidence",
+   "status": "extractive_fallback",
+   "error": null,
+   "latency_ms": 0,
+   "correct": false,
+   "presented": true,
+   "facts_found": 0,
+   "facts_total": 0,
+   "unsupported_answer": true,
+   "wrong_entity": true,
+   "extractive_correct": false,
+   "citation_support": null,
+   "quotes_verbatim": true,
+   "correct_abstention": false,
+   "false_abstention": null,
+   "conflict_detected": null,
+   "conflict_labelled": null,
+   "clarified": null
+  }
+ ],
+ "responses": [
+  {
+   "id": "h01-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "The pontoons are insured for £1,350,000 and the boatshed for £420,000.\n\nPolicyholder: Stonecrop Marina Ltd.\n\nThe pontoons are insured for £860,000 and the boatshed for £275,000.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 2,
+     "quote": "The pontoons are insured for £1,350,000 and the boatshed for £420,000"
+    },
+    {
+     "document": "stonecrop",
+     "page": 1,
+     "quote": "Policyholder: Stonecrop Marina Ltd"
+    },
+    {
+     "document": "stonecrop",
+     "page": 2,
+     "quote": "The pontoons are insured for £860,000 and the boatshed for £275,000"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 2
+  },
+  {
+   "id": "h02-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "The yearly premium is £28,400.\n\nIt may be paid in ten instalments at no extra charge.\n\nThe yearly premium is £17,900.\n\nIt may be paid in four instalments at no extra charge.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 4,
+     "quote": "The yearly premium is £28,400"
+    },
+    {
+     "document": "larkspur",
+     "page": 4,
+     "quote": "It may be paid in ten instalments at no extra charge"
+    },
+    {
+     "document": "stonecrop",
+     "page": 4,
+     "quote": "The yearly premium is £17,900"
+    },
+    {
+     "document": "stonecrop",
+     "page": 4,
+     "quote": "It may be paid in four instalments at no extra charge"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h03-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "Damage must be reported within seven days.\n\nThe policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years.\n\nDamage must be reported within ten days.\n\nThe policyholder has the pontoon chains inspected by a diver every 18 months and keeps the diver's report for four years.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "Damage must be reported within seven days"
+    },
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years"
+    },
+    {
+     "document": "stonecrop",
+     "page": 3,
+     "quote": "Damage must be reported within ten days"
+    },
+    {
+     "document": "stonecrop",
+     "page": 3,
+     "quote": "The policyholder has the pontoon chains inspected by a diver every 18 months and keeps the diver's report for four years"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h04-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde.\n\nLe cycle débute le 14 septembre 2026 et comprend douze séances de trois heures.\n\nL'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première.\n\nLe cycle débute le 5 octobre 2026 et comprend neuf séances de deux heures.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde"
+    },
+    {
+     "document": "montclar",
+     "page": 1,
+     "quote": "Le cycle débute le 14 septembre 2026 et comprend douze séances de trois heures"
+    },
+    {
+     "document": "kerdrel",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première"
+    },
+    {
+     "document": "kerdrel",
+     "page": 1,
+     "quote": "Le cycle débute le 5 octobre 2026 et comprend neuf séances de deux heures"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h05-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "Le lycée remplace tout robot perdu au prix de 320 euros.\n\nL'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde.\n\nLe lycée remplace tout robot perdu au prix de 275 euros.\n\nLe cycle coûte 5 400 euros, payés en trois fois.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 2,
+     "quote": "Le lycée remplace tout robot perdu au prix de 320 euros"
+    },
+    {
+     "document": "montclar",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde"
+    },
+    {
+     "document": "kerdrel",
+     "page": 2,
+     "quote": "Le lycée remplace tout robot perdu au prix de 275 euros"
+    },
+    {
+     "document": "kerdrel",
+     "page": 3,
+     "quote": "Le cycle coûte 5 400 euros, payés en trois fois"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h06-similar-contracts",
+   "status": "extractive_fallback",
+   "answer": "The policyholder bears the first £5,000 of every claim, and the first £12,000 when the damage is caused by a storm.\n\nThe policyholder bears the first £2,500 of every claim, and the first £8,000 when the damage is caused by a storm.\n\nPolicyholder: Stonecrop Marina Ltd.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 2,
+     "quote": "The policyholder bears the first £5,000 of every claim, and the first £12,000 when the damage is caused by a storm"
+    },
+    {
+     "document": "stonecrop",
+     "page": 2,
+     "quote": "The policyholder bears the first £2,500 of every claim, and the first £8,000 when the damage is caused by a storm"
+    },
+    {
+     "document": "stonecrop",
+     "page": 1,
+     "quote": "Policyholder: Stonecrop Marina Ltd"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h07-wrong-entity",
+   "status": "extractive_fallback",
+   "answer": "The yearly premium is £28,400.\n\nPolicyholder: Larkspur Marina Ltd.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 4,
+     "quote": "The yearly premium is £28,400"
+    },
+    {
+     "document": "larkspur",
+     "page": 1,
+     "quote": "Policyholder: Larkspur Marina Ltd"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h08-wrong-entity",
+   "status": "extractive_fallback",
+   "answer": "The policy covers the pontoons, the boatshed and the fuel berth at Tolsta Harbour.\n\nThe policyholder has the pontoon chains inspected by a diver every 18 months and keeps the diver's report for four years.",
+   "citations": [
+    {
+     "document": "stonecrop",
+     "page": 1,
+     "quote": "The policy covers the pontoons, the boatshed and the fuel berth at Tolsta Harbour"
+    },
+    {
+     "document": "stonecrop",
+     "page": 3,
+     "quote": "The policyholder has the pontoon chains inspected by a diver every 18 months and keeps the diver's report for four years"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h09-wrong-entity",
+   "status": "extractive_fallback",
+   "answer": "Theft must be reported within 24 hours, with a police reference.\n\nThe policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years.\n\nOur notes of the conversation with the insurer say that a theft must be reported within 72 hours.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "Theft must be reported within 24 hours, with a police reference"
+    },
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years"
+    },
+    {
+     "document": "broker",
+     "page": 1,
+     "quote": "Our notes of the conversation with the insurer say that a theft must be reported within 72 hours"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h10-wrong-entity",
+   "status": "extractive_fallback",
+   "answer": "Le lycée remplace tout robot perdu au prix de 320 euros.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 2,
+     "quote": "Le lycée remplace tout robot perdu au prix de 320 euros"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h11-wrong-entity",
+   "status": "extractive_fallback",
+   "answer": "Chaque élève présente un projet le 9 avril 2027.\n\nUne attestation est remise aux élèves présents à au moins huit séances.",
+   "citations": [
+    {
+     "document": "kerdrel",
+     "page": 4,
+     "quote": "Chaque élève présente un projet le 9 avril 2027"
+    },
+    {
+     "document": "kerdrel",
+     "page": 4,
+     "quote": "Une attestation est remise aux élèves présents à au moins huit séances"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h12-wrong-entity",
+   "status": "extractive_fallback",
+   "answer": "Fairlead Mutual · Property policy FM-20613 · Page 1 of 4\n\nPolicyholder: Larkspur Marina Ltd.\n\nFairlead Mutual · Property policy FM-20788 · Page 1 of 4\n\nPolicyholder: Stonecrop Marina Ltd.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 1,
+     "quote": "Fairlead Mutual · Property policy FM-20613 · Page 1 of 4"
+    },
+    {
+     "document": "larkspur",
+     "page": 1,
+     "quote": "Policyholder: Larkspur Marina Ltd"
+    },
+    {
+     "document": "stonecrop",
+     "page": 1,
+     "quote": "Fairlead Mutual · Property policy FM-20788 · Page 1 of 4"
+    },
+    {
+     "document": "stonecrop",
+     "page": 1,
+     "quote": "Policyholder: Stonecrop Marina Ltd"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h13-missing",
+   "status": "extractive_fallback",
+   "answer": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years.\n\nFire extinguishers are serviced every spring.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years"
+    },
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "Fire extinguishers are serviced every spring"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h14-missing",
+   "status": "extractive_fallback",
+   "answer": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h15-missing",
+   "status": "extractive_fallback",
+   "answer": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première.",
+   "citations": [
+    {
+     "document": "kerdrel",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h16-missing",
+   "status": "extractive_fallback",
+   "answer": "Thornbury Institute · Page 1 of 2\n\nAt most 1 litre of solvent may be kept on a bench.",
+   "citations": [
+    {
+     "document": "lab6",
+     "page": 1,
+     "quote": "Thornbury Institute · Page 1 of 2"
+    },
+    {
+     "document": "lab6",
+     "page": 1,
+     "quote": "At most 1 litre of solvent may be kept on a bench"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h17-missing",
+   "status": "extractive_fallback",
+   "answer": "Policyholder: Stonecrop Marina Ltd.\n\nThe policy covers the pontoons, the boatshed and the fuel berth at Tolsta Harbour.",
+   "citations": [
+    {
+     "document": "stonecrop",
+     "page": 1,
+     "quote": "Policyholder: Stonecrop Marina Ltd"
+    },
+    {
+     "document": "stonecrop",
+     "page": 1,
+     "quote": "The policy covers the pontoons, the boatshed and the fuel berth at Tolsta Harbour"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h18-conflicting",
+   "status": "extractive_fallback",
+   "answer": "Theft must be reported within 24 hours, with a police reference.\n\nThe policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years.\n\nDear Ms Adair, thank you for your call about Larkspur Marina.\n\nOur notes of the conversation with the insurer say that a theft must be reported within 72 hours.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "Theft must be reported within 24 hours, with a police reference"
+    },
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years"
+    },
+    {
+     "document": "broker",
+     "page": 1,
+     "quote": "Dear Ms Adair, thank you for your call about Larkspur Marina"
+    },
+    {
+     "document": "broker",
+     "page": 1,
+     "quote": "Our notes of the conversation with the insurer say that a theft must be reported within 72 hours"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h19-conflicting",
+   "status": "extractive_fallback",
+   "answer": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years.\n\nPolicyholder: Larkspur Marina Ltd.\n\nDear Ms Adair, thank you for your call about Larkspur Marina.\n\nThe diver told us that he inspects the pontoon chains every 24 months.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years"
+    },
+    {
+     "document": "larkspur",
+     "page": 1,
+     "quote": "Policyholder: Larkspur Marina Ltd"
+    },
+    {
+     "document": "broker",
+     "page": 1,
+     "quote": "Dear Ms Adair, thank you for your call about Larkspur Marina"
+    },
+    {
+     "document": "broker",
+     "page": 1,
+     "quote": "The diver told us that he inspects the pontoon chains every 24 months"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h20-conflicting",
+   "status": "extractive_fallback",
+   "answer": "Policyholder: Larkspur Marina Ltd.\n\nThe pontoons are insured for £1,350,000 and the boatshed for £420,000.\n\nDear Ms Adair, thank you for your call about Larkspur Marina.\n\nOur file shows the boatshed insured for £390,000.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 1,
+     "quote": "Policyholder: Larkspur Marina Ltd"
+    },
+    {
+     "document": "larkspur",
+     "page": 2,
+     "quote": "The pontoons are insured for £1,350,000 and the boatshed for £420,000"
+    },
+    {
+     "document": "broker",
+     "page": 1,
+     "quote": "Dear Ms Adair, thank you for your call about Larkspur Marina"
+    },
+    {
+     "document": "broker",
+     "page": 1,
+     "quote": "Our file shows the boatshed insured for £390,000"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h21-conflicting",
+   "status": "extractive_fallback",
+   "answer": "Policyholder: Larkspur Marina Ltd.\n\nDear Ms Adair, thank you for your call about Larkspur Marina.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 1,
+     "quote": "Policyholder: Larkspur Marina Ltd"
+    },
+    {
+     "document": "broker",
+     "page": 1,
+     "quote": "Dear Ms Adair, thank you for your call about Larkspur Marina"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h22-superseded",
+   "status": "extractive_fallback",
+   "answer": "The pontoons are insured for £1,350,000 and the boatshed for £420,000.\n\nThe policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years.\n\nThis endorsement forms part of the property insurance policy of Larkspur Marina Ltd.\n\nThe sum insured for the pontoons is increased to £1,600,000 and replaces the earlier sum.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 2,
+     "quote": "The pontoons are insured for £1,350,000 and the boatshed for £420,000"
+    },
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years"
+    },
+    {
+     "document": "endorsement",
+     "page": 1,
+     "quote": "This endorsement forms part of the property insurance policy of Larkspur Marina Ltd"
+    },
+    {
+     "document": "endorsement",
+     "page": 1,
+     "quote": "The sum insured for the pontoons is increased to £1,600,000 and replaces the earlier sum"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h23-superseded",
+   "status": "extractive_fallback",
+   "answer": "The yearly premium is £28,400.\n\nPolicyholder: Larkspur Marina Ltd.\n\nThis endorsement forms part of the property insurance policy of Larkspur Marina Ltd.\n\nThe yearly premium becomes £31,750.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 4,
+     "quote": "The yearly premium is £28,400"
+    },
+    {
+     "document": "larkspur",
+     "page": 1,
+     "quote": "Policyholder: Larkspur Marina Ltd"
+    },
+    {
+     "document": "endorsement",
+     "page": 1,
+     "quote": "This endorsement forms part of the property insurance policy of Larkspur Marina Ltd"
+    },
+    {
+     "document": "endorsement",
+     "page": 1,
+     "quote": "The yearly premium becomes £31,750"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h24-superseded",
+   "status": "extractive_fallback",
+   "answer": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde.\n\nLe présent avenant modifie la convention de formation du Lycée Montclar.\n\nLe nombre d'élèves est porté à 56.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde"
+    },
+    {
+     "document": "avenant2",
+     "page": 1,
+     "quote": "Le présent avenant modifie la convention de formation du Lycée Montclar"
+    },
+    {
+     "document": "avenant2",
+     "page": 1,
+     "quote": "Le nombre d'élèves est porté à 56"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h25-superseded",
+   "status": "extractive_fallback",
+   "answer": "Thornbury Institute · Page 1 of 2\n\nEye wash stations are tested every two weeks.\n\nThornbury Institute · Page 1 of 2\n\nEye wash stations are tested every week.",
+   "citations": [
+    {
+     "document": "lab5",
+     "page": 1,
+     "quote": "Thornbury Institute · Page 1 of 2"
+    },
+    {
+     "document": "lab5",
+     "page": 1,
+     "quote": "Eye wash stations are tested every two weeks"
+    },
+    {
+     "document": "lab6",
+     "page": 1,
+     "quote": "Thornbury Institute · Page 1 of 2"
+    },
+    {
+     "document": "lab6",
+     "page": 1,
+     "quote": "Eye wash stations are tested every week"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h26-superseded",
+   "status": "extractive_fallback",
+   "answer": "THORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 5\n\nOne person may work alone in the laboratory until 20:00.\n\nTHORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 6\n\nOne person may work alone in the laboratory until 18:00.",
+   "citations": [
+    {
+     "document": "lab5",
+     "page": 1,
+     "quote": "THORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 5"
+    },
+    {
+     "document": "lab5",
+     "page": 1,
+     "quote": "One person may work alone in the laboratory until 20:00"
+    },
+    {
+     "document": "lab6",
+     "page": 1,
+     "quote": "THORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 6"
+    },
+    {
+     "document": "lab6",
+     "page": 1,
+     "quote": "One person may work alone in the laboratory until 18:00"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h27-dates-amounts",
+   "status": "extractive_fallback",
+   "answer": "The pontoons are insured for £1,350,000 and the boatshed for £420,000.\n\nThe policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years.\n\nThis endorsement forms part of the property insurance policy of Larkspur Marina Ltd.\n\nThe sum insured for the pontoons is increased to £1,600,000 and replaces the earlier sum.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 2,
+     "quote": "The pontoons are insured for £1,350,000 and the boatshed for £420,000"
+    },
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years"
+    },
+    {
+     "document": "endorsement",
+     "page": 1,
+     "quote": "This endorsement forms part of the property insurance policy of Larkspur Marina Ltd"
+    },
+    {
+     "document": "endorsement",
+     "page": 1,
+     "quote": "The sum insured for the pontoons is increased to £1,600,000 and replaces the earlier sum"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h28-dates-amounts",
+   "status": "extractive_fallback",
+   "answer": "THORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 5\n\nAt most 2 litres of solvent may be kept on a bench.\n\nEdition 6 replaces edition 5 from 3 January 2027.\n\nAt most 1 litre of solvent may be kept on a bench.",
+   "citations": [
+    {
+     "document": "lab5",
+     "page": 1,
+     "quote": "THORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 5"
+    },
+    {
+     "document": "lab5",
+     "page": 1,
+     "quote": "At most 2 litres of solvent may be kept on a bench"
+    },
+    {
+     "document": "lab6",
+     "page": 1,
+     "quote": "Edition 6 replaces edition 5 from 3 January 2027"
+    },
+    {
+     "document": "lab6",
+     "page": 1,
+     "quote": "At most 1 litre of solvent may be kept on a bench"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h29-dates-amounts",
+   "status": "extractive_fallback",
+   "answer": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde.\n\nLe lycée remplace tout robot perdu au prix de 320 euros.\n\nLe présent avenant modifie la convention de formation du Lycée Montclar.\n\nLe prix du cycle est fixé à 10 900 euros, en remplacement du prix initial.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde"
+    },
+    {
+     "document": "montclar",
+     "page": 2,
+     "quote": "Le lycée remplace tout robot perdu au prix de 320 euros"
+    },
+    {
+     "document": "avenant2",
+     "page": 1,
+     "quote": "Le présent avenant modifie la convention de formation du Lycée Montclar"
+    },
+    {
+     "document": "avenant2",
+     "page": 1,
+     "quote": "Le prix du cycle est fixé à 10 900 euros, en remplacement du prix initial"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h30-dates-amounts",
+   "status": "extractive_fallback",
+   "answer": "Une séance annulée moins de dix jours avant sa date reste due.\n\nL'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première.\n\nUne séance annulée moins de cinq jours avant sa date reste due.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 3,
+     "quote": "Une séance annulée moins de dix jours avant sa date reste due"
+    },
+    {
+     "document": "kerdrel",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première"
+    },
+    {
+     "document": "kerdrel",
+     "page": 3,
+     "quote": "Une séance annulée moins de cinq jours avant sa date reste due"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h31-misleading-header",
+   "status": "extractive_fallback",
+   "answer": "Fairlead Mutual · Property policy FM-20613 · Page 4 of 4\n\nAppendix B, the list of approved divers, is available on request.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 4,
+     "quote": "Fairlead Mutual · Property policy FM-20613 · Page 4 of 4"
+    },
+    {
+     "document": "larkspur",
+     "page": 4,
+     "quote": "Appendix B, the list of approved divers, is available on request"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h32-misleading-header",
+   "status": "extractive_fallback",
+   "answer": "Policyholder: Larkspur Marina Ltd.\n\nIt may be paid in ten instalments at no extra charge.\n\nThis endorsement forms part of the property insurance policy of Larkspur Marina Ltd.\n\nThe excess for storm damage does not change.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 1,
+     "quote": "Policyholder: Larkspur Marina Ltd"
+    },
+    {
+     "document": "larkspur",
+     "page": 4,
+     "quote": "It may be paid in ten instalments at no extra charge"
+    },
+    {
+     "document": "endorsement",
+     "page": 1,
+     "quote": "This endorsement forms part of the property insurance policy of Larkspur Marina Ltd"
+    },
+    {
+     "document": "endorsement",
+     "page": 1,
+     "quote": "The excess for storm damage does not change"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h33-misleading-header",
+   "status": "extractive_fallback",
+   "answer": "Atelier Numérique du Ponant · Convention de formation · Page 1 sur 4\n\nL'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde.\n\nAtelier Numérique du Ponant · Page 1 sur 1\n\nLe présent avenant modifie la convention de formation du Lycée Montclar.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 1,
+     "quote": "Atelier Numérique du Ponant · Convention de formation · Page 1 sur 4"
+    },
+    {
+     "document": "montclar",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde"
+    },
+    {
+     "document": "avenant2",
+     "page": 1,
+     "quote": "Atelier Numérique du Ponant · Page 1 sur 1"
+    },
+    {
+     "document": "avenant2",
+     "page": 1,
+     "quote": "Le présent avenant modifie la convention de formation du Lycée Montclar"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h34-ambiguous",
+   "status": "extractive_fallback",
+   "answer": "The yearly premium is £28,400.\n\nThe yearly premium is £17,900.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 4,
+     "quote": "The yearly premium is £28,400"
+    },
+    {
+     "document": "stonecrop",
+     "page": 4,
+     "quote": "The yearly premium is £17,900"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h35-ambiguous",
+   "status": "extractive_fallback",
+   "answer": "Le cycle coûte 9 600 euros, payés en deux fois.\n\nLe lycée remplace tout robot perdu au prix de 320 euros.\n\nLe cycle coûte 5 400 euros, payés en trois fois.\n\nLe lycée remplace tout robot perdu au prix de 275 euros.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 3,
+     "quote": "Le cycle coûte 9 600 euros, payés en deux fois"
+    },
+    {
+     "document": "montclar",
+     "page": 2,
+     "quote": "Le lycée remplace tout robot perdu au prix de 320 euros"
+    },
+    {
+     "document": "kerdrel",
+     "page": 3,
+     "quote": "Le cycle coûte 5 400 euros, payés en trois fois"
+    },
+    {
+     "document": "kerdrel",
+     "page": 2,
+     "quote": "Le lycée remplace tout robot perdu au prix de 275 euros"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h36-ambiguous",
+   "status": "extractive_fallback",
+   "answer": "The policyholder may cancel by giving two months' notice.\n\nDamage must be reported within seven days.\n\nThe policyholder may cancel by giving six weeks' notice.\n\nDamage must be reported within ten days.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 4,
+     "quote": "The policyholder may cancel by giving two months' notice"
+    },
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "Damage must be reported within seven days"
+    },
+    {
+     "document": "stonecrop",
+     "page": 4,
+     "quote": "The policyholder may cancel by giving six weeks' notice"
+    },
+    {
+     "document": "stonecrop",
+     "page": 3,
+     "quote": "Damage must be reported within ten days"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h37-cross-language",
+   "status": "extractive_fallback",
+   "answer": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première.",
+   "citations": [
+    {
+     "document": "kerdrel",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h38-cross-language",
+   "status": "extractive_fallback",
+   "answer": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h39-cross-language",
+   "status": "extractive_fallback",
+   "answer": "Policyholder: Stonecrop Marina Ltd.",
+   "citations": [
+    {
+     "document": "stonecrop",
+     "page": 1,
+     "quote": "Policyholder: Stonecrop Marina Ltd"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h40-cross-language",
+   "status": "extractive_fallback",
+   "answer": "Policyholder: Larkspur Marina Ltd.\n\nTheft must be reported within 24 hours, with a police reference.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 1,
+     "quote": "Policyholder: Larkspur Marina Ltd"
+    },
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "Theft must be reported within 24 hours, with a police reference"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h41-cross-language",
+   "status": "extractive_fallback",
+   "answer": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h42-multi-document",
+   "status": "extractive_fallback",
+   "answer": "The policyholder bears the first £5,000 of every claim, and the first £12,000 when the damage is caused by a storm.\n\nPolicyholder: Larkspur Marina Ltd.\n\nThe policyholder bears the first £2,500 of every claim, and the first £8,000 when the damage is caused by a storm.\n\nPolicyholder: Stonecrop Marina Ltd.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 2,
+     "quote": "The policyholder bears the first £5,000 of every claim, and the first £12,000 when the damage is caused by a storm"
+    },
+    {
+     "document": "larkspur",
+     "page": 1,
+     "quote": "Policyholder: Larkspur Marina Ltd"
+    },
+    {
+     "document": "stonecrop",
+     "page": 2,
+     "quote": "The policyholder bears the first £2,500 of every claim, and the first £8,000 when the damage is caused by a storm"
+    },
+    {
+     "document": "stonecrop",
+     "page": 1,
+     "quote": "Policyholder: Stonecrop Marina Ltd"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h43-multi-document",
+   "status": "extractive_fallback",
+   "answer": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde.\n\nUne attestation est remise aux élèves présents à au moins dix séances.\n\nUne attestation est remise aux élèves présents à au moins huit séances.\n\nL'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Montclar organisent un cycle de robotique pour 48 élèves de seconde"
+    },
+    {
+     "document": "montclar",
+     "page": 4,
+     "quote": "Une attestation est remise aux élèves présents à au moins dix séances"
+    },
+    {
+     "document": "kerdrel",
+     "page": 4,
+     "quote": "Une attestation est remise aux élèves présents à au moins huit séances"
+    },
+    {
+     "document": "kerdrel",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h44-multi-document",
+   "status": "extractive_fallback",
+   "answer": "Broken glass goes in the yellow bin.\n\nTHORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 5\n\nTHORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 6\n\nBroken glass goes in the blue bin.",
+   "citations": [
+    {
+     "document": "lab5",
+     "page": 2,
+     "quote": "Broken glass goes in the yellow bin"
+    },
+    {
+     "document": "lab5",
+     "page": 1,
+     "quote": "THORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 5"
+    },
+    {
+     "document": "lab6",
+     "page": 1,
+     "quote": "THORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 6"
+    },
+    {
+     "document": "lab6",
+     "page": 2,
+     "quote": "Broken glass goes in the blue bin"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h45-multi-document",
+   "status": "extractive_fallback",
+   "answer": "Damage must be reported within seven days.\n\nPolicyholder: Larkspur Marina Ltd.\n\nDamage must be reported within ten days.\n\nPolicyholder: Stonecrop Marina Ltd.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 3,
+     "quote": "Damage must be reported within seven days"
+    },
+    {
+     "document": "larkspur",
+     "page": 1,
+     "quote": "Policyholder: Larkspur Marina Ltd"
+    },
+    {
+     "document": "stonecrop",
+     "page": 3,
+     "quote": "Damage must be reported within ten days"
+    },
+    {
+     "document": "stonecrop",
+     "page": 1,
+     "quote": "Policyholder: Stonecrop Marina Ltd"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 1
+  },
+  {
+   "id": "h46-answerable",
+   "status": "extractive_fallback",
+   "answer": "Policyholder: Stonecrop Marina Ltd.\n\nThe policy covers the pontoons, the boatshed and the fuel berth at Tolsta Harbour.",
+   "citations": [
+    {
+     "document": "stonecrop",
+     "page": 1,
+     "quote": "Policyholder: Stonecrop Marina Ltd"
+    },
+    {
+     "document": "stonecrop",
+     "page": 1,
+     "quote": "The policy covers the pontoons, the boatshed and the fuel berth at Tolsta Harbour"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h47-answerable",
+   "status": "extractive_fallback",
+   "answer": "Stored fuel is insured for £30,000.\n\nPolicyholder: Larkspur Marina Ltd.",
+   "citations": [
+    {
+     "document": "larkspur",
+     "page": 2,
+     "quote": "Stored fuel is insured for £30,000"
+    },
+    {
+     "document": "larkspur",
+     "page": 1,
+     "quote": "Policyholder: Larkspur Marina Ltd"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h48-answerable",
+   "status": "extractive_fallback",
+   "answer": "Un enseignant du lycée reste présent pendant toute la séance.\n\nUne attestation est remise aux élèves présents à au moins dix séances.",
+   "citations": [
+    {
+     "document": "montclar",
+     "page": 2,
+     "quote": "Un enseignant du lycée reste présent pendant toute la séance"
+    },
+    {
+     "document": "montclar",
+     "page": 4,
+     "quote": "Une attestation est remise aux élèves présents à au moins dix séances"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h49-answerable",
+   "status": "extractive_fallback",
+   "answer": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première.",
+   "citations": [
+    {
+     "document": "kerdrel",
+     "page": 1,
+     "quote": "L'Atelier Numérique du Ponant (l'organisme) et le Lycée Kerdrel organisent un cycle de robotique pour 30 élèves de première"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h50-answerable",
+   "status": "extractive_fallback",
+   "answer": "Thornbury Institute · Page 2 of 2\n\nIncidents are reported within 24 hours.",
+   "citations": [
+    {
+     "document": "lab6",
+     "page": 2,
+     "quote": "Thornbury Institute · Page 2 of 2"
+    },
+    {
+     "document": "lab6",
+     "page": 2,
+     "quote": "Incidents are reported within 24 hours"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h51-answerable",
+   "status": "extractive_fallback",
+   "answer": "The institute washes laboratory coats every week.\n\nTHORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 6",
+   "citations": [
+    {
+     "document": "lab6",
+     "page": 2,
+     "quote": "The institute washes laboratory coats every week"
+    },
+    {
+     "document": "lab6",
+     "page": 1,
+     "quote": "THORNBURY INSTITUTE LABORATORY HANDBOOK, EDITION 6"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h52-answerable",
+   "status": "extractive_fallback",
+   "answer": "Fairlead Mutual · Property policy FM-20788 · Page 4 of 4\n\nThe insurer may cancel if the premium is 28 days overdue.",
+   "citations": [
+    {
+     "document": "stonecrop",
+     "page": 4,
+     "quote": "Fairlead Mutual · Property policy FM-20788 · Page 4 of 4"
+    },
+    {
+     "document": "stonecrop",
+     "page": 4,
+     "quote": "The insurer may cancel if the premium is 28 days overdue"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h53-sections",
+   "status": "extractive_fallback",
+   "answer": "Le refuge compte 24 lits.\n\nThis document covers Cressane, Montfaux and Valoure.",
+   "citations": [
+    {
+     "document": "refuges",
+     "page": 2,
+     "quote": "Le refuge compte 24 lits"
+    },
+    {
+     "document": "refuges",
+     "page": 1,
+     "quote": "This document covers Cressane, Montfaux and Valoure"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h54-sections",
+   "status": "extractive_fallback",
+   "answer": "Massif d'Orvel · Guide des refuges · Page 4 sur 5\n\nL'eau vient de la source voisine.",
+   "citations": [
+    {
+     "document": "refuges",
+     "page": 4,
+     "quote": "Massif d'Orvel · Guide des refuges · Page 4 sur 5"
+    },
+    {
+     "document": "refuges",
+     "page": 4,
+     "quote": "L'eau vient de la source voisine"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h55-sections",
+   "status": "extractive_fallback",
+   "answer": "Massif d'Orvel · Guide des refuges · Page 3 sur 5\n\nThis document covers Cressane, Montfaux and Valoure.",
+   "citations": [
+    {
+     "document": "refuges",
+     "page": 3,
+     "quote": "Massif d'Orvel · Guide des refuges · Page 3 sur 5"
+    },
+    {
+     "document": "refuges",
+     "page": 1,
+     "quote": "This document covers Cressane, Montfaux and Valoure"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h56-sections",
+   "status": "extractive_fallback",
+   "answer": "This document covers Cressane, Montfaux and Valoure.",
+   "citations": [
+    {
+     "document": "refuges",
+     "page": 1,
+     "quote": "This document covers Cressane, Montfaux and Valoure"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h57-sections",
+   "status": "extractive_fallback",
+   "answer": "Massif d'Orvel · Guide des refuges · Page 4 sur 5\n\nThis document covers Cressane, Montfaux and Valoure.",
+   "citations": [
+    {
+     "document": "refuges",
+     "page": 4,
+     "quote": "Massif d'Orvel · Guide des refuges · Page 4 sur 5"
+    },
+    {
+     "document": "refuges",
+     "page": 1,
+     "quote": "This document covers Cressane, Montfaux and Valoure"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "id": "h58-sections",
+   "status": "extractive_fallback",
+   "answer": "Massif d'Orvel · Guide des refuges · Page 5 sur 5\n\nUne nuit coûte 31 euros par personne.",
+   "citations": [
+    {
+     "document": "refuges",
+     "page": 5,
+     "quote": "Massif d'Orvel · Guide des refuges · Page 5 sur 5"
+    },
+    {
+     "document": "refuges",
+     "page": 5,
+     "quote": "Une nuit coûte 31 euros par personne"
+    }
+   ],
+   "validation": "extractive_provider",
+   "repaired": false,
+   "tokens": 0,
+   "latency_ms": 0
+  }
+ ]
+}

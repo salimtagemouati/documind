@@ -136,6 +136,18 @@ def test_sections_about_another_site_of_the_same_document():
     assert quoted(question, without, full).status == "insufficient_evidence"
 
 
+def test_the_first_and_last_site_of_a_page_are_counterparts_too():
+    topics = ("Beds", "There are {} beds."), ("Supper", "Supper is at {}."), ("Lamp oil", "Lamp oil comes from {}.")
+    values = ("nine", "six", "the quay"), ("twelve", "seven", "the mainland"), ("four", "eight", "the farm")
+    pages = [{"content": "Hostel guide\n\n" + "\n\n".join(
+        f"{topic}: {site}\n\n{text.format(row[column])}" for site, row in zip(("Tornay", "Ulva", "Vaila"), values)),
+        "page_number": column + 1, "document_id": "h", "document_name": "h.pdf"} for column, (topic, text) in enumerate(topics)]
+    for site, right in (("Tornay", "quay"), ("Ulva", "mainland"), ("Vaila", "farm")):
+        question = f"Where does the lamp oil at {site} come from?"
+        assert len(scope.resolve(question, texts(pages)).counterparts) == 2
+        assert right in quoted(question, pages, texts(pages)).answer
+
+
 def test_roles_are_not_counterparts():
     text = "The rent is paid by the Tenant. Repairs are done by the Landlord. Keys kept by the Tenant or by the Landlord."
     assert scope.resolve("What must the Tenant pay?", {"a": text * 3}).counterparts == frozenset()
@@ -243,6 +255,9 @@ async def test_conflicts_and_questions_keep_their_own_status():
         == "conflicting_evidence"
     which = reply("Orla: 4 hours. Pendle: 9 hours. Which one?", FOUR, NINE, status="needs_clarification")
     assert (await ask(Scripted(which), "How fast is a breakdown answered?")).status == "needs_clarification"
+    named = "Who waits longer for a breakdown, Orla or Pendle?"
+    compared = Scripted(which, reply("Pendle: 9 hours, Orla: 4 hours.", FOUR, NINE))
+    assert (await ask(compared, named)).status == "answered" and len(compared.calls) == 2
     one_sided = reply("4 hours, but others differ.", FOUR, status="conflicting_evidence")
     result = await ask(Scripted(one_sided, abstain()), "How fast is a breakdown answered at Orla?", evidence, documents)
     assert result.status == "insufficient_evidence"

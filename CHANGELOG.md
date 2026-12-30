@@ -6,13 +6,16 @@
 
 - Run DocuMind on one machine with a local model: `make private-up` starts the interface, an ASP.NET Core gateway, FastAPI, PostgreSQL and a relay to LM Studio or Ollama. The services have no route to the internet. See `docs/PRIVATE_DEPLOYMENT.md`.
 - Private mode refuses to start with cloud keys, cloud model names or hosts outside its list, and never falls back to a cloud provider.
-- Accept a local model's answer only if its quotes occur in the source and its figures occur in a quote. Otherwise try once more, then show the original passage.
+- Accept a local model's answer only if its quotes occur in the source and its figures occur in a quote. Otherwise try once more.
+- Answer only for the company, contract, edition or site in the question. When a reply cannot be checked, quote a sentence only if it passes its own tests, and decline otherwise. Before, the fallback could show another company's clause or a page header.
+- Tell apart written answers, quoted sentences, sources that disagree and questions that fit several documents. The API adds the statuses `conflicting_evidence` and `needs_clarification`.
+- Stop rejecting correct answers that name a document, a section or a list item by its number.
 - Sign user tokens with a key that only FastAPI holds. The gateway checks them with the public key. Demo and cloud mode are unchanged. See `docs/private-platform/TOKEN_SIGNING.md`.
 - Share files inside an organization with people or groups. Removing access hides earlier answers. Administrators and auditors have no implicit access to files.
 - Add an audit log with CSV export, and pages for people, groups and evaluation results.
 - Search with bilingual keywords and versioned embedding indexes. `make reindex` changes the model without mixing vectors, and can roll back.
 - Add `documind-retrieval-v3`, a benchmark of 120 questions on fictional documents of 11 to 84 pages. Embeddings improve the private search on it.
-- Evaluate answers with `eval/answers`: 66 fictional questions, and 144 more on long documents to compare models. Labels are unreviewed. Scored separately from retrieval.
+- Evaluate answers with `eval/answers`: 66 fictional questions, 144 more on long documents to compare models, and 103 about wrong, missing and conflicting evidence. Labels are unreviewed. Scored separately from retrieval.
 
 ### Upgrade notes
 

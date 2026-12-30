@@ -636,6 +636,8 @@ def validate_reply(text: str, evidence: list[dict],
                             f"than {_named(scope)}. Use evidence about {_named(scope)}, or return insufficient_evidence.")
     if reply["status"] == CLARIFY and scope.about is not None and len(scope.about) == 1:
         raise ContractError("needless_question", f"The question names {_named(scope)}. Answer for it alone.")
+    if reply["status"] == CLARIFY and scope.compares and documents <= (scope.about or frozenset()):
+        raise ContractError("needless_question", f"The question names {_named(scope)}. Compare them with status answered.")
     if reply["status"] in (CONFLICTING, CLARIFY) and len(citations) < 2:
         raise ContractError("one_sided", "Cite every version, each with its own quote, or use status answered.")
     openings = [scope.openings[key] for key in documents if key in scope.openings]

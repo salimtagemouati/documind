@@ -1,4 +1,4 @@
-"""Run documind-answers-v3 with the current answer pipeline or with an earlier one from git.
+"""Run documind-answers-v3 or v4 with the current answer pipeline or with an earlier one from git.
 
     backend/.venv/bin/python eval/answers/compare.py --split dev --name current
     backend/.venv/bin/python eval/answers/compare.py --split dev --name original --revision 51fde80
@@ -29,9 +29,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 from grade_v3 import MEASURES, grade, summarize
-
-DATASET = HERE / "datasets/v3/dataset.json"
-RESULTS = HERE / "results/v3"
 
 
 def pipeline(revision):
@@ -107,9 +104,9 @@ def sign_test(better, worse):
     return min(1.0, 2 * sum(comb(n, i) for i in range(min(better, worse) + 1)) / 2 ** n) if n else 1.0
 
 
-def report(split, names):
-    data = [json.loads((RESULTS / split / f"{name}.json").read_text(encoding="utf-8")) for name in names]
-    lines = [f"# documind-answers v3, {split}", "", (f"{data[0]['summary']['cases']} cases, dataset SHA-256 "
+def report(results, split, names):
+    data = [json.loads((results / split / f"{name}.json").read_text(encoding="utf-8")) for name in names]
+    lines = [f"# documind-answers {results.name}, {split}", "", (f"{data[0]['summary']['cases']} cases, dataset SHA-256 "
              f"`{data[0]['dataset_sha256']}`. Labels are AI-drafted and **unreviewed**. Model `{data[0]['model']['identifier']}`."), "",
              "| Measure | " + " | ".join(names) + " |", "| --- |" + " ---: |" * len(names)]
 
@@ -138,12 +135,13 @@ def report(split, names):
         lines += [f"- `{g['id']}`: expected {g['expected']}, got {g['status'] or g['error']}"
                   + (", **another entity's value**" if g["wrong_entity"] else "") for g in d["grades"] if not g["correct"]] or ["None."]
     text = "\n".join(lines) + "\n"
-    (RESULTS / split / "comparison.md").write_text(text, encoding="utf-8")
+    (results / split / "comparison.md").write_text(text, encoding="utf-8")
     print(text)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--dataset", choices=("3", "4"), default="3")
     parser.add_argument("--split", choices=("dev", "heldout"), default="dev")
     parser.add_argument("--allow-heldout", action="store_true", help="score the held-out split, once, after a freeze")
     parser.add_argument("--name", default="current")
@@ -154,8 +152,9 @@ def main():
     parser.add_argument("--show", action="store_true", help="print the misses")
     parser.add_argument("--report", nargs="+", metavar="NAME", help="write comparison.md from saved runs")
     options = parser.parse_args()
+    dataset, results = HERE / f"datasets/v{options.dataset}/dataset.json", HERE / f"results/v{options.dataset}"
     if options.report:
-        return report(options.split, options.report)
+        return report(results, options.split, options.report)
     if options.split == "heldout" and not options.allow_heldout:
         parser.error("the held-out split needs --allow-heldout; see EXPERIMENTS.md")
     from run import configure
@@ -163,7 +162,7 @@ def main():
     configure("lmstudio")
     import os
     os.environ["PRIVATE_LLM_MODEL"] = options.model
-    raw = DATASET.read_bytes()
+    raw = dataset.read_bytes()
     data = json.loads(raw)
     pages = {(d["id"], p["page"]): p["text"] for d in data["documents"] for p in d["pages"]}
     texts = {d["id"]: "\n".join(p["text"] for p in d["pages"]) for d in data["documents"]}
@@ -174,8 +173,8 @@ def main():
     print("correct {count}/{n}".format(**s["overall"]["correct"]), "coverage {count}/{n}".format(**s["coverage"]),
           "wrong entity {count}/{n}".format(**s["overall"]["wrong_entity"]), s["latency_ms"])
     if not options.only:
-        (RESULTS / options.split).mkdir(parents=True, exist_ok=True)
-        (RESULTS / options.split / f"{options.name}.json").write_text(json.dumps(
+        (results / options.split).mkdir(parents=True, exist_ok=True)
+        (results / options.split / f"{options.name}.json").write_text(json.dumps(
             {"dataset_sha256": hashlib.sha256(raw).hexdigest(), "split": options.split, **result}, ensure_ascii=False, indent=1) + "\n")
 
 

@@ -14,6 +14,7 @@ from pathlib import Path
 from content import CASES, DOCUMENTS
 
 HERE = Path(__file__).resolve().parent
+VERSION = "3"
 LABELS = "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed"
 PAGES = {1: 6, 2: 8}  # What the application gives the model for one document and for two.
 
@@ -67,7 +68,7 @@ def build():
 
 def retrieval(all_documents, cases):
     behaviour = {"answered": "answer", "insufficient_evidence": "abstain", "conflict": "report_conflict", "clarify": "clarify"}
-    return {"version": "documind-answers-v3-retrieval", "license": "CC0-1.0", "documents": all_documents, "cases": [
+    return {"version": f"documind-answers-v{VERSION}-retrieval", "license": "CC0-1.0", "documents": all_documents, "cases": [
         {"id": c["id"], "split": c["split"], "category": c["category"], "tags": [], "language": c["question_language"],
          "question": c["question"], "document_ids": c["documents"], "expected_behavior": behaviour[c["expected"]],
          "supporting_evidence": [{"document_id": e["document"], "page": e["page"], "quote": e["quote"]}
@@ -83,7 +84,7 @@ def main():
         run = json.loads((HERE / f"search-{case['split']}.json").read_text(encoding="utf-8"))["rankings"][case["id"]]
         found = list(dict.fromkeys((item["document_id"], item["page"]) for item in run))
         case["supplied"] = [list(key) for key in found[:PAGES[len(case["documents"])]]]
-    data = json.dumps({"name": "documind-answers", "version": "3", "label_status": "unreviewed", "label_origin": LABELS,
+    data = json.dumps({"name": "documind-answers", "version": VERSION, "label_status": "unreviewed", "label_origin": LABELS,
                        "documents": all_documents, "cases": cases}, ensure_ascii=False, indent=1) + "\n"
     (HERE / "dataset.json").write_text(data, encoding="utf-8")
     (HERE / "SHA256").write_text(hashlib.sha256(data.encode("utf-8")).hexdigest() + "  dataset.json\n", encoding="utf-8")

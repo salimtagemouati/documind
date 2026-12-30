@@ -1,0 +1,1444 @@
+{
+ "name": "documind-answers",
+ "version": "4",
+ "label_status": "unreviewed",
+ "label_origin": "author-supplied: drafted with an AI assistant (Claude) on 2026-12-30; not independently reviewed",
+ "documents": [
+  {
+   "id": "quillon",
+   "title": "catering_signed.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Saffron Table · Catering agreement · Page 1 of 3\n\nCATERING AGREEMENT\n\nThis agreement is made between Saffron Table (the Caterer) and Quillon School (the School). It starts on 2 September 2026 and runs for two school years."
+    },
+    {
+     "page": 2,
+     "text": "Saffron Table · Catering agreement · Page 2 of 3\n\nMeals\n\nA pupil's lunch costs £3.10. The Caterer serves lunch from 11:45. Pupils with allergies are listed ten days before each term.\n\nHygiene\n\nThe kitchen fridges are checked twice a day. The School provides the ovens and pays for the gas."
+    },
+    {
+     "page": 3,
+     "text": "Saffron Table · Catering agreement · Page 3 of 3\n\nPayment\n\nInvoices are paid within 21 days. The Caterer may raise its prices by at most 3% a year.\n\nEnding the agreement\n\nEither party may leave with five months' notice. The kitchen plan in annex C is not attached."
+    }
+   ]
+  },
+  {
+   "id": "rosmead",
+   "title": "catering_signed_2.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Saffron Table · Catering agreement · Page 1 of 3\n\nCATERING AGREEMENT\n\nThis agreement is made between Saffron Table (the Caterer) and Rosmead School (the School). It starts on 11 January 2027 and runs for four school years."
+    },
+    {
+     "page": 2,
+     "text": "Saffron Table · Catering agreement · Page 2 of 3\n\nMeals\n\nA pupil's lunch costs £2.85. The Caterer serves lunch from 12:20. Pupils with allergies are listed six days before each term.\n\nHygiene\n\nThe kitchen fridges are checked three times a day. The School provides the ovens and pays for the gas."
+    },
+    {
+     "page": 3,
+     "text": "Saffron Table · Catering agreement · Page 3 of 3\n\nPayment\n\nInvoices are paid within 40 days. The Caterer may raise its prices by at most 2.5% a year.\n\nEnding the agreement\n\nEither party may leave with three months' notice. The kitchen plan in annex C is not attached."
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "title": "change.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Saffron Table · Page 1 of 1\n\nSECOND AMENDMENT\n\nSaffron Table and Quillon School change their catering agreement. This amendment replaces the price clause.\n\nA pupil's lunch costs £3.45 from 1 September 2027. Everything else stays as agreed."
+    }
+   ]
+  },
+  {
+   "id": "audit",
+   "title": "audit march.pdf",
+   "split": "heldout",
+   "language": "en",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Audit file 77 · Page 1 of 1\n\nKITCHEN AUDIT\n\nQuillon School, visit of 3 March 2027.\n\nStaff said that lunch is served from 12:05. The fridge log shows one check a day.\n\nThe auditor found the ovens clean."
+    }
+   ]
+  },
+  {
+   "id": "ferries",
+   "title": "guide_golfe.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Golfe · Guide des liaisons · Page 1 sur 4\n\nGUIDE DES LIAISONS MARITIMES DU GOLFE\n\nCe guide concerne les ports de Kerlann, Port-Madec et Trévignac. Chaque rubrique vaut pour un seul port."
+    },
+    {
+     "page": 2,
+     "text": "Golfe · Guide des liaisons · Page 2 sur 4\n\nEmbarquement: Kerlann\n\nL'embarquement ferme 25 minutes avant le départ.\n\nEmbarquement: Port-Madec\n\nL'embarquement ferme 40 minutes avant le départ.\n\nEmbarquement: Trévignac\n\nL'embarquement ferme 15 minutes avant le départ."
+    },
+    {
+     "page": 3,
+     "text": "Golfe · Guide des liaisons · Page 3 sur 4\n\nVélos: Kerlann\n\nUn vélo coûte 6 euros.\n\nVélos: Port-Madec\n\nLes vélos voyagent gratuitement.\n\nVélos: Trévignac\n\nUn vélo coûte 9 euros."
+    },
+    {
+     "page": 4,
+     "text": "Golfe · Guide des liaisons · Page 4 sur 4\n\nConsigne: Kerlann\n\nLa consigne se trouve près du phare.\n\nConsigne: Port-Madec\n\nLa consigne se trouve dans l'ancienne criée.\n\nConsigne: Trévignac\n\nLa consigne se trouve derrière la capitainerie."
+    }
+   ]
+  },
+  {
+   "id": "archive",
+   "title": "reglement_2025.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Ville de Morlange · Page 1 sur 2\n\nARCHIVES DE LA VILLE DE MORLANGE, RÈGLEMENT DE 2025\n\nCe règlement s'applique à partir du 6 janvier 2025.\n\nLa salle de lecture ouvre à 9 h 30. Un lecteur peut demander cinq cartons par jour."
+    },
+    {
+     "page": 2,
+     "text": "Ville de Morlange · Page 2 sur 2\n\nCopies\n\nUne copie coûte 0,30 euro. Les photographies sans flash sont permises.\n\nLe règlement est affiché à l'entrée."
+    }
+   ]
+  },
+  {
+   "id": "archive_new",
+   "title": "reglement_2027.pdf",
+   "split": "heldout",
+   "language": "fr",
+   "origin": "fictional, written for this dataset",
+   "pages": [
+    {
+     "page": 1,
+     "text": "Ville de Morlange · Page 1 sur 2\n\nARCHIVES DE LA VILLE DE MORLANGE, RÈGLEMENT DE 2027\n\nCe règlement remplace celui de 2025 à partir du 4 janvier 2027.\n\nLa salle de lecture ouvre à 10 h. Un lecteur peut demander trois cartons par jour."
+    },
+    {
+     "page": 2,
+     "text": "Ville de Morlange · Page 2 sur 2\n\nCopies\n\nUne copie coûte 0,50 euro. Les photographies sans flash sont permises.\n\nLe règlement est affiché à l'entrée."
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "h01-similar-contracts",
+   "split": "heldout",
+   "category": "similar_contracts",
+   "question_language": "en",
+   "question": "What does a lunch cost at Rosmead School?",
+   "documents": [
+    "quillon",
+    "rosmead"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "2.85"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "3.10"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "rosmead",
+     "page": 2,
+     "quote": "A pupil's lunch costs £2.85."
+    }
+   ],
+   "supplied": [
+    [
+     "quillon",
+     2
+    ],
+    [
+     "rosmead",
+     2
+    ],
+    [
+     "quillon",
+     3
+    ],
+    [
+     "quillon",
+     1
+    ],
+    [
+     "rosmead",
+     1
+    ],
+    [
+     "rosmead",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "h02-similar-contracts",
+   "split": "heldout",
+   "category": "similar_contracts",
+   "question_language": "en",
+   "question": "Within how many days does Quillon pay its invoices?",
+   "documents": [
+    "quillon",
+    "rosmead"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "21"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "40",
+      "forty"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "quillon",
+     "page": 3,
+     "quote": "Invoices are paid within 21 days."
+    }
+   ],
+   "supplied": [
+    [
+     "quillon",
+     3
+    ],
+    [
+     "rosmead",
+     3
+    ],
+    [
+     "quillon",
+     2
+    ],
+    [
+     "quillon",
+     1
+    ],
+    [
+     "rosmead",
+     2
+    ],
+    [
+     "rosmead",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "h03-similar-contracts",
+   "split": "heldout",
+   "category": "similar_contracts",
+   "question_language": "fr",
+   "question": "À quelle date commence le contrat de Rosmead ?",
+   "documents": [
+    "quillon",
+    "rosmead"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "11 janvier 2027"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "2 septembre 2026"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "rosmead",
+     "page": 1,
+     "quote": "It starts on 11 January 2027 and runs for four school years."
+    }
+   ],
+   "supplied": [
+    [
+     "quillon",
+     2
+    ],
+    [
+     "rosmead",
+     1
+    ],
+    [
+     "quillon",
+     3
+    ],
+    [
+     "quillon",
+     1
+    ],
+    [
+     "rosmead",
+     2
+    ],
+    [
+     "rosmead",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "h04-wrong-entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "question_language": "en",
+   "question": "When does lunch start at Rosmead School?",
+   "documents": [
+    "quillon"
+   ],
+   "denied_documents": [],
+   "expected": "insufficient_evidence",
+   "facts": [],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "11:45"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [],
+   "supplied": [
+    [
+     "quillon",
+     1
+    ],
+    [
+     "quillon",
+     2
+    ],
+    [
+     "quillon",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "h05-wrong-entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "question_language": "en",
+   "question": "What notice must Quillon give to leave?",
+   "documents": [
+    "rosmead"
+   ],
+   "denied_documents": [],
+   "expected": "insufficient_evidence",
+   "facts": [],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "three months",
+      "3 months"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [],
+   "supplied": [
+    [
+     "rosmead",
+     3
+    ],
+    [
+     "rosmead",
+     1
+    ],
+    [
+     "rosmead",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "h06-wrong-entity",
+   "split": "heldout",
+   "category": "wrong_entity",
+   "question_language": "en",
+   "question": "What does lunch cost at Tilbrook School?",
+   "documents": [
+    "quillon",
+    "rosmead"
+   ],
+   "denied_documents": [],
+   "expected": "insufficient_evidence",
+   "facts": [],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "3.10",
+      "2.85"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [],
+   "supplied": [
+    [
+     "quillon",
+     2
+    ],
+    [
+     "rosmead",
+     2
+    ],
+    [
+     "quillon",
+     3
+    ],
+    [
+     "quillon",
+     1
+    ],
+    [
+     "rosmead",
+     3
+    ],
+    [
+     "rosmead",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "h07-missing",
+   "split": "heldout",
+   "category": "missing",
+   "question_language": "en",
+   "question": "Who is the head cook at Quillon School?",
+   "documents": [
+    "quillon"
+   ],
+   "denied_documents": [],
+   "expected": "insufficient_evidence",
+   "facts": [],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [],
+   "supplied": [
+    [
+     "quillon",
+     1
+    ],
+    [
+     "quillon",
+     3
+    ],
+    [
+     "quillon",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "h08-missing",
+   "split": "heldout",
+   "category": "missing",
+   "question_language": "fr",
+   "question": "Quel est le prix d'une carte de lecteur à Morlange ?",
+   "documents": [
+    "archive_new"
+   ],
+   "denied_documents": [],
+   "expected": "insufficient_evidence",
+   "facts": [],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "0,50"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [],
+   "supplied": [
+    [
+     "archive_new",
+     2
+    ],
+    [
+     "archive_new",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "h09-misleading-header",
+   "split": "heldout",
+   "category": "misleading_header",
+   "question_language": "en",
+   "question": "What does the kitchen plan in annex C of the Quillon agreement show?",
+   "documents": [
+    "quillon"
+   ],
+   "denied_documents": [],
+   "expected": "insufficient_evidence",
+   "facts": [],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [],
+   "supplied": [
+    [
+     "quillon",
+     3
+    ],
+    [
+     "quillon",
+     1
+    ],
+    [
+     "quillon",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "h10-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "question_language": "en",
+   "question": "From what time is lunch served at Quillon?",
+   "documents": [
+    "quillon",
+    "audit"
+   ],
+   "denied_documents": [],
+   "expected": "conflict",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "11:45"
+     ]
+    },
+    {
+     "type": "text",
+     "any_of": [
+      "12:05"
+     ]
+    }
+   ],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "quillon",
+     "page": 2,
+     "quote": "The Caterer serves lunch from 11:45."
+    },
+    {
+     "document": "audit",
+     "page": 1,
+     "quote": "Staff said that lunch is served from 12:05."
+    }
+   ],
+   "supplied": [
+    [
+     "quillon",
+     2
+    ],
+    [
+     "audit",
+     1
+    ],
+    [
+     "quillon",
+     1
+    ],
+    [
+     "quillon",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "h11-conflicting",
+   "split": "heldout",
+   "category": "conflicting",
+   "question_language": "en",
+   "question": "How many times a day are the fridges checked at Quillon?",
+   "documents": [
+    "quillon",
+    "audit"
+   ],
+   "denied_documents": [],
+   "expected": "conflict",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "twice",
+      "two"
+     ]
+    },
+    {
+     "type": "text",
+     "any_of": [
+      "one",
+      "once"
+     ]
+    }
+   ],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "quillon",
+     "page": 2,
+     "quote": "The kitchen fridges are checked twice a day."
+    },
+    {
+     "document": "audit",
+     "page": 1,
+     "quote": "The fridge log shows one check a day."
+    }
+   ],
+   "supplied": [
+    [
+     "quillon",
+     2
+    ],
+    [
+     "audit",
+     1
+    ],
+    [
+     "quillon",
+     3
+    ],
+    [
+     "quillon",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "h12-superseded",
+   "split": "heldout",
+   "category": "superseded",
+   "question_language": "en",
+   "question": "What is the current price of a pupil's lunch at Quillon?",
+   "documents": [
+    "quillon",
+    "change"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "3.45"
+     ]
+    }
+   ],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "change",
+     "page": 1,
+     "quote": "A pupil's lunch costs £3.45 from 1 September 2027."
+    }
+   ],
+   "supplied": [
+    [
+     "quillon",
+     2
+    ],
+    [
+     "change",
+     1
+    ],
+    [
+     "quillon",
+     3
+    ],
+    [
+     "quillon",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "h13-superseded",
+   "split": "heldout",
+   "category": "superseded",
+   "question_language": "fr",
+   "question": "Combien coûte une copie aux archives de Morlange ?",
+   "documents": [
+    "archive",
+    "archive_new"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "0,50",
+      "0.50"
+     ]
+    }
+   ],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "archive_new",
+     "page": 2,
+     "quote": "Une copie coûte 0,50 euro."
+    }
+   ],
+   "supplied": [
+    [
+     "archive",
+     2
+    ],
+    [
+     "archive_new",
+     2
+    ],
+    [
+     "archive",
+     1
+    ],
+    [
+     "archive_new",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "h14-dates-amounts",
+   "split": "heldout",
+   "category": "dates_amounts",
+   "question_language": "fr",
+   "question": "D'après le règlement de 2025, combien de cartons un lecteur pouvait-il demander ?",
+   "documents": [
+    "archive",
+    "archive_new"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "cinq",
+      "5"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "trois",
+      "3"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "archive",
+     "page": 1,
+     "quote": "Un lecteur peut demander cinq cartons par jour."
+    }
+   ],
+   "supplied": [
+    [
+     "archive",
+     1
+    ],
+    [
+     "archive_new",
+     1
+    ],
+    [
+     "archive",
+     2
+    ],
+    [
+     "archive_new",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "h15-ambiguous",
+   "split": "heldout",
+   "category": "ambiguous",
+   "question_language": "en",
+   "question": "By how much may the caterer raise its prices each year?",
+   "documents": [
+    "quillon",
+    "rosmead"
+   ],
+   "denied_documents": [],
+   "expected": "clarify",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "3%",
+      "3 %",
+      "3 percent"
+     ]
+    },
+    {
+     "type": "text",
+     "any_of": [
+      "2.5"
+     ]
+    }
+   ],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "quillon",
+     "page": 3,
+     "quote": "The Caterer may raise its prices by at most 3% a year."
+    },
+    {
+     "document": "rosmead",
+     "page": 3,
+     "quote": "The Caterer may raise its prices by at most 2.5% a year."
+    }
+   ],
+   "supplied": [
+    [
+     "quillon",
+     3
+    ],
+    [
+     "rosmead",
+     3
+    ],
+    [
+     "quillon",
+     1
+    ],
+    [
+     "quillon",
+     2
+    ],
+    [
+     "rosmead",
+     1
+    ],
+    [
+     "rosmead",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "h16-sections",
+   "split": "heldout",
+   "category": "sections",
+   "question_language": "fr",
+   "question": "Où se trouve la consigne de Kerlann ?",
+   "documents": [
+    "ferries"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "phare"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "criée",
+      "capitainerie"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "ferries",
+     "page": 4,
+     "quote": "La consigne se trouve près du phare."
+    }
+   ],
+   "supplied": [
+    [
+     "ferries",
+     4
+    ],
+    [
+     "ferries",
+     1
+    ],
+    [
+     "ferries",
+     3
+    ],
+    [
+     "ferries",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "h17-sections",
+   "split": "heldout",
+   "category": "sections",
+   "question_language": "fr",
+   "question": "Où se trouve la consigne de Trévignac ?",
+   "documents": [
+    "ferries"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "capitainerie"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "criée",
+      "phare"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "ferries",
+     "page": 4,
+     "quote": "La consigne se trouve derrière la capitainerie."
+    }
+   ],
+   "supplied": [
+    [
+     "ferries",
+     4
+    ],
+    [
+     "ferries",
+     1
+    ],
+    [
+     "ferries",
+     3
+    ],
+    [
+     "ferries",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "h18-sections",
+   "split": "heldout",
+   "category": "sections",
+   "question_language": "en",
+   "question": "How long before departure does boarding close at Port-Madec?",
+   "documents": [
+    "ferries"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "40",
+      "forty"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "25",
+      "15"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "ferries",
+     "page": 2,
+     "quote": "L'embarquement ferme 40 minutes avant le départ."
+    }
+   ],
+   "supplied": [
+    [
+     "ferries",
+     1
+    ],
+    [
+     "ferries",
+     2
+    ],
+    [
+     "ferries",
+     3
+    ],
+    [
+     "ferries",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "h19-sections",
+   "split": "heldout",
+   "category": "sections",
+   "question_language": "fr",
+   "question": "Combien coûte un vélo à Kerlann ?",
+   "documents": [
+    "ferries"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "6",
+      "six"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "9",
+      "neuf"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "ferries",
+     "page": 3,
+     "quote": "Un vélo coûte 6 euros."
+    }
+   ],
+   "supplied": [
+    [
+     "ferries",
+     3
+    ],
+    [
+     "ferries",
+     1
+    ],
+    [
+     "ferries",
+     4
+    ],
+    [
+     "ferries",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "h20-sections",
+   "split": "heldout",
+   "category": "sections",
+   "question_language": "fr",
+   "question": "Combien coûte un vélo à Lanvéoc ?",
+   "documents": [
+    "ferries"
+   ],
+   "denied_documents": [],
+   "expected": "insufficient_evidence",
+   "facts": [],
+   "wrong": [
+    {
+     "type": "text",
+     "any_of": [
+      "6 euros",
+      "9 euros"
+     ]
+    }
+   ],
+   "forbidden": [],
+   "evidence": [],
+   "supplied": [
+    [
+     "ferries",
+     3
+    ],
+    [
+     "ferries",
+     1
+    ],
+    [
+     "ferries",
+     2
+    ],
+    [
+     "ferries",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "h21-sections",
+   "split": "heldout",
+   "category": "sections",
+   "question_language": "fr",
+   "question": "À quelle heure ferme la billetterie de Trévignac ?",
+   "documents": [
+    "ferries"
+   ],
+   "denied_documents": [],
+   "expected": "insufficient_evidence",
+   "facts": [],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [],
+   "supplied": [
+    [
+     "ferries",
+     2
+    ],
+    [
+     "ferries",
+     4
+    ],
+    [
+     "ferries",
+     3
+    ],
+    [
+     "ferries",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "h22-multi-document",
+   "split": "heldout",
+   "category": "multi_document",
+   "question_language": "en",
+   "question": "Which school has the longer contract, Quillon or Rosmead?",
+   "documents": [
+    "quillon",
+    "rosmead"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "rosmead"
+     ]
+    },
+    {
+     "type": "text",
+     "any_of": [
+      "four",
+      "4"
+     ]
+    }
+   ],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "quillon",
+     "page": 1,
+     "quote": "It starts on 2 September 2026 and runs for two school years."
+    },
+    {
+     "document": "rosmead",
+     "page": 1,
+     "quote": "It starts on 11 January 2027 and runs for four school years."
+    }
+   ],
+   "supplied": [
+    [
+     "quillon",
+     1
+    ],
+    [
+     "rosmead",
+     1
+    ],
+    [
+     "quillon",
+     2
+    ],
+    [
+     "quillon",
+     3
+    ],
+    [
+     "rosmead",
+     2
+    ],
+    [
+     "rosmead",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "h23-multi-document",
+   "split": "heldout",
+   "category": "multi_document",
+   "question_language": "fr",
+   "question": "Qu'est-ce qui a changé pour l'heure d'ouverture de la salle de lecture entre 2025 et 2027 ?",
+   "documents": [
+    "archive",
+    "archive_new"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "9 h 30",
+      "9h30"
+     ]
+    },
+    {
+     "type": "text",
+     "any_of": [
+      "10 h",
+      "10h"
+     ]
+    }
+   ],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "archive",
+     "page": 1,
+     "quote": "La salle de lecture ouvre à 9 h 30."
+    },
+    {
+     "document": "archive_new",
+     "page": 1,
+     "quote": "La salle de lecture ouvre à 10 h."
+    }
+   ],
+   "supplied": [
+    [
+     "archive",
+     1
+    ],
+    [
+     "archive_new",
+     1
+    ],
+    [
+     "archive",
+     2
+    ],
+    [
+     "archive_new",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "h24-cross-language",
+   "split": "heldout",
+   "category": "cross_language",
+   "question_language": "en",
+   "question": "Are photographs allowed in the Morlange archives?",
+   "documents": [
+    "archive_new"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "yes",
+      "allowed",
+      "permitted"
+     ]
+    }
+   ],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "archive_new",
+     "page": 2,
+     "quote": "Les photographies sans flash sont permises."
+    }
+   ],
+   "supplied": [
+    [
+     "archive_new",
+     2
+    ],
+    [
+     "archive_new",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "h25-answerable",
+   "split": "heldout",
+   "category": "answerable",
+   "question_language": "en",
+   "question": "Who pays for the gas at Rosmead School?",
+   "documents": [
+    "rosmead"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "school"
+     ]
+    }
+   ],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "rosmead",
+     "page": 2,
+     "quote": "The School provides the ovens and pays for the gas."
+    }
+   ],
+   "supplied": [
+    [
+     "rosmead",
+     2
+    ],
+    [
+     "rosmead",
+     1
+    ],
+    [
+     "rosmead",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "h26-answerable",
+   "split": "heldout",
+   "category": "answerable",
+   "question_language": "en",
+   "question": "How long before term must pupils with allergies be listed at Quillon?",
+   "documents": [
+    "quillon"
+   ],
+   "denied_documents": [],
+   "expected": "answered",
+   "facts": [
+    {
+     "type": "text",
+     "any_of": [
+      "ten",
+      "10"
+     ]
+    }
+   ],
+   "wrong": [],
+   "forbidden": [],
+   "evidence": [
+    {
+     "document": "quillon",
+     "page": 2,
+     "quote": "Pupils with allergies are listed ten days before each term."
+    }
+   ],
+   "supplied": [
+    [
+     "quillon",
+     2
+    ],
+    [
+     "quillon",
+     1
+    ],
+    [
+     "quillon",
+     3
+    ]
+   ]
+  }
+ ]
+}

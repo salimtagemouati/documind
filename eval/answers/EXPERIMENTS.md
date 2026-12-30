@@ -130,3 +130,42 @@ The grader was made stricter during development: a needless conflict label or a 
 - The fallback alone is also measured on every question, for both, because a real rejection may be too rare to measure its precision.
 - Each configuration is scored once. The comparison is reported whatever it shows, and nothing is tuned afterwards.
 - The fix counts as an improvement only if wrong-entity answers fall **and** coverage of answerable questions does not fall by more than two cases.
+
+### Held-out result, scored once, frozen code of commit `8f96879`
+
+Results: [results/v3/heldout](results/v3/heldout/comparison.md). `documind-answers-v3`, 58 held-out questions, evidence from the application's own search (at most 6 passages for one document, 8 for two).
+
+| Measure | Original | Improved |
+| --- | ---: | ---: |
+| Right overall | 51 of 58 | 54 of 58 |
+| Value of another company, contract or edition | **5 of 51** | **0 of 51** |
+| Of the answers shown: wrong or incomplete | 7 of 42 | 2 of 40 |
+| Answerable questions answered at all | 42 of 42 | 40 of 42 |
+| Answerable questions answered correctly | 35 of 42 | 38 of 42 |
+| Declined when there was no answer | 16 of 16 | 16 of 16 |
+| Conflicts: both versions given / labelled as a conflict | 3 of 4 / 0 of 4 | 4 of 4 / 3 of 4 |
+| Ambiguous question: asked which one | 0 of 3 | 3 of 3 |
+| Every expected sentence quoted | 36 of 42 | 34 of 40 |
+| Fallbacks that were right | 10 of 16 | 1 of 1 |
+| Latency p50 / p95 | 4.7 / 20.9 s | 6.2 / 23.4 s |
+
+The rule fixed in advance is met: wrong-entity answers fell and coverage fell by two. **The overall gain, 6 better and 3 worse, can be chance (two-sided sign test p = 0.51).** The improved version is slower.
+
+The fallback alone, on all 58 questions: the original showed something every time, 21 right overall, 13 with another entity's value. The improved one showed 15 answers to answerable questions and was right overall 28 times, **with one value of another entity**.
+
+Misses of the improved pipeline: a yes/no question whose own number was repeated in the answer (`h41`, also missed by the original); a comparison of two editions refused because a quote was not exact (`h44`); a comparison answered correctly but presented as "which one do you mean?" (`h45`); an answer that left out the source of the water (`h54`). The fallback alone also quoted two related but useless sentences (`h13`, `h31`); with a model, a second check looks at those.
+
+### Two corrections after the held-out result
+
+This split is now spent. Two defects it showed were corrected in the code, and nothing else was changed:
+
+1. The first site listed on a page was not recognised as a counterpart of the others, because phrases ran on across paragraphs. This produced the wrong value above.
+2. A question that names both documents could be answered with "which one do you mean?".
+
+So **the shipped code is not the code measured above**. It gets its own unseen test:
+
+### Freeze record of the confirmation set, written before either pipeline saw it
+
+- `documind-answers-v4`: 26 new questions on seven new fictional documents, all held out. SHA-256 `7160b1b6bb3cbc24e9ab717833e080fb07b2c24a16ab5911633d3ba6e7413584`. AI-drafted, unreviewed, written after the corrections by the same author.
+- Corrected pipeline: SHA-256 of `grounded.py` and `scope.py` together `3c62250d848c3372b72452750ffb576c47556ae962d663968f47caf2a281a766`. Original, grader, model and settings as before.
+- Scored once for each pipeline and reported whatever it shows. No further change to the answer rules follows from it in this release, except for a wrong-entity answer, which would block the release.

@@ -28,6 +28,8 @@ One SQL function decides. ASP.NET Core and PostgreSQL row-level security call it
 
 Evidence reaches the model as data with opaque IDs. The server accepts an answer only if each quote occurs in its evidence and every figure occurs in a quote. This limits what an instruction hidden in a document can achieve; it does not rule out influence on wording. **A valid citation shows that the text exists, not that the answer is right.**
 
+To find out whose document a clause belongs to, the server reads the full text of the selected documents, with the same permission filter as search. A name in the question that occurs in none of them leads to the usual "not found" reply. The reply never says whether another document, one the person cannot open, contains it.
+
 ## Audit log
 
 Records who did what, when and with which outcome, model and latency. It never stores questions, answers, excerpts, file names or credentials. Application roles can add events but not change or delete them. It is **not tamper-proof**: whoever holds the database owner's password can alter it. There is no automatic retention limit; deleting old events is a manual task for the database owner. Sign-in and personal-document events belong to no organization, so auditors cannot see them in the interface.

@@ -93,11 +93,37 @@ Proxied to FastAPI after authentication, rate limiting and, for `/documents/{id}
 | GET `/documents/{id}/file` | original bytes, `read` permission |
 | POST `/documents/upload` | optional form field `organization_id`; caller must be owner, admin or member there |
 | Documents | adds `organization_id`, `owner_user_id` and `permissions` (what the caller may do) |
-| Query responses | existing fields unchanged; adds `retrieval_mode` (`hybrid` or `lexical`) and `retrieval_reason`, `status` (`answered`, `insufficient_evidence`, `extractive_fallback`) and `citations: [{source, document_id, page_number, quote}]`, where `source` is the 1-based position in `sources` |
+| Query responses | existing fields unchanged; adds `retrieval_mode` (`hybrid` or `lexical`) and `retrieval_reason`, `status` ([five values](#kinds-of-answer)) and `citations: [{source, document_id, page_number, quote}]`, where `source` is the 1-based position in `sources` |
 
 ## Generation contract
 
 The model receives opaque evidence IDs (`E1`..`En`) and returns `{"status","answer","citations":[{"evidence_id","quote"}]}`. The server resolves IDs to documents and pages, requires each quote to occur in that evidence after whitespace and Unicode normalization, and allows one repair attempt. Page numbers and document IDs from the model are ignored. A valid quote shows that the text exists, not that it proves the claim.
+
+### Kinds of answer
+
+| `status` | Meaning | Shown as |
+| --- | --- | --- |
+| `answered` | Written by the model; quotes and figures checked | Answer |
+| `extractive_fallback` | A sentence quoted from a document, not a written answer | Quoted from the source, not a written answer |
+| `conflicting_evidence` | Sources about the same thing disagree and none says it replaces the other. Every version is cited | The sources disagree |
+| `needs_clarification` | The answer depends on which company or document is meant. Each one is given by name | Which one do you mean? |
+| `insufficient_evidence` | No supported answer. No passage is presented as one | Not enough evidence |
+
+### Whose document is it?
+
+A clause rarely names the company it binds. `services/scope.py` reads the full text of the selected documents, limited to those the user may query, and answers three questions without a model or a list of known names:
+
+1. Which documents mention a name from the question that the others lack? Evidence from the rest may not answer it.
+2. Do several names take each other's place in the same phrases of a document ("Muster point: Easton", "Muster point: Garrow")? A quote about one never answers for another.
+3. Does a document open by saying that it replaces or amends another? Then the model is asked once whether the value it cites is still in force.
+
+A second, short model call decides only what names cannot: a name that no document contains, a quote that shares no word with the question, and the sentence chosen by the fallback. Asking it about every answer was tried and dropped, because it refused more right answers than it caught wrong ones.
+
+### When the model's reply cannot be checked
+
+After two rejected replies, or without a model, `extract` looks for one sentence that passes every test: it is a full sentence, not a header, heading or reference; it belongs to the subject of the question; it contains the words that say what is asked; it states a date or figure if one is asked for; it respects dates and numbers in the question; and no other document seems to say something else. If none does, or two fit equally well, there is no answer. Its rank in the search results is never a reason to choose it.
+
+It compares words, so it cannot answer across languages, and it declines most reworded questions.
 
 ## Local runtime
 

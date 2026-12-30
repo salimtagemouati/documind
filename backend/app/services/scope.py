@@ -96,6 +96,8 @@ def _counterparts(names: list[str], texts: list[str]) -> frozenset:
         for match in _TOKEN.finditer(text):
             token, word = match[0], fold(match[0])
             opens = not before or re.search(r"[.!?\n]", text[end:match.start()]) is not None
+            if opens:
+                before = []  # A phrase does not run on from the sentence or heading above it.
             if token[0].islower():
                 ordinary.add(word)
             elif not opens and token[0].isupper() and len(token) > 2 and word not in _CALENDAR:
