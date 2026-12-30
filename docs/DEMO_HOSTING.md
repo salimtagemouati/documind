@@ -37,9 +37,9 @@ Left for the owner: suspend the Render service from its dashboard. Leave Supabas
 
 ## The slow first visit
 
-Vercel's build log gave the cause: "Bundle size (316.78 MB) exceeds the standard size; optimizing dependencies." Above the limit of 250 MB, a function installs part of its packages each time it starts. Most of that weight was LiteLLM and other cloud packages that the demo never uses. The application also downloaded a tokenizer vocabulary and LiteLLM's price list at each start.
+Vercel's build log gave the cause: "Bundle size (316.78 MB) exceeds the standard size; optimizing dependencies." The standard size is 250 MB. For a larger Python function, the runtime log shows packages being fetched when it starts ("Using cached runtime dependencies"). Most of that weight was LiteLLM and other cloud packages that the demo never uses. The application also downloaded a tokenizer vocabulary and LiteLLM's price list at each start.
 
-`scripts/build_vercel_demo.py` leaves those packages out, and the code imports them only when a feature needs them.
+`scripts/build_vercel_demo.py` leaves those packages out, and the code imports them only when a feature needs them. Vercel's build tool, run locally, no longer reports an oversized bundle.
 
 | | Before | After |
 | --- | ---: | ---: |
