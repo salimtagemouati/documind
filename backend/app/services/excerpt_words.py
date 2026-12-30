@@ -28,7 +28,7 @@ PHRASES = {
 
 _GROUPS = """
 warranty guarantee garantie garantir garantit
-end terminate termination cancel cancellation ending leave leaving resilier resiliation annuler annulation rompre rupture quitter partir
+end terminate termination cancel cancellation ending stop stopping quit expire expiry expiration arreter leave leaving resilier resiliation annuler annulation rompre rupture quitter partir
 notice preavis inadvance notify notification prevenir
 price cost fee charge tariff rate cout couter coute tarif prix frais montant
 pay payment payable paid payer paiement regler payable verser verse
@@ -52,8 +52,8 @@ membership member members adhesion adherent cotisation adherer
 support helpdesk assistance
 answer reply respond response repondre reponse
 quickly fast soon quick rapidement vite delay delai
-install installation setup installer
-delivery deliver livraison livrer
+install installation setup prepare ready preparation installer preparer pret
+delivery deliver shipping shipped livraison livrer expedition
 visit visite
 repair fix reparation reparer
 part component spare piece pieces composant
@@ -63,6 +63,7 @@ modification alteration modifier
 cover covered coverage include included includes inclure inclus inclut comprend comprennent compris comprise comprises couvrir couvert couvre
 liable liability responsible responsabilite responsable
 cap capped maximum limit limitation highest plafond limite maximal
+compensation compensate credit credits
 compensation damages indemnite indemnify indemnification indemnisation
 insure insured insurance covered assurance assurer assure
 theft stolen steal vol vole
@@ -82,7 +83,7 @@ confidential confidentiality confidentialite
 party parties between entre
 sign signed signature signer
 begin start commence commencer effective debut debuter
-duration term period last lasts duree durer dure
+duration term period last lasts run runs valid validity duree durer dure valable validite
 lease tenancy bail
 rent rental loyer
 tenant lessee locataire
@@ -96,9 +97,58 @@ sick ill illness sickness malade maladie
 break pause
 shift shifts equipe
 manager supervisor
-discount reduction remise rabais
+discount reduction reduced half remise rabais
 guest guests visitor visitors invite invites visiteur visiteurs
 meeting reunion
+electricity power electric electrical electricite courant
+elect elected election vote chosen elire
+surgery operation operations surgical chirurgie
+eligible eligibility join admission qualify older younger age aged admissible eligibilite
+renew renewal renews renewed extend extension renouveler renouvellement renouvelle reconduction prolonger
+contact reach call phone telephone ring email joindre appeler
+address located location adresse
+inspect inspection check checks checked control controls controle controler verifier verifie visite
+clean cleaning cleaned wash washed rinse nettoyer nettoie nettoyage rincer rince laver
+replace replacement replaced exchange remplacer remplacement
+repairs repaired breakdown panne defect fault defaut
+intervene intervention intervenir intervient respond response
+door doors gate porte portes
+key keys cle cles clef
+team crew staff equipe
+train training course formation former
+approve approval approved consent permission authorize authorization accord autorisation
+transfer assign sublet sublease ceder cession sous-louer
+penalty penalties fine fines sanction penalite penalites amende
+tax taxes vat tva taxe impot
+bonus premium prime
+overtime extra supplementary supplementaire supplementaires
+remote home teletravail domicile
+uniform dress clothing clothes wear tenue vetement vetements porter
+smoke smoking fumer tabac
+parking park stationnement garer
+noise quiet silence bruit
+rain weather storm pluie meteo
+postpone reschedule rebook reporter
+register registration enrol enrollment sign-up inscription inscrire
+deadline due echeance limite
+goal objective target aim objectif but
+result results outcome performance resultats
+speed latency throughput vitesse debit
+error errors bug bugs erreur erreurs
+user users account accounts utilisateur utilisateurs compte
+password credentials mot-de-passe
+data-loss durability durable
+country countries pays
+city town ville
+school ecole
+child children kid kids enfant enfants
+lunch dinner breakfast dejeuner diner
+water eau
+heating chauffage
+internet wifi
+table tables chair chairs chaise chaises
+bring provide provides provided supply supplies fournir fournit
+deliverable deliver offer offers
 room rooms salle salles
 desk desks bureau bureaux
 computer laptop laptops ordinateur
@@ -124,7 +174,7 @@ security safety securite
 report signal signaler signalee
 customer client clients
 provider supplier vendor fournisseur prestataire
-equipment materiel equipement
+equipment device machine instrument apparatus materiel equipement appareil
 drink drinks boisson boissons
 meal menu repas
 waiter waiters serveur serveurs
@@ -160,7 +210,7 @@ happen happens happened get gets got go goes come comes make makes made take tak
 use used uses using want wants need needs needed work works apply applies applied fall falls receive receives
 concern concerns regard regarding according concerning compare compared comparison difference differences versus vs
 document documents file files text page pages agreement agreements contract contracts report handbook policy
-company business firm organisation organization people person someone anyone everybody everyone employer myself yourself ourselves two both
+company business firm organisation organization people person someone anyone everybody everyone employer myself yourself ourselves two both anything something nothing everything new old year years cas chose
 send sends sent handle handles handled deal dealt treat treated manage managed respect respecter envoyer envoie traiter traite
 quick quickly fast soon early brief thing things way ways example exactly number amount amounts figure figures value total time
 le la les un une des du de d l au aux en et ou mais donc si ce cet cette ces ca cela son sa ses leur leurs mon ma mes notre nos
@@ -173,7 +223,7 @@ document documents fichier fichiers texte contrat contrats accord entreprise soc
 """).split())
 
 # Words that name a kind of thing. They weigh half: a document rarely calls its rule "a rule".
-GENERIC = frozenset("""function algorithm method technique process system rule standard option terms condition conditions clause provision provisions data information rate delai level type management period
+GENERIC = frozenset("""function algorithm method technique process system rule standard deliver offer included include covered cover compris option terms condition conditions clause provision provisions data information rate delai level type management period
 fonction algorithme methode technique processus systeme regle choix clause modalites donnees norme taux niveau gestion periode""".split())
 
 MONTHS = frozenset("january february march april may june july august september october november december janvier fevrier mars "

@@ -24,6 +24,7 @@ from app.services.excerpt_words import CONCEPTS, FILLER, GENERIC, MEMBERS, MONTH
 from app.services.scope import fold
 
 MIN_COVERAGE = 0.6       # share of the question, by weight, that a quote must cover
+MIN_COVERAGE_OF_KIND = 0.5  # enough when the sentence also holds the amount, date or duration asked for
 MIN_TOPIC = 0.5
 UNKNOWN_WEIGHT = 1.2     # a word that occurs in none of the documents
 CONTEXT = 0.7            # a word found in the title or the line above, not in the sentence
@@ -276,7 +277,7 @@ _YEAR = re.compile(r"\b(?:19|20)\d\d\b")
 def _content(clause: str) -> list[str]:
     words = [word for word in dict.fromkeys(_words(clause)) if word not in FILLER and (len(word) > 1 or word.isdigit())]
     return [word for word in words if not (_UNITS.match(word) and re.search(r"how (?:many|long)|combien", fold(clause)))
-            and word not in ("percentage", "pourcentage", "date", "duree")]
+            and word not in ("percentage", "pourcentage", "date", "duree", "frequence", "frequency", "often")]
 
 
 def _clauses(question: str) -> list[str]:
@@ -287,8 +288,20 @@ def _clauses(question: str) -> list[str]:
     return parts
 
 
-# Capitalised words in the middle of a sentence. At its start they may be a label: "Net Dollar Retention stood at".
-_NAME_RUN = re.compile(r"(?<=[a-z,(] )(?:[A-Z][a-z]+ )+[A-Z][a-z]+")
+_RUN = re.compile(r"(?:[A-Z][a-z]+ )+[A-Z][a-z]+")
+
+
+def _runs(text: str) -> list[re.Match]:
+    """Capitalised words in the middle of a sentence. At its start they may be a label: "Net Dollar Retention stood at"."""
+    return [run for run in _RUN.finditer(text) if re.search(r"(?:^|\s)[a-z][\w']*,? \(?$", text[:run.start()])]
+
+
+def _without_runs(text: str) -> str:
+    for run in reversed(_runs(text)):
+        text = text[:run.start()] + " " + text[run.end():]
+    return text
+
+
 _IMPLIED = {"money": CONCEPTS["price"] | CONCEPTS["pay"], "size": CONCEPTS["size"], "duration": CONCEPTS["duration"]}
 _IMPLIED["figure"] = _IMPLIED["money"]
 
@@ -300,14 +313,23 @@ class _Reader:
                           if self.scope.covers(s.document) and not self.scope.names_another(f"{s.context} {s.intro} {s.text}")]
         self.vocabulary = {word for text in texts.values() for word in _words(text)}
         self.vocabulary |= {word for name in names.values() for word in _words(re.sub(r"[_\W]+", " ", str(name)))}
-        self.titles = {key: set(_words(f"{re.sub(r'[_]+', ' ', str(names.get(key) or ''))} {text[:260]}")) for key, text in texts.items()}
+        self.titles = {key: self._title(text, str(names.get(key) or "")) for key, text in texts.items()}
         # Words used on their own somewhere, not only inside a name such as "Harrow Street Laboratory".
-        self.ordinary = {word for text in texts.values() for word in _words(_NAME_RUN.sub(" ", text))}
+        self.ordinary = {word for text in texts.values() for word in _words(_without_runs(text))}
         self.headline = {key: set(_words(next((line for line in text.splitlines() if line.strip()), ""))) for key, text in texts.items()}
+        self._weight: dict[str, float] = {}
+        self._weights: dict[tuple, dict[str, float]] = {}
         self.first_source: dict[object, int] = {}
         for source, item in sorted(enumerate(evidence), key=lambda pair: pair[1].get("chunk_index") or 0):
             self.first_source.setdefault(item.get("document_id"), source)
         self.spread = Counter(word for sentence in self.sentences for word in {_stem(word) for word in sentence.words})
+
+    @staticmethod
+    def _title(text: str, name: str) -> set[str]:
+        """Words that say whose document it is: file name, first line, and the names in the opening."""
+        first = next((line for line in text.splitlines() if line.strip()), "")
+        opening = " ".join(run[0] for run in _runs(text[:260]))
+        return set(_words(f"{re.sub(r'[_-]+', ' ', name.rsplit('.', 1)[0])} {first[:120]} {opening}"))
 
     def missing_name(self) -> bool:
         """A company, product or year the documents never mention."""
@@ -316,6 +338,13 @@ class _Reader:
         return False
 
     def weight(self, term: str) -> float:
+        if term not in self._weight:
+            self._weight[term] = self._find_weight(term)
+        return self._weight[term]
+
+    def _find_weight(self, term: str) -> float:
+        if term[0].isdigit() and term not in self.vocabulary:
+            return 0.3  # "My 11-year-old dog": the file states a limit, not this number. Years are checked apart.
         known = [word for word in self.vocabulary if _likeness(term, word) >= TYPING_ERROR]
         if not known:
             return UNKNOWN_WEIGHT
@@ -325,6 +354,9 @@ class _Reader:
 
     def weights(self, terms: list[str], document: object, topic: bool = False) -> dict[str, float]:
         """Whose document it is needs no repeating in every clause."""
+        key = (tuple(terms), document, topic)
+        if key in self._weights:
+            return self._weights[key]
         owners = {fold(name) for name in self.scope.names}
         found = {}
         for term in terms:
@@ -332,6 +364,7 @@ class _Reader:
             if any(_likeness(term, word) == 1 for word in self.titles.get(document, ())):
                 weight *= 0.15 if term in owners else 0.5
             found[term] = weight
+        self._weights[key] = found
         return found
 
     def cover(self, terms: list[str], weights: dict[str, float], sentence: _Sentence, kind: str | None = None,
@@ -340,7 +373,9 @@ class _Reader:
         total = sum(weights[term] for term in terms) or 1
         whole = own = 0.0
         met = set()
-        proper = {word for name in _NAME_RUN.findall(sentence.text) for word in _words(name)} - self.ordinary
+        asked_pairs = set(zip(terms, terms[1:]))
+        proper = {word for run in _runs(sentence.text) for word in _words(run[0])
+                  if not asked_pairs & set(zip(_words(run[0]), _words(run[0])[1:]))} - self.ordinary
         implied = _IMPLIED.get(kind or "", frozenset())
         if kind == "clock" and len(_CLOCK.findall(_simplify(sentence.text))) > 1:
             implied = CONCEPTS["openinghours"]  # "Between 9:00 and 17:00"
@@ -382,10 +417,13 @@ def _ranked(reader: _Reader, clause: str, terms: list[str], kind: str | None, to
     for sentence in reader.sentences:
         weights = reader.weights(terms, sentence.document, topic)
         share, own, met = reader.cover(terms, weights, sentence, kind, topic)
+        subject_terms = {term for term in terms if not _ideas(term) & _IMPLIED.get(kind or "", frozenset())}
+        if subject_terms and not subject_terms & met:
+            continue  # "What does an iPhone cost?" is not answered by any other price.
         if topic:
             if share < MIN_TOPIC:
                 continue  # "What does it say about payment?" is also answered under the heading "Payment".
-        elif share < MIN_COVERAGE or own < 0.25 or not _holds(kind, sentence, clause):
+        elif own < 0.25 or not _holds(kind, sentence, clause) or share < (MIN_COVERAGE_OF_KIND if kind else MIN_COVERAGE):
             continue
         subject = any(_likeness(term, word) for term in terms for word in sentence.words[:5])
         score = share + 0.5 * own + 0.05 * subject - (0.04 if sentence.text[0] in "-•*" else 0) + 0.15 * _together(terms, sentence) - (0 if topic else 0.0002 * len(sentence.words))
@@ -432,6 +470,7 @@ def select(question: str, evidence: list[dict], texts: Mapping | None = None) ->
             about = asked  # "warranty?", "payment terms"
         clauses = [about] if about else _clauses(question)
         before: list[str] = []
+        missed = False
         for clause in clauses:
             terms, kind = _content(clause), _kind(clause)
             if before and _POINTS_BACK.search(fold(clause)) and chosen:
@@ -444,8 +483,10 @@ def select(question: str, evidence: list[dict], texts: Mapping | None = None) ->
                     continue
             if not terms:
                 continue
+            if missed and not _ASKING.search(_simplify(clause)):
+                continue  # "...between the euro and the dollar": the second half asks nothing by itself.
             ranked = _ranked(reader, clause, terms, kind, about is not None)
-            before = terms
+            before, missed = terms, not ranked
             if not ranked:
                 continue
             picked, ambiguous = _pick(ranked, terms, kind, about is not None)

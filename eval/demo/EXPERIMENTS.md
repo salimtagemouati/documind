@@ -69,3 +69,17 @@ Answer code, same six files: `57324d7b9d5d305c1ad98005390f6228c64167f5416f71ee3d
 | Unsupported answers | 18 | 0 |
 
 The rules never quoted something beside the point, but on files they were not tuned on they refused almost half of the questions that had an answer. The development result (43 of 44) had hidden this. This version is not used.
+
+## Corrections after the confirmation result
+
+- "Title words" were the first 260 characters of a file. In a short file that is half of its content, so its subjects lost half their weight. Now: file name, first line and the names in the opening.
+- "Net Dollar Retention" was still read as a company name when a sentence began with it.
+- A sentence that holds the amount, date or duration asked for now needs to cover 0.5 of the question, others 0.6. Both were set on all questions used so far. At 0.45, "How much does an iPhone cost?" got an answer from seven files.
+- The vocabulary was widened by field (time, staff, building, services), not only by the words that had failed.
+- A price word alone is never the subject.
+
+On all 242 used questions: 231 right, 146 of 156 answerable ones correct, 2 unsupported. 96 general-knowledge questions put to 16 files: 0 replies in 1,536. **These are development numbers.**
+
+## Third freeze, written before the questions of `documind-demo-v3` existed
+
+Answer code, same six files: `05c164d30d9358068298916a89d77cab05b5f07521d0448c32f62506391eb1cf`.
