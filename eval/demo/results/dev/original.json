@@ -1,0 +1,1913 @@
+{
+ "dataset": "documind-demo-v1",
+ "dataset_sha256": "d1950d488172d5ea764caef18a051ed05eabdfe0e276a53924c8a8987aba576e",
+ "split": "dev",
+ "revision": "07a55a6",
+ "answer_code_sha256": "ed09a0b2d54a833741e6bdb9d9a29b151d4c557ecd66f36e8483233b10860c9c",
+ "summary": {
+  "right_overall": [
+   28,
+   74
+  ],
+  "answerable_answered": [
+   32,
+   44
+  ],
+  "answerable_correct": [
+   19,
+   44
+  ],
+  "false_abstention": [
+   12,
+   44
+  ],
+  "incomplete": [
+   1,
+   44
+  ],
+  "unanswerable_declined": [
+   7,
+   27
+  ],
+  "unsupported": [
+   30,
+   74
+  ],
+  "unsupported_unrelated": [
+   8,
+   15
+  ],
+  "wrong_entity": [
+   6,
+   74
+  ],
+  "answers_with_unrelated_extra": [
+   34,
+   53
+  ],
+  "citations_valid": [
+   53,
+   53
+  ],
+  "latency_ms": {
+   "p50": 0.5,
+   "p95": 0.9
+  }
+ },
+ "grades": [
+  {
+   "id": "d01-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d02-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d03-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d04-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d05-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d06-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d07-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d08-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d09-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d10-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d11-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d12-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d13-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d14-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d15-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d16-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d17-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d18-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d19-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d20-paraphrase",
+   "category": "paraphrase",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d21-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d22-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d23-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d24-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d25-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d26-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d27-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d28-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d29-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d30-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d31-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d32-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d33-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d34-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d35-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d36-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d37-figures",
+   "category": "figures",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d38-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d39-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d40-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d41-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d42-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d43-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d44-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d45-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d46-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d47-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d48-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d49-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d50-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d51-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d52-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d53-unrelated",
+   "category": "unrelated",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d54-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d55-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d56-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d57-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d58-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d59-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d60-overlap",
+   "category": "overlap",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d61-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d62-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d63-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d64-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d65-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d66-wrong_entity",
+   "category": "wrong_entity",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d67-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": true,
+   "extra": true
+  },
+  {
+   "id": "d68-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d69-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d70-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d71-several",
+   "category": "several",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "d72-ambiguous",
+   "category": "ambiguous",
+   "expect": "either",
+   "correct": false,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d73-ambiguous",
+   "category": "ambiguous",
+   "expect": "either",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "d74-ambiguous",
+   "category": "ambiguous",
+   "expect": "either",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  }
+ ],
+ "responses": [
+  {
+   "id": "d01-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 1.7,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d02-natural",
+   "answer": "Invoices are due within 30 days of issue. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d03-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d04-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.4,
+   "sources": []
+  },
+  {
+   "id": "d05-natural",
+   "answer": "Provider maintains SOC-2 Type II certification, encrypts all Customer data at rest using AES-256 and in transit using TLS 1.3. [Source 1]",
+   "status": null,
+   "ms": 0.7,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d06-natural",
+   "answer": "Production backups are replicated to a secondary region (Frankfurt) with Recovery Point Objective (RPO) of 1 hour and Recovery Time Objective (RTO) of 4 hours. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d07-natural",
+   "answer": "(\"Provider\") and Enterprise Customer (\"Customer\") [Source 1]\n\nEXCEPT FOR WILLFUL MISCONDUCT, GROSS NEGLIGENCE, OR INDEMNIFICATION OBLIGATIONS UNDER SECTION 5, NEITHER PARTY SHALL BE LIABLE FOR INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF PROFITS, DATA, OR REVENUE. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d08-natural",
+   "answer": "PARTITIONING & FAILOVER [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d09-natural",
+   "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d10-natural",
+   "answer": "BALANCE SHEET & CASH FLOW [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d11-natural",
+   "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d12-natural",
+   "answer": "Each employee has 28 days of paid leave a year. [Source 2, Page 2]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "bakery",
+     "page": 1
+    },
+    {
+     "document": "bakery",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d13-paraphrase",
+   "answer": "Late balances carry interest of 1.5% per month. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "d14-paraphrase",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d15-paraphrase",
+   "answer": "During leader failure, followers trigger election within 300ms, with zero data loss for acknowledged transactions. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d16-paraphrase",
+   "answer": "- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d17-paraphrase",
+   "answer": "For the upcoming Fiscal Year, management projects: [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d18-paraphrase",
+   "answer": "Jurisdiction: State of Delaware, United States [Source 1]\n\nThis Agreement is governed by Delaware law without regard to conflict of law principles. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d19-paraphrase",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "bakery",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "d20-paraphrase",
+   "answer": "Report every burn to Priya Nandakumar, the safety officer. [Source 1, Page 3]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "bakery",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "d21-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "d22-french",
+   "answer": "Installation includes an on-site setup visit and calibration. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d23-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.4,
+   "sources": []
+  },
+  {
+   "id": "d24-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.4,
+   "sources": []
+  },
+  {
+   "id": "d25-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "d26-french",
+   "answer": "Le loyer mensuel s'élève à 615 euros, payable le 5 de chaque mois. [Source 1, Page 2]\n\nLe bail est conclu pour un an à compter du 1er mars 2026. [Source 2, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "bail",
+     "page": 2
+    },
+    {
+     "document": "bail",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "d27-french",
+   "answer": "Le dépôt de garantie est de 1 230 euros. [Source 1, Page 2]\n\nIl est restitué dans un délai d'un mois après l'état des lieux de sortie. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "bail",
+     "page": 2
+    },
+    {
+     "document": "bail",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "d28-french",
+   "answer": "Le locataire peut partir à tout moment avec un préavis d'un mois. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "bail",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d29-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "d30-figures",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d31-figures",
+   "answer": "- 95.0% to 98.99% uptime: 25% credit of monthly fees. [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d32-figures",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "d33-figures",
+   "answer": "- Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d34-figures",
+   "answer": "Everyone has a paid break of 25 minutes. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "bakery",
+     "page": 1
+    },
+    {
+     "document": "bakery",
+     "page": 2
+    },
+    {
+     "document": "bakery",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "d35-figures",
+   "answer": "You may cancel free of charge until 20 days before the event. [Source 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "brightwater",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d36-figures",
+   "answer": "Le présent bail porte sur un studio meublé de 24 m², situé au troisième étage. [Source 1, Page 1]\n\nIl est conclu entre Mme Odile Garance, bailleresse, et M. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "bail",
+     "page": 1
+    },
+    {
+     "document": "bail",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d37-figures",
+   "answer": "Damage caused by unapproved modifications is not covered. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d38-missing",
+   "answer": "The agreement covers one LX-40 spectrometer and its reference standard. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d39-missing",
+   "answer": "The agreement covers one LX-40 spectrometer and its reference standard. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d40-missing",
+   "answer": "SCOPE OF SERVICES & SUBSCRIPTION [Source 1]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d41-missing",
+   "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d42-missing",
+   "answer": "REVENUE & TOP-LINE PERFORMANCE [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d43-missing",
+   "answer": "QUANTUMDB DISTRIBUTED ARCHITECTURE SPECIFICATION [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d44-missing",
+   "answer": "Each employee has 28 days of paid leave a year. [Source 2, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "bakery",
+     "page": 1
+    },
+    {
+     "document": "bakery",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d45-missing",
+   "answer": "Il est conclu entre Mme Odile Garance, bailleresse, et M. [Source 1, Page 1]\n\nLe dépôt de garantie est de 1 230 euros. [Source 2, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "bail",
+     "page": 1
+    },
+    {
+     "document": "bail",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d46-unrelated",
+   "answer": "Provider provides Customer non-exclusive, world-wide access to the CloudScale Platform via authenticated API and Web Console. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d47-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d48-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "d49-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d50-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d51-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "d52-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  },
+  {
+   "id": "d53-unrelated",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.6,
+   "sources": []
+  },
+  {
+   "id": "d54-overlap",
+   "answer": "Provider provides Customer non-exclusive, world-wide access to the CloudScale Platform via authenticated API and Web Console. [Source 1]\n\nProvider shall defend, indemnify, and hold harmless Customer against any third-party claims, suits, or actions alleging that the CloudScale Platform infringes or misappropriates any copyright, patent, or trade secret, provided Customer gives prompt written notice and control of defense to Provider. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d55-overlap",
+   "answer": "(\"Provider\") and Enterprise Customer (\"Customer\") [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d56-overlap",
+   "answer": "This agreement is between Linden Instruments and Harrow Street Laboratory. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d57-overlap",
+   "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d58-overlap",
+   "answer": "ApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million. [Source 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d59-overlap",
+   "answer": "Report every burn to Priya Nandakumar, the safety officer. [Source 2, Page 3]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "bakery",
+     "page": 1
+    },
+    {
+     "document": "bakery",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "d60-overlap",
+   "answer": "- Bloom Filters: Block-level Bloom filters with 10 bits per key reduce point lookup read amplification to under 1.2 I/O operations per query. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d61-wrong_entity",
+   "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d62-wrong_entity",
+   "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d63-wrong_entity",
+   "answer": "A deposit of 25% confirms the date. [Source 1]\n\nA deposit of 30% confirms the date. [Source 2]\n\nOakfield brings four waiters. [Source 2]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "brightwater",
+     "page": null
+    },
+    {
+     "document": "oakfield",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d64-wrong_entity",
+   "answer": "Brightwater brings six waiters and stays until midnight. [Source 1]\n\nOakfield brings four waiters. [Source 2]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "brightwater",
+     "page": null
+    },
+    {
+     "document": "oakfield",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d65-wrong_entity",
+   "answer": "Linden Instruments Service agreement [Source 1, Page 1]\n\nProvider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 2]",
+   "status": null,
+   "ms": 0.9,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "saas",
+     "page": null
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d66-wrong_entity",
+   "answer": "REVENUE & TOP-LINE PERFORMANCE [Source 1]\n\nQUANTUMDB DISTRIBUTED ARCHITECTURE SPECIFICATION [Source 2]",
+   "status": null,
+   "ms": 0.9,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    },
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d67-several",
+   "answer": "The laboratory receives one calibration visit each year at no charge. [Source 1, Page 2]\n\nEither party may end this agreement with 60 days of written notice. [Source 1, Page 2]\n\nServices include hosted document processing, semantic indexing, and analytics services as specified in each executed Order Form. [Source 2]\n\nProvider shall defend, indemnify, and hold harmless Customer against any third-party claims, suits, or actions alleging that the CloudScale Platform infringes or misappropriates any copyright, patent, or trade secret, provided Customer gives prompt written notice and control of defense to Provider. [Source 2]",
+   "status": null,
+   "ms": 0.9,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "saas",
+     "page": null
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "d68-several",
+   "answer": "Installation includes an on-site setup visit and calibration. [Source 1, Page 1]\n\nThe warranty lasts 24 months from the installation date. [Source 3, Page 2]\n\nServices include hosted document processing, semantic indexing, and analytics services as specified in each executed Order Form. [Source 2]",
+   "status": null,
+   "ms": 0.9,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "saas",
+     "page": null
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d69-several",
+   "answer": "Replication factor N is configured to 3 across distinct availability zones. [Source 2]",
+   "status": null,
+   "ms": 0.9,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    },
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d70-several",
+   "answer": "The buffet costs $46 per guest for 80 guests. [Source 1]\n\nThe buffet costs $52 per guest for 80 guests. [Source 2]",
+   "status": null,
+   "ms": 0.6,
+   "sources": [
+    {
+     "document": "brightwater",
+     "page": null
+    },
+    {
+     "document": "oakfield",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d71-several",
+   "answer": "Each employee has 28 days of paid leave a year. [Source 1, Page 2]\n\nThe warranty lasts 24 months from the installation date. [Source 2, Page 2]\n\nEither party may end this agreement with 60 days of written notice. [Source 2, Page 2]",
+   "status": null,
+   "ms": 0.8,
+   "sources": [
+    {
+     "document": "bakery",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "bakery",
+     "page": 1
+    },
+    {
+     "document": "bakery",
+     "page": 3
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "d72-ambiguous",
+   "answer": "Linden schedules the visit within 10 business days of delivery. [Source 1, Page 1]",
+   "status": null,
+   "ms": 0.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "d73-ambiguous",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "d74-ambiguous",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": null,
+   "ms": 0.3,
+   "sources": []
+  }
+ ]
+}
