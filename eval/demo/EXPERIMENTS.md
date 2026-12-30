@@ -109,3 +109,16 @@ Adding vocabulary does not carry over to new files. The misses have a pattern: i
 Answer code, same six files: `89662628ad4594b59cd27366709b8277a985eeef1fa06e1125b4d50a9ba48cbf`.
 
 The author's own questions had twice given too good a picture. The next questions are worded by the local model (Qwen 3.5 9B), which sees only a file and never the rules. The files come from `eval/answers` and were never used with the demo's code, plus the four samples. The author checks the labels before the run and may remove a question whose label is wrong, but not reword one.
+
+## Fourth unseen set (v4), scored once, code of commit `21e0f55`: a poor trade
+
+`documind-demo-v4`, SHA-256 `45516c60ab133fe341fbfd7ada63d92643f67eb6c6454336addc2f9b43273943`, 161 questions worded by a local model that saw one file at a time and none of the rules. 21 of its 182 drafts were removed because their label was wrong; none was reworded.
+
+| 161 questions | Original | Fourth freeze |
+| --- | ---: | ---: |
+| Right overall | 82 | 96 |
+| Answerable questions answered correctly | **77 of 121** | **67 of 121** |
+| Declined when the file holds no answer | 5 of 40 | 29 of 40 |
+| Unsupported answers | 65 | 17 |
+
+Fewer unsupported answers, but also fewer correct ones. Three rounds of adding words and moving thresholds by hand did not fix this, because each round fitted the questions already seen. The method has to change, not the word list.

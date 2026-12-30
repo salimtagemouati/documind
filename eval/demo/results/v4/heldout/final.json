@@ -1,0 +1,4747 @@
+{
+ "dataset": "documind-demo-v4",
+ "dataset_sha256": "45516c60ab133fe341fbfd7ada63d92643f67eb6c6454336addc2f9b43273943",
+ "split": "heldout",
+ "revision": "working tree",
+ "answer_code_sha256": "89662628ad4594b59cd27366709b8277a985eeef1fa06e1125b4d50a9ba48cbf",
+ "summary": {
+  "right_overall": [
+   96,
+   161
+  ],
+  "answerable_answered": [
+   73,
+   121
+  ],
+  "answerable_correct": [
+   67,
+   121
+  ],
+  "false_abstention": [
+   48,
+   121
+  ],
+  "incomplete": [
+   0,
+   121
+  ],
+  "unanswerable_declined": [
+   29,
+   40
+  ],
+  "unsupported": [
+   17,
+   161
+  ],
+  "unsupported_unrelated": [
+   0,
+   0
+  ],
+  "wrong_entity": [
+   1,
+   161
+  ],
+  "answers_with_unrelated_extra": [
+   21,
+   84
+  ],
+  "citations_valid": [
+   84,
+   84
+  ],
+  "latency_ms": {
+   "p50": 4.7,
+   "p95": 10.1
+  }
+ },
+ "grades": [
+  {
+   "id": "h01-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h02-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h03-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h04-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h05-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h06-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h07-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h08-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h09-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h10-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h11-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h12-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h13-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h14-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h15-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h16-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h17-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h18-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h19-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h20-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h21-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h22-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h23-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h24-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h25-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h26-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h27-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h28-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h29-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h30-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h31-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h32-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h33-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h34-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h35-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h36-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h37-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h38-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h39-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h40-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h41-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h42-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h43-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h44-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h45-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h46-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h47-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h48-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h49-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h50-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h51-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h52-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h53-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h54-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h55-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h56-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h57-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h58-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h59-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h60-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h61-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h62-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h63-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h64-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h65-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h66-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h67-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h68-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h69-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h70-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h71-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h72-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h73-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h74-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h75-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h76-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h77-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h78-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h79-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h80-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h81-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h82-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h83-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": true,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h84-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h85-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h86-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h87-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h88-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h89-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h90-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h91-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h92-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h93-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h94-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h95-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h96-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h97-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h98-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h99-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h100-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h101-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h102-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h103-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h104-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h105-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h106-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h107-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h108-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h109-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h110-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h111-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h112-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h113-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h114-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h115-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h116-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h117-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h118-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h119-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h120-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h121-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h122-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h123-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h124-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h125-natural",
+   "category": "natural",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h126-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h127-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": false,
+   "shown": true,
+   "unsupported": true,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": true
+  },
+  {
+   "id": "h128-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h129-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h130-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h131-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h132-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h133-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h134-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h135-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h136-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h137-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h138-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h139-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h140-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h141-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h142-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h143-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h144-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h145-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h146-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h147-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h148-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h149-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h150-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h151-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h152-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h153-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h154-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h155-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": true,
+   "shown": true,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": true,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h156-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h157-french",
+   "category": "french",
+   "expect": "answer",
+   "correct": false,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h158-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h159-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h160-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  },
+  {
+   "id": "h161-missing",
+   "category": "missing",
+   "expect": "decline",
+   "correct": true,
+   "shown": false,
+   "unsupported": false,
+   "wrong_entity": false,
+   "citations_valid": null,
+   "incomplete": false,
+   "extra": false
+  }
+ ],
+ "responses": [
+  {
+   "id": "h01-natural",
+   "answer": "The standard setup fee is $90. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 8.9,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h02-natural",
+   "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 4.7,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h03-natural",
+   "answer": "Invoices are due within 30 days of issue. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 4.3,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h04-natural",
+   "answer": "Late balances carry interest of 1.5% per month. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 5.1,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h05-natural",
+   "answer": "Support requests receive a reply within one business day. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 4.6,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h06-natural",
+   "answer": "The laboratory receives one calibration visit each year at no charge. [Source 2, Page 2]",
+   "status": "extractive",
+   "ms": 4.8,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h07-natural",
+   "answer": "Either party may end this agreement with 60 days of written notice. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 4.8,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h08-natural",
+   "answer": "Prepaid service fees are refunded for the unused period. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 5.5,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h09-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.4,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h10-missing",
+   "answer": "The warranty lasts 24 months from the installation date. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 3.9,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h11-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.8,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h12-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.3,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h13-natural",
+   "answer": "Effective Date: January 15, 2025 [Source 1]",
+   "status": "extractive",
+   "ms": 5.8,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h14-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 7.4,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h15-natural",
+   "answer": "Provider guarantees a Monthly Uptime Percentage of at least 99.9% during each billing cycle, excluding scheduled maintenance windows announced at least 72 hours in advance. [Source 1]",
+   "status": "extractive",
+   "ms": 8.4,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h16-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 9.3,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h17-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 9.0,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h18-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 6.8,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h19-natural",
+   "answer": "This Agreement is governed by Delaware law without regard to conflict of law principles. [Source 1]",
+   "status": "extractive",
+   "ms": 7.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h20-natural",
+   "answer": "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 1]",
+   "status": "extractive",
+   "ms": 8.1,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h21-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 11.1,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h22-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 12.7,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h23-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 12.3,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h24-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 11.4,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h25-natural",
+   "answer": "Replication factor N is configured to 3 across distinct availability zones. [Source 1]",
+   "status": "extractive",
+   "ms": 7.8,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h26-natural",
+   "answer": "Leader election uses the Raft algorithm with randomized election timeouts between 150ms and 300ms, and heartbeat intervals of 50ms. [Source 1]",
+   "status": "extractive",
+   "ms": 7.6,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h27-natural",
+   "answer": "- Quorum Write (W=2, R=2, N=3) guarantees strong consistency (linearizability) under network partitions not exceeding minority quorum. [Source 1]",
+   "status": "extractive",
+   "ms": 8.3,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h28-natural",
+   "answer": "- When a client issues a PUT request, the Raft leader appends the entry to its local Write-Ahead Log (WAL), replicates to followers via gRPC, and acknowledges the client only after at least one follower confirms disk persistence. [Source 1]",
+   "status": "extractive",
+   "ms": 10.3,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h29-natural",
+   "answer": "- MemTable: In-memory skiplist storing updates up to 64MB before freezing and flushing. [Source 1]",
+   "status": "extractive",
+   "ms": 9.1,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h30-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 9.1,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h31-natural",
+   "answer": "- Bloom Filters: Block-level Bloom filters with 10 bits per key reduce point lookup read amplification to under 1.2 I/O operations per query. [Source 1]",
+   "status": "extractive",
+   "ms": 8.2,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h32-natural",
+   "answer": "- Tombstones are dropped during compaction only when the key does not exist in any older SSTable level, preventing resurrected ghost keys. [Source 1]",
+   "status": "extractive",
+   "ms": 8.0,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h33-natural",
+   "answer": "Key-space is partitioned into 256 virtual ranges using MurmurHash3 consistent hashing. [Source 1]\n\nDuring leader failure, followers trigger election within 300ms, with zero data loss for acknowledged transactions. [Source 1]",
+   "status": "extractive",
+   "ms": 7.9,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h34-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 9.3,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h35-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 10.1,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h36-missing",
+   "answer": "- Quorum Write (W=2, R=2, N=3) guarantees strong consistency (linearizability) under network partitions not exceeding minority quorum. [Source 1]",
+   "status": "extractive",
+   "ms": 13.3,
+   "sources": [
+    {
+     "document": "quantum",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h37-natural",
+   "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
+   "status": "extractive",
+   "ms": 7.6,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h38-natural",
+   "answer": "ApexGlobal generated $142.4 million in revenue for Q4, representing an 18.2% year-over-year growth compared to $120.5 million in Q4 of the prior year. [Source 1]",
+   "status": "extractive",
+   "ms": 8.3,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h39-natural",
+   "answer": "Net Dollar Retention (NDR) stood at 122% across enterprise accounts, reflecting strong seat expansion and cross-sell of AI intelligence modules. [Source 1]",
+   "status": "extractive",
+   "ms": 7.8,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h40-natural",
+   "answer": "- GAAP Gross Margin expanded 180 basis points year-over-year to 74.2%, driven by platform optimization and reduced third-party cloud compute unit costs. [Source 1]\n\n- Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year. [Source 1]",
+   "status": "extractive",
+   "ms": 6.7,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h41-natural",
+   "answer": "- Non-GAAP Operating Income was $24.8 million (17.4% operating margin), compared to $16.1 million (13.4% margin) in Q4 of the prior year. [Source 1]",
+   "status": "extractive",
+   "ms": 6.6,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h42-natural",
+   "answer": "ApexGlobal generated $28.3 million in Free Cash Flow (FCF) for Q4 (19.9% FCF margin), bringing full-year operating cash flow to $98.5 million. [Source 1]",
+   "status": "extractive",
+   "ms": 7.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h43-natural",
+   "answer": "As of December 31, cash, cash equivalents, and marketable securities totaled $214.6 million with zero outstanding long-term debt. [Source 1]",
+   "status": "extractive",
+   "ms": 7.4,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h44-natural",
+   "answer": "- Total Revenue between $620.0 million and $635.0 million (representing 21% to 24% annual growth). [Source 1]",
+   "status": "extractive",
+   "ms": 6.7,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h45-natural",
+   "answer": "Key investment priorities include global multi-region datacenter expansion and automated cross-document intelligence capabilities. [Source 1]",
+   "status": "extractive",
+   "ms": 6.7,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h46-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 5.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h47-missing",
+   "answer": "Full fiscal year revenue reached $512.8 million, up 22.4% year-over-year. [Source 1]",
+   "status": "extractive",
+   "ms": 5.9,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h48-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 6.5,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h49-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 7.1,
+   "sources": [
+    {
+     "document": "apex",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h50-natural",
+   "answer": "The yearly rent is £189,000, paid in four equal instalments on the usual quarter days. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 6.3,
+   "sources": [
+    {
+     "document": "halden",
+     "page": 2
+    },
+    {
+     "document": "halden",
+     "page": 4
+    },
+    {
+     "document": "halden",
+     "page": 1
+    },
+    {
+     "document": "halden",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h51-natural",
+   "answer": "The Tenant may end the lease after the fifth year by giving nine months' notice in writing. [Source 4, Page 4]",
+   "status": "extractive",
+   "ms": 6.1,
+   "sources": [
+    {
+     "document": "halden",
+     "page": 2
+    },
+    {
+     "document": "halden",
+     "page": 1
+    },
+    {
+     "document": "halden",
+     "page": 3
+    },
+    {
+     "document": "halden",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h52-natural",
+   "answer": "The Tenant pays a deposit of £47,250 before taking possession. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 6.1,
+   "sources": [
+    {
+     "document": "halden",
+     "page": 2
+    },
+    {
+     "document": "halden",
+     "page": 4
+    },
+    {
+     "document": "halden",
+     "page": 1
+    },
+    {
+     "document": "halden",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h53-natural",
+   "answer": "The Landlord maintains the roof, the frame and the yard drains. [Source 1, Page 3]\n\nThe Tenant maintains the doors, the lighting and the loading ramps, and has the sprinkler system tested every three months. [Source 1, Page 3]",
+   "status": "extractive",
+   "ms": 7.5,
+   "sources": [
+    {
+     "document": "halden",
+     "page": 3
+    },
+    {
+     "document": "halden",
+     "page": 1
+    },
+    {
+     "document": "halden",
+     "page": 4
+    },
+    {
+     "document": "halden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h54-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 5.9,
+   "sources": [
+    {
+     "document": "halden",
+     "page": 1
+    },
+    {
+     "document": "halden",
+     "page": 3
+    },
+    {
+     "document": "halden",
+     "page": 2
+    },
+    {
+     "document": "halden",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h55-natural",
+   "answer": "The Tenant may end the lease after the fifth year by giving nine months' notice in writing. [Source 1, Page 4]",
+   "status": "extractive",
+   "ms": 5.4,
+   "sources": [
+    {
+     "document": "halden",
+     "page": 4
+    },
+    {
+     "document": "halden",
+     "page": 2
+    },
+    {
+     "document": "halden",
+     "page": 1
+    },
+    {
+     "document": "halden",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h56-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 5.9,
+   "sources": [
+    {
+     "document": "halden",
+     "page": 2
+    },
+    {
+     "document": "halden",
+     "page": 4
+    },
+    {
+     "document": "halden",
+     "page": 1
+    },
+    {
+     "document": "halden",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h57-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 6.1,
+   "sources": [
+    {
+     "document": "halden",
+     "page": 2
+    },
+    {
+     "document": "halden",
+     "page": 4
+    },
+    {
+     "document": "halden",
+     "page": 1
+    },
+    {
+     "document": "halden",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h58-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 5.9,
+   "sources": [
+    {
+     "document": "halden",
+     "page": 1
+    },
+    {
+     "document": "halden",
+     "page": 4
+    },
+    {
+     "document": "halden",
+     "page": 2
+    },
+    {
+     "document": "halden",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h59-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 8.5,
+   "sources": [
+    {
+     "document": "halden",
+     "page": 1
+    },
+    {
+     "document": "halden",
+     "page": 3
+    },
+    {
+     "document": "halden",
+     "page": 2
+    },
+    {
+     "document": "halden",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h60-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 5.9,
+   "sources": [
+    {
+     "document": "sauvane",
+     "page": 2
+    },
+    {
+     "document": "sauvane",
+     "page": 3
+    },
+    {
+     "document": "sauvane",
+     "page": 1
+    },
+    {
+     "document": "sauvane",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h61-french",
+   "answer": "Il couvre 240 postes de travail. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 5.3,
+   "sources": [
+    {
+     "document": "sauvane",
+     "page": 1
+    },
+    {
+     "document": "sauvane",
+     "page": 2
+    },
+    {
+     "document": "sauvane",
+     "page": 3
+    },
+    {
+     "document": "sauvane",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h62-french",
+   "answer": "Il entre en vigueur le 1er février 2026 pour une durée de trois ans. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 4.3,
+   "sources": [
+    {
+     "document": "sauvane",
+     "page": 1
+    },
+    {
+     "document": "sauvane",
+     "page": 2
+    },
+    {
+     "document": "sauvane",
+     "page": 3
+    },
+    {
+     "document": "sauvane",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h63-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.0,
+   "sources": [
+    {
+     "document": "sauvane",
+     "page": 1
+    },
+    {
+     "document": "sauvane",
+     "page": 2
+    },
+    {
+     "document": "sauvane",
+     "page": 3
+    },
+    {
+     "document": "sauvane",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h64-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.9,
+   "sources": [
+    {
+     "document": "sauvane",
+     "page": 2
+    },
+    {
+     "document": "sauvane",
+     "page": 3
+    },
+    {
+     "document": "sauvane",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h65-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.8,
+   "sources": [
+    {
+     "document": "sauvane",
+     "page": 2
+    },
+    {
+     "document": "sauvane",
+     "page": 3
+    },
+    {
+     "document": "sauvane",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h66-french",
+   "answer": "Les données sont sauvegardées chaque nuit et les copies sont conservées 90 jours. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 5.1,
+   "sources": [
+    {
+     "document": "sauvane",
+     "page": 2
+    },
+    {
+     "document": "sauvane",
+     "page": 3
+    },
+    {
+     "document": "sauvane",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h67-french",
+   "answer": "Le forfait mensuel est de 6 800 euros hors taxes. [Source 1, Page 3]",
+   "status": "extractive",
+   "ms": 5.3,
+   "sources": [
+    {
+     "document": "sauvane",
+     "page": 3
+    },
+    {
+     "document": "sauvane",
+     "page": 2
+    },
+    {
+     "document": "sauvane",
+     "page": 1
+    },
+    {
+     "document": "sauvane",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h68-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 6.8,
+   "sources": [
+    {
+     "document": "sauvane",
+     "page": 4
+    },
+    {
+     "document": "sauvane",
+     "page": 2
+    },
+    {
+     "document": "sauvane",
+     "page": 1
+    },
+    {
+     "document": "sauvane",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h69-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 6.3,
+   "sources": [
+    {
+     "document": "sauvane",
+     "page": 1
+    },
+    {
+     "document": "sauvane",
+     "page": 3
+    },
+    {
+     "document": "sauvane",
+     "page": 2
+    },
+    {
+     "document": "sauvane",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h70-natural",
+   "answer": "Hotels are paid up to £120 a night, and up to £165 a night in London. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 3.5,
+   "sources": [
+    {
+     "document": "travel26",
+     "page": 1
+    },
+    {
+     "document": "travel26",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h71-natural",
+   "answer": "Trips are booked at least 14 days ahead. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 3.0,
+   "sources": [
+    {
+     "document": "travel26",
+     "page": 2
+    },
+    {
+     "document": "travel26",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h72-natural",
+   "answer": "Meals are paid up to £35 a day. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 3.3,
+   "sources": [
+    {
+     "document": "travel26",
+     "page": 1
+    },
+    {
+     "document": "travel26",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h73-natural",
+   "answer": "Private cars are paid at 45 pence a mile. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 3.3,
+   "sources": [
+    {
+     "document": "travel26",
+     "page": 2
+    },
+    {
+     "document": "travel26",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h74-natural",
+   "answer": "Expense claims are submitted within 60 days of the journey, with receipts. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 3.2,
+   "sources": [
+    {
+     "document": "travel26",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h75-natural",
+   "answer": "First-class rail tickets are not paid. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 3.4,
+   "sources": [
+    {
+     "document": "travel26",
+     "page": 2
+    },
+    {
+     "document": "travel26",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h76-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.6,
+   "sources": [
+    {
+     "document": "travel26",
+     "page": 2
+    },
+    {
+     "document": "travel26",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h77-natural",
+   "answer": "Expense claims are submitted within 60 days of the journey, with receipts. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 3.5,
+   "sources": [
+    {
+     "document": "travel26",
+     "page": 2
+    },
+    {
+     "document": "travel26",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h78-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.6,
+   "sources": [
+    {
+     "document": "travel26",
+     "page": 1
+    },
+    {
+     "document": "travel26",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h79-missing",
+   "answer": "This policy applies to journeys made from 1 January 2026. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 3.1,
+   "sources": [
+    {
+     "document": "travel26",
+     "page": 1
+    },
+    {
+     "document": "travel26",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h80-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.5,
+   "sources": [
+    {
+     "document": "travel26",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h81-missing",
+   "answer": "Expense claims are submitted within 60 days of the journey, with receipts. [Source 2, Page 2]",
+   "status": "extractive",
+   "ms": 3.7,
+   "sources": [
+    {
+     "document": "travel26",
+     "page": 1
+    },
+    {
+     "document": "travel26",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h82-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.9,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 2
+    },
+    {
+     "document": "gardens",
+     "page": 3
+    },
+    {
+     "document": "gardens",
+     "page": 4
+    },
+    {
+     "document": "gardens",
+     "page": 5
+    },
+    {
+     "document": "gardens",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h83-natural",
+   "answer": "Volunteers meet every Monday in the potting shed. [Source 1, Page 5]",
+   "status": "extractive",
+   "ms": 4.0,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 5
+    },
+    {
+     "document": "gardens",
+     "page": 1
+    },
+    {
+     "document": "gardens",
+     "page": 2
+    },
+    {
+     "document": "gardens",
+     "page": 3
+    },
+    {
+     "document": "gardens",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h84-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.1,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 3
+    },
+    {
+     "document": "gardens",
+     "page": 2
+    },
+    {
+     "document": "gardens",
+     "page": 4
+    },
+    {
+     "document": "gardens",
+     "page": 5
+    },
+    {
+     "document": "gardens",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h85-natural",
+   "answer": "Dogs: Dunley [Source 1, Page 4]\n\nDogs are not allowed. [Source 1, Page 4]",
+   "status": "extractive",
+   "ms": 3.7,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 4
+    },
+    {
+     "document": "gardens",
+     "page": 2
+    },
+    {
+     "document": "gardens",
+     "page": 1
+    },
+    {
+     "document": "gardens",
+     "page": 3
+    },
+    {
+     "document": "gardens",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "h86-natural",
+   "answer": "Volunteers: Ashcombe [Source 1, Page 5]\n\nVolunteers meet every Monday in the potting shed. [Source 1, Page 5]",
+   "status": "extractive",
+   "ms": 4.1,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 5
+    },
+    {
+     "document": "gardens",
+     "page": 1
+    },
+    {
+     "document": "gardens",
+     "page": 2
+    },
+    {
+     "document": "gardens",
+     "page": 3
+    },
+    {
+     "document": "gardens",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h87-natural",
+   "answer": "Closing time: Wrayford [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 3.5,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 2
+    },
+    {
+     "document": "gardens",
+     "page": 3
+    },
+    {
+     "document": "gardens",
+     "page": 4
+    },
+    {
+     "document": "gardens",
+     "page": 5
+    },
+    {
+     "document": "gardens",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h88-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.1,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 3
+    },
+    {
+     "document": "gardens",
+     "page": 2
+    },
+    {
+     "document": "gardens",
+     "page": 4
+    },
+    {
+     "document": "gardens",
+     "page": 5
+    },
+    {
+     "document": "gardens",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h89-natural",
+   "answer": "Dogs are allowed in the car park only. [Source 1, Page 4]",
+   "status": "extractive",
+   "ms": 3.8,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 4
+    },
+    {
+     "document": "gardens",
+     "page": 2
+    },
+    {
+     "document": "gardens",
+     "page": 3
+    },
+    {
+     "document": "gardens",
+     "page": 5
+    },
+    {
+     "document": "gardens",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h90-natural",
+   "answer": "This document covers Ashcombe, Dunley and Wrayford. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 3.5,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 1
+    },
+    {
+     "document": "gardens",
+     "page": 2
+    },
+    {
+     "document": "gardens",
+     "page": 4
+    },
+    {
+     "document": "gardens",
+     "page": 3
+    },
+    {
+     "document": "gardens",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "h91-missing",
+   "answer": "Closing time: Ashcombe [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 3.8,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 2
+    },
+    {
+     "document": "gardens",
+     "page": 4
+    },
+    {
+     "document": "gardens",
+     "page": 3
+    },
+    {
+     "document": "gardens",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "h92-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.1,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "h93-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.8,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 2
+    },
+    {
+     "document": "gardens",
+     "page": 3
+    },
+    {
+     "document": "gardens",
+     "page": 4
+    },
+    {
+     "document": "gardens",
+     "page": 5
+    },
+    {
+     "document": "gardens",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h94-missing",
+   "answer": "Closing time: Ashcombe [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 3.7,
+   "sources": [
+    {
+     "document": "gardens",
+     "page": 2
+    },
+    {
+     "document": "gardens",
+     "page": 3
+    },
+    {
+     "document": "gardens",
+     "page": 4
+    },
+    {
+     "document": "gardens",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "h95-natural",
+   "answer": "Insurer: Fairlead Mutual. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 4.1,
+   "sources": [
+    {
+     "document": "larkspur",
+     "page": 1
+    },
+    {
+     "document": "larkspur",
+     "page": 2
+    },
+    {
+     "document": "larkspur",
+     "page": 3
+    },
+    {
+     "document": "larkspur",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h96-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.2,
+   "sources": [
+    {
+     "document": "larkspur",
+     "page": 1
+    },
+    {
+     "document": "larkspur",
+     "page": 2
+    },
+    {
+     "document": "larkspur",
+     "page": 3
+    },
+    {
+     "document": "larkspur",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h97-natural",
+   "answer": "Cover runs from 1 March 2026 for three years. [Source 1, Page 1]\n\nDamage must be reported within seven days. [Source 3, Page 3]\n\nAn adjuster visits within five working days. [Source 3, Page 3]",
+   "status": "needs_clarification",
+   "ms": 4.5,
+   "sources": [
+    {
+     "document": "larkspur",
+     "page": 1
+    },
+    {
+     "document": "larkspur",
+     "page": 2
+    },
+    {
+     "document": "larkspur",
+     "page": 3
+    },
+    {
+     "document": "larkspur",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h98-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.5,
+   "sources": [
+    {
+     "document": "larkspur",
+     "page": 1
+    },
+    {
+     "document": "larkspur",
+     "page": 2
+    },
+    {
+     "document": "larkspur",
+     "page": 3
+    },
+    {
+     "document": "larkspur",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h99-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 5.0,
+   "sources": [
+    {
+     "document": "larkspur",
+     "page": 1
+    },
+    {
+     "document": "larkspur",
+     "page": 2
+    },
+    {
+     "document": "larkspur",
+     "page": 3
+    },
+    {
+     "document": "larkspur",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h100-natural",
+   "answer": "The pontoons are insured for £1,350,000 and the boatshed for £420,000. [Source 2, Page 2]",
+   "status": "extractive",
+   "ms": 5.1,
+   "sources": [
+    {
+     "document": "larkspur",
+     "page": 1
+    },
+    {
+     "document": "larkspur",
+     "page": 2
+    },
+    {
+     "document": "larkspur",
+     "page": 3
+    },
+    {
+     "document": "larkspur",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h101-natural",
+   "answer": "The policyholder bears the first £5,000 of every claim, and the first £12,000 when the damage is caused by a storm. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 5.8,
+   "sources": [
+    {
+     "document": "larkspur",
+     "page": 2
+    },
+    {
+     "document": "larkspur",
+     "page": 3
+    },
+    {
+     "document": "larkspur",
+     "page": 1
+    },
+    {
+     "document": "larkspur",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h102-natural",
+   "answer": "The yearly premium is £28,400. [Source 1, Page 4]",
+   "status": "extractive",
+   "ms": 4.3,
+   "sources": [
+    {
+     "document": "larkspur",
+     "page": 4
+    },
+    {
+     "document": "larkspur",
+     "page": 1
+    },
+    {
+     "document": "larkspur",
+     "page": 2
+    },
+    {
+     "document": "larkspur",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h103-natural",
+   "answer": "The policyholder has the pontoon chains inspected by a diver every 12 months and keeps the diver's report for six years. [Source 1, Page 3]",
+   "status": "extractive",
+   "ms": 4.7,
+   "sources": [
+    {
+     "document": "larkspur",
+     "page": 3
+    },
+    {
+     "document": "larkspur",
+     "page": 1
+    },
+    {
+     "document": "larkspur",
+     "page": 2
+    },
+    {
+     "document": "larkspur",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h104-missing",
+   "answer": "The policyholder may cancel by giving two months' notice. [Source 1, Page 4]\n\nThe insurer may cancel if the premium is 21 days overdue. [Source 1, Page 4]",
+   "status": "extractive",
+   "ms": 4.6,
+   "sources": [
+    {
+     "document": "larkspur",
+     "page": 4
+    },
+    {
+     "document": "larkspur",
+     "page": 1
+    },
+    {
+     "document": "larkspur",
+     "page": 2
+    },
+    {
+     "document": "larkspur",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h105-missing",
+   "answer": "Theft must be reported within 24 hours, with a police reference. [Source 1, Page 3]",
+   "status": "extractive",
+   "ms": 6.8,
+   "sources": [
+    {
+     "document": "larkspur",
+     "page": 3
+    },
+    {
+     "document": "larkspur",
+     "page": 1
+    },
+    {
+     "document": "larkspur",
+     "page": 2
+    },
+    {
+     "document": "larkspur",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h106-missing",
+   "answer": "Fire extinguishers are serviced every spring. [Source 1, Page 3]",
+   "status": "extractive",
+   "ms": 5.3,
+   "sources": [
+    {
+     "document": "larkspur",
+     "page": 3
+    },
+    {
+     "document": "larkspur",
+     "page": 1
+    },
+    {
+     "document": "larkspur",
+     "page": 2
+    },
+    {
+     "document": "larkspur",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "h107-natural",
+   "answer": "It starts on 11 January 2027 and runs for four school years. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 3.5,
+   "sources": [
+    {
+     "document": "rosmead",
+     "page": 1
+    },
+    {
+     "document": "rosmead",
+     "page": 2
+    },
+    {
+     "document": "rosmead",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h108-natural",
+   "answer": "The Caterer serves lunch from 12:20. [Source 2, Page 2]\n\nInvoices are paid within 40 days. [Source 3, Page 3]\n\nEither party may leave with three months' notice. [Source 3, Page 3]",
+   "status": "needs_clarification",
+   "ms": 3.0,
+   "sources": [
+    {
+     "document": "rosmead",
+     "page": 1
+    },
+    {
+     "document": "rosmead",
+     "page": 2
+    },
+    {
+     "document": "rosmead",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h109-natural",
+   "answer": "A pupil's lunch costs £2.85. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 3.7,
+   "sources": [
+    {
+     "document": "rosmead",
+     "page": 2
+    },
+    {
+     "document": "rosmead",
+     "page": 1
+    },
+    {
+     "document": "rosmead",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h110-natural",
+   "answer": "The Caterer serves lunch from 12:20. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 2.9,
+   "sources": [
+    {
+     "document": "rosmead",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h111-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.9,
+   "sources": [
+    {
+     "document": "rosmead",
+     "page": 2
+    },
+    {
+     "document": "rosmead",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h112-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.3,
+   "sources": [
+    {
+     "document": "rosmead",
+     "page": 2
+    },
+    {
+     "document": "rosmead",
+     "page": 3
+    },
+    {
+     "document": "rosmead",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h113-natural",
+   "answer": "The School provides the ovens and pays for the gas. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 3.7,
+   "sources": [
+    {
+     "document": "rosmead",
+     "page": 2
+    },
+    {
+     "document": "rosmead",
+     "page": 1
+    },
+    {
+     "document": "rosmead",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h114-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.8,
+   "sources": [
+    {
+     "document": "rosmead",
+     "page": 3
+    },
+    {
+     "document": "rosmead",
+     "page": 1
+    },
+    {
+     "document": "rosmead",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h115-natural",
+   "answer": "Invoices are paid within 40 days. [Source 1, Page 3]",
+   "status": "extractive",
+   "ms": 3.3,
+   "sources": [
+    {
+     "document": "rosmead",
+     "page": 3
+    },
+    {
+     "document": "rosmead",
+     "page": 2
+    },
+    {
+     "document": "rosmead",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h116-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.3,
+   "sources": [
+    {
+     "document": "rosmead",
+     "page": 1
+    },
+    {
+     "document": "rosmead",
+     "page": 2
+    },
+    {
+     "document": "rosmead",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h117-natural",
+   "answer": "The rental starts on 9 February 2026 and lasts 34 weeks. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 3.2,
+   "sources": [
+    {
+     "document": "rental",
+     "page": 1
+    },
+    {
+     "document": "rental",
+     "page": 2
+    },
+    {
+     "document": "rental",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h118-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 2.6,
+   "sources": [
+    {
+     "document": "rental",
+     "page": 1
+    },
+    {
+     "document": "rental",
+     "page": 2
+    },
+    {
+     "document": "rental",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h119-natural",
+   "answer": "The weekly charge is £2,180. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 3.2,
+   "sources": [
+    {
+     "document": "rental",
+     "page": 2
+    },
+    {
+     "document": "rental",
+     "page": 1
+    },
+    {
+     "document": "rental",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h120-natural",
+   "answer": "A lost key costs £45. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 2.9,
+   "sources": [
+    {
+     "document": "rental",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h121-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.5,
+   "sources": [
+    {
+     "document": "rental",
+     "page": 2
+    },
+    {
+     "document": "rental",
+     "page": 1
+    },
+    {
+     "document": "rental",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h122-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.2,
+   "sources": [
+    {
+     "document": "rental",
+     "page": 2
+    },
+    {
+     "document": "rental",
+     "page": 1
+    },
+    {
+     "document": "rental",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h123-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.4,
+   "sources": [
+    {
+     "document": "rental",
+     "page": 1
+    },
+    {
+     "document": "rental",
+     "page": 3
+    },
+    {
+     "document": "rental",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h124-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.5,
+   "sources": [
+    {
+     "document": "rental",
+     "page": 1
+    },
+    {
+     "document": "rental",
+     "page": 3
+    },
+    {
+     "document": "rental",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h125-natural",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.0,
+   "sources": [
+    {
+     "document": "rental",
+     "page": 3
+    },
+    {
+     "document": "rental",
+     "page": 1
+    },
+    {
+     "document": "rental",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h126-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.2,
+   "sources": [
+    {
+     "document": "rental",
+     "page": 2
+    },
+    {
+     "document": "rental",
+     "page": 1
+    },
+    {
+     "document": "rental",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h127-missing",
+   "answer": "The crane stops when the wind reaches 38 miles an hour. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 4.5,
+   "sources": [
+    {
+     "document": "rental",
+     "page": 2
+    },
+    {
+     "document": "rental",
+     "page": 1
+    },
+    {
+     "document": "rental",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "h128-french",
+   "answer": "Le séjour coûte 740 euros. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 2.9,
+   "sources": [
+    {
+     "document": "colonie",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h129-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.1,
+   "sources": [
+    {
+     "document": "colonie",
+     "page": 1
+    },
+    {
+     "document": "colonie",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h130-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 2.6,
+   "sources": [
+    {
+     "document": "colonie",
+     "page": 1
+    },
+    {
+     "document": "colonie",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h131-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 2.8,
+   "sources": [
+    {
+     "document": "colonie",
+     "page": 1
+    },
+    {
+     "document": "colonie",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h132-french",
+   "answer": "Les enfants se couchent à 21 h 30. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 2.8,
+   "sources": [
+    {
+     "document": "colonie",
+     "page": 2
+    },
+    {
+     "document": "colonie",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h133-french",
+   "answer": "La baignade dure 45 minutes et se fait par groupes de dix. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 2.8,
+   "sources": [
+    {
+     "document": "colonie",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h134-french",
+   "answer": "Les parents peuvent téléphoner le mercredi. [Source 1, Page 2]",
+   "status": "extractive",
+   "ms": 2.6,
+   "sources": [
+    {
+     "document": "colonie",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h135-french",
+   "answer": "La colonie accueille 64 enfants de 8 à 12 ans, du 6 au 24 juillet 2026. [Source 1, Page 1]",
+   "status": "extractive",
+   "ms": 3.1,
+   "sources": [
+    {
+     "document": "colonie",
+     "page": 1
+    },
+    {
+     "document": "colonie",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h136-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 2.5,
+   "sources": [
+    {
+     "document": "colonie",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h137-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 2.6,
+   "sources": []
+  },
+  {
+   "id": "h138-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 2.9,
+   "sources": [
+    {
+     "document": "colonie",
+     "page": 2
+    },
+    {
+     "document": "colonie",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h139-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 2.9,
+   "sources": [
+    {
+     "document": "colonie",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h140-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.0,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h141-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.1,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h142-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.3,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h143-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 5.9,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h144-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.6,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h145-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.8,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h146-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.7,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h147-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 3.8,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    },
+    {
+     "document": "linden",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "h148-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.0,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h149-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 5.6,
+   "sources": [
+    {
+     "document": "linden",
+     "page": 2
+    },
+    {
+     "document": "linden",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "h150-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 6.0,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h151-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 7.3,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h152-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 7.1,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h153-french",
+   "answer": "THE AGGREGATE LIABILITY OF EITHER PARTY ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL BE STRICTLY CAPPED AT THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM, NOT TO EXCEED $500,000. [Source 1]",
+   "status": "extractive",
+   "ms": 8.5,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h154-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 7.0,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h155-french",
+   "answer": "Either party may terminate this Agreement for convenience with 60 days written notice, or immediately for material breach if uncured within 30 days of written notice. [Source 1]",
+   "status": "extractive",
+   "ms": 8.5,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h156-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 7.9,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h157-french",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 7.7,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h158-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 9.3,
+   "sources": []
+  },
+  {
+   "id": "h159-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 4.6,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h160-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 12.3,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  },
+  {
+   "id": "h161-missing",
+   "answer": "This information is not found in the provided document evidence.",
+   "status": "insufficient_evidence",
+   "ms": 11.4,
+   "sources": [
+    {
+     "document": "saas",
+     "page": null
+    }
+   ]
+  }
+ ]
+}
