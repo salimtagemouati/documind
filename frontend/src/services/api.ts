@@ -68,7 +68,8 @@ export async function waitForApi(timeoutMs = 60_000, signal?: AbortSignal): Prom
   while (Date.now() < deadline) {
     if (signal?.aborted) throw new DOMException('Request aborted', 'AbortError')
     try {
-      await axios.get(HEALTH_URL, { timeout: 5000, signal })
+      // Giving up early on a starting server only makes it start again for the next try.
+      await axios.get(HEALTH_URL, { timeout: Math.min(20_000, Math.max(1, deadline - Date.now())), signal })
       return
     } catch (error: unknown) {
       lastError = error

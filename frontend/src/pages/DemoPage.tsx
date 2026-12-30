@@ -51,7 +51,7 @@ export default function DemoPage() {
         <h1>{demoState === 'error' ? 'The demo didn’t start' : 'Opening the demo'}</h1>
         <p aria-live="polite">
           {demoState === 'waking'
-            ? 'The server is waking up, which can take 15–20 seconds. Here’s a taste while you wait.'
+            ? 'The server is waking up. Here’s a taste while you wait.'
             : error ?? 'Preparing the sample library.'}
         </p>
         {demoState !== 'error' ? <div className="progress" role="status" aria-label="Connecting to the demo" /> : <div className="hero-actions">
