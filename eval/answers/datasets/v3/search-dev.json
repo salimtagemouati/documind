@@ -1,0 +1,911 @@
+{
+ "dataset_sha256": "d86b76c777128bb5e02ee29c190b74c2712a70091f27dd873d3bb781f490cd1c",
+ "split": "dev",
+ "scope": "selected",
+ "run_metadata": {
+  "name": "documind-private-hybrid",
+  "retriever": "scripts/check_private_retrieval.py --export-dev",
+  "pipeline": "application chunk_text, PostgreSQL bilingual BM25, dense index and RRF",
+  "unit": "chunk mapped to its page",
+  "model": "text-embedding-qwen3-embedding-0.6b",
+  "dimensions": 1024
+ },
+ "rankings": {
+  "d01-similar-contracts": [
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "morrow",
+    "page": 2
+   },
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   },
+   {
+    "document_id": "morrow",
+    "page": 1
+   },
+   {
+    "document_id": "morrow",
+    "page": 4
+   },
+   {
+    "document_id": "morrow",
+    "page": 3
+   }
+  ],
+  "d02-similar-contracts": [
+   {
+    "document_id": "halden",
+    "page": 3
+   },
+   {
+    "document_id": "morrow",
+    "page": 3
+   },
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "morrow",
+    "page": 4
+   },
+   {
+    "document_id": "morrow",
+    "page": 1
+   },
+   {
+    "document_id": "morrow",
+    "page": 2
+   }
+  ],
+  "d03-similar-contracts": [
+   {
+    "document_id": "sauvane",
+    "page": 3
+   },
+   {
+    "document_id": "berenice",
+    "page": 3
+   },
+   {
+    "document_id": "sauvane",
+    "page": 1
+   },
+   {
+    "document_id": "sauvane",
+    "page": 4
+   },
+   {
+    "document_id": "sauvane",
+    "page": 2
+   },
+   {
+    "document_id": "berenice",
+    "page": 1
+   },
+   {
+    "document_id": "berenice",
+    "page": 4
+   },
+   {
+    "document_id": "berenice",
+    "page": 2
+   }
+  ],
+  "d04-similar-contracts": [
+   {
+    "document_id": "sauvane",
+    "page": 2
+   },
+   {
+    "document_id": "berenice",
+    "page": 2
+   },
+   {
+    "document_id": "sauvane",
+    "page": 4
+   },
+   {
+    "document_id": "sauvane",
+    "page": 3
+   },
+   {
+    "document_id": "sauvane",
+    "page": 1
+   },
+   {
+    "document_id": "berenice",
+    "page": 4
+   },
+   {
+    "document_id": "berenice",
+    "page": 3
+   },
+   {
+    "document_id": "berenice",
+    "page": 1
+   }
+  ],
+  "d05-wrong-entity": [
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   }
+  ],
+  "d06-wrong-entity": [
+   {
+    "document_id": "morrow",
+    "page": 4
+   },
+   {
+    "document_id": "morrow",
+    "page": 1
+   },
+   {
+    "document_id": "morrow",
+    "page": 3
+   },
+   {
+    "document_id": "morrow",
+    "page": 2
+   }
+  ],
+  "d07-wrong-entity": [
+   {
+    "document_id": "berenice",
+    "page": 2
+   },
+   {
+    "document_id": "berenice",
+    "page": 3
+   },
+   {
+    "document_id": "berenice",
+    "page": 4
+   },
+   {
+    "document_id": "berenice",
+    "page": 1
+   }
+  ],
+  "d08-wrong-entity": [
+   {
+    "document_id": "sauvane",
+    "page": 4
+   },
+   {
+    "document_id": "sauvane",
+    "page": 1
+   },
+   {
+    "document_id": "sauvane",
+    "page": 2
+   },
+   {
+    "document_id": "sauvane",
+    "page": 3
+   }
+  ],
+  "d09-missing": [
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "inspection",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   },
+   {
+    "document_id": "inspection",
+    "page": 2
+   }
+  ],
+  "d10-missing": [
+   {
+    "document_id": "morrow",
+    "page": 2
+   },
+   {
+    "document_id": "morrow",
+    "page": 1
+   },
+   {
+    "document_id": "morrow",
+    "page": 4
+   },
+   {
+    "document_id": "morrow",
+    "page": 3
+   }
+  ],
+  "d11-missing": [
+   {
+    "document_id": "sauvane",
+    "page": 1
+   },
+   {
+    "document_id": "sauvane",
+    "page": 3
+   },
+   {
+    "document_id": "sauvane",
+    "page": 2
+   },
+   {
+    "document_id": "sauvane",
+    "page": 4
+   }
+  ],
+  "d12-missing": [
+   {
+    "document_id": "travel27",
+    "page": 2
+   },
+   {
+    "document_id": "travel27",
+    "page": 1
+   }
+  ],
+  "d13-conflicting": [
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "inspection",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   },
+   {
+    "document_id": "inspection",
+    "page": 2
+   }
+  ],
+  "d14-conflicting": [
+   {
+    "document_id": "halden",
+    "page": 3
+   },
+   {
+    "document_id": "inspection",
+    "page": 2
+   },
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "inspection",
+    "page": 1
+   }
+  ],
+  "d15-conflicting": [
+   {
+    "document_id": "halden",
+    "page": 3
+   },
+   {
+    "document_id": "inspection",
+    "page": 2
+   },
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "inspection",
+    "page": 1
+   }
+  ],
+  "d16-superseded": [
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "amendment",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   }
+  ],
+  "d17-superseded": [
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "amendment",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   },
+   {
+    "document_id": "halden",
+    "page": 2
+   }
+  ],
+  "d18-superseded": [
+   {
+    "document_id": "sauvane",
+    "page": 3
+   },
+   {
+    "document_id": "avenant",
+    "page": 1
+   },
+   {
+    "document_id": "sauvane",
+    "page": 1
+   },
+   {
+    "document_id": "sauvane",
+    "page": 4
+   },
+   {
+    "document_id": "sauvane",
+    "page": 2
+   }
+  ],
+  "d19-superseded": [
+   {
+    "document_id": "travel26",
+    "page": 1
+   },
+   {
+    "document_id": "travel27",
+    "page": 1
+   },
+   {
+    "document_id": "travel26",
+    "page": 2
+   },
+   {
+    "document_id": "travel27",
+    "page": 2
+   }
+  ],
+  "d20-superseded": [
+   {
+    "document_id": "travel26",
+    "page": 2
+   },
+   {
+    "document_id": "travel27",
+    "page": 2
+   },
+   {
+    "document_id": "travel26",
+    "page": 1
+   },
+   {
+    "document_id": "travel27",
+    "page": 1
+   }
+  ],
+  "d21-dates-amounts": [
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "amendment",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   }
+  ],
+  "d22-dates-amounts": [
+   {
+    "document_id": "travel26",
+    "page": 1
+   },
+   {
+    "document_id": "travel27",
+    "page": 1
+   },
+   {
+    "document_id": "travel26",
+    "page": 2
+   },
+   {
+    "document_id": "travel27",
+    "page": 2
+   }
+  ],
+  "d23-dates-amounts": [
+   {
+    "document_id": "sauvane",
+    "page": 1
+   },
+   {
+    "document_id": "berenice",
+    "page": 1
+   },
+   {
+    "document_id": "sauvane",
+    "page": 2
+   },
+   {
+    "document_id": "sauvane",
+    "page": 4
+   },
+   {
+    "document_id": "sauvane",
+    "page": 3
+   },
+   {
+    "document_id": "berenice",
+    "page": 2
+   },
+   {
+    "document_id": "berenice",
+    "page": 4
+   },
+   {
+    "document_id": "berenice",
+    "page": 3
+   }
+  ],
+  "d24-misleading-header": [
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   }
+  ],
+  "d25-misleading-header": [
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   },
+   {
+    "document_id": "halden",
+    "page": 2
+   }
+  ],
+  "d26-ambiguous": [
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "morrow",
+    "page": 2
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   },
+   {
+    "document_id": "morrow",
+    "page": 4
+   },
+   {
+    "document_id": "morrow",
+    "page": 1
+   },
+   {
+    "document_id": "morrow",
+    "page": 3
+   }
+  ],
+  "d27-ambiguous": [
+   {
+    "document_id": "sauvane",
+    "page": 3
+   },
+   {
+    "document_id": "berenice",
+    "page": 3
+   },
+   {
+    "document_id": "sauvane",
+    "page": 2
+   },
+   {
+    "document_id": "sauvane",
+    "page": 4
+   },
+   {
+    "document_id": "sauvane",
+    "page": 1
+   },
+   {
+    "document_id": "berenice",
+    "page": 2
+   },
+   {
+    "document_id": "berenice",
+    "page": 4
+   },
+   {
+    "document_id": "berenice",
+    "page": 1
+   }
+  ],
+  "d28-cross-language": [
+   {
+    "document_id": "sauvane",
+    "page": 1
+   },
+   {
+    "document_id": "sauvane",
+    "page": 4
+   },
+   {
+    "document_id": "sauvane",
+    "page": 3
+   },
+   {
+    "document_id": "sauvane",
+    "page": 2
+   }
+  ],
+  "d29-cross-language": [
+   {
+    "document_id": "berenice",
+    "page": 1
+   },
+   {
+    "document_id": "berenice",
+    "page": 2
+   },
+   {
+    "document_id": "berenice",
+    "page": 4
+   },
+   {
+    "document_id": "berenice",
+    "page": 3
+   }
+  ],
+  "d30-cross-language": [
+   {
+    "document_id": "morrow",
+    "page": 1
+   },
+   {
+    "document_id": "morrow",
+    "page": 3
+   },
+   {
+    "document_id": "morrow",
+    "page": 2
+   },
+   {
+    "document_id": "morrow",
+    "page": 4
+   }
+  ],
+  "d31-cross-language": [
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   }
+  ],
+  "d32-multi-document": [
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "morrow",
+    "page": 2
+   },
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   },
+   {
+    "document_id": "morrow",
+    "page": 1
+   },
+   {
+    "document_id": "morrow",
+    "page": 4
+   },
+   {
+    "document_id": "morrow",
+    "page": 3
+   }
+  ],
+  "d33-multi-document": [
+   {
+    "document_id": "sauvane",
+    "page": 1
+   },
+   {
+    "document_id": "berenice",
+    "page": 1
+   },
+   {
+    "document_id": "sauvane",
+    "page": 2
+   },
+   {
+    "document_id": "sauvane",
+    "page": 3
+   },
+   {
+    "document_id": "sauvane",
+    "page": 4
+   },
+   {
+    "document_id": "berenice",
+    "page": 2
+   },
+   {
+    "document_id": "berenice",
+    "page": 3
+   },
+   {
+    "document_id": "berenice",
+    "page": 4
+   }
+  ],
+  "d34-multi-document": [
+   {
+    "document_id": "travel26",
+    "page": 2
+   },
+   {
+    "document_id": "travel27",
+    "page": 2
+   },
+   {
+    "document_id": "travel26",
+    "page": 1
+   },
+   {
+    "document_id": "travel27",
+    "page": 1
+   }
+  ],
+  "d35-answerable": [
+   {
+    "document_id": "halden",
+    "page": 3
+   },
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   }
+  ],
+  "d36-answerable": [
+   {
+    "document_id": "halden",
+    "page": 1
+   },
+   {
+    "document_id": "halden",
+    "page": 4
+   },
+   {
+    "document_id": "halden",
+    "page": 2
+   },
+   {
+    "document_id": "halden",
+    "page": 3
+   }
+  ],
+  "d37-answerable": [
+   {
+    "document_id": "morrow",
+    "page": 4
+   },
+   {
+    "document_id": "morrow",
+    "page": 1
+   },
+   {
+    "document_id": "morrow",
+    "page": 2
+   },
+   {
+    "document_id": "morrow",
+    "page": 3
+   }
+  ],
+  "d38-answerable": [
+   {
+    "document_id": "sauvane",
+    "page": 2
+   },
+   {
+    "document_id": "sauvane",
+    "page": 3
+   },
+   {
+    "document_id": "sauvane",
+    "page": 1
+   },
+   {
+    "document_id": "sauvane",
+    "page": 4
+   }
+  ],
+  "d39-answerable": [
+   {
+    "document_id": "berenice",
+    "page": 3
+   },
+   {
+    "document_id": "berenice",
+    "page": 2
+   },
+   {
+    "document_id": "berenice",
+    "page": 1
+   },
+   {
+    "document_id": "berenice",
+    "page": 4
+   }
+  ],
+  "d40-answerable": [
+   {
+    "document_id": "travel27",
+    "page": 2
+   },
+   {
+    "document_id": "travel27",
+    "page": 1
+   }
+  ]
+ }
+}
