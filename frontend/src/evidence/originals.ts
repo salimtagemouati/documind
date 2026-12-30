@@ -52,7 +52,8 @@ function fetchPdf(id: string): Promise<string> {
 
 /** The PDF behind a source: the local copy, or the stored original once it is `wanted`. */
 export function useOriginal(id: string | undefined, name: string, isDemo: boolean, wanted: boolean) {
-  const known = id ? originalUrl(id, name, isDemo) : undefined
+  // The sample library asks by file name alone: its answers come without a document id.
+  const known = originalUrl(id ?? '', name, isDemo)
   const [result, setResult] = useState<{ id: string; url?: string }>()
   const fetching = !!id && !known && !isDemo && wanted && isPdf(name)
 

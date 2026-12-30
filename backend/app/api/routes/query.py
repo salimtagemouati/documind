@@ -14,7 +14,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
-from app.core.limiter import exempt_non_demo_request, limiter
+from app.core.limiter import demo_question_limit, exempt_non_demo_request, limiter
 from app.core.logging import get_logger
 from app.core.security import get_current_user
 from app.db.database import get_db
@@ -123,7 +123,7 @@ async def _run_query(request, db, user_id, docs, is_demo, generate, **kwargs):
 
 
 @router.post("/", response_model=QueryResponse)
-@limiter.limit("10/hour", exempt_when=exempt_non_demo_request)
+@limiter.limit(demo_question_limit, exempt_when=exempt_non_demo_request)
 async def query_document(
     request: Request,
     payload: QueryRequest,
@@ -198,7 +198,7 @@ async def query_document(
 
 
 @router.post("/multi", response_model=MultiQueryResponse)
-@limiter.limit("10/hour", exempt_when=exempt_non_demo_request)
+@limiter.limit(demo_question_limit, exempt_when=exempt_non_demo_request)
 async def query_multiple_documents(
     request: Request,
     payload: MultiQueryRequest,

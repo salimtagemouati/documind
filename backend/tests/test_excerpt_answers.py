@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from app.core import limiter
 from app.services import excerpt_answers
 from app.services.demo_service import DEMO_DOCUMENTS
 from app.services.excerpt_answers import expand, render, select
@@ -176,3 +177,10 @@ def test_words_are_compared_by_meaning(near, far):
         return float(a @ b)
     assert closeness(near) > 0.6 > 0.3 > closeness(far)
     assert not vectors(["qzxqzx"]).any()
+
+
+def test_only_the_demo_without_a_model_allows_more_questions_an_hour(monkeypatch):
+    monkeypatch.setattr(limiter.settings, "LLM_MODEL", "local/excerpts")
+    assert limiter.demo_question_limit() == "60/hour"
+    monkeypatch.setattr(limiter.settings, "LLM_MODEL", "gemini-3.5-flash-lite")
+    assert limiter.demo_question_limit() == "10/hour"

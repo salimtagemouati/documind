@@ -19,6 +19,12 @@ def exempt_non_demo_request(request) -> bool:
         return True
     return not bool(payload.get("is_demo"))
 
+
+def demo_question_limit() -> str:
+    """Ten an hour protects a paid model. Quoting costs a few milliseconds, so the demo without a model allows more."""
+    return "60/hour" if settings.local_excerpts else "10/hour"
+
+
 def client_address(request) -> str:
     """Rate-limit key: the trusted proxy's client header when configured, else the socket peer."""
     if settings.TRUSTED_CLIENT_IP_HEADER:
