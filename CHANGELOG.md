@@ -15,7 +15,7 @@
 - Add an audit log with CSV export, and pages for people, groups and evaluation results.
 - Search with bilingual keywords and versioned embedding indexes. `make reindex` changes the model without mixing vectors, and can roll back.
 - Add `documind-retrieval-v3`, a benchmark of 120 questions on fictional documents of 11 to 84 pages. Embeddings improve the private search on it.
-- Evaluate answers with `eval/answers`: 66 fictional questions, 144 more on long documents to compare models, and 103 about wrong, missing and conflicting evidence. Labels are unreviewed. Scored separately from retrieval.
+- Evaluate answers with `eval/answers`: 66 fictional questions, 144 more on long documents to compare models, and 143 about wrong, missing and conflicting evidence (103, 26 and 14). Labels are unreviewed. Scored separately from retrieval.
 
 ### Upgrade notes
 
