@@ -81,3 +81,10 @@ it('distinguishes a full workspace from a temporary rate limit', () => {
   const err = new AxiosError('Quota', undefined, undefined, undefined, { status: 429, headers: {}, data: { detail } } as never)
   expect(getApiErrorMessage(err, 'Retry')).toBe(detail)
 })
+
+it('names a waiting time only when the server sends one', () => {
+  const limited = (headers: Record<string, string>) =>
+    new AxiosError('Limit', undefined, undefined, undefined, { status: 429, headers, data: { error: 'Rate limit exceeded: 60 per 1 hour' } } as never)
+  expect(getApiErrorMessage(limited({}), 'Retry')).toBe('Too many requests. Please try again later.')
+  expect(getApiErrorMessage(limited({ 'retry-after': '12' }), 'Retry')).toBe('Too many requests. Try again in 12 seconds.')
+})

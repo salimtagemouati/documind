@@ -225,6 +225,13 @@ async def test_demo_queries_are_rate_limited_per_ip(
 
 
 @pytest.mark.asyncio
+async def test_visitors_behind_one_address_can_reopen_the_demo(async_client: AsyncClient):
+    """Each page load of /demo starts a session, so ten an hour locked out visitors and whole offices."""
+    statuses = [(await async_client.post("/api/v1/auth/demo")).status_code for _ in range(31)]
+    assert statuses == [200] * 30 + [429]
+
+
+@pytest.mark.asyncio
 async def test_demo_token_works_on_a_fresh_stateless_instance(async_client: AsyncClient, db_session):
     """A demo token issued by one serverless instance must work on another with an empty database."""
     from sqlalchemy import delete
