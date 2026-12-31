@@ -8,7 +8,7 @@ Checked on 30 December 2026. Supabase and Render were not changed.
 
 | Address | State | Needs Render or Supabase |
 | --- | --- | --- |
-| [Public demo](https://documind-demo-one.vercel.app/demo) | Works. The first visit after a quiet period took 7 to 21 seconds | No |
+| [Public demo](https://documind-demo-one.vercel.app/demo) | Works. After a quiet period the server needs about 3 seconds to start | No |
 | [Browser reader](https://documind-reader.vercel.app) | Works | No |
 | [Old frontend](https://documind-frontend-pink.vercel.app) | Redirects to the public demo. Before, it advertised prices and signing in failed | No |
 | Render API (`documind-api-fq31`) | Answers 503 after about 55 seconds: its database is unreachable | Yes |
@@ -45,5 +45,8 @@ Vercel's build log gave the cause: "Bundle size (316.78 MB) exceeds the standard
 | --- | ---: | ---: |
 | Linux packages, unpacked | 354 MB | 131 MB |
 | Loading the application on a laptop | 2.0 s | 0.5 s |
-| First answer of the server on Vercel after a quiet period | 7 to 21 s, mostly about 18 s | not deployed yet |
-| Later answers | about 0.3 s | not deployed yet |
+| First answer of the server on Vercel after a quiet period | 7 to 21 s, mostly about 18 s | 3.1 and 3.3 s |
+| Fresh start right after a deployment, from the server logs | 17.6 and 18.0 s | 2.5 and 2.5 s |
+| Later answers | about 0.3 s | about 0.3 s |
+
+Measured on 30 and 31 December 2026 from one computer in Europe; the server runs in the United States. "After" has only four starts. The time until a visitor can click in the demo is longer than the first answer, because the page then signs in and loads the file list. With a running server that took 0.9 to 3.2 seconds in three tries. It was not measured with a cold one.

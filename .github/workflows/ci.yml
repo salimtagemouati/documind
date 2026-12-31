@@ -278,6 +278,7 @@ jobs:
           mkdir candidate
           git archive --prefix=documind/ --output=candidate/documind.tar.gz HEAD
           python -m venv "$RUNNER_TEMP/app"
+          "$RUNNER_TEMP/app/bin/python" -m pip install --upgrade pip
           "$RUNNER_TEMP/app/bin/pip" install -r backend/requirements.txt
           app_site=$("$RUNNER_TEMP/app/bin/python" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
           pipx run --spec pip-audit==2.10.1 pip-audit --path "$app_site"
