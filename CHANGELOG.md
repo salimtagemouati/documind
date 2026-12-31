@@ -24,6 +24,7 @@
 
 ### Fixes
 
+- Update pypdf to 7.2.0 for CVE-2026-150312, a PDF that uses too much memory. PDFs were already read in a separate process with a memory limit.
 - Fix: a form feed inside a PDF page no longer shifts the page numbers after it.
 - Serve fonts from the application instead of Google.
 - Update axios to 1.23 and parse5 to 8.1.1 for their security advisories.
@@ -31,6 +32,7 @@
 
 ### Workspace and demo
 
+- Start the demo faster after a quiet period: leave out AI and cloud packages that it never uses. They had taken its bundle over Vercel's size limit, so each cold start installed packages before answering.
 - Choose the demo's quotes by meaning and by the kind of answer asked for, still without a language model. "Who won the 1998 World Cup?" no longer returns a sentence about world-wide access. Results are in `docs/EVALUATION_REPORT.md`.
 - Say "Not enough information" when the files do not answer, show the closest passage if there is one, and offer questions the files do cover.
 - State that the demo runs no language model, and link to the private setup guide.

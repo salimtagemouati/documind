@@ -8,7 +8,6 @@ import uuid
 from contextlib import nullcontext
 from uuid import UUID
 
-import litellm
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -31,6 +30,7 @@ from app.services import audit
 from app.services.ai_service import answer_question, synthesize_multi_document_query
 from app.services.authorization import accessible_document_ids, require_document, require_documents
 from app.services.cache_service import get_cached_answer, set_cached_answer
+from app.services.lazy_litellm import litellm
 from app.services.providers import ProviderError, cancel_on_disconnect
 from app.services.quota_service import QueryLimitReached, query_slot
 

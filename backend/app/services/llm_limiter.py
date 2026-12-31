@@ -9,7 +9,6 @@ import asyncio
 import re
 from typing import Any, Callable, Coroutine, TypeVar
 
-import litellm
 from tenacity import (
     AsyncRetrying,
     retry_if_exception,
@@ -19,6 +18,7 @@ from tenacity import (
 
 from app.core.config import get_settings
 from app.core.logging import get_logger
+from app.services.lazy_litellm import litellm
 
 settings = get_settings()
 logger = get_logger(__name__)

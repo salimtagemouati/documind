@@ -14,10 +14,9 @@ import re
 from contextvars import ContextVar
 from typing import List
 
-import litellm
-
 from app.core.config import get_settings
 from app.core.logging import get_logger
+from app.services.lazy_litellm import litellm
 from app.services.llm_limiter import call_with_limits
 from app.services.model_options import sampling_options
 

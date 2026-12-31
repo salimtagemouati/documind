@@ -13,7 +13,6 @@ from contextvars import ContextVar
 from typing import List
 from uuid import UUID
 
-import litellm
 from sqlalchemy.ext.asyncio import AsyncSession
 from tenacity import (
     retry,
@@ -36,6 +35,7 @@ from app.schemas.schemas import (
 )
 from app.services import excerpt_answers, grounded, local_analysis
 from app.services.document_processor import count_tokens
+from app.services.lazy_litellm import litellm
 from app.services.llm_limiter import call_with_limits, is_retryable_llm_error
 from app.services.model_options import sampling_options
 from app.services.providers import get_provider
@@ -46,7 +46,6 @@ settings = get_settings()
 logger = get_logger(__name__)
 
 # LiteLLM global settings
-litellm.drop_params = True
 _last_model: ContextVar[str] = ContextVar("last_generation_model", default="")
 _last_fallback: ContextVar[bool] = ContextVar("generation_fallback", default=False)
 

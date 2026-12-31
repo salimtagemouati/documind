@@ -1,20 +1,18 @@
 # Hosting review of the public demo
 
-Checked on 30 December 2026. Nothing was changed on Render, Supabase or Vercel.
+Checked on 30 December 2026. Supabase and Render were not changed.
 
-**Recommendation: keep the Vercel demo as the only public version, and stop sending visitors to the old one.** The demo needs neither Render nor Supabase, and it runs on the free plan.
+**Recommendation: keep the Vercel demo as the only public version.** The demo needs neither Render nor Supabase, and it runs on the free plan.
 
 ## What a visitor finds
 
 | Address | State | Needs Render or Supabase |
 | --- | --- | --- |
-| [Public demo](https://documind-demo-one.vercel.app/demo) | Works. The first visit after a quiet period took 19 to 21 seconds | No |
+| [Public demo](https://documind-demo-one.vercel.app/demo) | Works. The first visit after a quiet period took 7 to 21 seconds | No |
 | [Browser reader](https://documind-reader.vercel.app) | Works | No |
-| [Old frontend](https://documind-frontend-pink.vercel.app) | The page opens, but sign-in, sign-up and its demo fail. It still advertises prices, Gemini and FAISS | **Yes** |
+| [Old frontend](https://documind-frontend-pink.vercel.app) | Redirects to the public demo. Before, it advertised prices and signing in failed | No |
 | Render API (`documind-api-fq31`) | Answers 503 after about 55 seconds: its database is unreachable | Yes |
-| Website link on the GitHub repository | **Redirects to a Vercel login page** | - |
-
-The last row matters most: it is the first link a recruiter sees on GitHub.
+| Website link on the GitHub repository | Opens the public demo. Before, it led to a Vercel login page | No |
 
 ## What works without the cloud database
 
@@ -29,9 +27,23 @@ Everything in the demo: guided questions, free questions, comparing files, page 
 
 Supabase pauses free projects that are not used, so it would stop again. A model key adds a cost and a quota. The private version already shows what the cloud version would add.
 
-## Proposed actions, each needing the owner's approval
+## Done on 30 December 2026
 
-1. On GitHub, set the website to the public demo and rewrite the description, which still says "Gemini + FAISS".
-2. Redirect the old frontend to the public demo, or take it offline.
-3. Suspend the Render service. Leave Supabase paused, and export its data before deleting anything.
-4. Shorten the first visit. Loading the application takes 1.9 seconds on a laptop, 1.2 of them for a model library (`litellm`) that the demo never uses. Loading it only when needed should help; the effect on Vercel is not measured.
+- The website link and description on GitHub point to the public demo.
+- The old frontend redirects to the public demo. Its former deployment, `dpl_AWBTpNmcBFBmsX8yzVGFqKbNbrSS`, is kept and can be promoted again.
+- No live page and no file in this repository calls Render any more.
+
+Left for the owner: suspend the Render service from its dashboard. Leave Supabase paused, and export its data before deleting anything.
+
+## The slow first visit
+
+Vercel's build log gave the cause: "Bundle size (316.78 MB) exceeds the standard size; optimizing dependencies." The standard size is 250 MB. For a larger Python function, the runtime log shows packages being fetched when it starts ("Using cached runtime dependencies"). Most of that weight was LiteLLM and other cloud packages that the demo never uses. The application also downloaded a tokenizer vocabulary and LiteLLM's price list at each start.
+
+`scripts/build_vercel_demo.py` leaves those packages out, and the code imports them only when a feature needs them. Vercel's build tool, run locally, no longer reports an oversized bundle.
+
+| | Before | After |
+| --- | ---: | ---: |
+| Linux packages, unpacked | 354 MB | 131 MB |
+| Loading the application on a laptop | 2.0 s | 0.5 s |
+| First answer of the server on Vercel after a quiet period | 7 to 21 s, mostly about 18 s | not deployed yet |
+| Later answers | about 0.3 s | not deployed yet |

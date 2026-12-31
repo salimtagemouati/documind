@@ -18,7 +18,6 @@ import re
 from typing import List, Sequence, Union
 from uuid import UUID
 
-import litellm
 import numpy as np
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -28,6 +27,7 @@ from app.core.logging import get_logger
 from app.models.models import ChunkEmbedding, Document, DocumentChunk
 from app.services import embeddings, lexical_search
 from app.services.authorization import accessible_document_ids
+from app.services.lazy_litellm import litellm
 from app.services.llm_limiter import call_with_limits
 
 settings = get_settings()
