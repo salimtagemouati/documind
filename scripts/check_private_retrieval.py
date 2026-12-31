@@ -35,13 +35,14 @@ CONCEPTS = [("rent", "loyer"), ("deposit", "depot", "dépôt", "garantie"), ("no
 
 class Runtime(ThreadingHTTPServer):
     """Stub of LM Studio. A word and its translation share a vector; each model has its own space."""
-    delay = 0.0
+    hold_after = float("inf")  # Requests wait for `released` once this many texts were embedded.
     down = False
     unstable = False
 
     def __init__(self):
         super().__init__(("127.0.0.1", 0), Handler)
         self.texts = []  # (model, text) of every embedding request
+        self.released = threading.Event()
         threading.Thread(target=self.serve_forever, daemon=True).start()
 
     def vector(self, model, text):
@@ -78,7 +79,8 @@ class Handler(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         if self.server.down:
             return self.reply({}, 503)
-        time.sleep(self.server.delay)
+        if len(self.server.texts) >= self.server.hold_after:
+            self.server.released.wait()
         self.server.texts += [(body["model"], text) for text in body["input"]]
         self.reply({"model": body["model"], "data": [
             {"index": i, "embedding": self.server.vector(body["model"], text)}
@@ -300,7 +302,8 @@ async def check(runtime, port, env):
     filler = await upload(owner, *(f"Filler passage number {i} about storage rack {i * 7}." for i in range(200)))
     total = 207
     assert await all_indexes() == [(1, "active", SIZES[FIRST], total)], await all_indexes()
-    runtime.delay = 0.15
+    # Hold the rebuild halfway, so it is still running when the second command starts, however slow the machine.
+    runtime.hold_after = len(runtime.texts) + 64
     process = command()
     while not any(status == "building" and done >= 32 for _, status, _, done in await all_indexes()):
         assert process.poll() is None, process.communicate()[0]
@@ -309,6 +312,8 @@ async def check(runtime, port, env):
     assert code == 1 and "Another reindex command is running" in output, output
     process.send_signal(signal.SIGKILL)
     process.communicate()
+    runtime.hold_after = float("inf")
+    runtime.released.set()
     interrupted = await all_indexes()
     partial = interrupted[1][3]
     assert interrupted[0][1] == "active" and interrupted[1][:3] == (2, "building", SIZES[SECOND]) and partial < total
@@ -324,7 +329,6 @@ async def check(runtime, port, env):
     assert [row[3] for row in await all_indexes()] == [total + 1, partial + 1]
     passed("an upload during a rebuild is added to the active and the building index")
 
-    runtime.delay = 0.0
     runtime.texts.clear()
     code, output = await finish(command())
     assert code == 0 and "Continuing index 2" in output, output
