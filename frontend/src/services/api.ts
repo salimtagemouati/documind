@@ -38,8 +38,8 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
   if (error.response.status === 429) {
     if (typeof detail === 'string' && /^(Document limit|Daily question limit|AI service)/.test(detail)) return detail
     const retryAfter = Number(error.response.headers['retry-after'])
-    const seconds = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.ceil(retryAfter) : 60
-    return `Too many requests. Try again in ${seconds} seconds.`
+    if (Number.isFinite(retryAfter) && retryAfter > 0) return `Too many requests. Try again in ${Math.ceil(retryAfter)} seconds.`
+    return 'Too many requests. Please try again later.'
   }
 
   if (

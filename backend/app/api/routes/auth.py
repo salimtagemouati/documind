@@ -122,7 +122,7 @@ async def login(request: Request, payload: LoginRequest, db: AsyncSession = Depe
 
 
 @router.post("/demo", response_model=TokenResponse)
-@limiter.limit("10/hour")
+@limiter.limit("30/minute")  # Every page load of /demo counts, and an office shares one address. Questions have their own limit.
 async def login_demo(request: Request, db: AsyncSession = Depends(get_db)):
     """
     Instant public demo access — zero friction, pre-seeded with sample documents.

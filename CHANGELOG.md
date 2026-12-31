@@ -37,6 +37,7 @@
 - Say "Not enough information" when the files do not answer, show the closest passage if there is one, and offer questions the files do cover.
 - State that the demo runs no language model, and link to the private setup guide.
 - Fix: the first guided question shows the PDF page again instead of its extracted text.
+- Fix: reloading the demo ten times in an hour no longer locks a visitor, or an office sharing one address, out of it. The limit is now 30 openings a minute. A limit message names a waiting time only when the server sends one.
 - Allow 60 questions an hour in the demo without a model. With a model the limit stays at 10.
 - Redesign the landing page, demo, sign-in and workspace. Answers open beside the cited PDF page with the quoted sentence marked. Text files, and PDFs that are no longer in the browser session, show the extracted passage instead.
 - Quote whole sentences when a PDF wraps them across lines.
